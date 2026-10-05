@@ -5,15 +5,19 @@ import { AccountMenu, AuthModal, SaveChartButton, SavedCharts } from "@/componen
 import AIChat, { AIReading } from "@/components/AIPanel";
 import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
 import ChartGrid from "@/components/ChartGrid";
+import ChonNgay from "@/components/ChonNgay";
+import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
 import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
 import Verify from "@/components/Verify";
 import { api, auth, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
-type Tab = "la_so" | "van_han" | "kiem_chung" | "hoi_ai";
+type Tab = "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
   ["la_so", "Lá số & luận cung"],
   ["van_han", "Vận hạn năm · tháng · ngày"],
+  ["hop_doi", "Hợp đôi"],
+  ["chon_ngay", "Chọn ngày tốt"],
   ["kiem_chung", "Kiểm chứng & định giờ"],
   ["hoi_ai", "Hỏi AI"],
 ];
@@ -210,6 +214,10 @@ export default function Home() {
                   onHighlight={setHighlight}
                   onAskAI={(task, year, month) => runAI(task === "nam" ? `Vận hạn năm ${year}` : `Vận hạn tháng ${month}/${year}`, { task, year, month })} />
               )}
+
+              {tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
+
+              {tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}} />}
 
               {tab === "kiem_chung" && (
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />

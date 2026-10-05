@@ -176,11 +176,35 @@ export type Question = {
   positions: number[];
 };
 
+export type CompatParagraph = { text: string; tone: number; basis: string };
+export type CompatResult = {
+  kind: string;
+  a: { name: string; tuoi: string; menh: string };
+  b: { name: string; tuoi: string; menh: string };
+  score: number;
+  label: string;
+  sections: { key: string; title: string; paragraphs: CompatParagraph[] }[];
+  summary: { good: number; bad: number };
+  years: { year: number; a: number; b: number; both: number }[];
+  advice: string[];
+  note: string;
+};
+
+export type PickedDay = {
+  date: string; weekday: string; lunar: string; can_chi: string; than: string; hoang_dao: boolean; truc: string;
+  score: number; hard_bad: boolean; tag: "tot_nhat" | "tot" | "tranh" | "";
+  reasons: { text: string; tone: number }[];
+  hours?: { chi: string; khung: string; than: string }[];
+};
+export type PickResult = { purpose: string; days: PickedDay[]; top: PickedDay[]; note: string };
+
 export type Meta = {
   schools: Record<string, string>;
   event_kinds: Record<string, string>;
   ai_enabled: boolean;
   ai_provider: string;
+  compat_kinds: Record<string, string>;
+  purposes: Record<string, string>;
   current_year: number;
 };
 
@@ -226,6 +250,9 @@ export const api = {
     post<{ year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[] }>("/api/year", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
+  compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
+  pickDays: (births: Birth[], purpose: string, start: string, days: number) =>
+    post<PickResult>("/api/chon-ngay", { births, purpose, start, days }),
   questions: (b: Birth) => post<{ questions: Question[] }>("/api/verify/questions", b),
   score: (answers: Record<string, string>) =>
     post<{ answered: number; match: number | null; label: string }>("/api/verify/score", { answers }),

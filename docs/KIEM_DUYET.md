@@ -33,7 +33,15 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 - `backend/tuvi/narrative.py` — luật ghép câu "vì … nên …" (Thân cư, Tuần/Triệt tiền–hậu vận, phu thê sớm/muộn…)
 - `backend/tuvi/patterns.py` — 43 cách cục (điều kiện + ý nghĩa)
 
-## 4. Trọng số điểm số và tín hiệu vận hạn
+## 4. Hợp đôi và chọn ngày
+- `backend/tuvi/hopdoi.py`: điểm cộng/trừ cho ngũ hợp, tương xung can; tam hợp, lục hợp, lục xung, lục hại chi;
+  nạp âm sinh khắc; ý nghĩa "Mệnh A rơi vào cung X của B"; nhóm chính tinh bổ trợ nhau; Tứ Hóa giao thoa.
+- `backend/tuvi/chonngay.py`: 12 thần Hoàng đạo/Hắc đạo theo tháng âm; 12 Trực theo tiết khí; Tam Nương
+  (3, 7, 13, 18, 22, 27), Nguyệt Kỵ (5, 14, 23); bảng Trực tốt/xấu cho từng việc (`PURPOSES`);
+  trọng số giữa lịch truyền thống và lá số riêng. Ngày giao tiết được tính lúc 12h trưa nên có thể lệch 1 ngày
+  khi tiết rơi vào buổi chiều tối.
+
+## 5. Trọng số điểm số và tín hiệu vận hạn
 - `STAR_INFO` (trọng số từng sao) trong `stars.py`
 - `forecast.py`: cách cộng điểm năm (Đại vận 35%, Thái Tuế 35%, Tiểu vận 30%)
 - `verify.py`: quy tắc "sao lưu vào cung → sự kiện" dùng cho Kiểm chứng quá khứ và Định giờ sinh

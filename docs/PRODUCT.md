@@ -56,7 +56,7 @@ không cần AI (dùng luận giải từ kho kiến thức); AI làm lời văn
 | 4 | Kiểm chứng quá khứ | ✅ |
 | 5 | Web: nhập liệu, lá số tương tác, luận cung, vận hạn, kiểm chứng | ✅ |
 | 6 | AI Claude (luận văn + hỏi đáp) | Có code, cần API key (tốn phí) |
-| 7 | Định giờ sinh ✅ · lịch ngày cá nhân ✅ · lá số gia đình, chọn ngày cưới/khai trương | Một phần |
+| 7 | Định giờ sinh ✅ · lịch ngày cá nhân ✅ · lưu nhiều lá số ✅ · hợp đôi ✅ · chọn ngày tốt theo lá số ✅ | ✅ |
 | 8 | Ý kiến thứ hai (đọc ảnh lá số), PDF, thanh toán, đăng nhập | Tiếp theo |
 | 9 | SEO tự động, Zalo Mini App, thông báo | Tiếp theo |
 

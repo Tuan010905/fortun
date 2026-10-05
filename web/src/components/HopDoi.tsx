@@ -1,0 +1,103 @@
+"use client";
+
+import { useState } from "react";
+import { api, Birth, CompatResult, User } from "@/lib/api";
+import { RichText } from "./Narrative";
+import PartnerPicker from "./PartnerPicker";
+
+const tone = (s: number) => (s >= 60 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
+
+export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: User | null; kinds: Record<string, string> }) {
+  const [partner, setPartner] = useState<Birth | null>(null);
+  const [kind, setKind] = useState("tinh_cam");
+  const [res, setRes] = useState<CompatResult | null>(null);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const run = async (p: Birth | null = partner) => {
+    if (!p) return;
+    setBusy(true);
+    setErr("");
+    try {
+      setRes(await api.compat(birth, p, kind));
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="grid gap-4">
+      <div className="card p-5 grid gap-4">
+        <div>
+          <h3 className="font-serif font-bold text-lg">Xem hợp đôi</h3>
+          <p className="text-sm text-muted">
+            Không chỉ xem tuổi — hệ thống đối chiếu hai lá số: Mệnh người này rơi vào cung nào của người kia, tính cách có
+            đúng “hình mẫu” cung Phu Thê không, và Tứ Hóa của ai mang lại gì cho ai.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(kinds).map(([k, l]) => (
+            <button key={k} type="button" className="btn-ghost" aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>
+          ))}
+        </div>
+        <PartnerPicker user={user} exclude={birth} value={partner} title="Chọn người cần xem cùng"
+          onChange={(p) => { setPartner(p); if (p) run(p); }} />
+        {partner && (
+          <button type="button" className="btn justify-self-start" disabled={busy} onClick={() => run()}>
+            {busy ? "Đang so lá số…" : "Xem lại với lựa chọn hiện tại"}
+          </button>
+        )}
+        {err && <p className="text-bad text-sm">{err}</p>}
+      </div>
+
+      {res && (
+        <div className="card p-5 grid gap-4">
+          <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
+            <div className="rounded-xl p-4 text-center bg-surface-2">
+              <div className="text-4xl font-bold tabular-nums" style={{ color: tone(res.score) }}>{res.score}</div>
+              <div className="text-sm font-semibold">{res.label}</div>
+            </div>
+            <div className="text-sm grid gap-1">
+              <div className="font-semibold">{res.kind}</div>
+              <div>{res.a.name}: tuổi {res.a.tuoi} · mệnh {res.a.menh}</div>
+              <div>{res.b.name}: tuổi {res.b.tuoi} · mệnh {res.b.menh}</div>
+              <div className="text-muted">{res.summary.good} điểm hợp · {res.summary.bad} điểm cần lưu ý</div>
+            </div>
+          </div>
+          {res.sections.map((s) => (
+            <section key={s.key} className="grid gap-2">
+              <h4 className="font-serif font-bold">{s.title}</h4>
+              {s.paragraphs.map((p, i) => (
+                <div key={i} className="text-sm leading-relaxed border-l-2 pl-3"
+                  style={{ borderColor: p.tone > 0 ? "var(--good)" : p.tone < 0 ? "var(--bad)" : "var(--line)" }}>
+                  <RichText text={p.text} />
+                  {p.basis && <div className="text-xs text-muted mt-0.5">Căn cứ: {p.basis}</div>}
+                </div>
+              ))}
+            </section>
+          ))}
+          <section className="grid gap-2">
+            <h4 className="font-serif font-bold">Vận chung trong 6 năm tới</h4>
+            <div className="flex items-end gap-2 h-32">
+              {res.years.map((y) => (
+                <div key={y.year} className="flex-1 flex flex-col items-center justify-end h-full"
+                  title={`${res.a.name}: ${y.a} · ${res.b.name}: ${y.b}`}>
+                  <span className="text-[10px] tabular-nums text-muted">{y.both}</span>
+                  <div className="w-full rounded-t-md" style={{ height: `${Math.max(6, y.both)}%`, background: tone(y.both) }} />
+                  <span className="text-[11px] mt-1">{y.year}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="rounded-lg bg-gold-soft p-3 grid gap-1.5 text-sm">
+            <div className="font-semibold">Lời khuyên</div>
+            {res.advice.map((a) => <p key={a}>{a}</p>)}
+          </section>
+          <p className="text-xs text-muted">{res.note}</p>
+        </div>
+      )}
+    </div>
+  );
+}

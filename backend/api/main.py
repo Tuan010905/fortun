@@ -18,6 +18,8 @@ from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
 from tuvi.narrative import Narrator, detailed_reading
+from tuvi.hopdoi import KINDS, compatibility
+from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -60,6 +62,19 @@ class DayReq(BaseModel):
     year: int
     month: int = Field(ge=1, le=12)
     leap: bool = False
+
+
+class CompatReq(BaseModel):
+    a: BirthInput
+    b: BirthInput
+    kind: Literal["tinh_cam", "lam_an"] = "tinh_cam"
+
+
+class PickDaysReq(BaseModel):
+    births: list[BirthInput] = Field(min_length=1, max_length=2)
+    purpose: str
+    start: date
+    days: int = Field(60, ge=7, le=180)
 
 
 class VerifyScoreReq(BaseModel):
@@ -109,6 +124,8 @@ def health():
 def meta():
     return {"schools": {k: v["ten"] for k, v in SCHOOLS.items()},
             "event_kinds": {k: v[2] for k, v in EVENT_KINDS.items()},
+            "compat_kinds": {k: v["label"] for k, v in KINDS.items()},
+            "purposes": {k: v["label"] for k, v in PURPOSES.items()},
             "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year()}
 
 
@@ -135,6 +152,20 @@ def days(req: DayReq):
         return {"days": day_forecast(c, req.year, req.month, req.leap)}
     except (StopIteration, ValueError) as e:
         raise HTTPException(400, "Tháng không hợp lệ") from e
+
+
+@app.post("/api/hop-doi")
+def hop_doi(req: CompatReq):
+    return compatibility(req.a.chart(), req.b.chart(), req.kind, _this_year())
+
+
+@app.post("/api/chon-ngay")
+def chon_ngay(req: PickDaysReq):
+    if req.purpose not in PURPOSES:
+        raise HTTPException(400, "Việc cần làm không hợp lệ")
+    if req.start.year < 1902 or req.start.year > 2098:
+        raise HTTPException(400, "Ngày bắt đầu ngoài phạm vi hỗ trợ")
+    return pick_days([b.chart() for b in req.births], req.purpose, req.start, req.days)
 
 
 @app.post("/api/verify/questions")

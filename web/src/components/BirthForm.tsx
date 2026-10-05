@@ -26,10 +26,14 @@ export default function BirthForm({
   initial,
   loading,
   onSubmit,
+  submitLabel = "Lập lá số",
+  compact = false,
 }: {
   initial: Birth;
   loading: boolean;
   onSubmit: (b: Birth) => void;
+  submitLabel?: string;
+  compact?: boolean;
 }) {
   const [b, setB] = useState<Birth>(initial);
   const [advanced, setAdvanced] = useState(false);
@@ -39,7 +43,7 @@ export default function BirthForm({
 
   return (
     <form
-      className="card p-5 sm:p-6 grid gap-4"
+      className={compact ? "grid gap-3 rounded-xl border border-line p-4" : "card p-5 sm:p-6 grid gap-4"}
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit(b);
@@ -109,10 +113,10 @@ export default function BirthForm({
         </div>
       </label>
 
-      <button type="button" className="text-sm text-muted underline justify-self-start"
+      {!compact && <button type="button" className="text-sm text-muted underline justify-self-start"
         onClick={() => setAdvanced((v) => !v)}>
         {advanced ? "Ẩn tùy chọn nâng cao" : "Tùy chọn nâng cao (trường phái, tháng nhuận, giờ Tý)"}
-      </button>
+      </button>}
       {advanced && (
         <div className="grid sm:grid-cols-3 gap-3 text-sm">
           <label className="grid gap-1">
@@ -142,10 +146,10 @@ export default function BirthForm({
         </div>
       )}
 
-      <button className="btn" disabled={loading}>{loading ? "Đang an sao…" : "Lập lá số"}</button>
-      <p className="text-xs text-muted">
+      <button className="btn" disabled={loading}>{loading ? "Đang an sao…" : submitLabel}</button>
+      {!compact && <p className="text-xs text-muted">
         Thông tin chỉ dùng để tính lá số và lưu trên trình duyệt của bạn. Nội dung mang tính tham khảo, chiêm nghiệm.
-      </p>
+      </p>}
     </form>
   );
 }
