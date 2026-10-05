@@ -1,0 +1,681 @@
+# LUẬT TỔ HỢP SÂU — BẢN NHÁP v1, cần chuyên gia kiểm duyệt và bổ sung.
+#
+# Mỗi luật mô tả một tổ hợp cụ thể trong một cung và lời luận riêng cho tổ hợp đó.
+# Điều kiện (tất cả đều phải thỏa; trường nào bỏ trống thì không xét):
+#   cung:        danh sách cung áp dụng
+#   chinh:       cung có (hoặc mượn) BẤT KỲ chính tinh nào trong danh sách
+#   sang:        tot (miếu/vượng/đắc) | xau (hãm) — độ sáng của chính tinh vừa khớp
+#   co:          TẤT CẢ các sao này nằm trong cung
+#   co_bat_ky:   ÍT NHẤT MỘT sao nằm trong cung
+#   chieu:       TẤT CẢ các sao này nằm trong tam phương tứ chính (gồm cả cung)
+#   chieu_bat_ky:ÍT NHẤT MỘT sao nằm trong tam phương tứ chính
+#   it_nhat:     [số, [danh sách]] — ít nhất N sao trong danh sách nằm trong tam phương tứ chính
+#   khong:       KHÔNG sao nào trong danh sách nằm trong tam phương tứ chính
+#   sao_hoa:     ["Sao:Hóa X"] — sao đó được hóa X (Tứ Hóa gốc)
+#   vcd:         true — cung vô chính diệu
+#   tuan_triet:  true — cung có Tuần hoặc Triệt
+#   gioi:        nam | nu
+# Nội dung:
+#   luan:        lời luận (mệnh đề sau chữ "nên …", viết thường đầu câu)
+#   tone: 1 tốt / -1 xấu / 0 trung tính;  muc_do: 1–3 (độ nổi bật)
+#   boi_canh:    lời luận thêm theo hoàn cảnh người dùng, ví dụ
+#                boi_canh: {cong_viec: {kinh_doanh: "..."}, hon_nhan: {doc_than: "..."}}
+
+# =============================== MỆNH ===============================
+- id: menh_co_ky
+  cung: [Mệnh]
+  chinh: [Thiên Cơ]
+  chieu_bat_ky: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "đầu óc bạn rất ít khi được nghỉ: hay tính trước tính sau, dễ mất ngủ vì suy nghĩ, và đôi khi tự nghi ngờ chính quyết định của mình dù năng lực thật sự tốt. Bạn hay đổi hướng giữa chừng không phải vì thiếu khả năng mà vì nghĩ quá nhiều phương án"
+- id: menh_co_ma
+  cung: [Mệnh]
+  chinh: [Thiên Cơ, Thiên Lương]
+  chieu_bat_ky: [Thiên Mã]
+  tone: 0
+  muc_do: 2
+  luan: "bạn khó ngồi yên một chỗ: hay đổi việc, đổi chỗ ở hoặc đi lại nhiều. Đây là kiểu người hợp công việc lưu động, công tác, làm việc từ xa — càng cố gò mình vào một chỗ cố định càng thấy bức bối"
+  boi_canh:
+    cong_viec:
+      nhan_vien: "Nếu đang đi làm công ty, vị trí có đi công tác hoặc linh hoạt địa điểm sẽ giúp bạn gắn bó lâu hơn."
+- id: menh_cu_ky
+  cung: [Mệnh]
+  sao_hoa: ["Cự Môn:Hóa Kỵ"]
+  tone: -1
+  muc_do: 3
+  luan: "lời nói là con dao hai lưỡi với bạn: nói đúng nhưng dễ bị hiểu sai, dễ vướng thị phi, tranh cãi. Bạn nên rèn thói quen nghĩ trước khi nói và ghi lại thỏa thuận bằng văn bản; khi biến tài phân tích thành nghề (luật, nghiên cứu, kiểm định) thì chính sự 'soi xét' này lại thành thế mạnh"
+- id: menh_cu_loc
+  cung: [Mệnh]
+  chinh: [Cự Môn]
+  co_bat_ky: [Hóa Lộc, Hóa Quyền, Lộc Tồn]
+  tone: 1
+  muc_do: 3
+  luan: "bạn có 'lộc ăn nói': lời nói có sức thuyết phục, kiếm được tiền và uy tín nhờ giao tiếp — tư vấn, bán hàng, giảng dạy, luật, truyền thông đều hợp. Càng dùng lời nói để giúp người, bạn càng được trọng vọng"
+- id: menh_cu_ham_sat
+  cung: [Mệnh]
+  chinh: [Cự Môn]
+  sang: xau
+  it_nhat: [2, [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp]]
+  tone: -1
+  muc_do: 2
+  luan: "tuổi trẻ dễ gặp cảnh 'nói ra thì mất lòng, im lặng thì thiệt'; quan hệ với người xung quanh hay có hiểu lầm. Bạn sẽ dễ thở hơn khi chọn môi trường làm việc chuyên môn, ít phải chính trị nội bộ"
+- id: menh_nhat_ham
+  cung: [Mệnh]
+  chinh: [Thái Dương]
+  sang: xau
+  tone: -1
+  muc_do: 2
+  luan: "bạn là kiểu 'làm nhiều mà người khác ít thấy': nhiệt tình, hay gánh việc, nhưng công sức thường không được ghi nhận tương xứng. Hợp làm việc hậu trường, chuyên môn kỹ thuật hoặc công việc về đêm hơn là đứng mũi chịu sào; cần chú ý mắt và huyết áp khi làm việc quá sức"
+  boi_canh:
+    gioi:
+      nu: "Với nữ mệnh, Thái Dương hãm còn cho thấy dễ phải lo toan thay cho cha hoặc chồng."
+- id: menh_nhat_sang_loc
+  cung: [Mệnh]
+  chinh: [Thái Dương]
+  sang: tot
+  chieu_bat_ky: [Hóa Lộc, Hóa Quyền, Hóa Khoa, Lộc Tồn]
+  tone: 1
+  muc_do: 3
+  luan: "bạn có duyên với danh tiếng và vị trí được nhiều người biết đến; càng xuất hiện trước công chúng, càng làm việc minh bạch càng gặp may. Đây là lá số hợp làm lãnh đạo, giáo dục, truyền thông, ngoại giao"
+- id: menh_am_ham_ky
+  cung: [Mệnh]
+  chinh: [Thái Âm]
+  sang: xau
+  chieu_bat_ky: [Hóa Kỵ, Đà La, Linh Tinh]
+  tone: -1
+  muc_do: 2
+  luan: "nội tâm bạn nhạy cảm và dễ ôm buồn trong lòng; hay lo âu về tiền bạc và các mối quan hệ dù bề ngoài vẫn bình thường. Cần chăm giấc ngủ, mắt và nội tiết; ghi nhật ký hoặc có người tin cậy để chia sẻ sẽ giúp bạn nhẹ lòng"
+- id: menh_am_sang_loc
+  cung: [Mệnh]
+  chinh: [Thái Âm]
+  sang: tot
+  chieu_bat_ky: [Hóa Lộc, Lộc Tồn, Hóa Khoa]
+  tone: 1
+  muc_do: 3
+  luan: "bạn có bản năng tích lũy rất tốt, đặc biệt hợp với bất động sản, tài chính dài hạn; tài sản tăng dần đều theo năm tháng chứ không phát một lần. Tính cách tinh tế, có gu thẩm mỹ, được nữ giới giúp đỡ"
+- id: menh_vu_sat_tinh
+  cung: [Mệnh]
+  chinh: [Vũ Khúc]
+  chieu_bat_ky: [Kình Dương, Đà La]
+  co_bat_ky: [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh]
+  tone: -1
+  muc_do: 2
+  luan: "tính bạn cứng và thẳng, nói là làm, đôi khi cứng quá thành va chạm. Nên cẩn thận với máy móc, dao kéo, xe cộ; đổi lại bạn rất hợp nghề kỹ thuật, cơ khí, tài chính đòi hỏi sự quyết đoán"
+- id: menh_vu_loc
+  cung: [Mệnh]
+  chinh: [Vũ Khúc]
+  chieu_bat_ky: [Lộc Tồn, Hóa Lộc]
+  tone: 1
+  muc_do: 3
+  luan: "đây là dấu hiệu 'tài tinh gặp lộc': bạn có khiếu kiếm tiền thực sự, nhìn ra cơ hội tài chính nhanh hơn người khác. Thu nhập tăng mạnh từ khoảng 30–35 tuổi khi đã có vốn và kinh nghiệm"
+  boi_canh:
+    cong_viec:
+      kinh_doanh: "Với người đang kinh doanh, đây là cách cục thuận cho mở rộng quy mô — miễn là giữ kỷ luật tài chính."
+      nhan_vien: "Nếu đang làm công, bạn hợp các vị trí liên quan đến tiền: tài chính, kinh doanh, mua hàng, đầu tư."
+- id: menh_vu_xuong_khuc
+  cung: [Mệnh]
+  chinh: [Vũ Khúc]
+  chieu_bat_ky: [Văn Xương, Văn Khúc]
+  tone: 1
+  muc_do: 1
+  luan: "sự thực tế của Vũ Khúc được Xương Khúc làm mềm: bạn vừa giỏi tính toán vừa có khả năng trình bày, rất hợp kế toán, kiểm toán, phân tích tài chính, quản trị"
+- id: menh_dong_ham_sat
+  cung: [Mệnh]
+  chinh: [Thiên Đồng]
+  sang: xau
+  it_nhat: [1, [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Hóa Kỵ]]
+  tone: -1
+  muc_do: 2
+  luan: "tuổi trẻ khá lận đận, hay phải tự xoay xở, có giai đoạn chán nản muốn buông. Nhưng Thiên Đồng là sao 'trước khó sau dễ' — càng về trung vận càng an nhàn, nên đừng vội đánh giá đời mình qua những năm đầu"
+- id: menh_liem_hinh
+  cung: [Mệnh]
+  chinh: [Liêm Trinh]
+  chieu_bat_ky: [Thiên Hình]
+  tone: 0
+  muc_do: 2
+  luan: "bạn có tố chất của người làm pháp luật, kỷ luật: nghiêm khắc, phân biệt đúng sai rõ ràng. Nếu đi đúng hướng (luật, công an, quân đội, thanh tra, kiểm soát chất lượng) thì rất thành công; nếu không, tính cứng rắn này dễ khiến bạn vướng vào tranh chấp, kiện tụng"
+- id: menh_liem_ky
+  cung: [Mệnh]
+  sao_hoa: ["Liêm Trinh:Hóa Kỵ"]
+  tone: -1
+  muc_do: 3
+  luan: "bạn cần đặc biệt cẩn thận với giấy tờ, hợp đồng, luật lệ — những rắc rối đời bạn thường bắt đầu từ chuyện pháp lý hoặc cảm xúc bốc đồng. Giữ mọi thứ minh bạch, có văn bản rõ ràng là cách tự bảo vệ tốt nhất"
+- id: menh_liem_tham_dao
+  cung: [Mệnh]
+  chinh: [Liêm Trinh, Tham Lang]
+  co_bat_ky: [Đào Hoa, Thiên Riêu, Hồng Loan, Mộc Dục]
+  tone: 0
+  muc_do: 2
+  luan: "sức hút với người khác giới rất mạnh, đời sống tình cảm phong phú và dễ có nhiều mối quan hệ. Đây là tài sản nếu bạn làm nghề giao tiếp, nghệ thuật; nhưng cũng là điểm cần tỉnh táo để không làm tổn thương người khác và chính mình"
+- id: menh_phu_khong_kiep
+  cung: [Mệnh]
+  chinh: [Thiên Phủ]
+  chieu_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 3
+  luan: "Thiên Phủ là 'kho tiền' nhưng gặp Không Kiếp thành 'kho trống': người ngoài nhìn bạn có vẻ đủ đầy, nhưng thực tế hay hụt tiền vào lúc không ngờ. Bạn nên tự động hóa tiết kiệm, tránh đứng ra bảo lãnh hay cho vay lớn"
+- id: menh_phu_loc
+  cung: [Mệnh]
+  chinh: [Thiên Phủ]
+  chieu_bat_ky: [Lộc Tồn, Hóa Lộc]
+  khong: [Địa Không, Địa Kiếp]
+  tone: 1
+  muc_do: 3
+  luan: "đây là 'kho đầy': bạn giữ của rất giỏi, tài sản tích lũy bền vững, ít khi rơi vào cảnh túng thiếu. Hợp đầu tư dài hạn, bất động sản, quản lý tài sản"
+- id: menh_tham_hoa_linh
+  cung: [Mệnh]
+  chinh: [Tham Lang]
+  co_bat_ky: [Hỏa Tinh, Linh Tinh]
+  tone: 1
+  muc_do: 3
+  luan: "đây là cách 'Tham Hỏa / Tham Linh' — có thể phát lên rất nhanh, bất ngờ, thường nhờ một cơ hội kinh doanh hoặc thời điểm thuận. Điều quan trọng là khi đã phát thì phải biết giữ, vì tiền đến nhanh cũng dễ đi nhanh"
+- id: menh_tham_ky
+  cung: [Mệnh]
+  sao_hoa: ["Tham Lang:Hóa Kỵ"]
+  tone: -1
+  muc_do: 2
+  luan: "nhiều mong muốn nhưng hay bị cản trở, dễ sinh bức bối; cũng dễ sa vào thói quen hưởng thụ để bù đắp. Đặt mục tiêu rõ ràng và giới hạn cho bản thân sẽ giúp bạn biến khát vọng thành thành tựu"
+- id: menh_luong_ma
+  cung: [Mệnh]
+  chinh: [Thiên Lương]
+  co_bat_ky: [Thiên Mã]
+  tone: 0
+  muc_do: 2
+  luan: "đây là cách 'Lương Mã phiêu đãng': bạn có thể sống xa quê, đổi chỗ ở nhiều lần, thích tự do và trải nghiệm. Thành công thường đến khi ra ngoài lập nghiệp, nhưng cần một 'chốn về' để tinh thần ổn định"
+- id: menh_sat_kinh
+  cung: [Mệnh]
+  chinh: [Thất Sát]
+  chieu_bat_ky: [Kình Dương]
+  co_bat_ky: [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh]
+  tone: -1
+  muc_do: 2
+  luan: "dũng khí của bạn rất lớn nhưng kèm theo sự liều lĩnh: dễ va chạm, chấn thương, hoặc quyết định vội gây tổn thất. Hợp môi trường có kỷ luật (quân đội, thể thao, kỹ thuật) để dồn năng lượng đúng chỗ; khi lái xe, chơi thể thao mạo hiểm cần cẩn thận gấp đôi"
+- id: menh_sat_loc
+  cung: [Mệnh]
+  chinh: [Thất Sát]
+  chieu_bat_ky: [Lộc Tồn, Hóa Lộc]
+  tone: 1
+  muc_do: 3
+  luan: "Thất Sát gặp lộc: bạn có thể lập nghiệp lớn từ hai bàn tay trắng, đặc biệt qua kinh doanh hoặc khởi nghiệp; càng gặp thử thách càng bộc lộ tài năng"
+- id: menh_pha_xuong_khuc
+  cung: [Mệnh]
+  chinh: [Phá Quân]
+  chieu_bat_ky: [Văn Xương, Văn Khúc]
+  tone: -1
+  muc_do: 2
+  luan: "bạn có tài văn chương, ý tưởng nhưng hay thay đổi, khó theo một con đường đến cùng — việc học hoặc sự nghiệp dễ đứt quãng. Chọn một lĩnh vực chính và cam kết ít nhất vài năm là chìa khóa để tài năng thành kết quả"
+- id: menh_pha_hoa
+  cung: [Mệnh]
+  chinh: [Phá Quân]
+  chieu_bat_ky: [Hóa Lộc, Hóa Quyền]
+  tone: 1
+  muc_do: 2
+  luan: "Phá Quân được Hóa cát: tinh thần cải cách của bạn được đền đáp — bạn hợp làm người khai phá, đổi mới quy trình, dựng việc mới từ đầu"
+- id: menh_vcd_cat
+  cung: [Mệnh]
+  vcd: true
+  it_nhat: [2, [Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt]]
+  tone: 1
+  muc_do: 2
+  luan: "dù Mệnh không có chính tinh, bạn lại được nhiều cát tinh vây quanh: rất linh hoạt, học gì cũng nhanh, thường thành công nhờ người giúp và nhờ biết thích nghi. Điểm cần chú ý là xác định rõ mình muốn gì, kẻo bị hoàn cảnh cuốn đi"
+- id: menh_vcd_sat
+  cung: [Mệnh]
+  vcd: true
+  it_nhat: [2, [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp]]
+  tone: -1
+  muc_do: 2
+  luan: "Mệnh trống lại gặp nhiều sát tinh: đời bạn chịu ảnh hưởng nhiều từ môi trường và người xung quanh, dễ bị cuốn vào việc của người khác. Chọn môi trường sống, bạn bè và nơi làm việc kỹ lưỡng là điều quan trọng nhất với lá số này"
+- id: menh_loc_ma
+  cung: [Mệnh]
+  co: [Lộc Tồn, Thiên Mã]
+  tone: 1
+  muc_do: 3
+  luan: "Lộc Tồn và Thiên Mã cùng ở Mệnh — 'Lộc Mã đồng hương': tiền tài đến từ sự năng động, đi xa, làm ăn nơi khác. Ngồi yên một chỗ thì lộc chậm, càng chủ động tìm cơ hội càng có lộc"
+- id: menh_hoa_cai_khong
+  cung: [Mệnh]
+  co_bat_ky: [Hoa Cái]
+  chieu_bat_ky: [Địa Không, Thiên Không]
+  tone: 0
+  muc_do: 1
+  luan: "bạn có thiên hướng triết lý, tâm linh, thích tìm hiểu ý nghĩa cuộc sống; đôi khi thấy mình khác biệt với số đông. Thiền, tôn giáo, nghệ thuật là nơi bạn tìm được sự cân bằng"
+- id: menh_hinh_kinh
+  cung: [Mệnh]
+  co: [Thiên Hình]
+  chieu_bat_ky: [Kình Dương]
+  tone: 0
+  muc_do: 2
+  luan: "Hình gặp Kình: bạn hợp nghề liên quan đến dao kéo, kỷ luật — bác sĩ phẫu thuật, nha sĩ, kỹ thuật cơ khí, quân đội. Nếu không theo các nghề này, cần cẩn thận chấn thương do vật sắc"
+- id: menh_than_dong_cung
+  cung: [Mệnh]
+  co: [__THAN__]
+  tone: 0
+  muc_do: 2
+  luan: "Mệnh và Thân cùng một cung: bạn là người nhất quán, sống theo ý mình từ trẻ đến già, ít bị người khác thay đổi. Ưu điểm là kiên định; nhược điểm là đôi khi cố chấp, khó tiếp nhận góp ý"
+- id: menh_tuan_triet_tot
+  cung: [Mệnh]
+  sang: tot
+  tuan_triet: true
+  tone: 0
+  muc_do: 2
+  luan: "chính tinh sáng nhưng bị Tuần/Triệt án ngữ: tài năng của bạn có thật nhưng giai đoạn đầu đời khó bộc lộ, nỗ lực chưa được ghi nhận tương xứng. Kiên trì qua tuổi 30, bạn sẽ thấy mọi thứ 'mở' ra rõ rệt"
+- id: menh_tuan_triet_xau
+  cung: [Mệnh]
+  sang: xau
+  tuan_triet: true
+  tone: 1
+  muc_do: 1
+  luan: "chính tinh hãm nhưng có Tuần/Triệt: cái xấu của sao bị chặn bớt, nên đời bạn không vất vả như lá số thoạt nhìn. Đây là trường hợp 'hãm mà không đáng ngại'"
+
+# =============================== QUAN LỘC ===============================
+- id: quan_tu_phu_sang
+  cung: [Quan Lộc]
+  chinh: [Tử Vi, Thiên Phủ]
+  sang: tot
+  tone: 1
+  muc_do: 3
+  luan: "sự nghiệp của bạn có tầm: hợp vị trí quản lý, điều hành, thăng tiến đều đặn và bền. Bạn làm tốt nhất trong tổ chức lớn có quy trình rõ ràng, nơi uy tín cá nhân được trọng"
+  boi_canh:
+    cong_viec:
+      nhan_vien: "Với người đang đi làm, đây là dấu hiệu thuận cho con đường lên quản lý — hãy chủ động nhận thêm trách nhiệm."
+      kinh_doanh: "Với người kinh doanh, bạn hợp xây hệ thống, quản trị bộ máy hơn là trực tiếp bán hàng."
+- id: quan_vu_loc
+  cung: [Quan Lộc]
+  chinh: [Vũ Khúc]
+  chieu_bat_ky: [Lộc Tồn, Hóa Lộc, Hóa Quyền]
+  tone: 1
+  muc_do: 3
+  luan: "công việc liên quan trực tiếp đến tiền là đất dụng võ của bạn: tài chính, ngân hàng, đầu tư, kinh doanh. Thăng tiến nhanh khi được giao quản lý ngân sách hoặc doanh thu"
+- id: quan_co_ma
+  cung: [Quan Lộc]
+  chinh: [Thiên Cơ]
+  chieu_bat_ky: [Thiên Mã]
+  tone: 0
+  muc_do: 2
+  luan: "công việc của bạn mang tính thay đổi: hay đổi dự án, đổi chỗ làm, hoặc làm nghề lưu động. Hợp công nghệ, tư vấn, freelance, làm việc từ xa — nơi càng linh hoạt bạn càng phát huy"
+- id: quan_cu_loc_quyen
+  cung: [Quan Lộc]
+  chinh: [Cự Môn]
+  chieu_bat_ky: [Hóa Lộc, Hóa Quyền]
+  tone: 1
+  muc_do: 3
+  luan: "bạn thành danh nhờ lời nói và chuyên môn sâu: luật sư, giảng viên, chuyên gia tư vấn, MC, bán hàng cấp cao. Càng xây dựng tiếng nói chuyên gia, sự nghiệp càng vững"
+- id: quan_cu_ky
+  cung: [Quan Lộc]
+  sao_hoa: ["Cự Môn:Hóa Kỵ"]
+  tone: -1
+  muc_do: 3
+  luan: "nơi làm việc của bạn dễ có thị phi, cạnh tranh ngầm, thậm chí tranh chấp hợp đồng. Hãy giữ mọi trao đổi quan trọng bằng văn bản và tránh bàn chuyện người khác ở công sở"
+- id: quan_nhat_sang
+  cung: [Quan Lộc]
+  chinh: [Thái Dương]
+  sang: tot
+  tone: 1
+  muc_do: 2
+  luan: "sự nghiệp gắn với danh tiếng: hợp nhà nước, giáo dục, truyền thông, ngoại giao, những nơi bạn được nhiều người biết đến. Công sức của bạn được ghi nhận công khai"
+- id: quan_nhat_ham
+  cung: [Quan Lộc]
+  chinh: [Thái Dương]
+  sang: xau
+  tone: -1
+  muc_do: 2
+  luan: "bạn làm việc rất chăm nhưng dễ rơi vào cảnh 'làm dâu trăm họ', công lao bị người khác hưởng. Hợp công việc chuyên môn, hậu trường hoặc ca đêm; cần học cách trình bày thành quả của mình"
+- id: quan_luong
+  cung: [Quan Lộc]
+  chinh: [Thiên Lương]
+  tone: 1
+  muc_do: 2
+  luan: "nghề của bạn mang tính che chở, phục vụ: y tế, giáo dục, bảo hiểm, pháp luật, công tác xã hội, nhà nước. Bạn được tín nhiệm, hay được giao vai trò người hướng dẫn hoặc giải quyết rắc rối cho người khác"
+- id: quan_liem_hinh
+  cung: [Quan Lộc]
+  chinh: [Liêm Trinh]
+  chieu_bat_ky: [Thiên Hình, Kình Dương]
+  tone: 1
+  muc_do: 2
+  luan: "sự nghiệp hợp với ngành kỷ luật, pháp lý: công an, quân đội, tòa án, thanh tra, kiểm toán. Bạn làm tốt việc đòi hỏi sự nghiêm minh mà người khác ngại làm"
+- id: quan_tham_hoa
+  cung: [Quan Lộc]
+  chinh: [Tham Lang]
+  chieu_bat_ky: [Hỏa Tinh, Linh Tinh]
+  tone: 1
+  muc_do: 3
+  luan: "sự nghiệp có thể bứt phá đột ngột, đặc biệt qua kinh doanh, bán hàng, giải trí. Hãy chuẩn bị sẵn sàng để nắm cơ hội khi nó đến — thường đến nhanh và bất ngờ"
+- id: quan_sat_pha
+  cung: [Quan Lộc]
+  chinh: [Thất Sát, Phá Quân]
+  tone: 0
+  muc_do: 2
+  luan: "con đường sự nghiệp của bạn không thẳng: có thể đổi ngành vài lần, có giai đoạn làm lại từ đầu. Bạn hợp khởi nghiệp, cải tổ, dự án mới hơn là công việc lặp lại; mỗi lần thay đổi lại nâng bạn lên một tầm"
+  boi_canh:
+    cong_viec:
+      nhan_vien: "Nếu đang làm công, những vị trí phát triển mảng mới, dự án mới sẽ hợp hơn vị trí vận hành ổn định."
+- id: quan_khong_kiep
+  cung: [Quan Lộc]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 2
+  luan: "sự nghiệp có thăng trầm bất ngờ: có thể mất việc, dự án đổ vỡ vào lúc không lường trước. Bạn hợp nghề sáng tạo, kỹ thuật, công nghệ hoặc làm tự do; nếu kinh doanh thì nên đi từ nhỏ, tránh dồn hết vốn vào một chỗ"
+- id: quan_ky
+  bo_qua_neu: [quan_cu_ky]
+  cung: [Quan Lộc]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "công việc là nơi bạn dồn nhiều tâm sức và cũng nhiều áp lực nhất; dễ đổi việc vì không hài lòng. Mặt tích cực: Hóa Kỵ khiến bạn chuyên tâm, đào sâu — rất hợp trở thành chuyên gia trong một lĩnh vực hẹp"
+- id: quan_quyen
+  cung: [Quan Lộc]
+  co: [Hóa Quyền]
+  tone: 1
+  muc_do: 2
+  luan: "bạn có tố chất nắm quyền trong công việc: thường được giao vai trò dẫn dắt, ra quyết định. Hãy chủ động nhận trách nhiệm lớn — đó là con đường thăng tiến của bạn"
+- id: quan_khoa_van
+  cung: [Quan Lộc]
+  it_nhat: [2, [Hóa Khoa, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt]]
+  tone: 1
+  muc_do: 2
+  luan: "bằng cấp, chứng chỉ và danh tiếng nghề nghiệp là đòn bẩy của bạn: thi cử thuận, dễ được tiến cử. Đầu tư học thêm, lấy chứng chỉ chuyên môn sẽ cho lợi ích rất rõ"
+  boi_canh:
+    cong_viec:
+      hoc_sinh: "Với người đang đi học, đây là dấu hiệu thi cử thuận lợi — hãy mạnh dạn đăng ký các kỳ thi, học bổng."
+- id: quan_ta_huu
+  cung: [Quan Lộc]
+  chieu: [Tả Phù, Hữu Bật]
+  tone: 1
+  muc_do: 2
+  luan: "bạn làm việc tốt nhất khi có đội nhóm; luôn có người hỗ trợ đắc lực. Hợp vai trò quản lý, điều phối, xây dựng đội ngũ"
+- id: quan_ma
+  cung: [Quan Lộc]
+  co: [Thiên Mã]
+  tone: 0
+  muc_do: 1
+  luan: "công việc gắn với di chuyển: công tác, kinh doanh xa, xuất nhập khẩu, du lịch, vận tải, hoặc làm việc cho công ty nước ngoài"
+- id: quan_loc_ton
+  cung: [Quan Lộc]
+  co: [Lộc Tồn]
+  tone: 1
+  muc_do: 1
+  luan: "công việc ổn định, thu nhập đều đặn; bạn hợp con đường bền vững hơn là mạo hiểm đổi nghề liên tục"
+- id: quan_vcd
+  cung: [Quan Lộc]
+  vcd: true
+  tone: 0
+  muc_do: 2
+  luan: "bạn có thể làm nhiều ngành khác nhau và thường chọn nghề theo hoàn cảnh hơn là theo một định hướng cố định. Hãy nhìn vào cung đối diện (Phu Thê) và tam hợp (Mệnh, Tài Bạch) để biết lĩnh vực hợp nhất"
+- id: quan_tuan_triet
+  cung: [Quan Lộc]
+  tuan_triet: true
+  tone: 0
+  muc_do: 2
+  luan: "sự nghiệp khởi động chậm: những năm đầu đi làm dễ trắc trở, đổi việc, chưa tìm được hướng. Đừng nản — vận công danh của bạn mở rõ từ sau khoảng 30–35 tuổi"
+
+# =============================== TÀI BẠCH ===============================
+- id: tai_vu_phu_am_sang
+  cung: [Tài Bạch]
+  chinh: [Vũ Khúc, Thiên Phủ, Thái Âm]
+  sang: tot
+  khong: [Địa Không, Địa Kiếp]
+  tone: 1
+  muc_do: 3
+  luan: "tài chính của bạn có nền rất vững: kiếm được và giữ được, tài sản tăng đều theo thời gian. Bạn hợp tích lũy dài hạn (tiết kiệm định kỳ, bất động sản) hơn là lướt sóng"
+  boi_canh:
+    cong_viec:
+      kinh_doanh: "Với người kinh doanh, dòng tiền của bạn ổn định — nên ưu tiên mô hình có doanh thu đều đặn, tránh dự án đánh cược."
+      nhan_vien: "Với người làm công, thu nhập từ lương có thể không đột biến nhưng nếu tích lũy kỷ luật, bạn sẽ có tài sản đáng kể."
+- id: tai_song_loc
+  cung: [Tài Bạch]
+  chieu: [Lộc Tồn, Hóa Lộc]
+  tone: 1
+  muc_do: 3
+  luan: "Song Lộc chiếu cung tiền: bạn có nhiều nguồn thu cùng lúc — ngoài thu nhập chính còn có thu nhập phụ, đầu tư, lộc bất ngờ. Hãy chủ động mở thêm nguồn thu thứ hai"
+- id: tai_loc_ma
+  cung: [Tài Bạch]
+  chieu_bat_ky: [Thiên Mã]
+  it_nhat: [1, [Lộc Tồn, Hóa Lộc]]
+  tone: 1
+  muc_do: 3
+  luan: "tiền của bạn đến từ sự di chuyển, buôn bán xa, làm ăn với nơi khác hoặc nước ngoài. Càng mở rộng thị trường, càng đi nhiều càng có lộc"
+- id: tai_khong_kiep
+  cung: [Tài Bạch]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 3
+  luan: "tiền đến và đi rất bất ngờ: có lúc kiếm được khoản lớn rồi lại mất vì một quyết định vội, một lần tin người hoặc chi phí không lường trước. Nguyên tắc vàng cho bạn: không cho vay, không bảo lãnh, không dồn hết tiền vào một chỗ, luôn có quỹ dự phòng 6 tháng"
+  boi_canh:
+    cong_viec:
+      kinh_doanh: "Với người kinh doanh, hãy tách bạch tiền công ty và tiền cá nhân, kiểm soát công nợ chặt."
+- id: tai_ky_kinh_da
+  cung: [Tài Bạch]
+  co: [Hóa Kỵ]
+  co_bat_ky: [Kình Dương, Đà La]
+  tone: -1
+  muc_do: 3
+  luan: "tiền bạc dễ dính tranh chấp: nợ khó đòi, hợp đồng bị hiểu khác nhau, chia chác không sòng phẳng. Mọi giao dịch tiền nên có giấy tờ rõ ràng, kể cả với người quen"
+- id: tai_ky
+  bo_qua_neu: [tai_ky_kinh_da]
+  cung: [Tài Bạch]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "tiền bạc là nỗi bận tâm thường trực: kiếm được nhưng hay thấy thiếu, hay lo. Lập ngân sách và mục tiêu tài chính cụ thể sẽ giúp bạn bớt lo hơn là cố kiếm thêm"
+- id: tai_pha
+  cung: [Tài Bạch]
+  chinh: [Phá Quân]
+  tone: 0
+  muc_do: 2
+  luan: "bạn kiếm nhiều nhưng tiêu cũng mạnh; tiền thường dùng để 'đập đi xây lại': đầu tư mới, sửa sang, thay đổi. Tài chính sẽ ổn khi bạn tự đặt quy tắc: mỗi khoản thu trích trước một phần tiết kiệm"
+- id: tai_tham_hoa
+  cung: [Tài Bạch]
+  chinh: [Tham Lang]
+  co_bat_ky: [Hỏa Tinh, Linh Tinh]
+  tone: 1
+  muc_do: 3
+  luan: "có khả năng 'hoạnh phát' — kiếm được khoản tiền lớn bất ngờ qua kinh doanh hoặc thời cơ. Khi phát, hãy lập tức chuyển một phần thành tài sản an toàn"
+- id: tai_cu
+  cung: [Tài Bạch]
+  chinh: [Cự Môn]
+  tone: 0
+  muc_do: 1
+  luan: "tiền đến từ lời nói và chuyên môn: tư vấn, bán hàng, giảng dạy, nghề tự do có tính chuyên gia. Cẩn thận tranh cãi về tiền, nhất là với người thân"
+- id: tai_co
+  cung: [Tài Bạch]
+  chinh: [Thiên Cơ]
+  tone: 0
+  muc_do: 1
+  luan: "tiền đến từ trí óc và kỹ năng, thu nhập lên xuống theo những lần đổi việc, đổi dự án. Đầu tư vào kỹ năng là khoản đầu tư sinh lời nhất của bạn"
+- id: tai_nhat_ham
+  cung: [Tài Bạch]
+  chinh: [Thái Dương]
+  sang: xau
+  tone: -1
+  muc_do: 2
+  luan: "tiền 'vào tay trái ra tay phải': bạn hào phóng, hay chi cho người khác, thể diện, nên khó tích lũy. Đặt giới hạn cho việc chi vì người khác là bài học tài chính quan trọng nhất của bạn"
+- id: tai_dong_ham
+  cung: [Tài Bạch]
+  chinh: [Thiên Đồng]
+  sang: xau
+  tone: 0
+  muc_do: 1
+  luan: "tài chính 'trước khó sau dễ': tuổi trẻ thường thiếu trước hụt sau, nhưng càng về sau càng đủ đầy, thường có lộc bất ngờ cứu nguy vào lúc cần"
+- id: tai_sat
+  cung: [Tài Bạch]
+  chinh: [Thất Sát]
+  tone: 0
+  muc_do: 1
+  luan: "tiền phải tranh mới có: bạn kiếm tiền trong môi trường cạnh tranh, dám mạo hiểm thì được nhiều. Tránh đầu tư theo cảm hứng nhất thời"
+- id: tai_liem
+  cung: [Tài Bạch]
+  chinh: [Liêm Trinh]
+  chieu_bat_ky: [Hóa Kỵ, Thiên Hình]
+  tone: -1
+  muc_do: 2
+  luan: "tiền bạc dễ liên quan đến rắc rối pháp lý: thuế, hợp đồng, tranh chấp. Minh bạch sổ sách và tuân thủ quy định là cách giữ tiền tốt nhất cho bạn"
+- id: tai_vcd_khong
+  cung: [Tài Bạch]
+  vcd: true
+  chieu_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 3
+  luan: "cung tiền trống lại gặp Không Kiếp: rất khó giữ tiền theo kiểu tự nhiên. Bạn cần 'cơ chế' thay cho ý chí: tài khoản tiết kiệm tự động, bảo hiểm, tài sản khó bán vội như đất đai"
+- id: tai_tuan_triet
+  cung: [Tài Bạch]
+  tuan_triet: true
+  tone: 0
+  muc_do: 2
+  luan: "tiền bạc thời trẻ hay bị chặn: làm nhiều mà để dành chẳng bao nhiêu. Đừng so sánh với bạn bè cùng tuổi — tài chính của bạn khởi sắc rõ sau khoảng 30–35 tuổi"
+
+# =============================== PHU THÊ ===============================
+- id: phu_sat_pha_tham
+  cung: [Phu Thê]
+  chinh: [Thất Sát, Phá Quân, Tham Lang]
+  tone: -1
+  muc_do: 3
+  luan: "tình duyên của bạn nhiều sóng gió: mối quan hệ đến nhanh, mãnh liệt nhưng dễ thay đổi. Kết hôn sớm (trước khoảng 27–28 tuổi) dễ trắc trở; lấy muộn khi cả hai đã chín chắn thì bền hơn nhiều"
+  boi_canh:
+    hon_nhan:
+      doc_than: "Với người còn độc thân: đừng vội — người phù hợp thường đến khi bạn đã ổn định sự nghiệp."
+      dang_yeu: "Với người đang yêu: hãy dành thời gian hiểu nhau đủ lâu trước khi tiến tới hôn nhân."
+      da_ket_hon: "Với người đã kết hôn: hôn nhân cần được làm mới thường xuyên — cùng nhau có mục tiêu chung, trải nghiệm mới để tránh nhàm chán."
+- id: phu_tu_phu
+  cung: [Phu Thê]
+  chinh: [Tử Vi, Thiên Phủ]
+  tone: 1
+  muc_do: 2
+  luan: "người bạn đời có năng lực, có địa vị hoặc gia đình đàng hoàng; hôn nhân giúp bạn nâng tầm. Điểm cần lưu ý là người ấy cá tính mạnh — bạn dễ cảm thấy 'lép vế' nếu không có tiếng nói riêng"
+- id: phu_vu
+  cung: [Phu Thê]
+  chinh: [Vũ Khúc]
+  tone: -1
+  muc_do: 2
+  luan: "Vũ Khúc là sao 'cô khắc' ở cung phối ngẫu: người bạn đời thực tế, giỏi kinh tế nhưng khô khan, ít lãng mạn. Hôn nhân hợp khi chênh lệch tuổi hoặc lấy muộn; thể hiện tình cảm bằng hành động cụ thể sẽ giúp gắn kết"
+- id: phu_am_nam_sang
+  cung: [Phu Thê]
+  chinh: [Thái Âm]
+  sang: tot
+  gioi: nam
+  tone: 1
+  muc_do: 3
+  luan: "đây là dấu hiệu vợ hiền, đảm đang, tinh tế, giỏi vun vén kinh tế gia đình; bạn được nhờ vợ khá nhiều"
+- id: phu_nhat_nu_sang
+  cung: [Phu Thê]
+  chinh: [Thái Dương]
+  sang: tot
+  gioi: nu
+  tone: 1
+  muc_do: 3
+  luan: "người chồng có chí hướng, năng động, có danh tiếng; hôn nhân giúp bạn mở rộng quan hệ xã hội"
+- id: phu_am_nam_ham
+  cung: [Phu Thê]
+  chinh: [Thái Âm]
+  sang: xau
+  gioi: nam
+  tone: -1
+  muc_do: 2
+  luan: "người vợ nhạy cảm, hay lo âu hoặc sức khỏe không thật tốt; tình cảm cần nhiều sự quan tâm, lắng nghe từ bạn"
+- id: phu_nhat_nu_ham
+  cung: [Phu Thê]
+  chinh: [Thái Dương]
+  sang: xau
+  gioi: nu
+  tone: -1
+  muc_do: 2
+  luan: "người chồng làm việc vất vả, ít thời gian cho gia đình hoặc công danh chưa như ý; bạn thường phải gánh vác nhiều. Hôn nhân bền khi hai người chia sẻ rõ trách nhiệm"
+- id: phu_co
+  cung: [Phu Thê]
+  chinh: [Thiên Cơ]
+  tone: 0
+  muc_do: 1
+  luan: "người bạn đời thông minh, nhanh nhẹn, có thể ít tuổi hơn hoặc tâm hồn trẻ trung; tình cảm sinh động nhưng hay thay đổi tâm trạng — cần sự thấu hiểu"
+- id: phu_cu_ky
+  cung: [Phu Thê]
+  chinh: [Cự Môn]
+  chieu_bat_ky: [Hóa Kỵ]
+  tone: -1
+  muc_do: 3
+  luan: "vợ chồng dễ cãi vã, hiểu lầm vì lời nói, nhất là chuyện nhỏ thành chuyện lớn. Quy ước 'không nói lúc đang giận' và dành thời gian nói chuyện thẳng thắn định kỳ sẽ cứu được nhiều mâu thuẫn"
+- id: phu_dong
+  cung: [Phu Thê]
+  chinh: [Thiên Đồng]
+  sang: tot
+  tone: 1
+  muc_do: 2
+  luan: "hôn nhân êm ấm, người bạn đời hiền hòa, vui tính, dễ chịu; gia đình là nơi bạn thấy thư thái nhất"
+- id: phu_luong
+  cung: [Phu Thê]
+  chinh: [Thiên Lương]
+  tone: 0
+  muc_do: 2
+  luan: "người bạn đời thường hơn tuổi nhiều hoặc rất chín chắn, hay che chở, chỉ bảo bạn. Hôn nhân bền khi bạn đón nhận sự quan tâm đó thay vì thấy bị kiểm soát"
+- id: phu_liem_tham
+  cung: [Phu Thê]
+  chinh: [Liêm Trinh]
+  chieu_bat_ky: [Tham Lang, Đào Hoa, Thiên Riêu]
+  tone: -1
+  muc_do: 3
+  luan: "tình cảm có nhiều cám dỗ từ bên ngoài, dễ có người thứ ba xen vào hoặc ghen tuông. Sự chung thủy và minh bạch (điện thoại, tài chính, thời gian) là nền móng bạn cần chủ động xây"
+- id: phu_tuong_kinh
+  cung: [Phu Thê]
+  chinh: [Thiên Tướng]
+  co_bat_ky: [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh]
+  tone: -1
+  muc_do: 2
+  luan: "người bạn đời tử tế nhưng hai người dễ va chạm, mỗi người giữ một lập trường. Học cách nhượng bộ những chuyện không quan trọng là chìa khóa"
+- id: phu_ky
+  bo_qua_neu: [phu_cu_ky]
+  cung: [Phu Thê]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "tình cảm là nơi bạn đặt nhiều tâm tư và cũng dễ tổn thương; hay suy diễn, hiểu lầm ý nhau. Nói rõ mong muốn thay vì chờ người kia tự hiểu sẽ giảm phần lớn mâu thuẫn"
+- id: phu_loc_khoa
+  cung: [Phu Thê]
+  co_bat_ky: [Hóa Lộc, Hóa Khoa]
+  tone: 1
+  muc_do: 2
+  luan: "hôn nhân mang lại may mắn: người bạn đời giúp bạn về tài chính hoặc danh tiếng, hai người có tiếng nói chung"
+  boi_canh:
+    hon_nhan:
+      doc_than: "Với người độc thân: bạn có duyên tốt — người phù hợp thường xuất hiện qua công việc hoặc học tập."
+- id: phu_dao_sat
+  cung: [Phu Thê]
+  co_bat_ky: [Đào Hoa, Thiên Riêu]
+  chieu_bat_ky: [Kình Dương, Đà La, Địa Không, Địa Kiếp, Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "đào hoa gặp sát tinh ở cung phối ngẫu: tình cảm nhiều cảm xúc nhưng dễ đổ vỡ vì người thứ ba hoặc những mối quan hệ không rõ ràng. Hãy chọn người bằng lý trí, không chỉ bằng rung động"
+- id: phu_ta_huu
+  cung: [Phu Thê]
+  co_bat_ky: [Tả Phù, Hữu Bật]
+  tone: 0
+  muc_do: 1
+  luan: "tình duyên có người khác can dự: có thể nhờ mai mối, giới thiệu mà nên duyên, nhưng cũng cần cẩn trọng khi có người thứ ba xen vào"
+- id: phu_co_qua
+  cung: [Phu Thê]
+  co_bat_ky: [Cô Thần, Quả Tú]
+  tone: -1
+  muc_do: 2
+  luan: "dễ muộn duyên hoặc có cảm giác cô đơn ngay cả khi có đôi; bạn cần không gian riêng nhiều hơn người khác. Chủ động chia sẻ và tham gia hoạt động chung sẽ giúp gắn kết"
+- id: phu_khong_kiep
+  cung: [Phu Thê]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 3
+  luan: "tình cảm có thể trải qua mất mát, đổ vỡ hoặc giai đoạn hụt hẫng lớn. Đây không phải định mệnh mà là lời nhắc: đừng lý tưởng hóa người yêu, hãy xây dựng mối quan hệ trên sự hiểu biết thực tế"
+- id: phu_tuan_triet
+  cung: [Phu Thê]
+  tuan_triet: true
+  tone: 0
+  muc_do: 2
+  luan: "duyên đầu thường trắc trở hoặc đến muộn; mối tình đầu khó thành. Đừng nản — mối quan hệ bền vững thường đến sau những bài học đầu đời"
+- id: phu_hong_hy
+  cung: [Phu Thê]
+  co_bat_ky: [Hồng Loan, Thiên Hỷ]
+  khong: [Địa Không, Địa Kiếp]
+  tone: 1
+  muc_do: 2
+  luan: "duyên đẹp: tình cảm có nhiều niềm vui, dễ gặp người hợp ý và có hỷ sự"
+- id: phu_vcd
+  cung: [Phu Thê]
+  vcd: true
+  tone: 0
+  muc_do: 2
+  luan: "cung phối ngẫu không có chính tinh: hình mẫu người bạn đời không cố định, phụ thuộc nhiều vào hoàn cảnh gặp gỡ. Bạn nên tìm hiểu kỹ tính cách thật của người kia trước khi cam kết"

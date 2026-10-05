@@ -32,6 +32,11 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 - `backend/tuvi/knowledge/phu_tinh_linh_vuc.yaml` — tác động ~50 phụ tinh theo 9 lĩnh vực
 - `backend/tuvi/narrative.py` — luật ghép câu "vì … nên …" (Thân cư, Tuần/Triệt tiền–hậu vận, phu thê sớm/muộn…)
 - `backend/tuvi/patterns.py` — 43 cách cục (điều kiện + ý nghĩa)
+- **`backend/tuvi/knowledge/to_hop_sau.yaml` — 91 luật tổ hợp sâu (Mệnh 33, Phu Thê 22, Quan Lộc 20, Tài Bạch 16).**
+  Đây là nơi chuyên gia nên bổ sung nhiều nhất: mỗi luật gồm điều kiện (sao, độ sáng, Tứ Hóa, tam phương,
+  Tuần/Triệt, giới tính) + lời luận + lời luận theo hoàn cảnh. Cú pháp mô tả ở đầu file; chạy
+  `.venv/bin/python -m pytest tests/test_combos.py` để kiểm tra file sau khi sửa.
+- `backend/tuvi/combos.py` — quy tắc tìm "năm có duyên / năm thuận thăng tiến / năm tài chính" theo hoàn cảnh
 
 ## 4. Hợp đôi và chọn ngày
 - `backend/tuvi/hopdoi.py`: điểm cộng/trừ cho ngũ hợp, tương xung can; tam hợp, lục hợp, lục xung, lục hại chi;

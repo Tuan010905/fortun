@@ -9,6 +9,7 @@ import ChonNgay from "@/components/ChonNgay";
 import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
 import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
+import { Paragraph } from "@/components/Narrative";
 import Verify from "@/components/Verify";
 import { api, auth, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
@@ -70,6 +71,7 @@ export default function Home() {
       const c = await api.chart(b);
       setChart(c);
       setBirth(b);
+      setInitial(b);
       setSelected(c.info.menh_pos);
       setHighlight(null);
       setYearStars(c.year);
@@ -190,6 +192,15 @@ export default function Home() {
 
               {tab === "la_so" && (
                 <>
+                  {chart.detailed.personal.length > 0 && selected === chart.info.menh_pos && (
+                    <div className="card p-5 grid gap-2 border-gold">
+                      <h3 className="font-serif font-bold text-lg">Dành riêng cho bạn</h3>
+                      {chart.detailed.personal.map((p, i) => <Paragraph key={i} p={p} onHighlight={setHighlight} />)}
+                      {!(birth.context && Object.values(birth.context).some((v) => (Array.isArray(v) ? v.length : v))) && (
+                        <p className="text-xs text-muted">Mẹo: bấm “← Lập lá số khác” và thêm Bối cảnh của bạn để luận giải nói đúng hoàn cảnh hơn.</p>
+                      )}
+                    </div>
+                  )}
                   {selected === chart.info.menh_pos && (
                     <div className="card p-5 grid gap-3">
                       <h3 className="font-serif font-bold text-lg">Tổng quan lá số</h3>

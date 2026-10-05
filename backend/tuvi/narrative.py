@@ -14,6 +14,7 @@ from __future__ import annotations
 from .analysis import DOMAIN_OF_CUNG, DOMAINS, LUC_CAT, LUC_SAT, Analyzer
 from .chart import Chart
 from .constants import CAN, CHI, HANH_CHI, KHAC, SINH, m12
+from .combos import ComboEngine, Context, context_paragraphs, personal_summary
 from .interpret import kb
 from .stars import CHINH_TINH
 
@@ -59,9 +60,11 @@ def _join(items: list[str]) -> str:
 
 
 class Narrator:
-    def __init__(self, chart: Chart):
+    def __init__(self, chart: Chart, context: Context | None = None):
         self.c = chart
         self.a = Analyzer(chart)
+        self.user_ctx = context or Context()
+        self.combo = ComboEngine(chart, self.user_ctx)
         k = kb()
         self.ct = k["chinh_tinh"]
         self.ctx = k["chinh_tinh_mo_rong"]
@@ -404,6 +407,8 @@ class Narrator:
         sections = [
             ("tong_quan", "Tổng quan", self.overview(pos, cung, dom, score)),
             ("chinh_tinh", "Chính tinh — gốc rễ của cung", self.main_stars(pos, cung, dom)),
+            ("to_hop", "Luận sâu theo tổ hợp sao", self.combo.palace(pos, cung)),
+            ("boi_canh", "Theo hoàn cảnh của bạn", context_paragraphs(self.c, self.user_ctx, cung, cur_year)),
             ("phu_tinh", "Phụ tinh & Tứ Hóa", self.minors(pos, cung, dom)),
             ("tam_phuong", "Tam phương tứ chính", self.surroundings(pos, cung, dom)),
             ("thoi_diem", "Thời điểm ứng nghiệm", self.timing(pos, cung, dom, cur_year)),
@@ -483,8 +488,10 @@ class Narrator:
         return out
 
 
-def detailed_reading(chart: Chart, cur_year: int) -> dict:
-    n = Narrator(chart)
+def detailed_reading(chart: Chart, cur_year: int, context: Context | None = None) -> dict:
+    n = Narrator(chart, context)
     a = n.a
     palaces = [n.palace(m12(chart.menh + i), a.score(m12(chart.menh + i)), cur_year) for i in range(12)]
-    return {"palaces": palaces, "dai_van": n.dai_van_story(cur_year)}
+    scores = {chart.palaces[p["pos"]].name: a.score(p["pos"]) for p in palaces}
+    return {"palaces": palaces, "dai_van": n.dai_van_story(cur_year),
+            "personal": personal_summary(chart, n.user_ctx, cur_year, scores)}

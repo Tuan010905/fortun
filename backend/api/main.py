@@ -17,6 +17,7 @@ from .db import init_db
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
+from tuvi.combos import Context
 from tuvi.narrative import Narrator, detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, pick_days
@@ -29,6 +30,15 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credenti
                    allow_methods=["*"], allow_headers=["*"])
 init_db()
 app.include_router(auth_router)
+
+
+class UserContext(BaseModel):
+    hon_nhan: Literal["doc_than", "dang_yeu", "da_ket_hon", "ly_hon"] | None = None
+    cong_viec: Literal["hoc_sinh", "nhan_vien", "quan_ly", "kinh_doanh", "tu_do", "chua_di_lam", "nghi_huu"] | None = None
+    con_cai: Literal["chua_co", "co_con"] | None = None
+    quan_tam: list[Literal["su_nghiep", "tai_chinh", "tinh_cam", "suc_khoe", "gia_dinh", "hoc_tap", "nha_cua",
+                           "xuat_ngoai"]] = Field(default_factory=list, max_length=4)
+    muc_tieu: str = Field("", max_length=200)
 
 
 class BirthInput(BaseModel):
@@ -44,10 +54,14 @@ class BirthInput(BaseModel):
     school: Literal["nam_phai", "thien_luong", "trung_chau"] = "nam_phai"
     leap_mode: Literal["split", "current", "next"] = "split"
     late_ty_next_day: bool = True
+    context: UserContext | None = None
+
+    def user_context(self) -> Context:
+        return Context.from_dict(self.context.model_dump() if self.context else None)
 
     def chart(self) -> Chart:
         try:
-            return Chart(ChartInput(**self.model_dump()))
+            return Chart(ChartInput(**self.model_dump(exclude={"context"})))
         except ValueError as e:
             raise HTTPException(400, f"Ngày sinh không hợp lệ: {e}") from e
 
@@ -133,7 +147,7 @@ def meta():
 def chart(birth: BirthInput):
     c = birth.chart()
     y = _this_year()
-    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y),
+    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y, birth.user_context()),
             "lifetime": lifetime_curve(c), "year": year_forecast(c, y)}
 
 
@@ -211,15 +225,17 @@ def info_chi(pos: int) -> str:
     return CHI[pos]
 
 
-def _ai_context(c: Chart) -> dict:
+def _ai_context(c: Chart, ctx: Context | None = None) -> dict:
     """Ngữ cảnh chung cho AI: thông tin lá số + luận giải luật đã rút gọn."""
     y = _this_year()
     reading = full_reading(c)
-    det = detailed_reading(c, y)
+    det = detailed_reading(c, y, ctx)
     fc = year_forecast(c, y)
     return {
         "info": _ai_info(c), "overview": reading["overview"], "domains": reading["domains"],
-        "cung": {p["cung"]: _texts(p, ("tong_quan", "chinh_tinh", "phu_tinh")) for p in det["palaces"]},
+        "cung": {p["cung"]: _texts(p, ("tong_quan", "chinh_tinh", "to_hop", "boi_canh")) for p in det["palaces"]},
+        "danh_rieng_cho_ban": [p["text"] for p in det["personal"]],
+        "hoan_canh_nguoi_dung": ctx.__dict__ if ctx and not ctx.empty() else "chưa cung cấp",
         "dai_van": [{k: d[k] for k in ("from", "to", "cung", "score", "current", "text")} for d in det["dai_van"]],
         "nam_hien_tai": {"year": fc["year"], "score": fc["score"], "label": fc["label"],
                          "luan": [p["text"] for p in Narrator(c).year_story(fc)]},
@@ -228,13 +244,14 @@ def _ai_context(c: Chart) -> dict:
 
 
 def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
-    ctx = _ai_context(c)
+    ctx = _ai_context(c, req.birth.user_context())
     det = ctx.pop("_det")
     if req.task == "cung":
         pal = next((p for p in det["palaces"] if p["cung"] == req.cung), None)
         if not pal:
             raise HTTPException(400, "Tên cung không hợp lệ")
-        return {"info": ctx["info"], "cung_can_luan": req.cung, "luan_giai_luat": _texts(pal),
+        return {"info": ctx["info"], "hoan_canh_nguoi_dung": ctx["hoan_canh_nguoi_dung"],
+                "cung_can_luan": req.cung, "luan_giai_luat": _texts(pal),
                 "patterns": ctx["overview"]["patterns"] if req.cung == "Mệnh" else []}
     if req.task in ("nam", "thang"):
         y = req.year or _this_year()
@@ -267,7 +284,7 @@ async def ai_reading(req: AIReadingReq):
 async def ai_chat(req: ChatReq):
     _require_ai()
     c = req.birth.chart()
-    ctx = _ai_context(c)
+    ctx = _ai_context(c, req.birth.user_context())
     ctx.pop("_det")
     ctx["thang_nam_nay"] = [{k: m[k] for k in ("label", "cung", "score", "rating", "focus_domain")}
                             for m in month_forecast(c, _this_year())]

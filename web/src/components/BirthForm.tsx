@@ -1,7 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import { Birth, CHI } from "@/lib/api";
+import { Birth, CHI, UserContext } from "@/lib/api";
+
+const HON_NHAN: [string, string][] = [["doc_than", "Độc thân"], ["dang_yeu", "Đang yêu"], ["da_ket_hon", "Đã kết hôn"], ["ly_hon", "Ly hôn / ly thân"]];
+const CONG_VIEC: [string, string][] = [["hoc_sinh", "Đang đi học"], ["nhan_vien", "Làm công / nhân viên"], ["quan_ly", "Quản lý"],
+  ["kinh_doanh", "Kinh doanh"], ["tu_do", "Làm tự do"], ["chua_di_lam", "Chưa đi làm / tìm việc"], ["nghi_huu", "Đã nghỉ hưu"]];
+const CON_CAI: [string, string][] = [["chua_co", "Chưa có con"], ["co_con", "Đã có con"]];
+const QUAN_TAM: [string, string][] = [["su_nghiep", "Sự nghiệp"], ["tai_chinh", "Tiền bạc"], ["tinh_cam", "Tình cảm"],
+  ["suc_khoe", "Sức khỏe"], ["gia_dinh", "Gia đình, con cái"], ["hoc_tap", "Học tập"], ["nha_cua", "Nhà cửa"], ["xuat_ngoai", "Đi xa, xuất ngoại"]];
+
+function Chips({ options, value, onChange }: { options: [string, string][]; value: string | null | undefined; onChange: (v: string | null) => void }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {options.map(([k, l]) => (
+        <button key={k} type="button" className="btn-ghost" aria-pressed={value === k} onClick={() => onChange(value === k ? null : k)}>{l}</button>
+      ))}
+    </div>
+  );
+}
+
+function ContextFields({ ctx, onChange }: { ctx: UserContext; onChange: (c: UserContext) => void }) {
+  const qt = ctx.quan_tam ?? [];
+  return (
+    <div className="grid gap-3 text-sm rounded-xl bg-surface-2 p-3">
+      <p className="text-muted text-xs">Không bắt buộc — giúp luận giải nói đúng hoàn cảnh của bạn (ví dụ: độc thân thì chỉ ra năm có duyên, kinh doanh thì nói về dòng tiền).</p>
+      <div className="grid gap-1"><span className="text-muted">Tình trạng tình cảm</span>
+        <Chips options={HON_NHAN} value={ctx.hon_nhan} onChange={(v) => onChange({ ...ctx, hon_nhan: v as UserContext["hon_nhan"] })} /></div>
+      <div className="grid gap-1"><span className="text-muted">Công việc</span>
+        <Chips options={CONG_VIEC} value={ctx.cong_viec} onChange={(v) => onChange({ ...ctx, cong_viec: v as UserContext["cong_viec"] })} /></div>
+      <div className="grid gap-1"><span className="text-muted">Con cái</span>
+        <Chips options={CON_CAI} value={ctx.con_cai} onChange={(v) => onChange({ ...ctx, con_cai: v as UserContext["con_cai"] })} /></div>
+      <div className="grid gap-1"><span className="text-muted">Bạn đang quan tâm nhất (tối đa 4)</span>
+        <div className="flex flex-wrap gap-1.5">
+          {QUAN_TAM.map(([k, l]) => (
+            <button key={k} type="button" className="btn-ghost" aria-pressed={qt.includes(k)}
+              onClick={() => onChange({ ...ctx, quan_tam: qt.includes(k) ? qt.filter((x) => x !== k) : qt.length < 4 ? [...qt, k] : qt })}>{l}</button>
+          ))}
+        </div></div>
+      <label className="grid gap-1"><span className="text-muted">Mục tiêu / điều đang băn khoăn (tùy chọn)</span>
+        <input className="input" maxLength={200} value={ctx.muc_tieu ?? ""} placeholder="Ví dụ: có nên mở cửa hàng thứ hai trong năm tới?"
+          onChange={(e) => onChange({ ...ctx, muc_tieu: e.target.value })} /></label>
+    </div>
+  );
+}
 
 const GIO = ["23h–1h", "1h–3h", "3h–5h", "5h–7h", "7h–9h", "9h–11h", "11h–13h", "13h–15h", "15h–17h", "17h–19h", "19h–21h", "21h–23h"];
 
@@ -37,6 +79,7 @@ export default function BirthForm({
 }) {
   const [b, setB] = useState<Birth>(initial);
   const [advanced, setAdvanced] = useState(false);
+  const [showCtx, setShowCtx] = useState(!!initial.context && Object.values(initial.context).some((v) => (Array.isArray(v) ? v.length : v)));
   const set = <K extends keyof Birth>(k: K, v: Birth[K]) => setB((x) => ({ ...x, [k]: v }));
   const time = `${String(b.hour).padStart(2, "0")}:${String(b.minute).padStart(2, "0")}`;
   const chi = chiOfHour(b.hour);
@@ -112,6 +155,13 @@ export default function BirthForm({
           </span>
         </div>
       </label>
+
+      {!compact && (
+        <button type="button" className="text-sm font-semibold text-accent justify-self-start" onClick={() => setShowCtx((v) => !v)}>
+          {showCtx ? "▾ Bối cảnh của bạn" : "▸ Thêm bối cảnh để luận giải cụ thể hơn (khuyên dùng)"}
+        </button>
+      )}
+      {!compact && showCtx && <ContextFields ctx={b.context ?? {}} onChange={(c) => set("context", c)} />}
 
       {!compact && <button type="button" className="text-sm text-muted underline justify-self-start"
         onClick={() => setAdvanced((v) => !v)}>

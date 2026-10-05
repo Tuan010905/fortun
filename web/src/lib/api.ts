@@ -1,3 +1,11 @@
+export type UserContext = {
+  hon_nhan?: "doc_than" | "dang_yeu" | "da_ket_hon" | "ly_hon" | null;
+  cong_viec?: "hoc_sinh" | "nhan_vien" | "quan_ly" | "kinh_doanh" | "tu_do" | "chua_di_lam" | "nghi_huu" | null;
+  con_cai?: "chua_co" | "co_con" | null;
+  quan_tam?: string[];
+  muc_tieu?: string;
+};
+
 export type Birth = {
   name: string;
   gender: "nam" | "nu";
@@ -11,6 +19,7 @@ export type Birth = {
   school: "nam_phai" | "thien_luong" | "trung_chau";
   leap_mode: "split" | "current" | "next";
   late_ty_next_day: boolean;
+  context?: UserContext | null;
 };
 
 export type Star = {
@@ -162,7 +171,7 @@ export type ChartResponse = {
     palaces: PalaceReading[];
     domains: Record<string, { label: string; score: number }>;
   };
-  detailed: { palaces: PalaceNarrative[]; dai_van: DaiVanStory[] };
+  detailed: { palaces: PalaceNarrative[]; dai_van: DaiVanStory[]; personal: NarrParagraph[] };
   lifetime: { pos: number; cung: string; from: number; to: number; year_from: number; score: number }[];
   year: YearForecast;
 };
