@@ -1,0 +1,224 @@
+# Tác động của phụ tinh theo lĩnh vực — BẢN NHÁP v1, cần chuyên gia kiểm duyệt.
+# Lĩnh vực: ban_than, su_nghiep, tai_chinh, tinh_cam, suc_khoe, gia_dinh, quan_he, tinh_than, tai_san; "chung" là mặc định.
+
+Văn Xương:
+  chung: "thêm học vấn, sự tinh tế và khả năng diễn đạt bằng chữ viết"
+  ban_than: "bạn sáng dạ, học nhanh, viết tốt và có phong thái nho nhã"
+  su_nghiep: "có lợi cho thi cử, bằng cấp, công việc giấy tờ, văn bản, giáo dục"
+  tinh_cam: "người bạn đời có học thức, tình cảm nhẹ nhàng, lãng mạn"
+  tai_chinh: "kiếm tiền nhờ chữ nghĩa, bằng cấp, chuyên môn"
+Văn Khúc:
+  chung: "thêm tài ăn nói, năng khiếu nghệ thuật và sự khéo léo"
+  ban_than: "bạn ăn nói có duyên, có năng khiếu âm nhạc – nghệ thuật"
+  su_nghiep: "hợp nghề dùng lời nói, nghệ thuật, truyền thông, ngoại giao"
+  tinh_cam: "tình cảm lãng mạn, dễ được người khác giới cảm mến"
+  tai_chinh: "có lộc nhờ tài năng và sự khéo léo"
+Tả Phù:
+  chung: "có người trợ giúp đắc lực, được nâng đỡ"
+  ban_than: "bạn hào hiệp, dễ được người khác giúp đỡ và cũng hay giúp người"
+  su_nghiep: "công việc luôn có trợ thủ, đồng nghiệp hỗ trợ; hợp làm việc nhóm"
+  tai_chinh: "tiền bạc có người góp sức, hợp tác làm ăn thuận"
+  tinh_cam: "được bạn bè, gia đình vun vào; lưu ý tình cảm có thể có người thứ ba nếu gặp sao đào hoa"
+  gia_dinh: "anh em, người thân hỗ trợ lẫn nhau"
+Hữu Bật:
+  chung: "có quý nhân âm thầm giúp đỡ, sự bao dung"
+  ban_than: "bạn rộng lượng, mềm mỏng, dễ hòa đồng"
+  su_nghiep: "được cấp trên, đồng nghiệp hỗ trợ âm thầm; hợp vai trò hỗ trợ, điều phối"
+  tai_chinh: "có người giúp vượt khó về tài chính"
+  tinh_cam: "tình cảm có sự giúp đỡ của người quen; cẩn trọng chuyện người thứ ba"
+Thiên Khôi:
+  chung: "gặp quý nhân là bề trên, nam giới; cơ hội được cất nhắc"
+  ban_than: "bạn có phong thái, dễ được người có địa vị để ý và nâng đỡ"
+  su_nghiep: "thuận lợi thi cử, xin việc, thăng chức; hay gặp sếp tốt"
+  tai_chinh: "có lộc từ bề trên, từ cơ hội được giới thiệu"
+Thiên Việt:
+  chung: "gặp quý nhân âm thầm, nữ giới; sự giúp đỡ bất ngờ"
+  ban_than: "bạn duyên dáng, hay gặp may vào lúc khó"
+  su_nghiep: "được giới thiệu, tiến cử vào đúng lúc cần"
+  tai_chinh: "lộc đến bất ngờ qua quan hệ"
+Lộc Tồn:
+  chung: "có lộc trời, sự ổn định và khả năng giữ của; nhưng hơi cô độc"
+  ban_than: "bạn cẩn thận, tiết kiệm, sống có kế hoạch; đôi khi khép kín"
+  su_nghiep: "công việc ổn định, có thu nhập đều; hợp ngành tài chính, quản lý"
+  tai_chinh: "tiền bạc vững vàng, biết tích lũy, ít khi thiếu thốn"
+  tinh_cam: "tình cảm chung thủy nhưng có thể muộn hoặc ít lãng mạn"
+  tai_san: "giữ được nhà cửa, tài sản"
+Thiên Mã:
+  chung: "sự di chuyển, thay đổi, năng động"
+  ban_than: "bạn năng động, thích đi lại, không chịu ngồi yên"
+  su_nghiep: "công việc hay di chuyển, đi công tác, đổi chỗ làm; hợp ngành vận tải, du lịch, kinh doanh xa"
+  tai_chinh: "tiền đến từ sự bôn ba; gặp Lộc Tồn/Hóa Lộc thì phát tài nhờ đi xa"
+  quan_he: "có duyên đi xa, xuất ngoại, làm ăn nơi khác"
+  tai_san: "hay chuyển nhà, thay đổi chỗ ở"
+Kình Dương:
+  chung: "sự cạnh tranh, quyết liệt, va chạm"
+  ban_than: "bạn cương quyết, thẳng tính, không chịu thua; dễ nóng"
+  su_nghiep: "môi trường làm việc nhiều cạnh tranh; đắc địa thì nhờ quyết liệt mà thành công"
+  tai_chinh: "kiếm tiền vất vả, dễ tranh chấp tiền bạc"
+  tinh_cam: "dễ va chạm, cãi vã; cần mềm mỏng hơn"
+  suc_khoe: "cẩn thận vết thương, va chạm, phẫu thuật nhỏ"
+  gia_dinh: "trong nhà dễ có bất đồng, khắc khẩu"
+Đà La:
+  chung: "sự trì hoãn, dây dưa, cản trở âm thầm"
+  ban_than: "bạn kiên trì, lì lợm nhưng hay chần chừ"
+  su_nghiep: "công việc dễ bị chậm trễ, vướng thủ tục; cần kiên nhẫn"
+  tai_chinh: "tiền bạc về chậm, dễ bị nợ đọng"
+  tinh_cam: "tình cảm có nhiều chuyện khó nói, dây dưa"
+  suc_khoe: "chú ý răng, xương, bệnh mạn tính kéo dài"
+Hỏa Tinh:
+  chung: "sự bộc phát, nóng nảy, thay đổi nhanh"
+  ban_than: "bạn nhanh nhẹn, quyết đoán nhưng nóng tính"
+  su_nghiep: "đắc địa thì thăng tiến nhanh, đột phá; hãm thì dễ biến động bất ngờ"
+  tai_chinh: "tiền đến nhanh đi nhanh; gặp Tham Lang thì có thể phát bất ngờ"
+  suc_khoe: "chú ý bỏng, sốt, viêm nhiệt"
+Linh Tinh:
+  chung: "sự âm thầm, lo âu, biến cố bất ngờ"
+  ban_than: "bạn sâu sắc, mưu lược nhưng hay lo âu"
+  su_nghiep: "có tài mưu lược; dễ gặp trục trặc không lường trước"
+  tai_chinh: "cẩn thận những khoản chi bất ngờ"
+  suc_khoe: "chú ý thần kinh, căng thẳng, mất ngủ"
+Địa Không:
+  chung: "sự hao tán, ý tưởng khác thường, mất mát bất ngờ"
+  ban_than: "bạn có tư duy độc đáo, sáng tạo, thích triết lý; dễ thất vọng khi thực tế không như ý"
+  su_nghiep: "hợp nghề sáng tạo, công nghệ, nghệ thuật, tôn giáo; tránh đầu cơ"
+  tai_chinh: "tiền bạc dễ hao hụt không rõ lý do; nên tiết kiệm tự động"
+  tinh_cam: "tình cảm dễ có khoảng trống, hụt hẫng"
+  tai_san: "cẩn thận giấy tờ nhà đất, tránh mua bán vội"
+Địa Kiếp:
+  chung: "biến cố, mất mát vật chất, phá rồi lập"
+  ban_than: "bạn có bản lĩnh vượt khó, đời có những cú ngã để trưởng thành"
+  su_nghiep: "công việc có thăng trầm; hợp kỹ thuật, nghề tự do"
+  tai_chinh: "dễ mất tiền vì tin người hoặc đầu tư liều; nên đa dạng hóa"
+  tinh_cam: "tình cảm có biến cố; cần chân thành và kiên nhẫn"
+  tai_san: "tài sản có lúc biến động"
+Hóa Lộc:
+  chung: "tài lộc, cơ hội và sự hanh thông"
+  ban_than: "bạn có duyên, được lòng người, hay gặp cơ hội"
+  su_nghiep: "công việc thuận lợi, có thu nhập tốt, được trọng dụng"
+  tai_chinh: "tiền bạc dồi dào, có thêm nguồn thu"
+  tinh_cam: "tình cảm ngọt ngào, có duyên"
+  suc_khoe: "sức khỏe được bồi đắp; chú ý ăn uống quá mức"
+  gia_dinh: "người thân có lộc, gia đình hòa thuận"
+  quan_he: "ra ngoài gặp may, có lộc từ bên ngoài"
+  tai_san: "có thêm tài sản, nhà cửa"
+  tinh_than: "tinh thần thoải mái, có phúc"
+Hóa Quyền:
+  chung: "quyền lực, sự chủ động, năng lực được công nhận"
+  ban_than: "bạn có chính kiến, thích nắm quyền chủ động"
+  su_nghiep: "có quyền hành, được giao trọng trách"
+  tai_chinh: "chủ động được nguồn tiền, có quyền quyết định tài chính"
+  tinh_cam: "trong quan hệ có người nắm quyền quyết định; cần cân bằng"
+  gia_dinh: "người thân có uy tín, tiếng nói"
+Hóa Khoa:
+  chung: "danh tiếng, học vấn và quý nhân văn chương; gặp khó dễ được giải"
+  ban_than: "bạn có tiếng tốt, được tin tưởng, học hành thuận"
+  su_nghiep: "có danh tiếng nghề nghiệp, thi cử đỗ đạt"
+  tai_chinh: "tiền đến nhờ uy tín, chuyên môn"
+  tinh_cam: "tình cảm thanh lịch, được tôn trọng"
+  suc_khoe: "gặp bệnh dễ gặp thầy giỏi thuốc hay"
+Hóa Kỵ:
+  chung: "trở ngại, vướng mắc, thị phi; cũng là nơi bạn đặt nhiều tâm sức"
+  ban_than: "bạn hay suy nghĩ, ôm đồm, dễ bị hiểu lầm; nhưng rất tập trung khi đã quyết"
+  su_nghiep: "công việc nhiều áp lực, dễ vướng thị phi hoặc giấy tờ; chuyên tâm thì thành chuyên gia"
+  tai_chinh: "tiền bạc hay vướng mắc, dễ hao vì sơ suất; nên rõ ràng hợp đồng"
+  tinh_cam: "tình cảm nhiều suy tư, dễ hiểu lầm; cần nói chuyện thẳng thắn"
+  suc_khoe: "dễ có bệnh dai dẳng; nên khám định kỳ"
+  gia_dinh: "quan hệ người thân có điều khó nói"
+  quan_he: "ra ngoài dễ gặp thị phi; cẩn trọng lời nói"
+  tai_san: "nhà đất dễ vướng giấy tờ"
+  tinh_than: "hay lo âu, nghĩ nhiều"
+Hồng Loan:
+  chung: "duyên tình, hỷ sự, sự duyên dáng"
+  ban_than: "bạn có dung mạo dễ mến, duyên dáng"
+  tinh_cam: "có duyên tình cảm, dễ gặp người hợp ý; báo hiệu chuyện cưới hỏi"
+  gia_dinh: "gia đình có tin vui"
+Thiên Hỷ:
+  chung: "niềm vui, tin mừng"
+  ban_than: "bạn vui tính, lạc quan"
+  tinh_cam: "tình cảm vui vẻ, có hỷ sự"
+  gia_dinh: "trong nhà hay có chuyện vui"
+Đào Hoa:
+  chung: "sức hút, duyên dáng, giao tiếp"
+  ban_than: "bạn có sức hút, được nhiều người chú ý"
+  su_nghiep: "hợp nghề giao tiếp, nghệ thuật, làm đẹp"
+  tinh_cam: "nhiều người theo đuổi; cần chọn lựa chín chắn"
+Thiên Riêu:
+  chung: "đào hoa, lãng mạn; hãm thì dễ mê muội, thị phi"
+  ban_than: "bạn lãng mạn, đa cảm"
+  tinh_cam: "tình cảm nhiều cảm xúc, cẩn thận các mối quan hệ không rõ ràng"
+  suc_khoe: "chú ý bệnh đường tiết niệu, sinh dục"
+Thiên Hình:
+  chung: "kỷ luật, pháp lý, dao kéo"
+  ban_than: "bạn nghiêm khắc, nguyên tắc"
+  su_nghiep: "hợp ngành luật, y (phẫu thuật), quân đội, kỹ thuật"
+  suc_khoe: "có thể liên quan phẫu thuật, tiêm chích; cẩn thận vật sắc"
+  tinh_cam: "dễ khắt khe với người thương"
+Thiên Khốc:
+  chung: "buồn phiền, nước mắt; đắc địa (Tý Ngọ) lại có danh"
+  ban_than: "bạn sâu sắc, đa cảm, dễ buồn"
+  tinh_than: "hay buồn vô cớ; cần hoạt động tích cực"
+Thiên Hư:
+  chung: "hư hao, trống rỗng, lo lắng"
+  ban_than: "bạn hay cảm thấy thiếu thốn tinh thần"
+  tai_chinh: "chi tiêu dễ hao hụt"
+Cô Thần:
+  chung: "cô độc, thích độc lập"
+  ban_than: "bạn thích không gian riêng, tự lập sớm"
+  tinh_cam: "dễ muộn duyên hoặc cảm thấy cô đơn trong tình cảm"
+Quả Tú:
+  chung: "đơn chiếc, kín đáo"
+  ban_than: "bạn kín đáo, ít chia sẻ"
+  tinh_cam: "có giai đoạn một mình; nên chủ động mở lòng"
+Tang Môn:
+  chung: "chuyện buồn, tang chế"
+  gia_dinh: "lưu tâm sức khỏe người thân lớn tuổi"
+  tinh_than: "dễ buồn bã; nên chăm sóc tinh thần"
+Bạch Hổ:
+  chung: "va chạm, kiện tụng; đắc địa thì có uy, lập công"
+  su_nghiep: "có thể lập công trong môi trường cạnh tranh"
+  suc_khoe: "cẩn thận va chạm, xương khớp, máu"
+Ân Quang:
+  chung: "được ơn, gặp người giúp; có lòng biết ơn"
+Thiên Quý:
+  chung: "quý nhân, được nể trọng"
+Tam Thai:
+  chung: "địa vị, thăng tiến"
+  su_nghiep: "có cơ hội thăng tiến, được đề bạt"
+Bát Tọa:
+  chung: "chỗ ngồi vững, địa vị"
+  su_nghiep: "vị trí ổn định, có chỗ đứng"
+Long Trì:
+  chung: "tài hoa, văn chương, nghệ thuật"
+Phượng Các:
+  chung: "thanh cao, thẩm mỹ, danh giá"
+Quốc Ấn:
+  chung: "ấn tín, chức vị"
+  su_nghiep: "có duyên với chức vụ, quyền hành chính thức"
+Thiên Quan:
+  chung: "quý nhân, phúc đức, duyên tâm linh"
+Thiên Phúc:
+  chung: "phúc lộc, được che chở"
+Thiên Y:
+  chung: "duyên với y dược, chữa bệnh"
+  suc_khoe: "gặp bệnh dễ có thầy thuốc tốt"
+  su_nghiep: "có duyên ngành y dược, chăm sóc sức khỏe"
+Hoa Cái:
+  chung: "phong cách, nghệ thuật, tâm linh; hơi kiêu"
+Thiên Không:
+  chung: "hao hụt, ảo tưởng; hợp triết lý, tôn giáo"
+Kiếp Sát:
+  chung: "tai ách bất ngờ; cần cẩn trọng"
+Giải Thần:
+  chung: "hóa giải tai ách"
+Thiên Giải:
+  chung: "hóa giải tai ách"
+Địa Giải:
+  chung: "hóa giải tai ách, nhất là về đất đai"
+Thiên Đức:
+  chung: "phúc đức, giải hạn"
+Nguyệt Đức:
+  chung: "phúc đức, hiền lành"
+Phá Toái:
+  chung: "hao tổn, đổ vỡ nhỏ"
+Lưu Hà:
+  chung: "cẩn trọng sông nước, máu huyết"

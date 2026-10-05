@@ -1,6 +1,7 @@
 "use client";
 
-import { Evidence, PalaceReading, Pattern } from "@/lib/api";
+import { Evidence, PalaceNarrative, PalaceReading, Pattern } from "@/lib/api";
+import NarrativeSections from "./Narrative";
 
 export function ScoreBar({ score, label }: { score: number; label?: string }) {
   const color = score >= 58 ? "var(--good)" : score >= 45 ? "var(--gold)" : "var(--bad)";
@@ -43,11 +44,13 @@ export function PatternList({ patterns, onHighlight }: { patterns: Pattern[]; on
 
 export default function PalacePanel({
   reading,
+  narrative,
   onHighlight,
   onAskAI,
   aiEnabled,
 }: {
   reading: PalaceReading;
+  narrative?: PalaceNarrative;
   onHighlight: (h: { positions: number[]; stars: string[] }) => void;
   onAskAI: () => void;
   aiEnabled: boolean;
@@ -71,25 +74,26 @@ export default function PalacePanel({
         </div>
       )}
 
-      <div className="grid gap-3">
-        <h3 className="font-serif font-bold">Luận giải</h3>
-        {reading.statements.map((s, i) => (
-          <div key={i} className="grid gap-1.5 border-l-2 pl-3"
-            style={{ borderColor: s.polarity > 0 ? "var(--good)" : s.polarity < 0 ? "var(--bad)" : "var(--line)" }}>
-            <div className="font-semibold">{s.title}</div>
-            <p className="text-sm leading-relaxed">{s.text}</p>
-            {s.nuance && s.nuance !== s.text && <p className="text-sm text-muted leading-relaxed">{s.nuance}</p>}
-            <div className="flex flex-wrap gap-1.5">
-              {s.basis.map((e, j) => (
-                <BasisChip key={j} e={e} onHighlight={onHighlight} />
-              ))}
+      {narrative ? (
+        <NarrativeSections sections={narrative.sections} onHighlight={onHighlight} />
+      ) : (
+        <div className="grid gap-3">
+          <h3 className="font-serif font-bold">Luận giải</h3>
+          {reading.statements.map((s, i) => (
+            <div key={i} className="grid gap-1.5 border-l-2 pl-3"
+              style={{ borderColor: s.polarity > 0 ? "var(--good)" : s.polarity < 0 ? "var(--bad)" : "var(--line)" }}>
+              <div className="font-semibold">{s.title}</div>
+              <p className="text-sm leading-relaxed">{s.text}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {s.basis.map((e, j) => <BasisChip key={j} e={e} onHighlight={onHighlight} />)}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       <button type="button" className="btn" onClick={onAskAI} disabled={!aiEnabled}
-        title={aiEnabled ? "" : "Cần bật AI (API key) trên máy chủ"}>
+        title={aiEnabled ? "" : "Cần bật AI trên máy chủ (xem README)"}>
         ✦ Luận sâu cung này bằng AI
       </button>
     </div>

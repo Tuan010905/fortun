@@ -1,6 +1,7 @@
 """API Tử Vi. Chạy: uvicorn api.main:app --reload --port 8000"""
 from __future__ import annotations
 
+import os
 from datetime import date
 from typing import Literal
 
@@ -10,14 +11,22 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from tuvi import ai
+
+from .auth import router as auth_router
+from .db import init_db
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
+from tuvi.narrative import Narrator, detailed_reading
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
-app = FastAPI(title="AI Tử Vi", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app = FastAPI(title="AI Tử Vi", version="0.2.0")
+ALLOWED_ORIGINS = os.environ.get("TUVI_ORIGINS", "http://localhost:3000").split(",")
+app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credentials=True,
+                   allow_methods=["*"], allow_headers=["*"])
+init_db()
+app.include_router(auth_router)
 
 
 class BirthInput(BaseModel):
@@ -93,29 +102,30 @@ def _this_year() -> int:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "ai": ai.enabled()}
+    return {"ok": True, "ai": ai.enabled(), "ai_provider": ai.provider_name()}
 
 
 @app.get("/api/meta")
 def meta():
     return {"schools": {k: v["ten"] for k, v in SCHOOLS.items()},
             "event_kinds": {k: v[2] for k, v in EVENT_KINDS.items()},
-            "ai_enabled": ai.enabled(), "current_year": _this_year()}
+            "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year()}
 
 
 @app.post("/api/chart")
 def chart(birth: BirthInput):
     c = birth.chart()
     y = _this_year()
-    return {**c.to_dict(), "reading": full_reading(c), "lifetime": lifetime_curve(c),
-            "year": year_forecast(c, y)}
+    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y),
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, y)}
 
 
 @app.post("/api/year")
 def year(req: YearReq):
     c = req.birth.chart()
     y = req.year or _this_year()
-    return {"year": year_forecast(c, y), "months": month_forecast(c, y)}
+    fc = year_forecast(c, y)
+    return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y)}
 
 
 @app.post("/api/days")
@@ -146,27 +156,53 @@ def rectify_hour(req: RectifyReq):
     return {"results": rectify(c.inp, [e.model_dump() for e in req.events])}
 
 
-def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
+def _texts(pal: dict, keys: tuple[str, ...] | None = None) -> dict:
+    return {sec["title"]: [p["text"] for p in sec["paragraphs"]]
+            for sec in pal["sections"] if keys is None or sec["key"] in keys}
+
+
+def _ai_context(c: Chart) -> dict:
+    """Ngữ cảnh chung cho AI: thông tin lá số + luận giải luật đã rút gọn."""
+    y = _this_year()
     reading = full_reading(c)
-    payload = {"info": c.info(), "overview": reading["overview"], "domains": reading["domains"]}
-    if req.task == "tong_quan":
-        payload["palaces"] = [{k: p[k] for k in ("cung", "score", "statements", "patterns")} for p in reading["palaces"]]
-    elif req.task == "cung":
-        p = next((p for p in reading["palaces"] if p["cung"] == req.cung), None)
-        if not p:
+    det = detailed_reading(c, y)
+    fc = year_forecast(c, y)
+    return {
+        "info": c.info(), "overview": reading["overview"], "domains": reading["domains"],
+        "cung": {p["cung"]: _texts(p, ("tong_quan", "chinh_tinh", "phu_tinh")) for p in det["palaces"]},
+        "dai_van": [{k: d[k] for k in ("from", "to", "cung", "score", "current", "text")} for d in det["dai_van"]],
+        "nam_hien_tai": {"year": fc["year"], "score": fc["score"], "label": fc["label"],
+                         "luan": [p["text"] for p in Narrator(c).year_story(fc)]},
+        "_det": det,
+    }
+
+
+def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
+    ctx = _ai_context(c)
+    det = ctx.pop("_det")
+    if req.task == "cung":
+        pal = next((p for p in det["palaces"] if p["cung"] == req.cung), None)
+        if not pal:
             raise HTTPException(400, "Tên cung không hợp lệ")
-        payload["palace"] = p
-    else:
+        return {"info": ctx["info"], "cung_can_luan": req.cung, "luan_giai_luat": _texts(pal),
+                "patterns": ctx["overview"]["patterns"] if req.cung == "Mệnh" else []}
+    if req.task in ("nam", "thang"):
         y = req.year or _this_year()
-        payload["year"] = year_forecast(c, y)
+        fc = year_forecast(c, y)
         months = month_forecast(c, y)
-        payload["months"] = [m for m in months if req.task == "nam" or m["month"] == req.month]
-    return payload
+        return {"info": ctx["info"], "dai_van": ctx["dai_van"],
+                "nam": {k: fc[k] for k in ("year", "can_chi", "tuoi", "score", "label", "domains", "actions",
+                                           "thai_tue_cung", "tieu_van_cung", "dai_van_cung")},
+                "luan_nam": [p["text"] for p in Narrator(c).year_story(fc)],
+                "thang": [{k: m[k] for k in ("label", "can_chi", "cung", "score", "rating", "focus_domain",
+                                             "actions", "tu_hoa")}
+                          for m in months if req.task == "nam" or m["month"] == req.month]}
+    return ctx
 
 
 def _require_ai():
     if not ai.enabled():
-        raise HTTPException(503, "Chưa bật AI. Đặt TUVI_AI_ENABLED=1 và cấu hình khóa Anthropic.")
+        raise HTTPException(503, "Chưa bật AI. Xem hướng dẫn trong README (Ollama miễn phí, Gemini, hoặc Claude).")
 
 
 @app.post("/api/ai/reading")
@@ -181,10 +217,9 @@ async def ai_reading(req: AIReadingReq):
 async def ai_chat(req: ChatReq):
     _require_ai()
     c = req.birth.chart()
-    reading = full_reading(c)
-    y = _this_year()
-    payload = {"info": c.info(), "overview": reading["overview"], "domains": reading["domains"],
-               "palaces": [{k: p[k] for k in ("cung", "score", "statements")} for p in reading["palaces"]],
-               "year": year_forecast(c, y), "months": month_forecast(c, y)}
-    return StreamingResponse(ai.stream_chat(payload, [m.model_dump() for m in req.history], req.message),
+    ctx = _ai_context(c)
+    ctx.pop("_det")
+    ctx["thang_nam_nay"] = [{k: m[k] for k in ("label", "cung", "score", "rating", "focus_domain")}
+                            for m in month_forecast(c, _this_year())]
+    return StreamingResponse(ai.stream_chat(ctx, [m.model_dump() for m in req.history], req.message),
                              media_type="text/plain; charset=utf-8")

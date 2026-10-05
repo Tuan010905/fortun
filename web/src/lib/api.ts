@@ -135,6 +135,19 @@ export type ChartInfo = {
   school_name: string;
 };
 
+export type NarrParagraph = { text: string; basis: { positions: number[]; stars: string[] }; tone: number };
+export type NarrSection = { key: string; title: string; paragraphs: NarrParagraph[] };
+export type PalaceNarrative = { cung: string; pos: number; sections: NarrSection[] };
+export type DaiVanStory = {
+  from: number; to: number; year_from: number; year_to: number; cung: string; pos: number;
+  score: number; current: boolean; text: string; basis: { positions: number[]; stars: string[] };
+};
+
+export type User = { id: number; email: string; name: string };
+export type SavedProfile = {
+  id: number; label: string; relation: string; relation_label: string; birth: Birth; created_at: string; updated_at: string;
+};
+
 export type ChartResponse = {
   info: ChartInfo;
   palaces: Palace[];
@@ -149,6 +162,7 @@ export type ChartResponse = {
     palaces: PalaceReading[];
     domains: Record<string, { label: string; score: number }>;
   };
+  detailed: { palaces: PalaceNarrative[]; dai_van: DaiVanStory[] };
   lifetime: { pos: number; cung: string; from: number; to: number; year_from: number; score: number }[];
   year: YearForecast;
 };
@@ -166,26 +180,50 @@ export type Meta = {
   schools: Record<string, string>;
   event_kinds: Record<string, string>;
   ai_enabled: boolean;
+  ai_provider: string;
   current_year: number;
 };
 
-async function post<T>(path: string, body: unknown): Promise<T> {
+async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
   const r = await fetch(path, {
-    method: "POST",
+    method,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!r.ok) {
     const err = await r.json().catch(() => ({}));
-    throw new Error(typeof err.detail === "string" ? err.detail : `Lỗi máy chủ (${r.status})`);
+    const d = err.detail;
+    const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((x: { msg?: string }) => x.msg).join("; ") : "";
+    throw new Error(msg || `Lỗi máy chủ (${r.status})`);
   }
   return r.json();
 }
 
+function post<T>(path: string, body: unknown) {
+  return send<T>("POST", path, body);
+}
+
+export const auth = {
+  me: () => send<{ user: User | null }>("GET", "/api/auth/me"),
+  login: (email: string, password: string) => post<User>("/api/auth/login", { email, password }),
+  register: (email: string, password: string, name: string) => post<User>("/api/auth/register", { email, password, name }),
+  logout: () => post<{ ok: boolean }>("/api/auth/logout", {}),
+  deleteAccount: () => send<{ ok: boolean }>("DELETE", "/api/auth/me"),
+};
+
+export const profiles = {
+  list: () => send<{ profiles: SavedProfile[]; relations: Record<string, string> }>("GET", "/api/profiles"),
+  create: (label: string, relation: string, birth: Birth) => post<SavedProfile>("/api/profiles", { label, relation, birth }),
+  update: (id: number, label: string, relation: string, birth: Birth) =>
+    send<SavedProfile>("PUT", `/api/profiles/${id}`, { label, relation, birth }),
+  remove: (id: number) => send<{ ok: boolean }>("DELETE", `/api/profiles/${id}`),
+};
+
 export const api = {
   meta: () => fetch("/api/meta").then((r) => r.json() as Promise<Meta>),
   chart: (b: Birth) => post<ChartResponse>("/api/chart", b),
-  year: (b: Birth, year: number) => post<{ year: YearForecast; months: MonthForecast[] }>("/api/year", { birth: b, year }),
+  year: (b: Birth, year: number) =>
+    post<{ year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[] }>("/api/year", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
   questions: (b: Birth) => post<{ questions: Question[] }>("/api/verify/questions", b),

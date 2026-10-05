@@ -27,6 +27,10 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 ## 3. Kho kiến thức (bản nháp)
 - `backend/tuvi/knowledge/chinh_tinh.yaml` — 14 chính tinh × 9 lĩnh vực
 - `backend/tuvi/knowledge/cung_phu_tinh.yaml` — 12 cung, ~55 phụ tinh, Tứ Hóa
+- `backend/tuvi/knowledge/to_hop.yaml` — 24 tổ hợp chính tinh đồng cung
+- `backend/tuvi/knowledge/chinh_tinh_mo_rong.yaml` — tính cách, nghề hợp, sức khỏe, hình mẫu phối ngẫu
+- `backend/tuvi/knowledge/phu_tinh_linh_vuc.yaml` — tác động ~50 phụ tinh theo 9 lĩnh vực
+- `backend/tuvi/narrative.py` — luật ghép câu "vì … nên …" (Thân cư, Tuần/Triệt tiền–hậu vận, phu thê sớm/muộn…)
 - `backend/tuvi/patterns.py` — 43 cách cục (điều kiện + ý nghĩa)
 
 ## 4. Trọng số điểm số và tín hiệu vận hạn

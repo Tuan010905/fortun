@@ -63,8 +63,8 @@ export default function AIChat({ birth, enabled }: { birth: Birth; enabled: bool
       </div>
       {!enabled && (
         <div className="rounded-lg bg-gold-soft p-3 text-sm">
-          Tính năng AI chưa được bật trên máy chủ (cần Anthropic API key — có tính phí theo lượng dùng).
-          Các phần lá số, luận cung, vận hạn và kiểm chứng vẫn hoạt động đầy đủ không cần AI.
+          Tính năng AI chưa được bật. Có thể bật miễn phí bằng Ollama (chạy ngay trên máy) hoặc Gemini (hạn mức miễn phí) —
+          xem hướng dẫn trong README. Toàn bộ lá số, luận giải chi tiết, vận hạn và kiểm chứng vẫn hoạt động đầy đủ không cần AI.
         </div>
       )}
       <div className="grid gap-3">

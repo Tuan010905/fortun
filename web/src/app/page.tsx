@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AccountMenu, AuthModal, SaveChartButton, SavedCharts } from "@/components/Account";
 import AIChat, { AIReading } from "@/components/AIPanel";
 import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
 import ChartGrid from "@/components/ChartGrid";
 import Forecast from "@/components/Forecast";
 import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
 import Verify from "@/components/Verify";
-import { api, Birth, ChartResponse, Meta, streamText, YearForecast } from "@/lib/api";
+import { api, auth, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
 type Tab = "la_so" | "van_han" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
@@ -40,14 +41,24 @@ export default function Home() {
   const [yearStars, setYearStars] = useState<YearForecast | null>(null);
   const [showLuu, setShowLuu] = useState(true);
   const [ai, setAi] = useState<{ title: string; text: string; loading: boolean; error: string } | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [showAuth, setShowAuth] = useState(false);
+  const [savedId, setSavedId] = useState<number | null>(null);
+  const [savedRefresh, setSavedRefresh] = useState(0);
 
   useEffect(() => {
+    auth.me().then((d) => setUser(d.user)).catch(() => {});
     api.meta().then(setMeta).catch(() => {});
     const saved = loadBirth();
     if (saved) setInitial(saved);
   }, []);
 
-  const submit = async (b: Birth) => {
+  const openSaved = (p: SavedProfile) => {
+    setInitial(p.birth);
+    submit(p.birth, p.id);
+  };
+
+  const submit = async (b: Birth, fromSaved: number | null = null) => {
     setLoading(true);
     setErr("");
     if (!meta) api.meta().then(setMeta).catch(() => {});
@@ -59,6 +70,7 @@ export default function Home() {
       setHighlight(null);
       setYearStars(c.year);
       setAi(null);
+      setSavedId(fromSaved);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
     } catch (e) {
       setErr((e as Error).message);
@@ -83,6 +95,7 @@ export default function Home() {
   };
 
   const reading = chart?.reading.palaces.find((p) => p.pos === selected);
+  const narrative = chart?.detailed.palaces.find((p) => p.pos === selected);
   const currentYear = meta?.current_year ?? new Date().getFullYear();
   const aiEnabled = !!meta?.ai_enabled;
 
@@ -93,18 +106,29 @@ export default function Home() {
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-accent">Tử Vi Minh Giải</h1>
           <p className="text-muted">Lá số kiểm chứng được — mỗi lời luận đều có căn cứ.</p>
         </div>
-        {chart && (
-          <button type="button" className="btn-ghost" onClick={() => { setChart(null); setBirth(null); }}>
-            ← Lập lá số khác
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2 items-center">
+          {chart && birth && (
+            <SaveChartButton user={user} birth={birth} savedId={savedId} onLogin={() => setShowAuth(true)}
+              onSaved={(p) => { setSavedId(p.id); setSavedRefresh((x) => x + 1); }} />
+          )}
+          {chart && (
+            <button type="button" className="btn-ghost" onClick={() => { setChart(null); setBirth(null); }}>
+              ← Lập lá số khác
+            </button>
+          )}
+          <AccountMenu user={user} onLogin={() => setShowAuth(true)} onUser={(u) => { setUser(u); setSavedId(null); }} />
+        </div>
       </header>
+      {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
 
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {!chart && (
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
-          <BirthForm initial={initial} loading={loading} onSubmit={submit} />
+          <div className="grid gap-4">
+            <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b)} />
+            <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />
+          </div>
           <div className="grid gap-3 text-sm">
             {[
               ["Chính xác & minh bạch", "An đủ ~110 sao theo Nam phái, xử lý tháng nhuận, giờ Tý, lịch Việt Nam trước 1968. Đối chiếu tự động với hàng nghìn lá số."],
@@ -175,7 +199,7 @@ export default function Home() {
                     </div>
                   )}
                   {reading && (
-                    <PalacePanel reading={reading} onHighlight={setHighlight} aiEnabled={aiEnabled}
+                    <PalacePanel reading={reading} narrative={narrative} onHighlight={setHighlight} aiEnabled={aiEnabled}
                       onAskAI={() => runAI(`Luận cung ${reading.cung}`, { task: "cung", cung: reading.cung })} />
                   )}
                 </>
@@ -183,6 +207,7 @@ export default function Home() {
 
               {tab === "van_han" && (
                 <Forecast birth={birth} chart={chart} currentYear={currentYear} onYearStars={setYearStars} aiEnabled={aiEnabled}
+                  onHighlight={setHighlight}
                   onAskAI={(task, year, month) => runAI(task === "nam" ? `Vận hạn năm ${year}` : `Vận hạn tháng ${month}/${year}`, { task, year, month })} />
               )}
 

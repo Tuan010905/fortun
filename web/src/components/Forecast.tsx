@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearForecast } from "@/lib/api";
+import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, NarrParagraph, YearForecast } from "@/lib/api";
+import { Paragraph, RichText } from "./Narrative";
 import { ScoreBar } from "./PalacePanel";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 
-function Lifetime({ data, birthYear, year, onPick }: {
-  data: ChartResponse["lifetime"]; birthYear: number; year: number; onPick: (y: number) => void;
+function Lifetime({ data, stories, birthYear, year, onPick, onHighlight }: {
+  data: ChartResponse["lifetime"]; stories: ChartResponse["detailed"]["dai_van"]; birthYear: number; year: number;
+  onPick: (y: number) => void; onHighlight: (h: { positions: number[]; stars: string[] }) => void;
 }) {
   const age = year - birthYear + 1;
   return (
@@ -28,6 +30,18 @@ function Lifetime({ data, birthYear, year, onPick }: {
         })}
       </div>
       <p className="text-xs text-muted">Bấm vào cột để xem năm đầu của đại vận đó. Cột viền đậm là đại vận hiện tại.</p>
+      <div className="grid gap-2 mt-1">
+        {stories.map((d) => (
+          <button key={d.from} type="button" onClick={() => onHighlight(d.basis)}
+            className={`text-left rounded-lg border p-3 text-sm ${d.current ? "border-gold bg-gold-soft" : "border-line"}`}>
+            <div className="flex justify-between gap-2 font-semibold">
+              <span>{d.from}–{d.to} tuổi · {d.year_from}–{d.year_to}{d.current ? " · hiện tại" : ""}</span>
+              <span className="tabular-nums" style={{ color: tone(d.score) }}>{d.score}</span>
+            </div>
+            <div className="mt-1 leading-relaxed"><RichText text={d.text} /></div>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -73,16 +87,18 @@ export default function Forecast({
   onYearStars,
   onAskAI,
   aiEnabled,
+  onHighlight,
 }: {
   birth: Birth;
   chart: ChartResponse;
   currentYear: number;
   onYearStars: (y: YearForecast | null) => void;
+  onHighlight: (h: { positions: number[]; stars: string[] }) => void;
   onAskAI: (task: "nam" | "thang", year: number, month?: number) => void;
   aiEnabled: boolean;
 }) {
   const [year, setYear] = useState(currentYear);
-  const [data, setData] = useState<{ year: YearForecast; months: MonthForecast[] } | null>(null);
+  const [data, setData] = useState<{ year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[] } | null>(null);
   const [month, setMonth] = useState<MonthForecast | null>(null);
   const [days, setDays] = useState<DayForecast[] | null>(null);
   const [err, setErr] = useState("");
@@ -109,7 +125,8 @@ export default function Forecast({
   const y = data?.year;
   return (
     <div className="grid gap-4">
-      <Lifetime data={chart.lifetime} birthYear={chart.info.lunar.year} year={year} onPick={setYear} />
+      <Lifetime data={chart.lifetime} stories={chart.detailed.dai_van} birthYear={chart.info.lunar.year} year={year}
+        onPick={setYear} onHighlight={onHighlight} />
 
       <div className="card p-5 grid gap-4">
         <div className="flex flex-wrap items-center gap-3 justify-between">
@@ -135,6 +152,12 @@ export default function Forecast({
                 <div className="text-muted text-xs">Sao lưu năm đang hiển thị màu vàng trên lá số.</div>
               </div>
             </div>
+            {data && data.year_story.length > 0 && (
+              <div className="grid gap-2">
+                <h4 className="font-serif font-bold">Luận giải năm {year}</h4>
+                {data.year_story.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} />)}
+              </div>
+            )}
             <div className="grid gap-2">
               {Object.entries(y.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
             </div>

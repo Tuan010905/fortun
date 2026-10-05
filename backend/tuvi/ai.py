@@ -1,7 +1,10 @@
-"""Luận giải bằng Claude (tùy chọn). Chỉ bật khi có thông tin xác thực Anthropic
-(ANTHROPIC_API_KEY hoặc `ant auth login`) và TUVI_AI_ENABLED=1.
+"""Luận giải bằng AI (tùy chọn) — 3 nhà cung cấp:
 
-Nguyên tắc: AI chỉ diễn đạt dữ liệu có cấu trúc từ engine + kho kiến thức, không tự an sao.
+  TUVI_AI_PROVIDER=ollama     Miễn phí, chạy ngay trên máy (cài Ollama + tải model). Mặc định model qwen2.5:7b.
+  TUVI_AI_PROVIDER=gemini     Google Gemini, có hạn mức miễn phí (cần GEMINI_API_KEY từ Google AI Studio).
+  TUVI_AI_PROVIDER=anthropic  Claude — chất lượng cao nhất, trả phí theo lượng dùng (ANTHROPIC_API_KEY).
+
+Nguyên tắc: AI chỉ diễn đạt dữ liệu có cấu trúc + luận giải luật từ engine, không tự an sao.
 """
 from __future__ import annotations
 
@@ -11,86 +14,69 @@ from collections.abc import AsyncIterator
 
 from .interpret import kb
 
-MODEL = os.environ.get("TUVI_AI_MODEL", "claude-opus-5-5")
+PROVIDER = os.environ.get("TUVI_AI_PROVIDER", "anthropic" if os.environ.get("TUVI_AI_ENABLED") == "1" else "")
+MODELS = {
+    "anthropic": os.environ.get("TUVI_AI_MODEL", "claude-opus-5-5"),
+    "gemini": os.environ.get("TUVI_AI_MODEL", "gemini-2.5-flash"),
+    "ollama": os.environ.get("TUVI_AI_MODEL", "qwen2.5:7b"),
+}
 EFFORT = os.environ.get("TUVI_AI_EFFORT", "medium")
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 
 SYSTEM_RULES = """Bạn là chuyên gia Tử Vi Đẩu Số (Nam phái) viết luận giải bằng tiếng Việt cho người dùng phổ thông.
 
 QUY TẮC BẮT BUỘC
-1. Chỉ dựa trên dữ liệu JSON được cung cấp (sao, cung, độ sáng, cách cục, điểm số, căn cứ). Không tự thêm sao,
-   không tự an lại lá số, không bịa cách cục. Nếu dữ liệu không đủ để kết luận, nói rõ là chưa đủ căn cứ.
-2. Mỗi nhận định quan trọng phải kèm căn cứ ngắn trong ngoặc vuông, ví dụ: [Thiên Cơ đắc địa tại Sửu].
+1. Chỉ dựa trên dữ liệu JSON được cung cấp (sao, cung, độ sáng, cách cục, điểm số, các đoạn luận giải có sẵn).
+   Không tự thêm sao, không tự an lại lá số, không bịa cách cục. Thiếu căn cứ thì nói rõ là chưa đủ căn cứ.
+2. Viết theo lối "vì … nên …": mỗi nhận định quan trọng nêu rõ nguyên nhân trên lá số, kèm căn cứ trong
+   ngoặc vuông, ví dụ: [Thiên Cơ đắc địa tại Mệnh]. Liên kết các yếu tố với nhau thành bức tranh thống nhất,
+   không liệt kê rời rạc.
 3. Giọng văn ấm áp, tích cực, mang tính định hướng và chiêm nghiệm. Không phán chắc chắn, không hù dọa,
-   không nói về ngày mất hay bệnh hiểm nghèo cụ thể, không khuyên mua lễ/giải hạn, không đưa lời khuyên đầu tư cụ thể.
+   không nói về ngày mất hay bệnh hiểm nghèo cụ thể, không khuyên mua lễ/giải hạn, không khuyên đầu tư cụ thể.
 4. Với hạn xấu: giải thích theo 3 bước — nghĩa thực tế, biểu hiện thường gặp, cách chủ động ứng phó.
-5. Nếu người dùng có dấu hiệu khủng hoảng tâm lý hoặc ý định tự hại, ngừng luận giải và khuyến khích họ liên hệ
-   người thân hoặc đường dây hỗ trợ (Tổng đài quốc gia bảo vệ trẻ em 111; cấp cứu 115).
-6. Trình bày bằng Markdown gọn: tiêu đề ngắn, đoạn văn ngắn, gạch đầu dòng cho lời khuyên.
+5. Nếu người dùng có dấu hiệu khủng hoảng tâm lý hoặc ý định tự hại, ngừng luận giải và khuyến khích họ
+   liên hệ người thân hoặc dịch vụ hỗ trợ khẩn cấp (cấp cứu 115).
+6. Trình bày bằng Markdown gọn: tiêu đề ngắn (##), đoạn văn ngắn, gạch đầu dòng cho lời khuyên.
 """
 
+TASKS = {
+    "tong_quan": "Viết bài luận TỔNG QUAN lá số (700–1000 từ): tính cách, điểm mạnh, điểm cần lưu ý, cách cục nổi bật, "
+                 "định hướng nghề nghiệp, tình duyên, tài lộc, và hành trình các đại vận.",
+    "cung": "Viết bài luận CHI TIẾT cho cung được chỉ định (400–700 từ), đi qua: chính tinh, phụ tinh và Tứ Hóa, "
+            "tam phương tứ chính, Tuần/Triệt và thời điểm ứng nghiệm, lời khuyên cụ thể.",
+    "nam": "Viết bài luận VẬN HẠN NĂM (700–1000 từ): bối cảnh đại vận, tổng quan năm, công việc, tài chính, tình cảm, "
+           "sức khỏe, các tháng then chốt, việc nên làm/tránh.",
+    "thang": "Viết bài luận VẬN HẠN THÁNG (250–400 từ): trọng tâm tháng, cơ hội, lưu ý, 3 hành động cụ thể.",
+}
 
-def _system_blocks() -> list[dict]:
-    """Phần hệ thống ổn định (quy tắc + kho kiến thức) — được cache để giảm chi phí."""
+
+def provider_name() -> str:
+    return PROVIDER if PROVIDER in MODELS else ""
+
+
+def enabled() -> bool:
+    return bool(provider_name())
+
+
+# ---------------- Claude ----------------
+_anthropic = None
+
+
+async def _stream_anthropic(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+    global _anthropic
+    import anthropic
+    if _anthropic is None:
+        _anthropic = anthropic.AsyncAnthropic()
     knowledge = json.dumps(kb(), ensure_ascii=False, sort_keys=True)
-    return [
+    system = [
         {"type": "text", "text": SYSTEM_RULES},
         {"type": "text", "text": "KHO KIẾN THỨC THAM KHẢO (JSON):\n" + knowledge,
          "cache_control": {"type": "ephemeral", "ttl": "1h"}},
     ]
-
-
-def enabled() -> bool:
-    return os.environ.get("TUVI_AI_ENABLED") == "1"
-
-
-_client = None
-
-
-def client():
-    global _client
-    if _client is None:
-        import anthropic
-        _client = anthropic.AsyncAnthropic()
-    return _client
-
-
-TASKS = {
-    "tong_quan": "Viết bài luận TỔNG QUAN lá số (600–900 từ): tính cách, điểm mạnh, điểm cần lưu ý, cách cục nổi bật, "
-                 "định hướng nghề nghiệp phù hợp.",
-    "cung": "Viết bài luận chi tiết cho cung được chỉ định (300–600 từ): ý nghĩa cung, chính tinh, phụ tinh, "
-            "tam phương tứ chính, Tuần/Triệt, lời khuyên.",
-    "nam": "Viết bài luận VẬN HẠN NĂM (600–900 từ): bối cảnh đại vận, tổng quan năm, công việc, tài chính, tình cảm, "
-           "sức khỏe, các tháng then chốt, việc nên làm/tránh.",
-    "thang": "Viết bài luận VẬN HẠN THÁNG (200–350 từ): trọng tâm tháng, cơ hội, lưu ý, 2–3 hành động cụ thể.",
-}
-
-
-async def stream_reading(task: str, payload: dict, question: str | None = None) -> AsyncIterator[str]:
-    user = (f"NHIỆM VỤ: {TASKS[task]}\n\n"
-            f"DỮ LIỆU LÁ SỐ VÀ PHÂN TÍCH (JSON):\n{json.dumps(payload, ensure_ascii=False, sort_keys=True)}")
-    if question:
-        user += f"\n\nCÂU HỎI THÊM CỦA NGƯỜI DÙNG: {question}"
-    async for chunk in _stream([{"role": "user", "content": user}], max_tokens=8000):
-        yield chunk
-
-
-async def stream_chat(chart_payload: dict, history: list[dict], message: str) -> AsyncIterator[str]:
-    """Hỏi đáp theo lá số. history: [{"role": "user"|"assistant", "content": str}]"""
-    first = ("Đây là lá số và phân tích của tôi (JSON). Hãy trả lời các câu hỏi dựa trên dữ liệu này.\n"
-             + json.dumps(chart_payload, ensure_ascii=False, sort_keys=True))
-    messages = [{"role": "user", "content": first},
-                {"role": "assistant", "content": "Tôi đã nhận lá số. Bạn muốn hỏi điều gì?"}]
-    messages += history[-12:]
-    messages.append({"role": "user", "content": message})
-    async for chunk in _stream(messages, max_tokens=4000):
-        yield chunk
-
-
-async def _stream(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
-    async with client().beta.messages.stream(
-        model=MODEL,
+    async with _anthropic.beta.messages.stream(
+        model=MODELS["anthropic"],
         max_tokens=max_tokens,
-        system=_system_blocks(),
+        system=system,
         messages=messages,
         output_config={"effort": EFFORT},
         betas=["server-side-fallback-2026-07-01"],
@@ -101,3 +87,80 @@ async def _stream(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
         final = await stream.get_final_message()
         if final.stop_reason == "refusal":
             yield "\n\n_(Không thể tạo luận giải cho yêu cầu này.)_"
+
+
+# ---------------- Gemini ----------------
+_gemini = None
+
+
+async def _stream_gemini(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+    global _gemini
+    from google import genai
+    from google.genai import types
+    if _gemini is None:
+        _gemini = genai.Client()  # đọc GEMINI_API_KEY / GOOGLE_API_KEY từ môi trường
+    contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
+                for m in messages]
+    config = types.GenerateContentConfig(system_instruction=SYSTEM_RULES, max_output_tokens=max_tokens,
+                                         temperature=0.7)
+    async for chunk in await _gemini.aio.models.generate_content_stream(
+            model=MODELS["gemini"], contents=contents, config=config):
+        if chunk.text:
+            yield chunk.text
+
+
+# ---------------- Ollama (cục bộ, miễn phí) ----------------
+async def _stream_ollama(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+    import httpx
+    body = {"model": MODELS["ollama"], "stream": True,
+            "messages": [{"role": "system", "content": SYSTEM_RULES}] + messages,
+            "options": {"num_predict": max_tokens, "num_ctx": 16384, "temperature": 0.6}}
+    async with httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5)) as client:
+        try:
+            async with client.stream("POST", f"{OLLAMA_URL}/api/chat", json=body) as r:
+                if r.status_code != 200:
+                    detail = (await r.aread()).decode(errors="ignore")[:300]
+                    yield f"_(Ollama báo lỗi {r.status_code}: {detail})_"
+                    return
+                async for line in r.aiter_lines():
+                    if not line:
+                        continue
+                    data = json.loads(line)
+                    piece = data.get("message", {}).get("content", "")
+                    if piece:
+                        yield piece
+                    if data.get("done"):
+                        break
+        except httpx.ConnectError:
+            yield "_(Không kết nối được Ollama. Hãy mở ứng dụng Ollama và chạy `ollama pull " + MODELS["ollama"] + "`.)_"
+
+
+_STREAMERS = {"anthropic": _stream_anthropic, "gemini": _stream_gemini, "ollama": _stream_ollama}
+
+
+async def _stream(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+    async for t in _STREAMERS[provider_name()](messages, max_tokens):
+        yield t
+
+
+def _dump(payload: dict) -> str:
+    return json.dumps(payload, ensure_ascii=False, sort_keys=True)
+
+
+async def stream_reading(task: str, payload: dict, question: str | None = None) -> AsyncIterator[str]:
+    user = f"NHIỆM VỤ: {TASKS[task]}\n\nDỮ LIỆU LÁ SỐ VÀ PHÂN TÍCH (JSON):\n{_dump(payload)}"
+    if question:
+        user += f"\n\nCÂU HỎI THÊM CỦA NGƯỜI DÙNG: {question}"
+    async for chunk in _stream([{"role": "user", "content": user}], max_tokens=8000):
+        yield chunk
+
+
+async def stream_chat(chart_payload: dict, history: list[dict], message: str) -> AsyncIterator[str]:
+    """Hỏi đáp theo lá số. history: [{"role": "user"|"assistant", "content": str}]"""
+    first = "Đây là lá số và phân tích của tôi (JSON). Hãy trả lời các câu hỏi dựa trên dữ liệu này.\n" + _dump(chart_payload)
+    messages = [{"role": "user", "content": first},
+                {"role": "assistant", "content": "Tôi đã nhận lá số. Bạn muốn hỏi điều gì?"}]
+    messages += history[-12:]
+    messages.append({"role": "user", "content": message})
+    async for chunk in _stream(messages, max_tokens=4000):
+        yield chunk

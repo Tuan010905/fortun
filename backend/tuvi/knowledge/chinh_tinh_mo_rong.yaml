@@ -1,0 +1,102 @@
+# Thông tin mở rộng 14 chính tinh — BẢN NHÁP v1, cần chuyên gia kiểm duyệt.
+# tinh_cach: điểm mạnh; diem_yeu: điểm cần lưu ý; nghe: nghề hợp; co_the: bộ phận cần chăm sóc (tham khảo, không thay chẩn đoán y khoa);
+# phoi_ngau: hình mẫu người bạn đời khi sao ở cung Phu Thê; loi_khuyen: lời khuyên phát triển bản thân.
+
+Tử Vi:
+  tinh_cach: ["tự trọng", "có tầm nhìn", "biết tổ chức", "đáng tin cậy", "điềm tĩnh trước khó khăn"]
+  diem_yeu: ["dễ tự cao", "thích được tôn vinh", "khó chấp nhận ý kiến trái chiều"]
+  nghe: ["quản lý – điều hành", "cơ quan nhà nước", "chính trị – hành chính", "chủ doanh nghiệp", "giáo dục cấp quản lý"]
+  co_the: ["dạ dày", "tỳ vị", "huyết áp do căng thẳng"]
+  phoi_ngau: "người có cá tính, đàng hoàng, có địa vị hoặc gia đình nề nếp; thường lớn tuổi hơn hoặc chín chắn hơn bạn"
+  loi_khuyen: "Hãy xây dựng đội ngũ và học cách giao việc — Tử Vi mạnh nhất khi có người phò tá."
+Thiên Cơ:
+  tinh_cach: ["thông minh", "nhanh nhạy", "khéo léo", "ham học", "giỏi lập kế hoạch"]
+  diem_yeu: ["hay lo nghĩ", "dễ thay đổi ý định", "tính toán quá mức"]
+  nghe: ["kế hoạch – chiến lược", "công nghệ thông tin", "kỹ thuật", "tư vấn", "nghiên cứu", "thiết kế"]
+  co_the: ["gan mật", "thần kinh, giấc ngủ", "tay chân, gân cốt"]
+  phoi_ngau: "người thông minh, nhanh nhẹn, nói chuyện hợp; có thể nhỏ tuổi hơn hoặc tâm hồn trẻ trung"
+  loi_khuyen: "Chọn một hướng đi chính và kiên trì đủ lâu; thiền hoặc thể thao giúp tâm trí bớt căng."
+Thái Dương:
+  tinh_cach: ["nhiệt tình", "hào phóng", "thẳng thắn", "có trách nhiệm", "thích giúp người"]
+  diem_yeu: ["ôm việc", "nóng nảy", "làm nhiều hưởng ít khi sao hãm"]
+  nghe: ["giáo dục", "truyền thông – báo chí", "chính trị – ngoại giao", "năng lượng – điện", "ngành cần xuất hiện trước công chúng"]
+  co_the: ["mắt", "đầu", "tim mạch", "huyết áp"]
+  phoi_ngau: "người cởi mở, nhiệt tình, có chí hướng; với nữ mệnh, chồng thường năng động và có danh"
+  loi_khuyen: "Hãy biết từ chối bớt việc không phải của mình để giữ sức cho mục tiêu chính."
+Vũ Khúc:
+  tinh_cach: ["thực tế", "quyết đoán", "kiên định", "giỏi quản lý tiền", "làm nhiều nói ít"]
+  diem_yeu: ["cứng nhắc", "khô khan trong tình cảm", "dễ cô độc"]
+  nghe: ["tài chính – ngân hàng", "kế toán – kiểm toán", "kinh doanh", "cơ khí – kỹ thuật", "quân đội"]
+  co_the: ["phổi, hô hấp", "xương răng", "da"]
+  phoi_ngau: "người thực tế, cứng cỏi, có khả năng kinh tế; nên kết hôn muộn để hòa hợp hơn"
+  loi_khuyen: "Hãy bày tỏ tình cảm nhiều hơn — người thân cần lời nói chứ không chỉ cần vật chất."
+Thiên Đồng:
+  tinh_cach: ["hiền hòa", "vui vẻ", "dễ gần", "thích nghi tốt", "lạc quan"]
+  diem_yeu: ["thiếu quyết tâm", "ham vui", "hay trì hoãn"]
+  nghe: ["dịch vụ – khách sạn", "chăm sóc khách hàng", "giáo dục mầm non – tiểu học", "nghệ thuật", "công tác xã hội"]
+  co_the: ["thận, bàng quang", "hệ bài tiết", "cân nặng do ít vận động"]
+  phoi_ngau: "người hiền lành, vui tính, dễ chịu; tình cảm ngọt ngào nhưng cả hai cần chủ động hơn"
+  loi_khuyen: "Đặt mục tiêu cụ thể theo từng quý để biến sự dễ chịu thành động lực tiến lên."
+Liêm Trinh:
+  tinh_cach: ["nguyên tắc", "chính trực", "có năng lực tổ chức", "đam mê", "có sức hút riêng"]
+  diem_yeu: ["cố chấp", "nóng tính", "dễ vướng thị phi pháp lý khi sao hãm"]
+  nghe: ["pháp luật", "công an – quân đội", "kỹ thuật điện – điện tử", "quản lý chất lượng", "chính trị"]
+  co_the: ["tim, máu", "hệ thần kinh", "da"]
+  phoi_ngau: "người cá tính, có nguyên tắc; tình cảm sâu đậm nhưng cần tránh ghen tuông"
+  loi_khuyen: "Giữ mọi việc minh bạch, giấy tờ rõ ràng; dùng đam mê đúng chỗ sẽ thành chuyên gia."
+Thiên Phủ:
+  tinh_cach: ["chín chắn", "rộng lượng", "biết giữ gìn", "chu đáo", "đáng tin"]
+  diem_yeu: ["bảo thủ", "thận trọng quá mức", "ngại thay đổi"]
+  nghe: ["tài chính – kế toán", "hành chính – quản trị", "bất động sản", "kho vận", "quản lý tài sản"]
+  co_the: ["dạ dày", "tiêu hóa", "cân nặng"]
+  phoi_ngau: "người đôn hậu, biết lo cho gia đình, có điều kiện kinh tế ổn"
+  loi_khuyen: "Thỉnh thoảng hãy chấp nhận rủi ro có tính toán — kho đầy mà không dùng cũng là lãng phí."
+Thái Âm:
+  tinh_cach: ["tinh tế", "dịu dàng", "có óc thẩm mỹ", "kiên nhẫn", "giỏi tích lũy"]
+  diem_yeu: ["đa sầu", "hay lo âu", "thiếu quyết đoán"]
+  nghe: ["tài chính – ngân hàng", "bất động sản", "thiết kế – mỹ thuật", "văn chương", "y tá – chăm sóc"]
+  co_the: ["thận", "nội tiết", "mắt", "giấc ngủ"]
+  phoi_ngau: "người dịu dàng, tinh tế, đảm đang; với nam mệnh thường được vợ hiền, khéo vun vén"
+  loi_khuyen: "Ghi lại cảm xúc, chia sẻ với người tin cậy; đừng để lo âu kéo dài thành gánh nặng."
+Tham Lang:
+  tinh_cach: ["đa tài", "khéo giao tiếp", "nhiều tham vọng", "năng động", "có sức hút"]
+  diem_yeu: ["ham hưởng thụ", "thiếu kiên định", "dễ sa đà"]
+  nghe: ["kinh doanh – buôn bán", "giải trí – nghệ thuật", "ẩm thực – nhà hàng", "marketing – PR", "ngoại giao"]
+  co_the: ["gan", "thận", "hệ sinh dục", "ăn uống quá độ"]
+  phoi_ngau: "người hấp dẫn, năng động, biết hưởng thụ; tình cảm nồng nhiệt nhưng cần sự chung thủy"
+  loi_khuyen: "Đặt giới hạn cho các cuộc vui và theo đuổi một tài năng đến nơi đến chốn."
+Cự Môn:
+  tinh_cach: ["phân tích sâu", "ăn nói sắc sảo", "thích tìm hiểu", "có chính kiến", "trí nhớ tốt"]
+  diem_yeu: ["đa nghi", "dễ vướng thị phi", "hay tranh luận"]
+  nghe: ["luật sư", "giáo viên – giảng viên", "báo chí – MC", "bán hàng – tư vấn", "y dược", "nghiên cứu"]
+  co_the: ["miệng, họng, răng", "tiêu hóa", "phổi"]
+  phoi_ngau: "người hiểu biết, có quan điểm riêng; cần thống nhất cách nói chuyện để tránh cãi vã"
+  loi_khuyen: "Nghĩ kỹ trước khi nói, nhất là khi giận; biến tài ăn nói thành nghề nghiệp."
+Thiên Tướng:
+  tinh_cach: ["chính trực", "nghĩa hiệp", "lịch thiệp", "có trách nhiệm", "giữ chữ tín"]
+  diem_yeu: ["nhẹ dạ", "dễ bị lợi dụng", "chú trọng hình thức"]
+  nghe: ["nhân sự", "hành chính – pháp chế", "dịch vụ cao cấp", "thời trang – làm đẹp", "vị trí phó/trợ lý điều hành"]
+  co_the: ["bàng quang", "da", "hệ bài tiết"]
+  phoi_ngau: "người tử tế, chỉn chu, coi trọng gia đình"
+  loi_khuyen: "Học cách nói 'không' với lời nhờ vả vượt sức; uy tín của bạn là tài sản lớn nhất."
+Thiên Lương:
+  tinh_cach: ["nhân hậu", "chín chắn", "che chở người khác", "chính trực", "có duyên với học thuật"]
+  diem_yeu: ["hay dạy đời", "cô đơn", "ôm việc của người khác"]
+  nghe: ["y tế – dược", "giáo dục", "pháp luật", "bảo hiểm", "tư vấn – tâm lý", "công tác xã hội"]
+  co_the: ["dạ dày", "tim", "tuổi già khỏe mạnh nếu điều độ"]
+  phoi_ngau: "người chín chắn, thường lớn tuổi hơn, biết bao dung"
+  loi_khuyen: "Giúp người nhưng đừng gánh thay; giữ khoảng cách hợp lý để bản thân không kiệt sức."
+Thất Sát:
+  tinh_cach: ["dũng cảm", "quyết đoán", "độc lập", "chịu áp lực tốt", "có chí lớn"]
+  diem_yeu: ["nóng nảy", "liều lĩnh", "cô độc"]
+  nghe: ["quân đội – công an", "khởi nghiệp", "kinh doanh mạo hiểm", "kỹ thuật – xây dựng", "thể thao"]
+  co_the: ["phổi, hô hấp", "chấn thương do va chạm", "xương khớp"]
+  phoi_ngau: "người mạnh mẽ, độc lập; nên kết hôn muộn để hai bên đều đã vững vàng"
+  loi_khuyen: "Trước quyết định lớn hãy chờ 24 giờ; sức mạnh của bạn cần đi kèm sự tính toán."
+Phá Quân:
+  tinh_cach: ["sáng tạo", "tiên phong", "dám nghĩ dám làm", "không sợ thay đổi", "thẳng thắn"]
+  diem_yeu: ["bốc đồng", "hao tán", "dễ chán"]
+  nghe: ["khởi nghiệp", "xây dựng – cải tạo", "vận tải – logistics", "công nghệ mới", "nghề cần đổi mới liên tục"]
+  co_the: ["thận, tiết niệu", "chấn thương", "hệ sinh dục"]
+  phoi_ngau: "người cá tính, khác biệt; tình cảm có giai đoạn sóng gió trước khi ổn định"
+  loi_khuyen: "Trước khi phá cái cũ hãy chuẩn bị cái mới; luôn có quỹ dự phòng 6 tháng."
