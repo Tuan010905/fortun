@@ -1,0 +1,38 @@
+# Danh sách cần chuyên gia Tử Vi kiểm duyệt
+
+Engine đã được đối chiếu tự động với thư viện mã nguồn mở `lasotuvi` trên **3.000 lá số ngẫu nhiên**:
+cung Mệnh, 14 chính tinh, Cục, Tuần/Triệt và gần như toàn bộ phụ tinh **khớp 100%**.
+Lịch âm khớp thuật toán Hồ Ngọc Đức cho 73.000 ngày (1901–2099).
+
+Các điểm dưới đây là **khác biệt giữa các nguồn** hoặc **nội dung do AI soạn** — cần người có chuyên môn chốt.
+
+## 1. Điểm an sao khác giữa các nguồn
+
+| Mục | Engine đang dùng | lasotuvi | Ghi chú |
+|---|---|---|---|
+| Thiên Khôi/Việt năm Đinh, Mậu, Canh, Nhâm | Đinh Hợi/Dậu · Mậu Sửu/Mùi · Canh Ngọ/Dần · Nhâm Mão/Tị | Đinh Dậu/Hợi · Mậu Mùi/Sửu · Canh Mùi/Sửu · Nhâm Tị/Mão | Engine theo câu "Giáp Mậu ngưu dương, Canh Tân mã hổ" |
+| Phá Toái | Tý Ngọ Mão Dậu → Tị; Dần Thân Tị Hợi → Dậu | ngược lại | Engine theo bảng phổ biến của Trung Hoa |
+| Hỏa/Linh tuổi Tị Dậu Sửu | Hỏa khởi Mão, Linh khởi Tuất | Hỏa Tuất, Linh Mão | |
+| Thai / Dưỡng (vòng Tràng Sinh) | Tuyệt → Thai → Dưỡng → Tràng Sinh | đảo Thai/Dưỡng | Nghi lỗi ở lasotuvi |
+| Thiên Giải | Thân là tháng Giêng, đếm thuận mỗi tháng 1 cung | mỗi tháng 2 cung (theo cụ Thiên Lương) | Cần chốt |
+| Tứ Hóa năm Canh | Nam phái: Âm Khoa, Đồng Kỵ | Thiên Lương: Đồng Khoa, Âm Kỵ | Người dùng chọn được phái |
+| Tứ Hóa năm Nhâm | Thiên Phủ Khoa | Thiên Phủ Khoa | Trung Châu dùng Tả Phù |
+| Tiểu vận | Nam thuận, Nữ nghịch | giống | |
+| Đẩu Quân / lưu nguyệt | Từ Thái Tuế năm xem đếm nghịch đến tháng sinh, thuận đến giờ sinh = tháng Giêng | — | |
+
+## 2. Bảng Miếu/Vượng/Đắc/Bình/Hãm
+File `backend/tuvi/stars.py` → `_BRIGHT_RAW`. Bảng 14 chính tinh + Xương Khúc, Kình Đà, Hỏa Linh, Không Kiếp
+soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách gốc**.
+
+## 3. Kho kiến thức (bản nháp)
+- `backend/tuvi/knowledge/chinh_tinh.yaml` — 14 chính tinh × 9 lĩnh vực
+- `backend/tuvi/knowledge/cung_phu_tinh.yaml` — 12 cung, ~55 phụ tinh, Tứ Hóa
+- `backend/tuvi/patterns.py` — 43 cách cục (điều kiện + ý nghĩa)
+
+## 4. Trọng số điểm số và tín hiệu vận hạn
+- `STAR_INFO` (trọng số từng sao) trong `stars.py`
+- `forecast.py`: cách cộng điểm năm (Đại vận 35%, Thái Tuế 35%, Tiểu vận 30%)
+- `verify.py`: quy tắc "sao lưu vào cung → sự kiện" dùng cho Kiểm chứng quá khứ và Định giờ sinh
+
+Cách tốt nhất để hiệu chỉnh: thu thập 100–300 người dùng thật đồng ý chia sẻ sự kiện đời
+(qua tính năng Kiểm chứng), rồi tinh chỉnh trọng số để tăng độ khớp.

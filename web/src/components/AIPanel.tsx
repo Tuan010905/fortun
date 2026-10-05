@@ -1,0 +1,90 @@
+"use client";
+
+import { useState } from "react";
+import { Birth, streamText } from "@/lib/api";
+
+// Markdown tối giản: tiêu đề, gạch đầu dòng, in đậm
+function Md({ text }: { text: string }) {
+  const html = text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+    .replace(/^# (.*)$/gm, "<h2>$1</h2>")
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/^[-*] (.*)$/gm, "<li>$1</li>")
+    .replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`)
+    .split(/\n{2,}/)
+    .map((b) => (/^<(h\d|ul)/.test(b) ? b : `<p>${b.replace(/\n/g, "<br/>")}</p>`))
+    .join("");
+  return <div className="prose-tv text-sm" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+export function AIReading({ text, loading, error }: { text: string; loading: boolean; error: string }) {
+  if (error) return <p className="text-bad text-sm">{error}</p>;
+  if (!text && loading) return <p className="text-sm text-muted">AI đang luận giải…</p>;
+  return <Md text={text} />;
+}
+
+export default function AIChat({ birth, enabled }: { birth: Birth; enabled: boolean }) {
+  const [history, setHistory] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  const send = async () => {
+    const m = msg.trim();
+    if (!m || busy) return;
+    setMsg("");
+    setErr("");
+    const prev = history;
+    setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: "" }]);
+    setBusy(true);
+    try {
+      let acc = "";
+      await streamText("/api/ai/chat", { birth, history: prev, message: m }, (t) => {
+        acc += t;
+        setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: acc }]);
+      });
+    } catch (e) {
+      setErr((e as Error).message);
+      setHistory(prev);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const suggestions = ["Năm nay tôi có nên đổi việc không?", "Tháng nào trong năm thuận lợi để mua nhà?", "Tôi hợp làm nghề gì nhất?", "Tình duyên của tôi thế nào?"];
+
+  return (
+    <div className="card p-5 grid gap-4">
+      <div>
+        <h3 className="font-serif font-bold text-lg">Hỏi đáp theo lá số</h3>
+        <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm và vận tháng của bạn — kèm căn cứ.</p>
+      </div>
+      {!enabled && (
+        <div className="rounded-lg bg-gold-soft p-3 text-sm">
+          Tính năng AI chưa được bật trên máy chủ (cần Anthropic API key — có tính phí theo lượng dùng).
+          Các phần lá số, luận cung, vận hạn và kiểm chứng vẫn hoạt động đầy đủ không cần AI.
+        </div>
+      )}
+      <div className="grid gap-3">
+        {history.map((h, i) => (
+          <div key={i} className={h.role === "user" ? "justify-self-end max-w-[85%] rounded-xl bg-accent text-white px-3 py-2 text-sm" : "rounded-xl bg-surface-2 px-3 py-2"}>
+            {h.role === "user" ? h.content : <AIReading text={h.content} loading={busy && i === history.length - 1} error="" />}
+          </div>
+        ))}
+      </div>
+      {err && <p className="text-bad text-sm">{err}</p>}
+      {history.length === 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {suggestions.map((s) => <button key={s} type="button" className="btn-ghost" disabled={!enabled} onClick={() => setMsg(s)}>{s}</button>)}
+        </div>
+      )}
+      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <input className="input" value={msg} maxLength={1000} placeholder="Đặt câu hỏi về lá số của bạn…"
+          onChange={(e) => setMsg(e.target.value)} disabled={!enabled} />
+        <button className="btn" disabled={!enabled || busy || !msg.trim()}>Gửi</button>
+      </form>
+    </div>
+  );
+}

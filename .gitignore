@@ -1,0 +1,8 @@
+backend/.venv/
+__pycache__/
+.pytest_cache/
+web/node_modules/
+web/.next/
+.env
+.env.local
+.DS_Store

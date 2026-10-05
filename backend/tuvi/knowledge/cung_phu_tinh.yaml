@@ -1,0 +1,81 @@
+# Kho kiến thức: 12 cung, phụ tinh, Tứ Hóa — BẢN NHÁP v1, cần chuyên gia kiểm duyệt.
+
+cung:
+  Mệnh: { chu: "Bản thân, tính cách, năng lực, hướng đi cả đời", hoi: "Tôi là người thế nào, mạnh yếu ở đâu?" }
+  Phụ Mẫu: { chu: "Cha mẹ, bề trên, cấp trên, giấy tờ, học vấn", hoi: "Quan hệ với cha mẹ, cấp trên ra sao?" }
+  Phúc Đức: { chu: "Phúc phần, đời sống tinh thần, dòng họ, tuổi thọ", hoi: "Tinh thần, phúc phần thế nào?" }
+  Điền Trạch: { chu: "Nhà cửa, đất đai, tài sản cố định, môi trường sống", hoi: "Chuyện nhà cửa, tài sản ra sao?" }
+  Quan Lộc: { chu: "Sự nghiệp, công việc, học tập, địa vị", hoi: "Hợp nghề gì, sự nghiệp đi lên thế nào?" }
+  Nô Bộc: { chu: "Bạn bè, đồng nghiệp, cấp dưới, đối tác", hoi: "Bạn bè, cộng sự giúp hay hại?" }
+  Thiên Di: { chu: "Ra ngoài xã hội, đi xa, cơ hội bên ngoài, cách người khác nhìn mình", hoi: "Đi xa, ra ngoài có thuận không?" }
+  Tật Ách: { chu: "Sức khỏe, bệnh tật, tai ách", hoi: "Cần chú ý sức khỏe gì?" }
+  Tài Bạch: { chu: "Tiền bạc, thu nhập, cách kiếm và giữ tiền", hoi: "Kiếm tiền và giữ tiền thế nào?" }
+  Tử Tức: { chu: "Con cái, học trò, sự sáng tạo", hoi: "Duyên con cái và sự sáng tạo?" }
+  Phu Thê: { chu: "Vợ chồng, người yêu, hôn nhân", hoi: "Tình duyên, hôn nhân ra sao?" }
+  Huynh Đệ: { chu: "Anh chị em, người cùng thế hệ thân thiết", hoi: "Quan hệ anh chị em thế nào?" }
+
+phu_tinh:
+  Văn Xương: "Học vấn, văn chương, thi cử; thông minh, khéo léo."
+  Văn Khúc: "Tài ăn nói, nghệ thuật, âm nhạc; khéo giao tiếp."
+  Tả Phù: "Người trợ giúp, sự hỗ trợ từ bạn bè, đồng nghiệp."
+  Hữu Bật: "Người trợ giúp, quý nhân âm thầm, sự bao dung."
+  Thiên Khôi: "Quý nhân nam/bề trên, cơ hội thăng tiến, thi cử."
+  Thiên Việt: "Quý nhân nữ/âm thầm, sự giúp đỡ bất ngờ."
+  Lộc Tồn: "Lộc trời, tài lộc ổn định, giữ của; nhưng hơi cô độc."
+  Thiên Mã: "Di chuyển, thay đổi, năng động; gặp Lộc thì phát tài."
+  Kình Dương: "Quyết liệt, cạnh tranh, va chạm; đắc địa là dũng mãnh, hãm là thương tích, tranh chấp."
+  Đà La: "Trì trệ, dây dưa, âm thầm cản trở; cần kiên nhẫn."
+  Hỏa Tinh: "Nóng nảy, bộc phát, thay đổi nhanh; đắc địa thì phát nhanh."
+  Linh Tinh: "Âm thầm, bất ngờ, lo âu; đắc địa thì mưu lược."
+  Địa Không: "Hao tán, ý tưởng khác thường, mất mát bất ngờ; hợp sáng tạo, tôn giáo."
+  Địa Kiếp: "Biến cố, mất mát vật chất, phá rồi lập; cần dè dặt đầu tư."
+  Thiên Hình: "Kỷ luật, pháp lý, phẫu thuật; hợp ngành luật, y, quân đội."
+  Thiên Riêu: "Đào hoa, lãng mạn; hãm thì dễ mê muội, thị phi tình cảm."
+  Hồng Loan: "Hỷ sự, tình duyên, cưới hỏi; dung mạo dễ nhìn."
+  Thiên Hỷ: "Niềm vui, tin mừng, hỷ sự."
+  Đào Hoa: "Sức hút, duyên dáng, nghệ thuật, giao tiếp."
+  Thiên Khốc: "Buồn phiền, nước mắt; đắc địa ở Tý Ngọ thì có danh."
+  Thiên Hư: "Hư hao, trống rỗng, lo lắng; cần tâm vững."
+  Tang Môn: "Chuyện buồn, tang chế; cẩn trọng sức khỏe người thân."
+  Bạch Hổ: "Va chạm, kiện tụng, tai nạn; đắc địa thì có uy, lập công."
+  Thái Tuế: "Ngôn luận, lý lẽ, thị phi; người có chính kiến."
+  Hóa Lộc: "Tài lộc, may mắn, sự thuận lợi và duyên."
+  Hóa Quyền: "Quyền lực, sự chủ động, năng lực được công nhận."
+  Hóa Khoa: "Danh tiếng, học vấn, giải hạn nhẹ, quý nhân văn chương."
+  Hóa Kỵ: "Trở ngại, vướng mắc, thị phi, ám ảnh; cũng là sự tập trung, chấp niệm."
+  Tràng Sinh: "Sinh khí, khởi đầu, sức sống."
+  Đế Vượng: "Thịnh vượng, sung mãn."
+  Tuyệt: "Bế tắc tạm thời, cần đổi hướng."
+  Thiên Quan: "Quý nhân, phúc đức, có duyên với tâm linh."
+  Thiên Phúc: "Phúc lộc, được che chở."
+  Ân Quang: "Được ơn, gặp người giúp; có lòng biết ơn."
+  Thiên Quý: "Quý nhân, được nể trọng."
+  Tam Thai: "Địa vị, thăng tiến."
+  Bát Tọa: "Địa vị, chỗ ngồi vững."
+  Long Trì: "Văn chương, nghệ thuật, tài hoa."
+  Phượng Các: "Thanh cao, danh giá, thẩm mỹ."
+  Giải Thần: "Giải trừ tai ách, hóa giải."
+  Thiên Giải: "Giải trừ tai ách."
+  Địa Giải: "Giải trừ tai ách, nhất là về đất đai."
+  Thiên Đức: "Phúc đức, giải hạn."
+  Nguyệt Đức: "Phúc đức, hiền lành."
+  Quốc Ấn: "Ấn tín, chức vị, quyền hành."
+  Cô Thần: "Cô độc, thích độc lập."
+  Quả Tú: "Đơn chiếc, kín đáo."
+  Kiếp Sát: "Tai ách bất ngờ, cẩn trọng."
+  Phá Toái: "Hao tổn, đổ vỡ nhỏ."
+  Thiên Không: "Hao hụt, ảo tưởng; hợp triết lý, tôn giáo."
+  Hoa Cái: "Phong cách, nghệ thuật, tâm linh."
+  Thiên Y: "Duyên với y dược, chữa bệnh."
+  Tuần: "Án ngữ, làm giảm cả tốt và xấu; ứng nhiều sau 30 tuổi."
+  Triệt: "Chặn đứng, cản trở; ứng mạnh ở tiền vận (trước 30 tuổi)."
+
+tu_hoa_cung:
+  Hóa Lộc: "Cung {cung} có Hóa Lộc: lĩnh vực này mang lại cơ hội, tài lộc và sự thuận lợi."
+  Hóa Quyền: "Cung {cung} có Hóa Quyền: bạn có tiếng nói, quyền chủ động trong lĩnh vực này."
+  Hóa Khoa: "Cung {cung} có Hóa Khoa: lĩnh vực này đem lại danh tiếng, uy tín; gặp khó dễ được giải."
+  Hóa Kỵ: "Cung {cung} có Hóa Kỵ: đây là nơi bạn hay vướng bận, cần nhiều nỗ lực; biết chủ động thì biến trở ngại thành động lực."
+
+disclaimer: >-
+  Nội dung luận giải mang tính tham khảo, chiêm nghiệm và giải trí, giúp bạn hiểu mình hơn.
+  Tử vi không thay thế cho các quyết định y tế, pháp lý hay tài chính chuyên môn.

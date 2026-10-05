@@ -1,0 +1,202 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import AIChat, { AIReading } from "@/components/AIPanel";
+import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
+import ChartGrid from "@/components/ChartGrid";
+import Forecast from "@/components/Forecast";
+import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
+import Verify from "@/components/Verify";
+import { api, Birth, ChartResponse, Meta, streamText, YearForecast } from "@/lib/api";
+
+type Tab = "la_so" | "van_han" | "kiem_chung" | "hoi_ai";
+const TABS: [Tab, string][] = [
+  ["la_so", "Lá số & luận cung"],
+  ["van_han", "Vận hạn năm · tháng · ngày"],
+  ["kiem_chung", "Kiểm chứng & định giờ"],
+  ["hoi_ai", "Hỏi AI"],
+];
+const STORE_KEY = "tuvi.birth";
+
+function loadBirth(): Birth | null {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? { ...DEFAULT_BIRTH, ...JSON.parse(raw) } : null;
+  } catch {
+    return null;
+  }
+}
+
+export default function Home() {
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [birth, setBirth] = useState<Birth | null>(null);
+  const [initial, setInitial] = useState<Birth>(DEFAULT_BIRTH);
+  const [chart, setChart] = useState<ChartResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+  const [tab, setTab] = useState<Tab>("la_so");
+  const [selected, setSelected] = useState(0);
+  const [highlight, setHighlight] = useState<{ positions: number[]; stars: string[] } | null>(null);
+  const [yearStars, setYearStars] = useState<YearForecast | null>(null);
+  const [showLuu, setShowLuu] = useState(true);
+  const [ai, setAi] = useState<{ title: string; text: string; loading: boolean; error: string } | null>(null);
+
+  useEffect(() => {
+    api.meta().then(setMeta).catch(() => {});
+    const saved = loadBirth();
+    if (saved) setInitial(saved);
+  }, []);
+
+  const submit = async (b: Birth) => {
+    setLoading(true);
+    setErr("");
+    if (!meta) api.meta().then(setMeta).catch(() => {});
+    try {
+      const c = await api.chart(b);
+      setChart(c);
+      setBirth(b);
+      setSelected(c.info.menh_pos);
+      setHighlight(null);
+      setYearStars(c.year);
+      setAi(null);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const runAI = async (title: string, body: Record<string, unknown>) => {
+    if (!birth) return;
+    setAi({ title, text: "", loading: true, error: "" });
+    let acc = "";
+    try {
+      await streamText("/api/ai/reading", { birth, ...body }, (t) => {
+        acc += t;
+        setAi({ title, text: acc, loading: true, error: "" });
+      });
+      setAi({ title, text: acc, loading: false, error: "" });
+    } catch (e) {
+      setAi({ title, text: acc, loading: false, error: (e as Error).message });
+    }
+  };
+
+  const reading = chart?.reading.palaces.find((p) => p.pos === selected);
+  const currentYear = meta?.current_year ?? new Date().getFullYear();
+  const aiEnabled = !!meta?.ai_enabled;
+
+  return (
+    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-10 grid gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-accent">Tử Vi Minh Giải</h1>
+          <p className="text-muted">Lá số kiểm chứng được — mỗi lời luận đều có căn cứ.</p>
+        </div>
+        {chart && (
+          <button type="button" className="btn-ghost" onClick={() => { setChart(null); setBirth(null); }}>
+            ← Lập lá số khác
+          </button>
+        )}
+      </header>
+
+      {err && <div className="card p-3 text-bad text-sm">{err}</div>}
+
+      {!chart && (
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
+          <BirthForm initial={initial} loading={loading} onSubmit={submit} />
+          <div className="grid gap-3 text-sm">
+            {[
+              ["Chính xác & minh bạch", "An đủ ~110 sao theo Nam phái, xử lý tháng nhuận, giờ Tý, lịch Việt Nam trước 1968. Đối chiếu tự động với hàng nghìn lá số."],
+              ["Luận có căn cứ", "Mỗi nhận định ghi rõ sao nào, cung nào, cách cục nào — bấm vào là thấy ngay trên lá số."],
+              ["Kiểm chứng quá khứ", "Trả lời vài câu về những năm đã qua để biết lá số khớp với đời bạn bao nhiêu phần trăm."],
+              ["Đồng hành từng tháng", "Điểm vận từng năm, từng tháng, lịch ngày thuận/cẩn trọng và việc nên làm cụ thể."],
+            ].map(([t, d]) => (
+              <div key={t} className="card p-4">
+                <div className="font-serif font-bold text-base">{t}</div>
+                <div className="text-muted">{d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {chart && birth && (
+        <>
+          <nav className="flex gap-1.5 overflow-x-auto pb-1">
+            {TABS.map(([k, l]) => (
+              <button key={k} type="button" className="btn-ghost whitespace-nowrap" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>
+            ))}
+          </nav>
+
+          <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 items-start">
+            <div className="grid gap-3 lg:sticky lg:top-4">
+              <ChartGrid
+                palaces={chart.palaces}
+                info={chart.info}
+                selected={selected}
+                onSelect={(p) => { setSelected(p); setHighlight(null); if (tab !== "la_so") setTab("la_so"); }}
+                highlight={highlight}
+                luu={showLuu ? yearStars?.luu_stars : undefined}
+                luuLabel={showLuu && yearStars ? `Sao lưu năm ${yearStars.year} (${yearStars.can_chi})` : undefined}
+              />
+              <div className="flex flex-wrap gap-2 text-xs text-muted items-center">
+                <button type="button" className="btn-ghost" aria-pressed={showLuu} onClick={() => setShowLuu((v) => !v)}>
+                  Hiện sao lưu năm
+                </button>
+                {highlight && <button type="button" className="btn-ghost" onClick={() => setHighlight(null)}>Bỏ tô sáng</button>}
+                <span><span className="text-good">■</span> cát tinh / miếu vượng · <span className="text-bad">■</span> sát tinh / hãm · số góc phải là tuổi bắt đầu đại vận</span>
+              </div>
+            </div>
+
+            <div className="grid gap-4">
+              {ai && (
+                <div className="card p-5 grid gap-2">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-serif font-bold text-lg">{ai.title}</h3>
+                    <button type="button" className="btn-ghost" onClick={() => setAi(null)}>Đóng</button>
+                  </div>
+                  <AIReading text={ai.text} loading={ai.loading} error={ai.error} />
+                </div>
+              )}
+
+              {tab === "la_so" && (
+                <>
+                  {selected === chart.info.menh_pos && (
+                    <div className="card p-5 grid gap-3">
+                      <h3 className="font-serif font-bold text-lg">Tổng quan lá số</h3>
+                      {chart.reading.overview.lines.map((l) => <p key={l} className="text-sm">{l}</p>)}
+                      <div className="grid gap-2">
+                        {Object.entries(chart.reading.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
+                      </div>
+                      <PatternList patterns={chart.reading.overview.patterns} onHighlight={setHighlight} />
+                      <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
+                        onClick={() => runAI("Luận tổng quan lá số", { task: "tong_quan" })}>✦ Luận tổng quan bằng AI</button>
+                    </div>
+                  )}
+                  {reading && (
+                    <PalacePanel reading={reading} onHighlight={setHighlight} aiEnabled={aiEnabled}
+                      onAskAI={() => runAI(`Luận cung ${reading.cung}`, { task: "cung", cung: reading.cung })} />
+                  )}
+                </>
+              )}
+
+              {tab === "van_han" && (
+                <Forecast birth={birth} chart={chart} currentYear={currentYear} onYearStars={setYearStars} aiEnabled={aiEnabled}
+                  onAskAI={(task, year, month) => runAI(task === "nam" ? `Vận hạn năm ${year}` : `Vận hạn tháng ${month}/${year}`, { task, year, month })} />
+              )}
+
+              {tab === "kiem_chung" && (
+                <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />
+              )}
+
+              {tab === "hoi_ai" && <AIChat birth={birth} enabled={aiEnabled} />}
+
+              <p className="text-xs text-muted">{chart.reading.overview.disclaimer}</p>
+            </div>
+          </div>
+        </>
+      )}
+    </main>
+  );
+}
