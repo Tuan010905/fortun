@@ -161,6 +161,25 @@ def _texts(pal: dict, keys: tuple[str, ...] | None = None) -> dict:
             for sec in pal["sections"] if keys is None or sec["key"] in keys}
 
 
+def _ai_info(c: Chart) -> dict:
+    """Thông tin lá số cho AI: thay số vị trí thô bằng tên cung để AI không đọc nhầm."""
+    info = c.info()
+    name = lambda pos: f"cung {c.palaces[pos].name} ({info_chi(pos)})"
+    info["tu_hoa"] = {h: f"{v['star']} hóa {h.split()[1]} tại {name(v['pos'])}" for h, v in info["tu_hoa"].items()}
+    info["menh_tai"] = name(info.pop("menh_pos"))
+    info["than_tai"] = name(info.pop("than_pos"))
+    info["tuan_tai"] = [name(p) for p in info.pop("tuan")]
+    info["triet_tai"] = [name(p) for p in info.pop("triet")]
+    for k in ("tz", "engine_version", "school"):
+        info.pop(k, None)
+    return info
+
+
+def info_chi(pos: int) -> str:
+    from tuvi.constants import CHI
+    return CHI[pos]
+
+
 def _ai_context(c: Chart) -> dict:
     """Ngữ cảnh chung cho AI: thông tin lá số + luận giải luật đã rút gọn."""
     y = _this_year()
@@ -168,7 +187,7 @@ def _ai_context(c: Chart) -> dict:
     det = detailed_reading(c, y)
     fc = year_forecast(c, y)
     return {
-        "info": c.info(), "overview": reading["overview"], "domains": reading["domains"],
+        "info": _ai_info(c), "overview": reading["overview"], "domains": reading["domains"],
         "cung": {p["cung"]: _texts(p, ("tong_quan", "chinh_tinh", "phu_tinh")) for p in det["palaces"]},
         "dai_van": [{k: d[k] for k in ("from", "to", "cung", "score", "current", "text")} for d in det["dai_van"]],
         "nam_hien_tai": {"year": fc["year"], "score": fc["score"], "label": fc["label"],
