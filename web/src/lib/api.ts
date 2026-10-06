@@ -214,12 +214,13 @@ export type TarotCard = {
   id: string; ten: string; ten_vi: string; bo: string; bo_ten: string; so: number; nhan: string;
   an_chinh: boolean; hoang_gia: boolean; anh: string; hinh: string; xuoi: string; nguoc: string; khuyen: string;
   waite: { xuoi: string; nguoc: string | null; xuoi_en: string; nguoc_en: string | null; hinh_en?: string };
-  nguyen_to: string | null; nguoc_la: boolean; nghia: string;
+  nguyen_to: string | null; nguoc_la: boolean; nghia: string; ngan: string;
 };
-export type TarotSpread = { ten: string; mo_ta: string; so_la: number; vi_tri: { ten: string; en?: string; y: string }[] };
+export type TarotSpread = { ten: string; mo_ta: string; so_la: number; vi_tri: { de_hieu: string; ten: string; en?: string; y: string }[] };
 export type TarotReading = {
   spread: string; ten: string; cau_hoi: string;
-  positions: { vi_tri: string; vi_tri_en?: string; y_vi_tri: string; card: TarotCard; doc: string }[];
+  positions: { vi_tri: string; vi_tri_sach: string; vi_tri_en?: string; y_vi_tri: string; card: TarotCard; cau: string; doc: string }[];
+  tom_tat: string; nguoc_giai_thich: string | null;
   tong_the: string[]; lap_lai: { bac: string; so_la: number; chieu: string; y: string; en: string }[];
   ghi_chu?: string; nguon: Record<string, string>;
 };

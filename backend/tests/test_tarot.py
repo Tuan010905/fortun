@@ -68,7 +68,7 @@ def test_user_picks_validation():
 
 def test_reading_and_waite_recurrence():
     r = reading("ba_la", [("w14", False), ("c14", False), ("s14", False)], "Việc làm ăn")
-    assert [p["vi_tri"] for p in r["positions"]] == ["Quá khứ", "Hiện tại", "Tương lai gần"]
+    assert [p["vi_tri"] for p in r["positions"]] == ["Quá khứ", "Hiện tại", "Sắp tới"]
     assert r["lap_lai"] == [{"bac": "Vua", "so_la": 3, "chieu": "xuôi", "y": "sự hội ý", "en": "consultation"}]
     r2 = reading("ba_la", [("w01", True), ("c01", True), ("m00", False)])
     assert r2["lap_lai"][0]["en"] == "enemies"         # 2 Át ngược
@@ -85,3 +85,15 @@ def test_api():
     assert len(d["positions"]) == 10 and d["cau_hoi"] == "Công việc"
     assert cl.post("/api/tarot/draw", json={"spread": "ba_la", "picks": [1, 1, 2]}).status_code == 400
     assert cl.post("/api/tarot/ai", json={"spread": "mot_la", "cards": [{"id": "x99"}]}).status_code == 422
+
+
+def test_plain_language_reading():
+    from tuvi.interpret import kb
+    assert set(kb()["tarot_de_hieu"]) == set(DECK)
+    r = reading("ba_la", [("s08", False), ("c08", False), ("m19", True)], "Có nên đổi việc?")
+    assert r["positions"][2]["vi_tri"] == "Sắp tới" and r["positions"][2]["vi_tri_sach"] == "Tương lai gần"
+    assert r["positions"][0]["cau"].startswith("Điều đã qua và còn ảnh hưởng tới bạn là cảm giác bị mắc kẹt")
+    assert r["tom_tat"].startswith("Với câu hỏi «Có nên đổi việc?»") and r["nguoc_giai_thich"]
+    for key, n in (("mot_la", 1), ("lua_chon", 3), ("celtic", 10)):
+        rr = reading(key, [(c, i % 2 == 1) for i, c in enumerate(DECK[:n])])
+        assert rr["tom_tat"] and all("{" not in p["cau"] for p in rr["positions"])

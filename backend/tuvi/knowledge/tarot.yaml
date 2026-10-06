@@ -45,35 +45,35 @@ trai_bai:
   mot_la:
     ten: "Một lá — thông điệp"
     mo_ta: "Rút một lá cho câu hỏi hoặc cho ngày hôm nay."
-    vi_tri: [{ten: "Thông điệp", y: "điều cần chú ý nhất lúc này"}]
+    vi_tri: [{de_hieu: "Thông điệp cho bạn", mau: "Thông điệp cho bạn lúc này là {y}.", ten: "Thông điệp", y: "điều cần chú ý nhất lúc này"}]
   ba_la:
     ten: "Ba lá — Quá khứ · Hiện tại · Tương lai"
     mo_ta: "Cách trải phổ biến hiện đại (không có trong sách Waite)."
     vi_tri:
-      - {ten: "Quá khứ", y: "điều đã qua, đang để lại ảnh hưởng"}
-      - {ten: "Hiện tại", y: "tình hình lúc này"}
-      - {ten: "Tương lai gần", y: "xu hướng nếu mọi việc tiếp tục như hiện tại"}
+      - {de_hieu: "Quá khứ", mau: "Điều đã qua và còn ảnh hưởng tới bạn là {y}.", ten: "Quá khứ", y: "điều đã qua, đang để lại ảnh hưởng"}
+      - {de_hieu: "Hiện tại", mau: "Bây giờ, trọng tâm là {y}.", ten: "Hiện tại", y: "tình hình lúc này"}
+      - {de_hieu: "Sắp tới", mau: "Nếu mọi việc tiếp tục như hiện tại, sắp tới sẽ là {y}.", ten: "Tương lai gần", y: "xu hướng nếu mọi việc tiếp tục như hiện tại"}
   lua_chon:
     ten: "Ba lá — Tình huống · Thử thách · Lời khuyên"
     mo_ta: "Cách trải phổ biến hiện đại, hợp khi cần biết nên làm gì."
     vi_tri:
-      - {ten: "Tình huống", y: "bản chất vấn đề"}
-      - {ten: "Thử thách", y: "điều đang cản trở"}
-      - {ten: "Lời khuyên", y: "hướng nên đi"}
+      - {de_hieu: "Vấn đề là gì", mau: "Cốt lõi của vấn đề là {y}.", ten: "Tình huống", y: "bản chất vấn đề"}
+      - {de_hieu: "Điều đang cản", mau: "Điều đang cản bạn là {y}.", ten: "Thử thách", y: "điều đang cản trở"}
+      - {de_hieu: "Nên làm gì", mau: "Hướng nên đi: {khuyen_thuong}", ten: "Lời khuyên", y: "hướng nên đi"}
   celtic:
     ten: "Thập tự Celtic — 10 lá (Waite, 1910)"
     mo_ta: "«Phương pháp bói Celtic cổ» trong Pictorial Key, Phần III §7 — Waite cho là hợp nhất để trả lời một câu hỏi cụ thể. Tên và ý nghĩa vị trí dịch sát sách."
     vi_tri:
-      - {ten: "1. Bao phủ", en: "This covers him", y: "ảnh hưởng chung bao trùm người hỏi hay sự việc — bầu không khí mà mọi dòng chảy khác vận hành trong đó"}
-      - {ten: "2. Cản ngang", en: "This crosses him", y: "bản chất trở ngại; nếu là lá tốt thì lực cản không đáng kể, hoặc điều tốt tự thân lại không sinh lợi trong việc này"}
-      - {ten: "3. Đội trên đầu", en: "This crowns him", y: "mục tiêu, lý tưởng của người hỏi; điều tốt nhất có thể đạt nhưng chưa thành hiện thực"}
-      - {ten: "4. Bên dưới", en: "This is beneath him", y: "nền tảng của sự việc — điều đã thành hiện thực và người hỏi đã nắm trong tay"}
-      - {ten: "5. Phía sau", en: "This is behind him", y: "ảnh hưởng vừa qua hoặc đang qua đi"}
-      - {ten: "6. Phía trước", en: "This is before him", y: "ảnh hưởng sắp đến, sẽ tác động trong tương lai gần"}
-      - {ten: "7. Bản thân", y: "vị thế, thái độ của người hỏi trong hoàn cảnh này"}
-      - {ten: "8. Nhà (môi trường)", y: "môi trường, các khuynh hướng xung quanh: vị trí trong đời, ảnh hưởng của bạn bè thân…"}
-      - {ten: "9. Hy vọng và nỗi sợ", y: "điều người hỏi mong hoặc lo trong việc này"}
-      - {ten: "10. Kết quả", y: "điều sẽ đến — kết cục do các ảnh hưởng của những lá khác đưa lại"}
+      - {de_hieu: "Chuyện chính đang diễn ra", mau: "Chuyện chính đang bao trùm là {y}.", ten: "1. Bao phủ", en: "This covers him", y: "ảnh hưởng chung bao trùm người hỏi hay sự việc — bầu không khí mà mọi dòng chảy khác vận hành trong đó"}
+      - {de_hieu: "Điều đang cản bạn", mau: "Điều đang cản trở là {y}.", ten: "2. Cản ngang", en: "This crosses him", y: "bản chất trở ngại; nếu là lá tốt thì lực cản không đáng kể, hoặc điều tốt tự thân lại không sinh lợi trong việc này"}
+      - {de_hieu: "Điều bạn hướng tới", mau: "Điều bạn mong đạt được (tốt nhất có thể) là {y}.", ten: "3. Đội trên đầu", en: "This crowns him", y: "mục tiêu, lý tưởng của người hỏi; điều tốt nhất có thể đạt nhưng chưa thành hiện thực"}
+      - {de_hieu: "Gốc rễ của chuyện", mau: "Gốc rễ, nền tảng của chuyện này là {y}.", ten: "4. Bên dưới", en: "This is beneath him", y: "nền tảng của sự việc — điều đã thành hiện thực và người hỏi đã nắm trong tay"}
+      - {de_hieu: "Chuyện vừa qua", mau: "Ảnh hưởng vừa qua, đang dần hết là {y}.", ten: "5. Phía sau", en: "This is behind him", y: "ảnh hưởng vừa qua hoặc đang qua đi"}
+      - {de_hieu: "Sắp tới", mau: "Ảnh hưởng sắp đến trong thời gian gần là {y}.", ten: "6. Phía trước", en: "This is before him", y: "ảnh hưởng sắp đến, sẽ tác động trong tương lai gần"}
+      - {de_hieu: "Bạn đang thế nào", mau: "Thái độ, vị thế của chính bạn là {y}.", ten: "7. Bản thân", y: "vị thế, thái độ của người hỏi trong hoàn cảnh này"}
+      - {de_hieu: "Người và hoàn cảnh xung quanh", mau: "Về người và hoàn cảnh xung quanh: {y}.", ten: "8. Nhà (môi trường)", y: "môi trường, các khuynh hướng xung quanh: vị trí trong đời, ảnh hưởng của bạn bè thân…"}
+      - {de_hieu: "Điều bạn mong hoặc sợ", mau: "Điều bạn mong (hoặc sợ) trong lòng: {y}.", ten: "9. Hy vọng và nỗi sợ", y: "điều người hỏi mong hoặc lo trong việc này"}
+      - {de_hieu: "Kết cục có khả năng", mau: "Kết cục có khả năng xảy ra là {y}.", ten: "10. Kết quả", y: "điều sẽ đến — kết cục do các ảnh hưởng của những lá khác đưa lại"}
     ghi_chu: "Waite: nếu lá 10 mơ hồ, có thể trải lại lấy lá 10 làm lá chủ; nếu lá 10 là lá hoàng gia, kết cục nằm trong tay người mà lá đó đại diện."
 
 # Waite, Pictorial Key III §5 "The Recurrence of Cards in Dealing": khi nhiều lá cùng bậc cùng xuất hiện.
@@ -117,3 +117,5 @@ tong_the:
   nhieu_nguoc: "Nhiều lá ngược: năng lượng đang bị chặn, trì hoãn hoặc hướng vào bên trong — nên nhìn lại trước khi đẩy mạnh."
   bo_troi: "Bộ {bo} chiếm ưu thế: trọng tâm câu chuyện nằm ở {y}."
   hoang_gia: "Nhiều lá hoàng gia (Tiểu Đồng, Hiệp Sĩ, Hoàng Hậu, Vua): có nhiều người tham gia vào việc này, hoặc bạn đang thể hiện nhiều vai trò."
+
+nguoc_giai_thich: "Lá ra ngược (hình lộn đầu) nghĩa là ý nghĩa của lá bị yếu đi, bị chặn lại, đến chậm, hoặc quay vào bên trong bạn."

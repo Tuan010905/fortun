@@ -38,6 +38,7 @@ def card(cid: str, reversed_: bool = False) -> dict:
     }
     c["nguoc_la"] = reversed_
     c["nghia"] = c["nguoc"] if reversed_ else c["xuoi"]
+    c["ngan"] = k["tarot_de_hieu"][cid][1 if reversed_ else 0]
     return c
 
 
@@ -103,6 +104,22 @@ def _overview(cards: list[dict]) -> list[str]:
     return out
 
 
+def _summary(key: str, ps: list[dict], question: str) -> str:
+    """Đoạn tóm tắt bằng lời thường, ghép từ các vị trí then chốt (không cần AI)."""
+    y = [p["card"]["ngan"] for p in ps]
+    k = [p["card"]["khuyen"] for p in ps]
+    lead = f"Với câu hỏi «{question}»: " if question else ""
+    if key == "mot_la":
+        return f"{lead}lá {ps[0]['card']['ten_vi']} nhắc bạn tới {y[0]}. Lời khuyên: {k[0]}"
+    if key == "ba_la":
+        return (f"{lead}trước đây là {y[0]}; hiện tại là {y[1]}; nếu giữ hướng như bây giờ thì sắp tới sẽ là {y[2]}. "
+                f"Lời khuyên: {k[1]}")
+    if key == "lua_chon":
+        return f"{lead}cốt lõi là {y[0]}; điều đang cản là {y[1]}. Hướng nên đi: {k[2]}"
+    return (f"{lead}chuyện chính là {y[0]}, bị cản bởi {y[1]}. Gốc rễ nằm ở {y[3]}; điều bạn hướng tới là {y[2]}. "
+            f"Sắp tới là {y[5]}. Kết cục có khả năng: {y[9]}. Lời khuyên từ lá kết quả: {k[9]}")
+
+
 def reading(spread_key: str, picks: list[tuple[str, bool]], question: str = "") -> dict:
     sp = _k()["tarot"]["trai_bai"].get(spread_key)
     if not sp:
@@ -113,14 +130,19 @@ def reading(spread_key: str, picks: list[tuple[str, bool]], question: str = "") 
     cards = [card(cid, rev) for cid, rev in picks]
     positions = []
     for pos, c in zip(sp["vi_tri"], cards):
+        phrase = c["ngan"]
+        khuyen = c["khuyen"][0].lower() + c["khuyen"][1:]
+        cau = pos["mau"].format(y=phrase, khuyen_thuong=khuyen)
         positions.append({
-            "vi_tri": pos["ten"], "vi_tri_en": pos.get("en"), "y_vi_tri": pos["y"], "card": c,
-            "doc": f"{c['ten_vi']}{' (ngược)' if c['nguoc_la'] else ''} ở vị trí {pos['ten']}: "
-                   f"{c['nghia'][0].lower() + c['nghia'][1:]}",
+            "vi_tri": pos["de_hieu"], "vi_tri_sach": pos["ten"], "vi_tri_en": pos.get("en"), "y_vi_tri": pos["y"],
+            "card": c, "cau": cau,
+            "doc": f"{pos['de_hieu']} — {c['ten_vi']}{' (ngược)' if c['nguoc_la'] else ''}. {cau}",
         })
     return {
         "spread": spread_key, "ten": sp["ten"], "cau_hoi": question.strip(),
         "positions": positions,
+        "tom_tat": _summary(spread_key, positions, question.strip()),
+        "nguoc_giai_thich": _k()["tarot"]["nguoc_giai_thich"] if any(c["nguoc_la"] for c in cards) else None,
         "tong_the": _overview(cards),
         "lap_lai": _recurrence(cards),
         "ghi_chu": sp.get("ghi_chu"),
@@ -140,9 +162,10 @@ def ai_payload(r: dict) -> dict:
     return {
         "cau_hoi": r["cau_hoi"] or "(không nêu câu hỏi cụ thể — đọc tổng quát)",
         "kieu_trai": r["ten"],
-        "cac_la": [{"vi_tri": p["vi_tri"], "y_nghia_vi_tri": p["y_vi_tri"], "la": p["card"]["ten_vi"],
+        "tom_tat_he_thong": r["tom_tat"],
+        "cac_la": [{"vi_tri": p["vi_tri"], "y_nghia_vi_tri": p["y_vi_tri"], "cau_he_thong": p["cau"], "la": p["card"]["ten_vi"],
                     "ten_goc": p["card"]["ten"], "chieu": "ngược" if p["card"]["nguoc_la"] else "xuôi",
-                    "nghia_hien_dai": p["card"]["nghia"], "nghia_goc_waite": p["card"]["waite"]["nguoc" if p["card"]["nguoc_la"] else "xuoi"],
+                    "nghia_hien_dai": p["card"]["nghia"],
                     "loi_khuyen_la": p["card"]["khuyen"]} for p in r["positions"]],
         "nhan_xet_tong_the": r["tong_the"],
         "lap_lai_theo_waite": [f"{x['so_la']} lá {x['bac']} {x['chieu']}: {x['y']}" for x in r["lap_lai"]],

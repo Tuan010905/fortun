@@ -28,27 +28,38 @@ function CardFace({ c, size = "md", onClick, cross }: { c: TarotCard; size?: "sm
   );
 }
 
-function CardDetail({ c, pos }: { c: TarotCard; pos?: { vi_tri: string; vi_tri_en?: string; y_vi_tri: string } }) {
+type Pos = TarotReading["positions"][number];
+
+function CardDetail({ c, pos }: { c: TarotCard; pos?: Pos }) {
   return (
     <div className="grid sm:grid-cols-[9rem_1fr] gap-4">
       <CardFace c={c} size="lg" />
-      <div className="grid gap-2 text-sm content-start">
+      <div className="grid gap-2.5 text-sm content-start leading-relaxed">
         <div>
-          <div className="font-serif font-bold text-lg">{c.ten_vi}{c.nguoc_la ? " — ngược" : ""}</div>
-          <div className="text-xs text-muted">{c.ten} · {c.an_chinh ? `Ẩn chính ${c.nhan}` : `${c.nhan} ${c.bo_ten} · nguyên tố ${c.nguyen_to}`}</div>
+          <div className="font-serif font-bold text-lg">{c.ten_vi}{c.nguoc_la ? " (ra ngược)" : ""}</div>
+          <div className="text-xs text-muted">{c.ten} · {c.an_chinh ? `Ẩn chính ${c.nhan}` : `${c.nhan} ${c.bo_ten} — bộ ${c.bo_ten} nói về ${c.nguyen_to === "Lửa" ? "hành động, đam mê" : c.nguyen_to === "Nước" ? "tình cảm, cảm xúc" : c.nguyen_to === "Khí" ? "suy nghĩ, lời nói" : "tiền bạc, công việc"}`}</div>
         </div>
-        {pos && <div className="rounded-md bg-gold-soft p-2"><b>Vị trí {pos.vi_tri}</b>{pos.vi_tri_en ? <i className="text-muted"> («{pos.vi_tri_en}»)</i> : ""}: {pos.y_vi_tri}</div>}
-        <p><b>{c.nguoc_la ? "Nghĩa ngược" : "Nghĩa xuôi"}:</b> {c.nghia}</p>
-        <p className="text-muted">{c.nguoc_la ? `Khi xuôi: ${c.xuoi}` : `Khi ngược: ${c.nguoc}`}</p>
+        {pos && (
+          <div className="rounded-md bg-gold-soft p-2.5">
+            <div className="text-xs text-muted">Vị trí: {pos.vi_tri}</div>
+            <div className="font-medium">{pos.cau}</div>
+          </div>
+        )}
+        {pos
+          ? <p><b>Ý nghĩa chung của lá{c.nguoc_la ? " khi ra ngược" : ""}:</b> {c.nghia}</p>
+          : <><p><b>Khi ra xuôi:</b> {c.xuoi}</p><p><b>Khi ra ngược:</b> {c.nguoc}</p></>}
         <p><b>Lời khuyên:</b> {c.khuyen}</p>
-        <p className="text-muted"><b>Hình:</b> {c.hinh}</p>
+        <p className="text-muted">Trên lá vẽ: {c.hinh}</p>
         <details className="rounded-md border border-line p-2">
-          <summary className="cursor-pointer font-semibold">Nghĩa gốc của Waite (1910)</summary>
-          <div className="grid gap-1.5 mt-2">
+          <summary className="cursor-pointer text-sm">Tìm hiểu sâu (dành cho người muốn đọc nguồn gốc)</summary>
+          <div className="grid gap-2 mt-2 text-[13px]">
+            {pos && <div>Theo sách Waite, vị trí này tên là <b>«{pos.vi_tri_sach}»</b>{pos.vi_tri_en ? <> (<i>{pos.vi_tri_en}</i>)</> : ""}: {pos.y_vi_tri}.</div>}
+            {pos && <div>Nếu lá ra {c.nguoc_la ? "xuôi" : "ngược"}: {c.nguoc_la ? c.xuoi : c.nguoc}</div>}
+            <div className="text-muted">Dưới đây là <b>nghĩa cổ</b> do chính A. E. Waite ghi năm 1910. Nhiều nghĩa nay không còn dùng,
+              có chỗ trái hẳn cách hiểu ngày nay — chỉ để tham khảo.</div>
             <div><b>Xuôi:</b> {c.waite.xuoi}<div className="text-xs text-muted italic">“{c.waite.xuoi_en}”</div></div>
             <div><b>Ngược:</b> {c.waite.nguoc ?? "Waite không ghi nghĩa ngược cho lá này."}
               {c.waite.nguoc_en && <div className="text-xs text-muted italic">“{c.waite.nguoc_en}”</div>}</div>
-            {c.waite.hinh_en && <div className="text-xs text-muted">Waite tả hình: <i>“{c.waite.hinh_en}”</i></div>}
           </div>
         </details>
       </div>
@@ -61,7 +72,7 @@ function CelticLayout({ r, onPick }: { r: TarotReading; onPick: (i: number) => v
   const cell = (i: number, area: string, cross = false) => (
     <div style={{ gridArea: area }} className={`flex flex-col items-center gap-1 ${cross ? "z-10" : ""}`}>
       <CardFace c={p[i].card} size="sm" onClick={() => onPick(i)} cross={cross} />
-      {!cross && <span className="text-[10px] text-muted text-center leading-tight">{p[i].vi_tri}</span>}
+      {!cross && <span className="text-[11px] font-semibold text-center">{i + 1}</span>}
     </div>
   );
   return (
@@ -73,7 +84,7 @@ function CelticLayout({ r, onPick }: { r: TarotReading; onPick: (i: number) => v
         <div style={{ gridArea: "c1" }} className="relative flex flex-col items-center gap-1">
           <CardFace c={p[0].card} size="sm" onClick={() => onPick(0)} />
           <div className="absolute top-6"><CardFace c={p[1].card} size="sm" onClick={() => onPick(1)} cross /></div>
-          <span className="text-[10px] text-muted text-center leading-tight">1 · 2 (cản ngang)</span>
+          <span className="text-[11px] font-semibold text-center">1 · 2</span>
         </div>
         {cell(4, "c5")}{cell(3, "c4")}
         {cell(9, "s10")}{cell(8, "s9")}{cell(7, "s8")}{cell(6, "s7")}
@@ -189,28 +200,37 @@ export default function Tarot({ aiEnabled }: { aiEnabled: boolean }) {
                 {res.positions.map((p, i) => (
                   <div key={i} className={`flex flex-col items-center gap-1 rounded-lg p-1 ${focus === i ? "bg-gold-soft" : ""}`}>
                     <CardFace c={p.card} onClick={() => setFocus(i)} />
-                    <span className="text-xs font-semibold">{p.vi_tri}</span>
+                    <span className="text-xs font-semibold text-center">{p.vi_tri}</span>
                     <span className="text-[11px] text-muted">{p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</span>
                   </div>
                 ))}
               </div>
             )}
+          <div className="rounded-lg border-2 border-gold p-3 text-sm leading-relaxed">
+            <div className="font-serif font-bold mb-1">Tóm lại</div>
+            {res.tom_tat}
+          </div>
+          {res.nguoc_giai_thich && <p className="text-xs text-muted">↻ {res.nguoc_giai_thich}</p>}
+          <div className="grid gap-2 text-sm">
+            <h4 className="font-serif font-bold">Từng lá nói gì <span className="font-normal text-muted text-xs">(bấm để xem chi tiết)</span></h4>
+            {res.positions.map((p, i) => (
+              <button key={i} type="button" onClick={() => setFocus(i)}
+                className={`text-left rounded-md border-l-4 p-2 leading-relaxed ${focus === i ? "bg-gold-soft" : "hover:bg-surface-2"}`}
+                style={{ borderColor: p.card.nguoc_la ? "var(--bad)" : "var(--good)" }}>
+                <div className="text-xs text-muted">{res.positions.length > 1 ? `${i + 1}. ` : ""}{p.vi_tri} · {p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</div>
+                <div>{p.cau}</div>
+              </button>
+            ))}
+          </div>
           <div className="rounded-lg border border-line p-3">
             <CardDetail c={res.positions[focus].card} pos={res.positions[focus]} />
           </div>
-          <div className="grid gap-1.5 text-sm">
-            <h4 className="font-serif font-bold">Đọc theo từng vị trí</h4>
-            {res.positions.map((p, i) => (
-              <button key={i} type="button" onClick={() => setFocus(i)} className="text-left border-l-2 pl-3 hover:bg-surface-2"
-                style={{ borderColor: p.card.nguoc_la ? "var(--bad)" : "var(--good)" }}>{p.doc}</button>
-            ))}
-          </div>
           {(res.tong_the.length > 0 || res.lap_lai.length > 0) && (
-            <div className="rounded-lg bg-gold-soft p-3 text-sm grid gap-1.5">
-              <div className="font-semibold">Nhìn tổng thể</div>
+            <div className="rounded-lg bg-surface-2 p-3 text-sm grid gap-1.5">
+              <div className="font-semibold">Điều đáng chú ý khi nhìn cả trải bài</div>
               {res.tong_the.map((t) => <div key={t}>• {t}</div>)}
               {res.lap_lai.map((x) => (
-                <div key={x.bac + x.chieu}>• {x.so_la} lá {x.bac} {x.chieu} — theo Waite: <b>{x.y}</b> <i className="text-muted">(“{x.en}”)</i></div>
+                <div key={x.bac + x.chieu}>• Có {x.so_la} lá {x.bac} cùng ra {x.chieu}. Theo sách Waite, đây là dấu hiệu của: <b>{x.y}</b>.</div>
               ))}
             </div>
           )}
