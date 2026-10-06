@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { api, Birth, PickedDay, PickResult, User } from "@/lib/api";
+import CatToc from "./CatToc";
 import PartnerPicker from "./PartnerPicker";
 
 const tone = (s: number) => (s >= 65 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
@@ -24,7 +25,10 @@ function Reasons({ d }: { d: PickedDay }) {
   );
 }
 
-export default function ChonNgay({ birth, user, purposes }: { birth: Birth; user: User | null; purposes: Record<string, string> }) {
+export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight }: {
+  birth: Birth; user: User | null; purposes: Record<string, string>; hairModes: Record<string, string>;
+  onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
+}) {
   const [purpose, setPurpose] = useState("cuoi_hoi");
   const [start, setStart] = useState(today());
   const [days, setDays] = useState(60);
@@ -61,8 +65,9 @@ export default function ChonNgay({ birth, user, purposes }: { birth: Birth; user
         <div className="grid sm:grid-cols-3 gap-3 text-sm">
           <label className="grid gap-1">
             <span className="text-muted">Việc cần làm</span>
-            <select className="input" value={purpose} onChange={(e) => setPurpose(e.target.value)}>
+            <select className="input" value={purpose} onChange={(e) => { setPurpose(e.target.value); setRes(null); setSel(null); if (e.target.value === "cat_toc" && days > 90) setDays(90); }}>
               {Object.entries(purposes).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+              <option value="cat_toc">Cắt tóc, làm tóc</option>
             </select>
           </label>
           <label className="grid gap-1">
@@ -72,22 +77,28 @@ export default function ChonNgay({ birth, user, purposes }: { birth: Birth; user
           <label className="grid gap-1">
             <span className="text-muted">Trong khoảng</span>
             <select className="input" value={days} onChange={(e) => setDays(Number(e.target.value))}>
-              {[30, 60, 90, 180].map((n) => <option key={n} value={n}>{n} ngày</option>)}
+              {(purpose === "cat_toc" ? [30, 60, 90] : [30, 60, 90, 180]).map((n) => <option key={n} value={n}>{n} ngày</option>)}
             </select>
           </label>
         </div>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={withPartner} onChange={(e) => setWithPartner(e.target.checked)} />
-          Xét thêm lá số người cùng tham gia (vợ/chồng, đối tác…)
-        </label>
-        {withPartner && <PartnerPicker user={user} exclude={birth} value={partner} onChange={setPartner} title="Người cùng tham gia" />}
-        <button type="button" className="btn justify-self-start" disabled={busy || (withPartner && !partner)} onClick={run}>
-          {busy ? "Đang xem ngày…" : "Tìm ngày tốt"}
-        </button>
+        {purpose === "cat_toc" ? (
+          <CatToc birth={birth} modes={hairModes} onHighlight={onHighlight} start={start} days={days} />
+        ) : (
+          <>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={withPartner} onChange={(e) => setWithPartner(e.target.checked)} />
+              Xét thêm lá số người cùng tham gia (vợ/chồng, đối tác…)
+            </label>
+            {withPartner && <PartnerPicker user={user} exclude={birth} value={partner} onChange={setPartner} title="Người cùng tham gia" />}
+            <button type="button" className="btn justify-self-start" disabled={busy || (withPartner && !partner)} onClick={run}>
+              {busy ? "Đang xem ngày…" : "Tìm ngày tốt"}
+            </button>
+          </>
+        )}
         {err && <p className="text-bad text-sm">{err}</p>}
       </div>
 
-      {res && (
+      {res && purpose !== "cat_toc" && (
         <>
           <div className="card p-5 grid gap-3">
             <h3 className="font-serif font-bold text-lg">5 ngày tốt nhất cho việc {res.purpose.toLowerCase()}</h3>

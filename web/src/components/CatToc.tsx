@@ -36,12 +36,17 @@ function Reasons({ d, onHighlight }: { d: HaircutDay; onHighlight?: (h: { positi
   );
 }
 
-export default function CatToc({ birth, modes, onHighlight }: {
+export default function CatToc({ birth, modes, onHighlight, start: startProp, days: daysProp }: {
   birth: Birth; modes: Record<string, string>; onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
+  /** Khi nhúng trong "Chọn ngày tốt": khoảng thời gian do màn hình cha điều khiển */
+  start?: string; days?: number;
 }) {
+  const embedded = startProp !== undefined;
   const [mode, setMode] = useState("thuong");
-  const [start, setStart] = useState(today());
-  const [days, setDays] = useState(60);
+  const [startOwn, setStart] = useState(today());
+  const [daysOwn, setDays] = useState(60);
+  const start = startProp ?? startOwn;
+  const days = Math.min(daysProp ?? daysOwn, 90);
   const [res, setRes] = useState<HaircutResult | null>(null);
   const [sel, setSel] = useState<HaircutDay | null>(null);
   const [err, setErr] = useState("");
@@ -57,14 +62,22 @@ export default function CatToc({ birth, modes, onHighlight }: {
 
   return (
     <div className="grid gap-4">
-      <div className="card p-5 grid gap-4">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Chọn ngày cắt tóc theo lá số</h3>
+      <div className={embedded ? "grid gap-3" : "card p-5 grid gap-4"}>
+        {!embedded && (
+          <div>
+            <h3 className="font-serif font-bold text-lg">Chọn ngày cắt tóc theo lá số</h3>
+            <p className="text-sm text-muted">
+              Kết hợp sách cổ <b>Ngọc Hạp Ký</b>, lời kiêng <b>Bành Tổ</b> (ngày Đinh không cắt tóc), các bảng dân gian và lá số
+              của {birth.name || "bạn"}: ngày xung tuổi, vận ngày rơi vào cung Mệnh, sao dung mạo, Tứ Hóa theo can ngày.
+            </p>
+          </div>
+        )}
+        {embedded && (
           <p className="text-sm text-muted">
-            Kết hợp sách cổ <b>Ngọc Hạp Ký</b>, lời kiêng <b>Bành Tổ</b> (ngày Đinh không cắt tóc), các bảng dân gian và lá số
-            của {birth.name || "bạn"}: ngày xung tuổi, vận ngày rơi vào cung Mệnh, sao dung mạo, Tứ Hóa theo can ngày.
+            Ngày cắt tóc dựa trên sách cổ <b>Ngọc Hạp Ký</b>, lời kiêng <b>Bành Tổ</b> (ngày Đinh không cắt tóc), bảng dân gian
+            và lá số của {birth.name || "bạn"}. Chọn kiểu:
           </p>
-        </div>
+        )}
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(modes).map(([k, l]) => (
             <button key={k} type="button" className="btn-ghost" aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>
@@ -73,14 +86,16 @@ export default function CatToc({ birth, modes, onHighlight }: {
         {mode === "tre_em" && (
           <p className="text-xs text-muted">Chế độ cho bé: hãy lập lá số theo ngày giờ sinh của bé. Theo Ngọc Hạp Ký, kiêng ngày 5 và 30 âm lịch khi cạo tóc máu.</p>
         )}
-        <div className="grid grid-cols-2 gap-3 text-sm max-w-md">
-          <label className="grid gap-1"><span className="text-muted">Từ ngày</span>
-            <input id="ct-start" className="input" type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
-          <label className="grid gap-1"><span className="text-muted">Trong khoảng</span>
-            <select id="ct-days" className="input" value={days} onChange={(e) => setDays(Number(e.target.value))}>
-              {[30, 60, 90].map((n) => <option key={n} value={n}>{n} ngày</option>)}
-            </select></label>
-        </div>
+        {!embedded && (
+          <div className="grid grid-cols-2 gap-3 text-sm max-w-md">
+            <label className="grid gap-1"><span className="text-muted">Từ ngày</span>
+              <input id="ct-start" className="input" type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
+            <label className="grid gap-1"><span className="text-muted">Trong khoảng</span>
+              <select id="ct-days" className="input" value={days} onChange={(e) => setDays(Number(e.target.value))}>
+                {[30, 60, 90].map((n) => <option key={n} value={n}>{n} ngày</option>)}
+              </select></label>
+          </div>
+        )}
         {err && <p className="text-bad text-sm">{err}</p>}
       </div>
 
