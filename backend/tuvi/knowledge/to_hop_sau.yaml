@@ -679,3 +679,459 @@
   tone: 0
   muc_do: 2
   luan: "cung phối ngẫu không có chính tinh: hình mẫu người bạn đời không cố định, phụ thuộc nhiều vào hoàn cảnh gặp gỡ. Bạn nên tìm hiểu kỹ tính cách thật của người kia trước khi cam kết"
+
+# =============================== PHỤ MẪU ===============================
+- id: pm_sang_che_cho
+  cung: [Phụ Mẫu]
+  chinh: [Tử Vi, Thiên Phủ, Thiên Lương, Thái Dương, Thái Âm]
+  sang: tot
+  khong: [Địa Không, Địa Kiếp]
+  tone: 1
+  muc_do: 2
+  luan: "cha mẹ có nền tảng và hết lòng che chở bạn; ra đời bạn cũng hay gặp cấp trên tốt, được nâng đỡ. Giấy tờ, hồ sơ, thủ tục hành chính thường suôn sẻ"
+- id: pm_nhat_ham
+  cung: [Phụ Mẫu]
+  chinh: [Thái Dương]
+  sang: xau
+  tone: -1
+  muc_do: 2
+  luan: "cha (hoặc người đóng vai trò cha) vất vả, ít thời gian bên bạn, hoặc sức khỏe cần được quan tâm. Bạn nên chủ động gần gũi, hỏi han cha nhiều hơn"
+- id: pm_am_ham
+  cung: [Phụ Mẫu]
+  chinh: [Thái Âm]
+  sang: xau
+  tone: -1
+  muc_do: 2
+  luan: "mẹ hay lo toan, vất vả vì gia đình; bạn và mẹ thương nhau nhưng đôi khi khó bày tỏ. Một lời hỏi thăm thường xuyên có ý nghĩa lớn với mẹ"
+- id: pm_sat_pha
+  cung: [Phụ Mẫu]
+  chinh: [Thất Sát, Phá Quân]
+  tone: -1
+  muc_do: 2
+  luan: "bạn và cha mẹ dễ bất đồng quan điểm, thường phải tự lập sớm; trong công việc cũng hay va chạm với cấp trên. Chọn sếp và môi trường có tư duy cởi mở sẽ hợp với bạn hơn"
+- id: pm_ky
+  cung: [Phụ Mẫu]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "giấy tờ, hồ sơ dễ trục trặc (thiếu chữ ký, sai thông tin, chậm duyệt); quan hệ với cha mẹ hoặc cấp trên có những điều khó nói. Kiểm tra kỹ giấy tờ và giao tiếp thẳng thắn là cách hóa giải"
+- id: pm_hinh_kinh
+  cung: [Phụ Mẫu]
+  co_bat_ky: [Kình Dương, Thiên Hình, Đà La]
+  tone: -1
+  muc_do: 1
+  luan: "dễ xung đột với cấp trên hoặc vướng thủ tục pháp lý; nên giữ thái độ mềm mỏng và lưu lại các văn bản quan trọng"
+- id: pm_van_khoa
+  cung: [Phụ Mẫu]
+  it_nhat: [1, [Hóa Khoa, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt]]
+  tone: 1
+  muc_do: 1
+  luan: "gia đình coi trọng học hành và tạo điều kiện cho bạn học tốt; thi cử, xét duyệt hồ sơ, xin giấy phép thường thuận lợi"
+- id: pm_loc
+  cung: [Phụ Mẫu]
+  co_bat_ky: [Hóa Lộc, Lộc Tồn]
+  tone: 1
+  muc_do: 2
+  luan: "bạn được hưởng phúc từ cha mẹ: có thể nhận hỗ trợ tài chính, thừa kế hoặc mối quan hệ quý từ gia đình"
+- id: pm_tuan_triet
+  cung: [Phụ Mẫu]
+  tuan_triet: true
+  tone: 0
+  muc_do: 1
+  luan: "bạn ít được nhờ cậy cha mẹ hoặc sớm xa nhà; tính tự lập hình thành từ nhỏ chính là sức mạnh của bạn"
+
+# =============================== PHÚC ĐỨC ===============================
+- id: pd_an_sang
+  cung: [Phúc Đức]
+  chinh: [Thiên Đồng, Thiên Lương, Thái Âm, Thiên Phủ, Tử Vi]
+  sang: tot
+  tone: 1
+  muc_do: 2
+  luan: "tâm bạn tương đối an, biết đủ, gặp chuyện khó thường có quý nhân hay may mắn xoay chuyển; dòng họ có nền tảng tốt, bạn được hưởng phúc tổ tiên"
+- id: pd_khong_kiep
+  cung: [Phúc Đức]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 3
+  luan: "tâm trí bạn ít khi yên: hay lo lắng, trăn trở, có lúc cảm thấy trống rỗng dù cuộc sống đầy đủ. Thiền, tập thể dục đều đặn, sống chậm và làm việc thiện là những cách 'bồi phúc' rất hợp với bạn"
+- id: pd_ky
+  cung: [Phúc Đức]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "bạn hay tự dằn vặt, ôm chuyện vào lòng; dòng họ có thể có chuyện phiền lòng cần bạn đứng ra. Học cách buông bỏ những điều ngoài tầm kiểm soát sẽ giúp bạn nhẹ nhõm hơn nhiều"
+- id: pd_sat_pha_tham
+  cung: [Phúc Đức]
+  chinh: [Thất Sát, Phá Quân, Tham Lang]
+  tone: 0
+  muc_do: 2
+  luan: "bạn khó hài lòng với sự an phận, luôn muốn trải nghiệm và thay đổi; niềm vui của bạn đến từ thử thách mới hơn là sự bình yên. Họ hàng thường sống phân tán"
+- id: pd_loc
+  cung: [Phúc Đức]
+  co_bat_ky: [Hóa Lộc, Lộc Tồn]
+  tone: 1
+  muc_do: 2
+  luan: "bạn có 'lộc hưởng': biết tận hưởng cuộc sống, thường gặp may về vật chất, tuổi già an nhàn"
+- id: pd_tam_linh
+  cung: [Phúc Đức]
+  co_bat_ky: [Hoa Cái, Thiên Không, Địa Không]
+  chieu_bat_ky: [Thiên Quan, Thiên Phúc, Thiên Lương]
+  tone: 0
+  muc_do: 1
+  luan: "bạn có duyên với tâm linh, tôn giáo hoặc triết học; những lúc khó khăn, đời sống tinh thần là chỗ dựa vững chắc nhất của bạn"
+- id: pd_co
+  cung: [Phúc Đức]
+  chinh: [Thiên Cơ, Cự Môn]
+  tone: 0
+  muc_do: 1
+  luan: "đầu óc bạn luôn hoạt động, thích suy ngẫm, tìm hiểu ý nghĩa sự việc; cần học cách 'tắt máy' để nghỉ ngơi thật sự"
+- id: pd_dao
+  cung: [Phúc Đức]
+  co_bat_ky: [Đào Hoa, Thiên Riêu, Hồng Loan]
+  tone: 0
+  muc_do: 1
+  luan: "tình cảm có ảnh hưởng rất lớn đến tâm trạng của bạn — vui hay buồn thường bắt nguồn từ chuyện tình"
+
+# =============================== ĐIỀN TRẠCH ===============================
+- id: dt_giau_nha
+  cung: [Điền Trạch]
+  chinh: [Thiên Phủ, Thái Âm, Vũ Khúc, Tử Vi]
+  sang: tot
+  khong: [Địa Không, Địa Kiếp]
+  tone: 1
+  muc_do: 3
+  luan: "bạn có duyên với nhà đất: có thể sở hữu nhiều bất động sản và giữ được lâu dài. Đầu tư nhà đất là kênh tích lũy rất hợp với lá số này"
+  boi_canh:
+    cong_viec:
+      kinh_doanh: "Với người kinh doanh, mặt bằng, kho bãi, tài sản cố định là thế mạnh nên đầu tư."
+- id: dt_khong_kiep
+  cung: [Điền Trạch]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 3
+  luan: "giao dịch nhà đất dễ gặp rủi ro: mua hớ, giấy tờ không chuẩn, dự án chậm hoặc lỗ. Mỗi lần mua bán bất động sản, hãy kiểm tra pháp lý thật kỹ và tránh mua theo tin đồn"
+- id: dt_pha_ma
+  cung: [Điền Trạch]
+  co_bat_ky: [Phá Quân, Thiên Mã]
+  tone: 0
+  muc_do: 2
+  luan: "bạn hay chuyển nhà, sửa nhà, đổi chỗ ở; khó ở yên một chỗ lâu dài hoặc khó giữ nguyên tài sản cha ông để lại. Đổi lại, mỗi lần thay đổi thường là để tốt hơn"
+- id: dt_ky
+  cung: [Điền Trạch]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "nhà đất dễ vướng giấy tờ, tranh chấp ranh giới hoặc chuyện chia tài sản trong gia đình. Hãy làm sổ sách, di chúc, thỏa thuận rõ ràng từ sớm"
+- id: dt_loc
+  cung: [Điền Trạch]
+  co_bat_ky: [Hóa Lộc, Lộc Tồn]
+  tone: 1
+  muc_do: 2
+  luan: "tài sản nhà đất có lộc: dễ được thừa kế hoặc mua được nơi tăng giá; nhà cửa là nơi tích lũy tài sản tốt cho bạn"
+- id: dt_tham_hoa
+  cung: [Điền Trạch]
+  chinh: [Tham Lang]
+  chieu_bat_ky: [Hỏa Tinh, Linh Tinh]
+  tone: 1
+  muc_do: 2
+  luan: "có khả năng phát nhanh nhờ bất động sản vào đúng thời điểm; hãy theo dõi thị trường và chuẩn bị vốn để nắm cơ hội"
+- id: dt_nhat
+  cung: [Điền Trạch]
+  chinh: [Thái Dương]
+  tone: 0
+  muc_do: 1
+  luan: "nhà ở của bạn nên rộng rãi, nhiều ánh sáng; sao sáng thì nhà khang trang, sao hãm thì nhà dễ tối, ồn — cải thiện ánh sáng sẽ giúp tinh thần cả nhà tốt hơn"
+- id: dt_cu_kinh
+  cung: [Điền Trạch]
+  co_bat_ky: [Cự Môn, Kình Dương, Đà La]
+  tone: -1
+  muc_do: 1
+  luan: "dễ có chuyện với hàng xóm hoặc việc xây sửa kéo dài, tốn kém hơn dự tính; dự trù kinh phí dư và hợp đồng thi công rõ ràng"
+- id: dt_tuan_triet
+  cung: [Điền Trạch]
+  tuan_triet: true
+  tone: 0
+  muc_do: 2
+  luan: "khó có nhà riêng sớm; nhà cửa thường ổn định sau khoảng 35 tuổi. Đừng áp lực so sánh — tích lũy đều đặn rồi sẽ đến"
+
+# =============================== NÔ BỘC ===============================
+- id: nb_cat
+  cung: [Nô Bộc]
+  it_nhat: [2, [Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Văn Xương, Văn Khúc]]
+  tone: 1
+  muc_do: 2
+  luan: "bạn có nhiều bạn tốt, đồng nghiệp và cấp dưới hỗ trợ đắc lực; khi cần là có người giúp"
+- id: nb_sat
+  cung: [Nô Bộc]
+  it_nhat: [2, [Kình Dương, Đà La, Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh]]
+  tone: -1
+  muc_do: 3
+  luan: "cẩn thận khi hùn hạp, cho bạn bè vay tiền hay tin lời hứa suông — dễ bị phụ lòng hoặc thiệt hại vì người quen. Nguyên tắc: tình cảm là tình cảm, tiền bạc phải rõ ràng"
+  boi_canh:
+    cong_viec:
+      kinh_doanh: "Với người kinh doanh: chọn đối tác, nhân sự chủ chốt thật kỹ, có hợp đồng chặt chẽ."
+- id: nb_ky
+  cung: [Nô Bộc]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "hay mất lòng hoặc bị hiểu lầm vì bạn bè, đồng nghiệp; bạn giúp người nhiều nhưng không phải lúc nào cũng được đáp lại"
+- id: nb_tot
+  cung: [Nô Bộc]
+  chinh: [Thiên Phủ, Thiên Tướng, Thiên Lương, Thiên Đồng]
+  khong: [Kình Dương, Đà La]
+  tone: 1
+  muc_do: 1
+  luan: "bạn bè của bạn phần lớn tử tế, đáng tin; các mối quan hệ lâu năm là tài sản quý"
+- id: nb_tham_dao
+  cung: [Nô Bộc]
+  co_bat_ky: [Tham Lang, Đào Hoa, Thiên Riêu]
+  tone: -1
+  muc_do: 1
+  luan: "dễ bị bạn bè rủ rê vào các cuộc vui tốn kém; chọn bạn mà chơi, nhất là những năm đang cần tập trung"
+- id: nb_tu_vi
+  cung: [Nô Bộc]
+  chinh: [Tử Vi]
+  tone: 0
+  muc_do: 1
+  luan: "bạn bè, đồng nghiệp của bạn thường có năng lực, địa vị — đôi khi họ lấn át bạn. Học cách giữ tiếng nói riêng khi làm việc nhóm"
+- id: nb_cu
+  cung: [Nô Bộc]
+  chinh: [Cự Môn]
+  tone: -1
+  muc_do: 1
+  luan: "thị phi thường đến từ đồng nghiệp hoặc bạn bè; tránh chia sẻ chuyện riêng tư ở nơi làm việc"
+- id: nb_loc
+  cung: [Nô Bộc]
+  co_bat_ky: [Hóa Lộc, Lộc Tồn]
+  tone: 1
+  muc_do: 1
+  luan: "có lộc từ quan hệ: cơ hội việc làm, kinh doanh thường đến qua bạn bè giới thiệu"
+
+# =============================== THIÊN DI ===============================
+- id: td_ma_loc
+  cung: [Thiên Di]
+  co_bat_ky: [Thiên Mã]
+  chieu_bat_ky: [Lộc Tồn, Hóa Lộc]
+  tone: 1
+  muc_do: 3
+  luan: "ra ngoài là phát: làm ăn xa, sống ở thành phố khác hoặc nước ngoài đều có thể mang lại thành công lớn hơn ở quê nhà"
+  boi_canh:
+    cong_viec:
+      nhan_vien: "Các cơ hội công tác, chuyển chi nhánh, làm cho công ty nước ngoài rất đáng cân nhắc."
+- id: td_ma_sat
+  cung: [Thiên Di]
+  co: [Thiên Mã]
+  co_bat_ky: [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh]
+  tone: -1
+  muc_do: 3
+  luan: "Mã gặp sát tinh: đi lại cần đặc biệt cẩn thận — lái xe chậm, tuân thủ luật giao thông, mua bảo hiểm khi đi xa; tránh đi đêm khi mệt"
+- id: td_ky
+  cung: [Thiên Di]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "ra ngoài hay gặp trắc trở, dễ bị hiểu lầm hoặc gặp thủ tục rườm rà khi đi xa. Chuẩn bị kỹ giấy tờ và kế hoạch dự phòng mỗi chuyến đi"
+- id: td_quy_nhan
+  cung: [Thiên Di]
+  co_bat_ky: [Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt]
+  tone: 1
+  muc_do: 2
+  luan: "ra ngoài gặp quý nhân: các mối quan hệ quan trọng của bạn thường hình thành khi đi xa, đi hội thảo, gặp gỡ người mới"
+- id: td_khong_kiep
+  cung: [Thiên Di]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 2
+  luan: "khi ở xa nhà dễ hao tài hoặc gặp rủi ro bất ngờ (mất đồ, bị lừa); giữ tiền và giấy tờ cẩn thận khi đi lại"
+- id: td_nhat_sang
+  cung: [Thiên Di]
+  chinh: [Thái Dương]
+  sang: tot
+  tone: 1
+  muc_do: 2
+  luan: "bạn tỏa sáng ngoài xã hội: được nhiều người biết đến, có danh tiếng ở bên ngoài hơn là trong nhà"
+- id: td_sat
+  cung: [Thiên Di]
+  chinh: [Thất Sát]
+  tone: 0
+  muc_do: 1
+  luan: "ra ngoài bôn ba vất vả nhưng có thành tựu; môi trường cạnh tranh bên ngoài rèn bạn mạnh mẽ hơn"
+- id: td_an_toan
+  cung: [Thiên Di]
+  chinh: [Thiên Lương, Thiên Đồng, Thiên Phủ]
+  khong: [Kình Dương, Địa Kiếp]
+  tone: 1
+  muc_do: 1
+  luan: "ra ngoài thường được người giúp, đi đâu cũng có chỗ dựa; các chuyến đi nhìn chung bình an"
+- id: td_tuan_triet
+  cung: [Thiên Di]
+  tuan_triet: true
+  tone: 0
+  muc_do: 1
+  luan: "thời trẻ ít có cơ hội đi xa hoặc đi xa không như ý; các cơ hội ra ngoài mở rộng hơn về sau"
+
+# =============================== TẬT ÁCH ===============================
+- id: ta_dao_keo
+  cung: [Tật Ách]
+  co_bat_ky: [Kình Dương, Thiên Hình, Đà La]
+  tone: -1
+  muc_do: 2
+  luan: "cần cẩn thận chấn thương do va chạm, vật sắc, chơi thể thao mạnh; có thể có lần tiểu phẫu trong đời. Trang bị bảo hộ khi lao động, thể thao"
+- id: ta_hoa_linh
+  cung: [Tật Ách]
+  co_bat_ky: [Hỏa Tinh, Linh Tinh]
+  tone: -1
+  muc_do: 1
+  luan: "cơ thể dễ 'nóng': viêm, nhiệt, căng thẳng thần kinh, mất ngủ khi áp lực. Ngủ đủ, uống đủ nước, giảm cà phê và màn hình buổi tối"
+- id: ta_khong_kiep
+  cung: [Tật Ách]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 2
+  luan: "khi có vấn đề sức khỏe thường khó nhận biết sớm; khám sức khỏe định kỳ mỗi năm là thói quen quan trọng nhất với bạn"
+- id: ta_ky
+  cung: [Tật Ách]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "dễ có vấn đề sức khỏe dai dẳng nếu chủ quan; phòng bệnh hơn chữa bệnh — duy trì vận động và chế độ ăn điều độ"
+- id: ta_giai
+  cung: [Tật Ách]
+  co_bat_ky: [Thiên Y, Hóa Khoa, Giải Thần, Thiên Giải, Địa Giải, Thiên Đức, Nguyệt Đức]
+  tone: 1
+  muc_do: 1
+  luan: "khi ốm đau dễ gặp thầy giỏi, thuốc hay; bệnh có thể hóa giải nếu điều trị đúng lúc"
+- id: ta_am_nhat_ham
+  cung: [Tật Ách]
+  chinh: [Thái Âm, Thái Dương]
+  sang: xau
+  tone: -1
+  muc_do: 1
+  luan: "nên chú ý mắt (hạn chế dùng màn hình liên tục), giấc ngủ và nội tiết, huyết áp"
+- id: ta_vu_sat
+  cung: [Tật Ách]
+  chinh: [Vũ Khúc]
+  co_bat_ky: [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh]
+  tone: -1
+  muc_do: 1
+  luan: "nên chú ý đường hô hấp, phổi, răng và xương khớp; tránh khói thuốc, bụi"
+- id: ta_dao_tiet_nieu
+  cung: [Tật Ách]
+  chinh: [Tham Lang, Liêm Trinh]
+  co_bat_ky: [Đào Hoa, Thiên Riêu, Mộc Dục]
+  tone: -1
+  muc_do: 1
+  luan: "nên chú ý hệ tiết niệu, sinh dục và sinh hoạt điều độ"
+- id: ta_vuong
+  cung: [Tật Ách]
+  co_bat_ky: [Tràng Sinh, Đế Vượng, Lâm Quan]
+  khong: [Địa Không, Địa Kiếp, Hóa Kỵ]
+  tone: 1
+  muc_do: 1
+  luan: "thể trạng nền tảng tốt, sức hồi phục nhanh"
+
+# =============================== TỬ TỨC ===============================
+- id: tt_ngoan
+  cung: [Tử Tức]
+  chinh: [Tử Vi, Thiên Phủ, Thiên Lương, Thái Âm, Thiên Đồng, Thiên Tướng]
+  sang: tot
+  tone: 1
+  muc_do: 2
+  luan: "con cái ngoan, có hiếu và có tương lai; về già bạn được nhờ con"
+  boi_canh:
+    con_cai:
+      chua_co: "Khi có con, đây là dấu hiệu duyên con cái tốt."
+- id: tt_ca_tinh
+  cung: [Tử Tức]
+  chinh: [Thất Sát, Phá Quân, Tham Lang]
+  tone: 0
+  muc_do: 2
+  luan: "con cái cá tính mạnh, độc lập, không thích bị áp đặt; nuôi dạy cần kiên nhẫn và tôn trọng. Đổi lại, con thường có bản lĩnh và tự lập sớm"
+- id: tt_ky
+  cung: [Tử Tức]
+  co: [Hóa Kỵ]
+  tone: -1
+  muc_do: 2
+  luan: "bạn dành rất nhiều tâm tư cho con và cũng hay lo lắng về con; đôi khi cha mẹ và con khó hiểu nhau. Lắng nghe con nhiều hơn là chỉ bảo sẽ giúp gắn kết"
+- id: tt_khong_kiep
+  cung: [Tử Tức]
+  co_bat_ky: [Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 2
+  luan: "chuyện con cái có thể muộn hoặc có những lo lắng; nếu đang có kế hoạch sinh con, hãy chủ động khám và tư vấn sức khỏe sinh sản sớm"
+- id: tt_tai
+  cung: [Tử Tức]
+  it_nhat: [1, [Hóa Lộc, Hóa Khoa, Văn Xương, Văn Khúc, Long Trì, Phượng Các]]
+  tone: 1
+  muc_do: 1
+  luan: "con cái thông minh, có năng khiếu học tập hoặc nghệ thuật; đầu tư cho con học là đầu tư xứng đáng"
+- id: tt_tuan_triet
+  cung: [Tử Tức]
+  tuan_triet: true
+  tone: 0
+  muc_do: 1
+  luan: "duyên con cái thường đến muộn hơn dự định; không nên quá sốt ruột"
+- id: tt_co_qua
+  cung: [Tử Tức]
+  co_bat_ky: [Cô Thần, Quả Tú]
+  tone: 0
+  muc_do: 1
+  luan: "con cái thường ít hoặc sớm tự lập, sống xa cha mẹ"
+- id: tt_kinh_da
+  cung: [Tử Tức]
+  co_bat_ky: [Kình Dương, Đà La]
+  tone: -1
+  muc_do: 1
+  luan: "con hiếu động, nghịch ngợm, dễ va chạm khi nhỏ; cần để ý an toàn cho trẻ"
+
+# =============================== HUYNH ĐỆ ===============================
+- id: hd_hoa_thuan
+  cung: [Huynh Đệ]
+  chinh: [Tử Vi, Thiên Phủ, Thiên Lương, Thiên Đồng, Thiên Tướng]
+  khong: [Kình Dương, Đà La, Hóa Kỵ]
+  tone: 1
+  muc_do: 2
+  luan: "anh chị em hòa thuận, thương yêu và đỡ đần nhau; đây là chỗ dựa tinh thần quan trọng của bạn"
+- id: hd_sat_pha
+  cung: [Huynh Đệ]
+  chinh: [Thất Sát, Phá Quân]
+  tone: -1
+  muc_do: 2
+  luan: "anh chị em ít hoặc mỗi người một ngả, ít khi tụ họp; quan hệ cần được chủ động vun đắp"
+- id: hd_ky_cu
+  cung: [Huynh Đệ]
+  co_bat_ky: [Hóa Kỵ, Cự Môn]
+  tone: -1
+  muc_do: 2
+  luan: "anh em dễ hiểu lầm, bất hòa, nhất là quanh chuyện tiền bạc hoặc tài sản gia đình; mọi thỏa thuận nên rõ ràng từ đầu"
+- id: hd_sat_tien
+  cung: [Huynh Đệ]
+  co_bat_ky: [Kình Dương, Đà La, Địa Không, Địa Kiếp]
+  tone: -1
+  muc_do: 2
+  luan: "tránh hùn vốn làm ăn hoặc cho anh em vay số tiền lớn — dễ hao tài và mất tình cảm"
+- id: hd_ta_huu
+  cung: [Huynh Đệ]
+  co_bat_ky: [Tả Phù, Hữu Bật]
+  tone: 1
+  muc_do: 1
+  luan: "anh chị em hoặc bạn thân như anh em đông, sẵn sàng giúp đỡ khi bạn cần"
+- id: hd_loc
+  cung: [Huynh Đệ]
+  co_bat_ky: [Hóa Lộc, Lộc Tồn]
+  tone: 1
+  muc_do: 1
+  luan: "có thể được anh chị em giúp đỡ về tài chính hoặc cơ hội làm ăn"
+- id: hd_tuan_triet
+  cung: [Huynh Đệ]
+  tuan_triet: true
+  tone: 0
+  muc_do: 1
+  luan: "anh chị em ít gần gũi hoặc sống xa nhau; tình cảm vẫn có nhưng ít khi bày tỏ"
+- id: hd_vu
+  cung: [Huynh Đệ]
+  chinh: [Vũ Khúc]
+  tone: 0
+  muc_do: 1
+  luan: "anh chị em thực tế, giỏi kinh tế nhưng ít biểu lộ tình cảm; giúp nhau bằng hành động hơn là lời nói"
