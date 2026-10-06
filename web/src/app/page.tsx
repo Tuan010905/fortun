@@ -14,7 +14,7 @@ import { Paragraph } from "@/components/Narrative";
 import Report, { ReportYear } from "@/components/Report";
 import Today from "@/components/Today";
 import Verify from "@/components/Verify";
-import { api, auth, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
+import { api, auth, profiles, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
 type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
@@ -104,6 +104,14 @@ export default function Home() {
       setAi(null);
       setSavedId(fromSaved);
       setTab(openTab);
+      // Nếu lá số này đã lưu trong tài khoản thì đánh dấu, tránh lưu trùng
+      if (!fromSaved && user) {
+        const key = (x: Birth) => JSON.stringify([x.gender, x.year, x.month, x.day, x.hour, x.minute, x.calendar, x.lunar_leap]);
+        profiles.list().then((d) => {
+          const same = d.profiles.find((p) => key(p.birth) === key(b));
+          if (same) { setSavedId(same.id); setEditing(same); }
+        }).catch(() => {});
+      }
       setStoredBirth(b);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
     } catch (e) {
