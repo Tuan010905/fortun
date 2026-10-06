@@ -204,8 +204,9 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 items-start">
-            <div className={`${["hom_nay", "than_so", "tarot"].includes(tab) ? "hidden lg:grid" : "grid"} gap-3 lg:sticky lg:top-4`}>
+          {/* Thần số học và Tarot không dùng lá số Tử Vi → ẩn lá số, nội dung chiếm trọn bề ngang */}
+          <div className={`grid gap-6 items-start ${["than_so", "tarot"].includes(tab) ? "max-w-4xl w-full mx-auto" : "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"}`}>
+            <div className={`${["than_so", "tarot"].includes(tab) ? "hidden" : tab === "hom_nay" ? "hidden lg:grid" : "grid"} gap-3 lg:sticky lg:top-4`}>
               <ChartGrid
                 palaces={chart.palaces}
                 info={chart.info}

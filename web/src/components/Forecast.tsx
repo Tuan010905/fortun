@@ -140,7 +140,8 @@ export default function Forecast({
           </div>
         </div>
         {err && <p className="text-bad text-sm">{err}</p>}
-        {y && (
+        {y && y.tuoi < 1 && <p className="text-sm text-muted">Năm {year} bạn chưa sinh nên chưa có vận hạn. Hãy chọn năm khác.</p>}
+        {y && y.tuoi >= 1 && (
           <>
             <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
               <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-2)" }}>
@@ -172,7 +173,7 @@ export default function Forecast({
 
       {data?.sao_han && <SaoHan d={data.sao_han} />}
 
-      {data && (
+      {data && data.months.length > 0 && (
         <div className="card p-5 grid gap-4">
           <h3 className="font-serif font-bold text-lg">Từng tháng năm {year} (âm lịch)</h3>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2">

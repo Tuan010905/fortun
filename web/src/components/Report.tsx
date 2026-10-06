@@ -1,9 +1,9 @@
 "use client";
 
-import { MonthForecast, NarrParagraph, ChartResponse, SaoHan } from "@/lib/api";
+import { MonthForecast, NarrParagraph, ChartResponse, SaoHan, SaoHanChuaSinh } from "@/lib/api";
 import { RichText } from "./Narrative";
 
-export type ReportYear = { year: number; can_chi: string; score: number; label: string; story: NarrParagraph[]; months: MonthForecast[]; sao_han?: SaoHan };
+export type ReportYear = { year: number; can_chi: string; score: number; label: string; story: NarrParagraph[]; months: MonthForecast[]; sao_han?: SaoHan | SaoHanChuaSinh };
 
 /** Báo cáo trọn bộ để in hoặc lưu PDF (dùng hộp thoại in của trình duyệt). Chỉ hiện khi in. */
 export default function Report({ chart, year }: { chart: ChartResponse; year: ReportYear | null }) {
@@ -78,14 +78,14 @@ export default function Report({ chart, year }: { chart: ChartResponse; year: Re
               ))}
             </tbody>
           </table>
-          {year.sao_han && (
+          {year.sao_han && !year.sao_han.chua_sinh && (
             <div className="mt-2">
               <h3 className="font-serif font-bold">Sao hạn theo dân gian ({year.sao_han.tuoi} tuổi mụ) — {year.sao_han.tong.label}</h3>
               <p>Sao {year.sao_han.sao.ten}: {year.sao_han.sao.y}
                 {year.sao_han.han ? ` Hạn ${year.sao_han.han.ten}: ${year.sao_han.han.y}` : ""}</p>
               <p>Tam Tai: {year.sao_han.tam_tai.pham ? `phạm (${year.sao_han.tam_tai.nam_thu})` : "không phạm"} ·
-                Kim Lâu: {year.sao_han.kim_lau.pham ? year.sao_han.kim_lau.ten : "không phạm"} ·
-                Hoang Ốc: {year.sao_han.hoang_oc.ten}{year.sao_han.thai_tue.length ? " · có phạm Thái Tuế" : ""}</p>
+                {year.sao_han.nguoi_lon ? <>Kim Lâu: {year.sao_han.kim_lau.pham ? year.sao_han.kim_lau.ten : "không phạm"} ·
+                Hoang Ốc: {year.sao_han.hoang_oc.ten}</> : "Kim Lâu, Hoang Ốc: chưa xét (dưới 18 tuổi)"}{year.sao_han.thai_tue.length ? " · có phạm Thái Tuế" : ""}</p>
               <p>{year.sao_han.doi_chieu}</p>
             </div>
           )}

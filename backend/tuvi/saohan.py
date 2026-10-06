@@ -15,6 +15,7 @@ from .vanhan import tuoi_mu, year_can_chi
 
 THANG = ["Giêng", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Mười Một", "Chạp"]
 HAN_MIN_AGE = 10  # các bảng truyền thống chỉ tính hạn từ 10 tuổi
+ADULT_AGE = 18    # Kim Lâu, Hoang Ốc, Tam Tai cho việc làm nhà / cưới hỏi chỉ có nghĩa với người đã trưởng thành
 
 
 def _d() -> dict:
@@ -85,16 +86,17 @@ def year_flags(chart: Chart, year: int) -> dict:
     kl = kim_lau_of(age)
     ho = hoang_oc_of(age)
     tt = tam_tai_of(chart.year_chi, ychi)
-    lam_nha_ok = kl is None and ho["tot"] and tt is None
+    adult = age >= ADULT_AGE
+    lam_nha_ok = (kl is None and ho["tot"] and tt is None) if adult else None
     return {
         "year": year, "can_chi": can_chi_name(*year_can_chi(year)), "tuoi": age,
         "sao": sao, "sao_tinh": _d()["cuu_dieu"][sao]["tinh"],
         "han": han["ten"] if han else None, "han_nang": han["nang"] if han else 0,
         "tam_tai": tt, "kim_lau": kl["ten"] if kl else None, "hoang_oc": ho["ten"], "hoang_oc_tot": ho["tot"],
         "nam_tuoi": ychi == chart.year_chi, "xung_thai_tue": (ychi - chart.year_chi) % 12 == 6,
-        "lam_nha_ok": lam_nha_ok,
+        "lam_nha_ok": lam_nha_ok, "nguoi_lon": adult,
         # Kim Lâu cưới hỏi xét tuổi cô dâu → với nam chỉ còn Tam Tai để xét
-        "cuoi_ok": (kl is None if not male else True) and tt is None,
+        "cuoi_ok": ((kl is None if not male else True) and tt is None) if adult else None,
     }
 
 
@@ -145,6 +147,9 @@ def _compare(f: dict, lvl: int, year_score: int | None, year_label: str | None) 
 
 def sao_han_year(chart: Chart, year: int, year_score: int | None = None, year_label: str | None = None) -> dict:
     d = _d()
+    if tuoi_mu(chart, year) < 1:
+        return {"chua_sinh": True, "year": year, "can_chi": can_chi_name(*year_can_chi(year)), "tuoi": 0,
+                "thong_bao": f"Năm {year} bạn chưa sinh (năm âm lịch sinh là {chart.lunar_year}) nên không có sao hạn."}
     f = year_flags(chart, year)
     f["male"] = chart.is_male
     age, male = f["tuoi"], chart.is_male
@@ -167,24 +172,40 @@ def sao_han_year(chart: Chart, year: int, year_score: int | None = None, year_la
         thai_tue.append(d["thai_tue"]["xung"])
 
     label, lvl, why = _summary(f)
+    adult = f["nguoi_lon"]
     advice = []
-    if sao["tinh"] < 0 and sao["thang_ky"]:
-        advice.append(f"Sao {sao['ten']} kỵ nhất {sao['thang_ky_text']} âm lịch — tháng đó nên chậm lại, "
-                      "tránh ký kết, vay mượn lớn.")
-    if han and han["nang"] == 2:
-        advice.append(f"Hạn {han['ten']}: {han['y']}")
-    if tt is not None:
-        advice.append(f"Đang ở {tam_tai['nam_thu']} Tam Tai ({'–'.join(map(str, tam_tai['years']))}): "
-                      "dân gian khuyên chưa nên khởi công làm nhà, cưới hỏi, mở cửa hàng.")
-    if kl:
-        who = "cô dâu" if not male else "chủ nhà"
-        advice.append(f"Phạm {kl['ten']} ({kl['y']}): dân gian kiêng {'cưới gả và ' if not male else ''}"
-                      f"làm nhà khi {who} ở tuổi này.")
-    if not ho["tot"]:
-        advice.append(f"Hoang Ốc rơi vào cung {ho['ten']}: {ho['y']}.")
-    if not advice:
-        advice.append("Năm này không phạm Tam Tai, Kim Lâu hay Hoang Ốc xấu — thuận để khởi sự việc lớn "
-                      "nếu lá số riêng cũng ủng hộ.")
+    if adult:
+        if sao["tinh"] < 0 and sao["thang_ky"]:
+            advice.append(f"Sao {sao['ten']} kỵ nhất {sao['thang_ky_text']} âm lịch — tháng đó nên chậm lại, "
+                          "tránh ký kết, vay mượn lớn.")
+        if han and han["nang"] == 2:
+            advice.append(f"Hạn {han['ten']}: {han['y']}")
+        if tt is not None:
+            advice.append(f"Đang ở {tam_tai['nam_thu']} Tam Tai ({'–'.join(map(str, tam_tai['years']))}): "
+                          "dân gian khuyên chưa nên khởi công làm nhà, cưới hỏi, mở cửa hàng.")
+        if kl:
+            who = "cô dâu" if not male else "chủ nhà"
+            advice.append(f"Phạm {kl['ten']} ({kl['y']}): dân gian kiêng {'cưới gả và ' if not male else ''}"
+                          f"làm nhà khi {who} ở tuổi này.")
+        if not ho["tot"]:
+            advice.append(f"Hoang Ốc rơi vào cung {ho['ten']}: {ho['y']}.")
+        if not advice:
+            advice.append("Năm này không phạm Tam Tai, Kim Lâu hay Hoang Ốc xấu — thuận để khởi sự việc lớn "
+                          "nếu lá số riêng cũng ủng hộ.")
+    else:
+        # Trẻ em: dân gian chỉ xem sao hạn để cha mẹ giữ gìn cho con; không xét làm nhà, cưới hỏi.
+        if sao["tinh"] < 0:
+            advice.append(f"Năm sao {sao['ten']}"
+                          + (f", nhất là {sao['thang_ky_text']} âm lịch" if sao["thang_ky"] else "")
+                          + ": cha mẹ nên để ý hơn tới sức khỏe, việc đi lại và an toàn của con.")
+        if han and han["nang"] == 2:
+            advice.append(f"Hạn {han['ten']}: cha mẹ chú ý sức khỏe và đồ đạc, tiền bạc của con.")
+        if tt is not None:
+            advice.append(f"Đang ở {tam_tai['nam_thu']} Tam Tai ({'–'.join(map(str, tam_tai['years']))}): "
+                          "dân gian khuyên gia đình giữ gìn, tránh để con đi xa hay chơi ở nơi nguy hiểm.")
+        if not advice:
+            advice.append("Năm này sao hạn của con nhẹ — chỉ cần chăm sóc bình thường.")
+        advice.append("Kim Lâu, Hoang Ốc và chuyện làm nhà, cưới hỏi chỉ xét khi đã trưởng thành nên không áp dụng ở tuổi này.")
 
     return {
         "year": year, "can_chi": f["can_chi"], "tuoi": age, "gender": "nam" if male else "nu",
@@ -194,7 +215,7 @@ def sao_han_year(chart: Chart, year: int, year_score: int | None = None, year_la
                     "du": age % 9, "y": d["kim_lau"]["y"], "canh_bao": d["kim_lau"]["canh_bao"]},
         "hoang_oc": {**ho, "mo_ta": d["hoang_oc"]["y"]},
         "thai_tue": thai_tue, "year_chi": CHI[ychi],
-        "tong": {"label": label, "level": lvl, "why": why},
+        "tong": {"label": label, "level": lvl, "why": why}, "nguoi_lon": adult, "chua_sinh": False,
         "loi_khuyen": advice,
         "doi_chieu": _compare(f, lvl, year_score, year_label),
         "dang_sao": d["dang_sao"],

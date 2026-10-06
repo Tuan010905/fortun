@@ -109,6 +109,11 @@ def _summary(key: str, ps: list[dict], question: str) -> str:
     y = [p["card"]["ngan"] for p in ps]
     k = [p["card"]["khuyen"] for p in ps]
     lead = f"Với câu hỏi «{question}»: " if question else ""
+    out = _summary_body(key, ps, y, k, lead)
+    return out[0].upper() + out[1:]
+
+
+def _summary_body(key: str, ps: list[dict], y: list[str], k: list[str], lead: str) -> str:
     if key == "mot_la":
         return f"{lead}lá {ps[0]['card']['ten_vi']} nhắc bạn tới {y[0]}. Lời khuyên: {k[0]}"
     if key == "ba_la":

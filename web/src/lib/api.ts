@@ -160,8 +160,9 @@ export type SavedProfile = {
 export type SaoHanYearFlags = {
   year: number; can_chi: string; tuoi: number; sao: string; sao_tinh: number; han: string | null; han_nang: number;
   tam_tai: number | null; kim_lau: string | null; hoang_oc: string; hoang_oc_tot: boolean;
-  nam_tuoi: boolean; xung_thai_tue: boolean; lam_nha_ok: boolean; cuoi_ok: boolean;
+  nam_tuoi: boolean; xung_thai_tue: boolean; lam_nha_ok: boolean | null; cuoi_ok: boolean | null; nguoi_lon: boolean;
 };
+export type SaoHanChuaSinh = { chua_sinh: true; year: number; can_chi: string; tuoi: number; thong_bao: string };
 export type SaoHan = {
   year: number; can_chi: string; tuoi: number; gender: "nam" | "nu";
   sao: { ten: string; han: string; goc: string; tinh: number; y: string; thang_ky: number[]; thang_ky_text: string;
@@ -173,7 +174,7 @@ export type SaoHan = {
   hoang_oc: { thu: number; ten: string; tot: boolean; y: string; mo_ta: string };
   thai_tue: string[];
   year_chi: string;
-  tong: { label: string; level: number; why: string[] };
+  tong: { label: string; level: number; why: string[] }; nguoi_lon: boolean; chua_sinh: false;
   loi_khuyen: string[];
   doi_chieu: string;
   dang_sao: { y: string; ghi_chu: string };
@@ -370,7 +371,7 @@ export const profiles = {
   remove: (id: number) => send<{ ok: boolean }>("DELETE", `/api/profiles/${id}`),
 };
 
-export type YearResponse = { year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan };
+export type YearResponse = { year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan | SaoHanChuaSinh };
 
 export const api = {
   meta: () => fetch("/api/meta").then((r) => r.json() as Promise<Meta>),

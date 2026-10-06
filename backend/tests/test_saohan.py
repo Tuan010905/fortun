@@ -143,3 +143,14 @@ def test_year_report_and_api():
     b = {"gender": "nam", "year": 1990, "month": 5, "day": 15, "hour": 8}
     j = cl.post("/api/year", json={"birth": b, "year": 2027}).json()
     assert j["sao_han"]["sao"]["ten"] == "Thổ Tú" and j["sao_han"]["han"]["ten"] == "Ngũ Mộ"
+
+
+def test_children_and_before_birth():
+    c = Chart(ChartInput("Bé", "nam", 2020, 5, 15, hour=8))
+    assert sao_han_year(c, 2019)["chua_sinh"]
+    r = sao_han_year(c, 2023, 50, "Bình")
+    assert not r["nguoi_lon"] and r["outlook"][0]["lam_nha_ok"] is None
+    assert not any("làm nhà khi" in t or "vay mượn" in t for t in r["loi_khuyen"])
+    j = TestClient(app).post("/api/year", json={"birth": {"gender": "nam", "year": 2020, "month": 5, "day": 15},
+                                                "year": 2015}).json()
+    assert j["chua_sinh"] and j["year_story"] == [] and j["months"] == []

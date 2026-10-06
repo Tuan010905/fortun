@@ -77,13 +77,13 @@ function CelticLayout({ r, onPick }: { r: TarotReading; onPick: (i: number) => v
   );
   return (
     <div className="overflow-x-auto w-0 min-w-full">
-      <div className="grid gap-x-2 sm:gap-x-3 gap-y-2 items-center mx-auto w-max" style={{
+      <div className="grid gap-x-5 gap-y-3 items-center mx-auto w-max py-2" style={{
         gridTemplateAreas: `". c3 . . s10" "c6 c1 c5 . s9" ". c4 . . s8" ". . . . s7"`,
         gridTemplateColumns: "repeat(3, 4.25rem) 0.5rem 4.25rem" }}>
         {cell(2, "c3")}{cell(5, "c6")}
         <div style={{ gridArea: "c1" }} className="relative flex flex-col items-center gap-1">
           <CardFace c={p[0].card} size="sm" onClick={() => onPick(0)} />
-          <div className="absolute top-6"><CardFace c={p[1].card} size="sm" onClick={() => onPick(1)} cross /></div>
+          <div className="absolute top-5 scale-[0.8] drop-shadow-md"><CardFace c={p[1].card} size="sm" onClick={() => onPick(1)} cross /></div>
           <span className="text-[11px] font-semibold text-center">1 · 2</span>
         </div>
         {cell(4, "c5")}{cell(3, "c4")}

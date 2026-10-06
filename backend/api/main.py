@@ -200,6 +200,8 @@ def year(req: YearReq):
     c = req.birth.chart()
     y = req.year or _this_year()
     fc = year_forecast(c, y)
+    if fc["tuoi"] < 1:  # năm trước khi sinh: không luận vận
+        return {"year": fc, "year_story": [], "months": [], "sao_han": sao_han_year(c, y), "chua_sinh": True}
     return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y),
             "sao_han": sao_han_year(c, y, fc["score"], fc["label"])}
 

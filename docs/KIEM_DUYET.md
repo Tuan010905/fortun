@@ -110,3 +110,17 @@ File `backend/tuvi/knowledge/than_so_hoc.yaml` + `backend/tuvi/thansohoc.py`, ta
 - Hợp đôi thần số học theo chương 14 (bổ sung / tương đồng, so mặt phẳng số chủ đạo) — sách không có bảng chấm điểm,
   nên hệ thống **không chấm điểm** mà chỉ mô tả.
 
+## 8. Tarot Rider–Waite–Smith
+File `backend/tuvi/tarot.py`; kho: `tarot_waite.yaml` (nguyên văn), `tarot_la.yaml` (tiếng Việt), `tarot_de_hieu.yaml`
+(cụm ý lời thường), `tarot.yaml` (trải bài, bảng lặp lại). Ảnh: `web/public/tarot/` (Pamela Colman Smith 1909, Wikimedia Commons, public domain).
+- **Nguồn chính: A. E. Waite, *The Pictorial Key to the Tarot* (1910)** — public domain. Nghĩa bói của 78 lá chép
+  **nguyên văn tiếng Anh** (trích tự động từ bản số hóa archive.org, đã sửa lỗi OCR: "ruin", "abuse of power",
+  "through lawsuit"…). Waite không ghi nghĩa ngược cho Two of Cups — giữ trống.
+- Thứ tự lá theo Waite: Sức Mạnh = VIII, Công Lý = XI. Nguyên tố 4 bộ theo Golden Dawn (Gậy Lửa, Cốc Nước, Kiếm Khí, Tiền Đất).
+- Trải Celtic Cross 10 lá và bảng "lá cùng bậc xuất hiện nhiều lần" (III §5) dịch sát sách. Hệ thống tự quy ước:
+  bảng lặp lại đếm riêng lá xuôi / lá ngược (sách không nói rõ khi lẫn lộn). Bỏ bước chọn "lá chủ" (Significator) như cách đọc hiện đại.
+- **Cần chuyên gia duyệt:** bản dịch nghĩa gốc; **nghĩa hiện đại, lời khuyên, cụm ý lời thường do hệ thống soạn**
+  theo đồng thuận cách đọc RWS ngày nay; các mẫu câu ghép theo vị trí; nhận xét tổng thể (nhiều Ẩn chính, nhiều lá ngược…)
+  là quy ước hiện đại, không có trong sách Waite.
+- Chính Waite viết nghĩa bói của Ẩn chính là "giả tạo và tùy tiện" — trang Tarot nêu rõ đây là công cụ suy ngẫm.
+

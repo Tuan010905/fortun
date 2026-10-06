@@ -1,6 +1,6 @@
 "use client";
 
-import { SaoHan as SaoHanData } from "@/lib/api";
+import { SaoHan as SaoHanData, SaoHanChuaSinh } from "@/lib/api";
 
 const TINH = { 1: "Cát tinh", 0: "Trung tinh", [-1]: "Hung tinh" } as Record<number, string>;
 const toneOf = (t: number) => (t > 0 ? "var(--good)" : t < 0 ? "var(--bad)" : "var(--gold)");
@@ -16,11 +16,20 @@ function Tile({ title, name, tone, children }: { title: string; name: string; to
   );
 }
 
-const Mark = ({ ok, okText = "✓", badText = "✕" }: { ok: boolean; okText?: string; badText?: string }) => (
-  <span className="font-semibold" style={{ color: ok ? "var(--good)" : "var(--bad)" }}>{ok ? okText : badText}</span>
-);
+const Mark = ({ ok }: { ok: boolean | null }) => ok === null
+  ? <span className="text-muted" title="Chưa đến tuổi trưởng thành — không xét">—</span>
+  : <span className="font-semibold" style={{ color: ok ? "var(--good)" : "var(--bad)" }}>{ok ? "✓" : "✕"}</span>;
 
-export default function SaoHan({ d }: { d: SaoHanData }) {
+export default function SaoHan({ d: data }: { d: SaoHanData | SaoHanChuaSinh }) {
+  if (data.chua_sinh) {
+    return (
+      <div className="card p-5 grid gap-1">
+        <h3 className="font-serif font-bold text-lg">Sao hạn năm {data.year} ({data.can_chi})</h3>
+        <p className="text-sm text-muted">{data.thong_bao}</p>
+      </div>
+    );
+  }
+  const d = data;
   const male = d.gender === "nam";
   const s = d.sao;
   return (
@@ -51,13 +60,21 @@ export default function SaoHan({ d }: { d: SaoHanData }) {
           <div>Với tuổi của bạn, các năm {d.tam_tai.chi.join(", ").replace(/, ([^,]*)$/, " và $1")} là năm Tam Tai.</div>
           <div className="text-muted">{d.tam_tai.pham ? "Đợt hiện tại" : "Đợt tới"}: {d.tam_tai.years.join(" – ")}</div>
         </Tile>
-        <Tile title="Kim Lâu" name={d.kim_lau.pham ? d.kim_lau.ten! : "Không phạm"} tone={d.kim_lau.pham ? "var(--bad)" : "var(--good)"}>
-          <div>{d.tuoi} chia 9 dư {d.kim_lau.du || 9}{d.kim_lau.pham ? ` → ${d.kim_lau.nghia}.` : " → không rơi vào 1, 3, 6, 8."}</div>
-          <div className="text-muted">{male ? "Làm nhà xét tuổi chủ nhà; cưới hỏi xét tuổi cô dâu." : "Cưới hỏi xét tuổi cô dâu; làm nhà xét tuổi chủ nhà."}</div>
-        </Tile>
-        <Tile title="Hoang Ốc (làm nhà)" name={`${d.hoang_oc.ten}`} tone={d.hoang_oc.tot ? "var(--good)" : "var(--bad)"}>
-          <div>Cung thứ {d.hoang_oc.thu}/6 — {d.hoang_oc.y}.</div>
-        </Tile>
+        {d.nguoi_lon ? (
+          <>
+            <Tile title="Kim Lâu" name={d.kim_lau.pham ? d.kim_lau.ten! : "Không phạm"} tone={d.kim_lau.pham ? "var(--bad)" : "var(--good)"}>
+              <div>{d.tuoi} chia 9 dư {d.kim_lau.du || 9}{d.kim_lau.pham ? ` → ${d.kim_lau.nghia}.` : " → không rơi vào 1, 3, 6, 8."}</div>
+              <div className="text-muted">{male ? "Làm nhà xét tuổi chủ nhà; cưới hỏi xét tuổi cô dâu." : "Cưới hỏi xét tuổi cô dâu; làm nhà xét tuổi chủ nhà."}</div>
+            </Tile>
+            <Tile title="Hoang Ốc (làm nhà)" name={`${d.hoang_oc.ten}`} tone={d.hoang_oc.tot ? "var(--good)" : "var(--bad)"}>
+              <div>Cung thứ {d.hoang_oc.thu}/6 — {d.hoang_oc.y}.</div>
+            </Tile>
+          </>
+        ) : (
+          <Tile title="Kim Lâu · Hoang Ốc" name="Chưa xét" tone="var(--muted)">
+            <div>Hai mục này dùng để chọn năm cưới hỏi, làm nhà nên chỉ xét khi đã trưởng thành (từ 18 tuổi).</div>
+          </Tile>
+        )}
         <Tile title="Thái Tuế" name={d.thai_tue.length ? "Có phạm" : "Không phạm"} tone={d.thai_tue.length ? "var(--bad)" : "var(--good)"}>
           {d.thai_tue.length ? d.thai_tue.map((t, i) => <div key={i}>{t}</div>)
             : <div>Năm {d.year_chi} không phải năm tuổi, cũng không xung với tuổi của bạn.</div>}
