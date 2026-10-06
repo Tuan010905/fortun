@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
 const nextConfig: NextConfig = {
+  // Cho phép chạy song song bản dev thứ hai (vd. cổng 3001) mà không đụng khóa của bản chính trong .next
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   // AI chạy cục bộ (Ollama) có thể mất >30s trước khi trả chữ đầu tiên; mặc định Next cắt proxy sau 30s.
   experimental: { proxyTimeout: 10 * 60 * 1000 },
   async rewrites() {

@@ -1,0 +1,184 @@
+# Sao hạn hằng năm (Cửu Diệu + Bát hạn), Tam Tai, Kim Lâu, Hoang Ốc, Thái Tuế.
+# Tổng hợp nhiều nguồn, cần chuyên gia kiểm duyệt (xem docs/KIEM_DUYET.md mục 6).
+#
+# ĐÂY LÀ HỆ THỐNG DÂN GIAN RIÊNG, KHÔNG PHẢI TỬ VI ĐẨU SỐ: chỉ dựa vào tuổi âm + giới tính,
+# nên mọi người cùng tuổi, cùng giới đều "gặp" sao và hạn giống nhau trong năm. Lá số Tử Vi thì riêng từng người.
+#
+# --- Nguồn gốc ---
+# Cửu Diệu (九曜) = Navagraha của chiêm tinh Ấn Độ: Mặt Trời, Mặt Trăng, 5 hành tinh và hai giao điểm
+#   Rāhu (La Hầu 羅睺), Ketu (Kế Đô 計都). Truyền vào Trung Hoa đời Đường (lịch Cửu Chấp 九執曆, niên hiệu Khai Nguyên).
+#   Bản Đôn Hoàng P.3838 (Thư viện Quốc gia Pháp) có "推九曜行年法" — cách tính sao theo tuổi đã có từ Đường–Tống;
+#   bản này ghi "Mộc tinh niên 36, 45, 54 tuổi", khớp với quy tắc nam dưới đây (tuổi chia hết cho 9 → Mộc Đức).
+#
+# --- Quy tắc tính (đã kiểm chứng) ---
+# Tuổi = tuổi mụ âm lịch = năm âm xem − năm âm sinh + 1.
+# Sao: tuổi chia 9 lấy dư (dư 0 coi như 9).
+#   Nam dư 1..9: La Hầu, Thổ Tú, Thủy Diệu, Thái Bạch, Thái Dương, Vân Hán, Kế Đô, Thái Âm, Mộc Đức
+#   Nữ  dư 1..9: Kế Đô, Vân Hán, Mộc Đức, Thái Âm, Thổ Tú, La Hầu, Thái Dương, Thái Bạch, Thủy Diệu
+# Hạn: đếm tay trên 8 cung, mốc 10 tuổi, mỗi chục tiến 1 cung, mỗi năm lẻ tiến 1 cung
+#   ⇔ s = hàng chục + hàng đơn vị của tuổi.
+#   Nam: khởi 10 tuổi tại Huỳnh Tuyền, đếm thuận  → thứ tự (s − 1) mod 8
+#   Nữ : khởi 10 tuổi tại Toán Tận, đếm nghịch   → thứ tự (5 − s) mod 8
+#   (thứ tự 8 hạn: Huỳnh Tuyền, Tam Kheo, Ngũ Mộ, Thiên Tinh, Toán Tận, Thiên La, Địa Võng, Diêm Vương)
+#   Quy tắc này do hệ thống suy ra rồi đối chiếu: khớp 71/71 dòng bảng năm 2027 (ngaydep.com),
+#   17/17 dòng bảng 2024 (hellobacsi.com) và danh sách tuổi Huỳnh Tuyền / Toán Tận (fptshop, muaban.net),
+#   kể cả các tuổi "lệch nhịp" như nam 89 và 90 cùng Huỳnh Tuyền. Xem tests/test_saohan.py.
+#
+# --- Nguồn tham khảo ---
+#   Báo Hà Tĩnh (theo TS Vũ Thế Khanh) — cách tính sao, 8 hạn
+#   VnExpress "Cúng sao giải hạn đúng cách" (trích KTS Nguyễn Mạnh Linh) — tính chất sao, ngày dâng sao
+#   Mytour, ngaydep.com, hoatieu.vn, dienmaycholon.vn — tính chất sao, tháng kỵ, ngày dâng sao
+#   Báo Đầu tư "Tìm hiểu về Kim Lâu" (trích chuyên gia Hoàng Trà) — Kim Lâu
+#   vnreview.vn, dienmayxanh.com, batdongsan.com.vn — Hoang Ốc
+#   Báo Pháp luật VN "Dâng sao giải hạn dưới góc nhìn khoa học" — quan điểm Phật giáo
+
+nguon:
+  cuu_dieu: "Cửu Diệu (九曜) — gốc Navagraha Ấn Độ, truyền vào Trung Hoa đời Đường; bản Đôn Hoàng P.3838 «推九曜行年法»"
+  bat_han: "Bảng sao hạn dân gian Việt Nam (Báo Hà Tĩnh theo TS Vũ Thế Khanh; bảng ngaydep.com, hellobacsi.com)"
+  tam_tai: "Tam Tai (三災) theo tam hợp — cùng quy tắc với tục Samjae (삼재) của Hàn Quốc"
+  kim_lau: "Kim Lâu — truyền miệng «1, 3, 6, 8 Kim Lâu» (Báo Đầu tư); nguồn gốc sách vở chưa rõ"
+  hoang_oc: "Hoang Ốc — đếm 6 cung trên đốt ngón tay (dân gian Việt Nam)"
+  thai_tue: "Phạm Thái Tuế (犯太歲) — tín ngưỡng Trung Hoa về năm tuổi và năm xung"
+
+# Tính chất: 1 = cát (tốt), 0 = trung, -1 = hung (xấu).
+# "lech" ghi chỗ các nguồn nói khác nhau — hệ thống không tự chọn bên nào khi chưa có chuyên gia.
+cuu_dieu:
+  La Hầu:
+    han: "羅睺"
+    goc: "Rāhu — giao điểm quỹ đạo Mặt Trăng với hoàng đạo, gắn với nhật/nguyệt thực"
+    tinh: -1
+    y: "Hung tinh: chủ khẩu thiệt, thị phi, chuyện quan sự (giấy tờ, pháp lý), buồn phiền. Dân gian cho là nam giới chịu nặng hơn nữ."
+    thang_ky: [1]
+    lech: "Tháng kỵ thứ hai: ngaydep.com ghi tháng Bảy, Mytour ghi tháng Hai."
+    ngay_dang: 8
+  Kế Đô:
+    han: "計都"
+    goc: "Ketu — giao điểm còn lại của quỹ đạo Mặt Trăng với hoàng đạo"
+    tinh: -1
+    y: "Hung tinh: chủ ám muội, thị phi, hao tài, việc đi xa không thuận. Dân gian cho là nữ giới chịu nặng hơn."
+    thang_ky: [3, 9]
+    lech: "VnExpress (KTS Nguyễn Mạnh Linh) ghi «đại kỵ cho cả nam và nữ»."
+    ngay_dang: 18
+  Thái Bạch:
+    han: "太白"
+    goc: "Sao Kim (Venus)"
+    tinh: -1
+    y: "Hung tinh: chủ hao tài, làm ăn trắc trở, tâm trạng không vui, sức khỏe giảm — câu cửa miệng «Thái Bạch quét sạch cửa nhà»."
+    thang_ky: [5]
+    lech: "Một số nguồn thêm tháng Hai và tháng Tám; VnExpress ghi «đại kỵ với nữ giới», nguồn khác không phân nam nữ."
+    ngay_dang: 15
+  Thổ Tú:
+    han: "土宿"
+    goc: "Sao Thổ (Saturn)"
+    tinh: 0
+    y: "Trung tinh: không tốt không xấu rõ rệt; dễ gặp tiểu nhân, đi xa không lợi, gia đạo có lúc không yên."
+    thang_ky: [4, 8]
+    lech: "VnExpress ghi «6 tháng đầu năm bình thường, 6 tháng cuối thuận lợi»."
+    ngay_dang: 19
+  Thủy Diệu:
+    han: "水曜"
+    goc: "Sao Thủy (Mercury)"
+    tinh: 0
+    y: "Chủ tài lộc, phúc lộc — nam giới thuận hơn; nữ giới nên giữ lời ăn tiếng nói, cẩn thận sông nước."
+    thang_ky: [4, 8]
+    lech: "VnExpress xếp là sao tốt; Mytour xếp là trung tinh."
+    ngay_dang: 21
+  Vân Hán:
+    han: ""
+    goc: "Sao Hỏa (Mars), còn đọc là Vân Hớn"
+    tinh: 0
+    y: "Trung tinh thiên xấu: chủ tật bệnh, khẩu thiệt, dễ nóng nảy sinh tranh chấp; năm gặp sao này mọi việc ở mức trung bình."
+    thang_ky: []
+    lech: "VnExpress gọi là «tai tinh» (sao xấu); Mytour và ngaydep.com xếp trung tính. Tháng kỵ các nguồn không thống nhất."
+    ngay_dang: 29
+  Thái Dương:
+    han: "太陽"
+    goc: "Mặt Trời"
+    tinh: 1
+    y: "Cát tinh: chủ an khang, thịnh vượng, công danh sáng sủa — nam giới hưởng trọn hơn, nữ giới kém hơn một chút."
+    thang_ky: []
+    lech: ""
+    ngay_dang: 27
+  Thái Âm:
+    han: "太陰"
+    goc: "Mặt Trăng"
+    tinh: 1
+    y: "Cát tinh: chủ danh lợi, mọi việc như ý, dễ gặp người giúp."
+    thang_ky: []
+    lech: "Có nguồn nói tốt cho nữ hơn nam, có nguồn nói tốt cho cả hai."
+    ngay_dang: 26
+  Mộc Đức:
+    han: "木德"
+    goc: "Sao Mộc (Jupiter)"
+    tinh: 1
+    y: "Cát tinh: chủ may mắn trong công việc, hỷ sự; nữ giới lưu ý bệnh về máu huyết, nam giới lưu ý về mắt."
+    thang_ky: []
+    lech: ""
+    ngay_dang: 25
+
+thu_tu_nam: [Mộc Đức, La Hầu, Thổ Tú, Thủy Diệu, Thái Bạch, Thái Dương, Vân Hán, Kế Đô, Thái Âm]   # theo tuổi % 9
+thu_tu_nu: [Thủy Diệu, Kế Đô, Vân Hán, Mộc Đức, Thái Âm, Thổ Tú, La Hầu, Thái Dương, Thái Bạch]
+
+# 8 hạn (thứ tự đếm tay). nang: 2 = hạn nặng, 1 = hạn xấu vừa, 0 = hạn nhẹ.
+bat_han:
+  - ten: Huỳnh Tuyền
+    nang: 2
+    y: "Hạn nặng về sức khỏe: dễ đau ốm, người lớn tuổi lưu ý huyết áp, đầu não; kèm hao tài."
+  - ten: Tam Kheo
+    nang: 0
+    y: "Hạn nhẹ: đau nhức tay chân, xương khớp; dễ có chuyện phiền trong nhà."
+  - ten: Ngũ Mộ
+    nang: 0
+    y: "Hạn nhẹ: hao tiền, chi tiêu ngoài dự tính, tinh thần bất an."
+  - ten: Thiên Tinh
+    nang: 1
+    y: "Dễ vướng thị phi, kiện tụng; nên cẩn thận chuyện ăn uống."
+  - ten: Toán Tận
+    nang: 2
+    y: "Hạn nặng về tiền bạc: dễ mất của, không nên mang nhiều tiền khi đi đường, không nên hùn hạp, cho vay lớn."
+  - ten: Thiên La
+    nang: 1
+    y: "Hay phiền muộn, gia đạo dễ bất hòa, việc gặp vướng mắc."
+  - ten: Địa Võng
+    nang: 1
+    y: "Dễ mang tai tiếng, vướng chuyện pháp lý — giữ giấy tờ, hợp đồng cẩn thận."
+  - ten: Diêm Vương
+    nang: 1
+    y: "Dễ nhận tin buồn từ xa hoặc từ người thân lớn tuổi; nên thăm hỏi, chăm sóc gia đình."
+
+tam_tai:
+  y: "Ba năm liên tiếp dân gian cho là nhiều trắc trở, tính theo nhóm tam hợp của năm sinh. Lời khuyên truyền thống là thận trọng với việc lớn (làm nhà, cưới hỏi, mở hàng, đầu tư lớn); nhiều người chọn khởi sự trước năm đầu hoặc chờ qua năm thứ ba."
+  # nhóm tam hợp (theo constants.tam_hop_group) → 3 chi năm Tam Tai
+  nhom:
+    0: [2, 3, 4]      # Thân Tý Thìn → Dần, Mão, Thìn
+    1: [11, 0, 1]     # Tị Dậu Sửu → Hợi, Tý, Sửu
+    2: [8, 9, 10]     # Dần Ngọ Tuất → Thân, Dậu, Tuất
+    3: [5, 6, 7]      # Hợi Mão Mùi → Tị, Ngọ, Mùi
+  nam_thu: ["năm đầu", "năm giữa", "năm cuối"]
+
+kim_lau:
+  y: "Tuổi mụ chia 9, dư 1, 3, 6, 8 là phạm Kim Lâu. Dân gian kiêng cưới gả (xét tuổi cô dâu) và làm nhà (xét tuổi chủ nhà, thường là nam) vào năm phạm Kim Lâu."
+  canh_bao: "Hiểu lầm phổ biến: tuổi có «đuôi» 1, 3, 6, 8 là Kim Lâu — sai; phải lấy số dư khi chia 9. Nguồn gốc sách vở của Kim Lâu chưa rõ, chủ yếu do truyền miệng."
+  loai:
+    1: {ten: "Kim Lâu Thân", y: "hại cho chính bản thân người đứng tuổi"}
+    3: {ten: "Kim Lâu Thê", y: "hại cho vợ / chồng"}
+    6: {ten: "Kim Lâu Tử", y: "hại cho con cái"}
+    8: {ten: "Kim Lâu Lục Súc", y: "hại cho vật nuôi, tài sản, kinh tế gia đình"}
+
+hoang_oc:
+  y: "Đếm tuổi trên 6 cung đốt ngón tay để xem năm làm nhà: mốc 10 tuổi ở Nhất Cát, 20 ở Nhì Nghi… mỗi năm lẻ tiến thêm 1 cung. Tính nhanh: cộng hai chữ số của tuổi mụ, chia 6 lấy dư."
+  cung:
+    - {ten: "Nhất Cát", tot: true,  y: "làm nhà được an cư, mọi sự hanh thông"}
+    - {ten: "Nhì Nghi", tot: true,  y: "làm nhà thuận lợi, hợp ý"}
+    - {ten: "Tam Địa Sát", tot: false, y: "kiêng làm nhà — dân gian cho là dễ có bệnh tật"}
+    - {ten: "Tứ Tấn Tài", tot: true,  y: "làm nhà thêm tài lộc"}
+    - {ten: "Ngũ Thọ Tử", tot: false, y: "kiêng làm nhà — dân gian cho là dễ có chuyện buồn trong nhà"}
+    - {ten: "Lục Hoang Ốc", tot: false, y: "kiêng làm nhà — nhà làm xong dễ hoang vắng, khó yên"}
+
+thai_tue:
+  nam_tuoi: "Năm tuổi (trực Thái Tuế, 值太歲): năm trùng con giáp với năm sinh — dân gian Trung Hoa cho là năm nhiều biến động, nên giữ ổn định."
+  xung: "Xung Thái Tuế (沖太歲): năm có con giáp đối xung với năm sinh — dễ thay đổi, xáo trộn chỗ ở, công việc."
+
+dang_sao:
+  y: "Lễ dâng sao giải hạn là tục dân gian (pha trộn Đạo giáo và tín ngưỡng Cửu Diệu), thường làm đầu năm vào ngày cố định hằng tháng của từng sao. Theo bài trên Báo Pháp luật VN, giáo lý Phật giáo không có ghi chép nào cho rằng vận mệnh con người do các vì sao chi phối; lễ ở chùa thực chất là lễ cầu an đầu năm."
+  ghi_chu: "Số nến, hướng lạy, màu bài vị mỗi nguồn ghi một khác nên hệ thống không đưa vào. Nếu làm, nên làm giản dị, không tốn kém."

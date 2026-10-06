@@ -157,6 +157,30 @@ export type SavedProfile = {
   id: number; label: string; relation: string; relation_label: string; birth: Birth; created_at: string; updated_at: string;
 };
 
+export type SaoHanYearFlags = {
+  year: number; can_chi: string; tuoi: number; sao: string; sao_tinh: number; han: string | null; han_nang: number;
+  tam_tai: number | null; kim_lau: string | null; hoang_oc: string; hoang_oc_tot: boolean;
+  nam_tuoi: boolean; xung_thai_tue: boolean; lam_nha_ok: boolean; cuoi_ok: boolean;
+};
+export type SaoHan = {
+  year: number; can_chi: string; tuoi: number; gender: "nam" | "nu";
+  sao: { ten: string; han: string; goc: string; tinh: number; y: string; thang_ky: number[]; thang_ky_text: string;
+    lech: string; ngay_dang: number; ngay_dang_text: string };
+  han: { ten: string; nang: number; y: string } | null;
+  han_note: string | null;
+  tam_tai: { pham: boolean; nam_thu: string | null; years: number[]; y: string; chi: string[] };
+  kim_lau: { pham: boolean; ten: string | null; nghia: string | null; du: number; y: string; canh_bao: string };
+  hoang_oc: { thu: number; ten: string; tot: boolean; y: string; mo_ta: string };
+  thai_tue: string[];
+  year_chi: string;
+  tong: { label: string; level: number; why: string[] };
+  loi_khuyen: string[];
+  doi_chieu: string;
+  dang_sao: { y: string; ghi_chu: string };
+  nguon: Record<string, string>;
+  outlook: SaoHanYearFlags[];
+};
+
 export type ChartResponse = {
   info: ChartInfo;
   palaces: Palace[];
@@ -298,11 +322,13 @@ export const profiles = {
   remove: (id: number) => send<{ ok: boolean }>("DELETE", `/api/profiles/${id}`),
 };
 
+export type YearResponse = { year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan };
+
 export const api = {
   meta: () => fetch("/api/meta").then((r) => r.json() as Promise<Meta>),
   chart: (b: Birth) => post<ChartResponse>("/api/chart", b),
   year: (b: Birth, year: number) =>
-    post<{ year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[] }>("/api/year", { birth: b, year }),
+    post<YearResponse>("/api/year", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
   today: (birth: Birth, day?: string) =>

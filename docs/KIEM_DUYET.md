@@ -64,3 +64,23 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 
 Cách tốt nhất để hiệu chỉnh: thu thập 100–300 người dùng thật đồng ý chia sẻ sự kiện đời
 (qua tính năng Kiểm chứng), rồi tinh chỉnh trọng số để tăng độ khớp.
+
+## 6. Sao hạn dân gian (Cửu Diệu, 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc, Thái Tuế)
+File `backend/tuvi/knowledge/sao_han.yaml` + `backend/tuvi/saohan.py`. Đây là hệ thống dân gian riêng, không thuộc Tử Vi Đẩu Số.
+- **Cách tính sao và hạn đã kiểm chứng tự động**: quy tắc đếm tay (sao = tuổi chia 9; hạn = cộng 2 chữ số tuổi,
+  nam khởi Huỳnh Tuyền đếm thuận, nữ khởi Toán Tận đếm nghịch) khớp **71/71** dòng bảng năm 2027 (ngaydep.com)
+  và 17/17 dòng bảng 2024 (hellobacsi.com) — `tests/test_saohan.py`. Quy tắc hạn do hệ thống suy ra từ bảng;
+  chưa tìm thấy câu phú gốc chép quy tắc này → nhờ chuyên gia xác nhận.
+- Nguồn gốc Cửu Diệu: Navagraha Ấn Độ → Trung Hoa đời Đường; bản Đôn Hoàng P.3838 «推九曜行年法» ghi
+  Mộc tinh ở tuổi 36, 45, 54 (khớp quy tắc nam). Chưa tìm được nguồn chữ Hán cho 8 hạn (黃泉, 三丘, 五墓…).
+- **Tính chất 9 sao — các nguồn lệch nhau** (ghi ở trường `lech` từng sao): tháng kỵ thứ hai của La Hầu
+  (tháng Bảy hay tháng Hai), Vân Hán tốt/xấu/trung, Thủy Diệu tốt hay trung, Thái Bạch kỵ nữ hay cả hai.
+  Hệ thống chỉ giữ chi tiết có ≥ 2 nguồn trùng nhau.
+- Ý nghĩa 8 hạn và mức nặng nhẹ (`nang`) tổng hợp từ Báo Hà Tĩnh, hoatieu.vn — cần duyệt.
+- Kim Lâu: «1, 3, 6, 8», cưới xét tuổi cô dâu, làm nhà xét tuổi chủ nhà (Báo Đầu tư). Nguồn gốc sách vở chưa rõ.
+- Hoang Ốc: đếm 6 cung (10 tuổi ở Nhất Cát, mỗi chục tiến 1 cung, mỗi năm lẻ tiến 1 cung).
+- Tam Tai: cùng quy tắc với tục Samjae (삼재) Hàn Quốc. Chưa ghi tên "Hỏa tai / Thủy tai / Phong tai"
+  cho từng năm vì chỉ thấy một nguồn.
+- Ngày dâng sao hằng tháng (8, 19, 21, 15, 27, 29, 18, 26, 25) — 3 nguồn trùng nhau. **Không đưa** số nến,
+  hướng lạy, màu bài vị vì các nguồn ghi khác nhau.
+- Điểm "mức lưu ý" của năm (`_summary` trong saohan.py) và câu đối chiếu với điểm lá số là quy tắc của hệ thống.

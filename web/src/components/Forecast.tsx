@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, NarrParagraph, YearForecast } from "@/lib/api";
+import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearForecast, YearResponse } from "@/lib/api";
 import { Paragraph, RichText } from "./Narrative";
 import { ScoreBar } from "./PalacePanel";
+import SaoHan from "./SaoHan";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 
@@ -98,7 +99,7 @@ export default function Forecast({
   aiEnabled: boolean;
 }) {
   const [year, setYear] = useState(currentYear);
-  const [data, setData] = useState<{ year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[] } | null>(null);
+  const [data, setData] = useState<YearResponse | null>(null);
   const [month, setMonth] = useState<MonthForecast | null>(null);
   const [days, setDays] = useState<DayForecast[] | null>(null);
   const [err, setErr] = useState("");
@@ -168,6 +169,8 @@ export default function Forecast({
           </>
         )}
       </div>
+
+      {data?.sao_han && <SaoHan d={data.sao_han} />}
 
       {data && (
         <div className="card p-5 grid gap-4">

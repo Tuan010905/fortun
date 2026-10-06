@@ -25,6 +25,7 @@ from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
+from tuvi.saohan import sao_han_year
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -175,7 +176,8 @@ def year(req: YearReq):
     c = req.birth.chart()
     y = req.year or _this_year()
     fc = year_forecast(c, y)
-    return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y)}
+    return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y),
+            "sao_han": sao_han_year(c, y, fc["score"], fc["label"])}
 
 
 @app.post("/api/days")
