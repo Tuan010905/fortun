@@ -24,6 +24,7 @@ from tuvi.narrative import Narrator, detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.today import today_report
+from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -95,6 +96,13 @@ class PickDaysReq(BaseModel):
     days: int = Field(60, ge=7, le=180)
 
 
+class HaircutReq(BaseModel):
+    birth: BirthInput
+    mode: Literal["thuong", "doi_kieu", "tre_em"] = "thuong"
+    start: date
+    days: int = Field(60, ge=7, le=180)
+
+
 class TodayReq(BaseModel):
     birth: BirthInput
     day: date | None = None
@@ -150,6 +158,7 @@ def meta():
             "event_kinds": {k: v[2] for k, v in EVENT_KINDS.items()},
             "compat_kinds": {k: v["label"] for k, v in KINDS.items()},
             "purposes": {k: v["label"] for k, v in PURPOSES.items()},
+            "hair_modes": HAIR_MODES,
             "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year()}
 
 
@@ -184,6 +193,13 @@ def hom_nay(req: TodayReq):
     if d.year < 1902 or d.year > 2098:
         raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
     return today_report(req.birth.chart(), d, req.hour)
+
+
+@app.post("/api/cat-toc", dependencies=[Depends(limit("heavy", 30))])
+def cat_toc(req: HaircutReq):
+    if req.start.year < 1902 or req.start.year > 2098:
+        raise HTTPException(400, "Ngày bắt đầu ngoài phạm vi hỗ trợ")
+    return pick_haircut(req.birth.chart(), req.mode, req.start, req.days)
 
 
 @app.post("/api/hop-doi")

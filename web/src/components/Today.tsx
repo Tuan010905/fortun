@@ -139,6 +139,10 @@ export default function Today({
           )}
         </div>
 
+        <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>
+          <b>✂ Cắt tóc hôm nay:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
+        </div>
+
         <div className="text-sm grid gap-1.5">
           <div className="font-semibold">Giờ tốt (hoàng đạo, không xung tuổi)</div>
           <div className="flex flex-wrap gap-1.5">

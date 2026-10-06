@@ -6,6 +6,7 @@ import AIChat, { AIReading } from "@/components/AIPanel";
 import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
 import ChartGrid from "@/components/ChartGrid";
 import Logo from "@/components/Logo";
+import CatToc from "@/components/CatToc";
 import ChonNgay from "@/components/ChonNgay";
 import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
@@ -16,13 +17,14 @@ import Today from "@/components/Today";
 import Verify from "@/components/Verify";
 import { api, auth, profiles, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
-type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
+type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "cat_toc" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
   ["hom_nay", "Hôm nay"],
   ["la_so", "Lá số & luận cung"],
   ["van_han", "Vận hạn năm · tháng · ngày"],
   ["hop_doi", "Hợp đôi"],
   ["chon_ngay", "Chọn ngày tốt"],
+  ["cat_toc", "Ngày cắt tóc"],
   ["kiem_chung", "Kiểm chứng & định giờ"],
   ["hoi_ai", "Hỏi AI"],
 ];
@@ -270,6 +272,8 @@ export default function Home() {
               {tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} />}
 
               {tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
+
+              {tab === "cat_toc" && <CatToc birth={birth} modes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}
 
               {tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}} />}
 

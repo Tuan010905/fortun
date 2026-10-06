@@ -1,0 +1,84 @@
+# Dữ liệu chọn ngày cắt tóc — tổng hợp nhiều nguồn, cần chuyên gia kiểm duyệt.
+#
+# Nguồn kinh điển:
+#   ngoc_hap: 《玉匣記》 民俗吉凶日篇 · 小兒剃頭吉日 (Ngọc Hạp Ký — ngày tốt cạo đầu cho trẻ):
+#     "初三歡，初四富貴，初五飲食，初七大吉，初八長命，初九吉，初十職祿，十一聰明，十三大吉，十四得財，
+#      十五大吉，十六盈利，十九吉慶，二十二吉，二十三大吉，二十五財福，二十六祥瑞，二十九吉祥。忌丁火日。
+#      初五日剃胎頭，主兒黑；三十日剃胎頭，主兒夭。"
+#   banh_to: 彭祖百忌 — "丁不剃頭，頭必生瘡" (ngày can Đinh không cắt tóc).
+#
+# Nguồn dân gian Việt Nam (bảng cho người lớn, 4 bài phổ biến — chép khác nhau):
+#   mytour, fptshop, vietnamworks, cellphones. Mỗi ngày ghi phiếu: 1 = tốt, -1 = xấu, 0 = không nhắc tới.
+#   - mytour: lấy theo câu tóm tắt trong bài (bài tự mâu thuẫn giữa danh sách chi tiết và câu tóm tắt).
+#   - ĐÃ LOẠI: bài "Dự báo lịch cắt tóc 2024" (Mytour) vì liệt kê cả "ngày 31" và đảo ngược gần hết các nguồn khác.
+#   Kết luận nghiên cứu: bảng dân gian chép lại lẫn nhau và mâu thuẫn ~1/3 số ngày → chỉ dùng làm tín hiệu phụ;
+#   Ngọc Hạp Ký là nguồn chính.
+
+nguon:
+  ngoc_hap: "Ngọc Hạp Ký (玉匣記), mục Tiểu nhi thế đầu cát nhật"
+  banh_to: "Bành Tổ bách kỵ (彭祖百忌): Đinh bất thế đầu"
+  mytour: "Mytour — 30 ngày trong tháng nên và không nên làm"
+  fptshop: "FPT Shop — Ngày tốt cắt tóc"
+  vietnamworks: "VietnamWorks HR Insider — Cắt tóc ngày nào tốt"
+  cellphones: "CellphoneS Sforum — Ngày cắt tóc"
+
+ngoc_hap:   # ngày tốt theo Ngọc Hạp Ký và ý nghĩa nguyên văn
+  3: "Hoan (vui vẻ)"
+  4: "Phú quý"
+  5: "Ẩm thực (no đủ)"
+  7: "Đại cát"
+  8: "Trường mệnh"
+  9: "Cát"
+  10: "Chức lộc"
+  11: "Thông minh"
+  13: "Đại cát"
+  14: "Đắc tài"
+  15: "Đại cát"
+  16: "Doanh lợi"
+  19: "Cát khánh"
+  22: "Cát"
+  23: "Đại cát"
+  25: "Tài phúc"
+  26: "Tường thụy"
+  29: "Cát tường"
+
+ngoc_hap_tre_em_ky:   # kiêng riêng khi cạo tóc máu / cạo đầu lần đầu cho bé
+  5: "Ngọc Hạp Ký: ngày 5 cạo đầu lần đầu thì bé dễ đen da (主兒黑)"
+  30: "Ngọc Hạp Ký: ngày 30 cạo đầu lần đầu là điềm không tốt cho bé (主兒夭)"
+
+dan_gian:   # [mytour, fptshop, vietnamworks, cellphones]; kèm ý nghĩa thường gặp
+  1:  {phieu: [-1, -1, -1, -1], y: "đầu tháng — dân gian cho là dễ gặp chuyện không suôn sẻ"}
+  2:  {phieu: [-1, -1, -1, -1], y: "dễ thị phi, ốm vặt"}
+  3:  {phieu: [1, 1, 1, 1], y: "tài lộc, công việc thuận"}
+  4:  {phieu: [1, 1, 1, 1], y: "may mắn, sức khỏe tốt"}
+  5:  {phieu: [1, 1, 1, 1], y: "cơ hội tài chính"}
+  6:  {phieu: [1, 1, 1, 1], y: "thịnh vượng, tinh thần vui"}
+  7:  {phieu: [-1, -1, -1, -1], y: "dân gian cho là xui về tiền bạc, thị phi"}
+  8:  {phieu: [1, 1, 1, 1], y: "trường thọ, niềm vui"}
+  9:  {phieu: [-1, 1, 1, 1], y: "năng lượng tích cực, gặp người hợp ý"}
+  10: {phieu: [1, 1, 1, 1], y: "công việc thuận lợi"}
+  11: {phieu: [1, 1, 1, 1], y: "minh mẫn, sáng suốt"}
+  12: {phieu: [-1, -1, -1, -1], y: "dân gian cho là dễ mệt mỏi, kém may"}
+  13: {phieu: [1, 1, 1, 1], y: "phúc đức, may mắn tình duyên"}
+  14: {phieu: [1, 0, 0, 1], y: "tài sản phát triển"}
+  15: {phieu: [1, 1, 1, 1], y: "phúc lộc, tài chính dồi dào"}
+  16: {phieu: [1, -1, -1, -1], y: "dân gian phần nhiều cho là trở ngại công việc"}
+  17: {phieu: [-1, 0, 1, 1], y: "nguồn mâu thuẫn: có bài cho là tốt cho thi cử, có bài cho là xấu"}
+  18: {phieu: [1, -1, -1, -1], y: "dân gian cho là dễ hao tài"}
+  19: {phieu: [1, 1, 1, 1], y: "tài lộc, gia đình hòa thuận"}
+  20: {phieu: [-1, 1, 1, 0], y: "nguồn mâu thuẫn: phần nhiều cho là tăng thu nhập"}
+  21: {phieu: [-1, -1, -1, -1], y: "dân gian cho là dễ thị phi, hiểu lầm"}
+  22: {phieu: [1, 1, -1, 1], y: "lạc quan, tài chính phát triển"}
+  23: {phieu: [1, 1, 1, 1], y: "tài chính dư dả"}
+  24: {phieu: [-1, 0, -1, 1], y: "nguồn mâu thuẫn: phần nhiều cho là dễ mệt mỏi"}
+  25: {phieu: [-1, -1, -1, -1], y: "dân gian cho là ảnh hưởng sức khỏe"}
+  26: {phieu: [1, 1, 1, 1], y: "thăng tiến, tài vận hanh thông"}
+  27: {phieu: [1, 1, 1, 1], y: "vui vẻ, thuận lợi"}
+  28: {phieu: [-1, -1, -1, -1], y: "dân gian cho là dễ xích mích"}
+  29: {phieu: [-1, -1, -1, -1], y: "dân gian cho là dễ bị lợi dụng"}
+  30: {phieu: [-1, 1, 1, 1], y: "xua điều cũ, đón năng lượng mới"}
+
+# Sao trên lá số liên quan đến dung mạo / làm đẹp (dùng cho lớp cá nhân hóa)
+sao_dung_mao: [Đào Hoa, Hồng Loan, Thiên Hỷ, Long Trì, Phượng Các, Hoa Cái, Thiên Riêu]
+# Sao "dao kéo" — khi rơi vào cung lưu nhật ở Mệnh/Tật Ách thì nên cẩn thận khi cắt
+sao_dao_keo: [Thiên Hình, Kình Dương, Đà La]

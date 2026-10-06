@@ -219,7 +219,17 @@ export type TodayReport = {
   month: { label: string; score: number; rating: string; focus: string } | null;
   week: { date: string; weekday: string; lunar: string; score: number; rating: string }[];
   best_next: { date: string; weekday: string; lunar: string; score: number; rating: string };
+  cat_toc: { score: number; rating: string; avoid: boolean; reason: string };
 };
+
+export type HaircutDay = {
+  date: string; weekday: string; lunar: string; lunar_day: number; can_chi: string; truc: string; hoang_dao: boolean;
+  score: number; rating: string; avoid: boolean; ngoc_hap: boolean; folk: { good: number; bad: number; n: number };
+  reasons: { text: string; tone: number; src: string; pos?: number; folk?: { nguon: string; phieu: number }[] }[];
+  hours?: { chi: string; khung: string; than: string }[];
+  tag: "tot_nhat" | "tot" | "tranh" | "";
+};
+export type HaircutResult = { mode: string; days: HaircutDay[]; top: HaircutDay[]; sources: Record<string, string>; note: string };
 
 export type Meta = {
   schools: Record<string, string>;
@@ -228,6 +238,7 @@ export type Meta = {
   ai_provider: string;
   compat_kinds: Record<string, string>;
   purposes: Record<string, string>;
+  hair_modes: Record<string, string>;
   current_year: number;
 };
 
@@ -296,6 +307,8 @@ export const api = {
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
   today: (birth: Birth, day?: string) =>
     post<TodayReport>("/api/hom-nay", { birth, day, hour: new Date().getHours() }),
+  haircut: (birth: Birth, mode: string, start: string, days: number) =>
+    post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
   compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>
     post<PickResult>("/api/chon-ngay", { births, purpose, start, days }),

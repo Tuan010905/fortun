@@ -49,6 +49,14 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 - `backend/tuvi/today.py`: hướng Hỷ thần / Tài thần theo can ngày (`HY_THAN`, `TAI_THAN`) lấy theo lịch vạn niên
   phổ biến — các nguồn có chỗ khác nhau, cần đối chiếu.
 
+- `backend/tuvi/knowledge/cat_toc.yaml` + `cattoc.py` — chọn ngày cắt tóc:
+  - Nguồn chính: Ngọc Hạp Ký (玉匣記), mục 小兒剃頭吉日 — đã chép nguyên văn chữ Hán trong file.
+  - Bành Tổ bách kỵ "丁不剃頭" — ngày can Đinh không cắt tóc.
+  - 4 bảng dân gian VN (Mytour, FPT Shop, VietnamWorks, CellphoneS) **mâu thuẫn ~1/3 số ngày** và lệch với
+    Ngọc Hạp Ký ở ngày 7, 16, 25, 29 (sách cổ: tốt; dân gian: xấu) → chỉ dùng làm tín hiệu phụ.
+  - Đã loại 1 bài (liệt kê cả "ngày 31"). Cần chuyên gia quyết định có ưu tiên dân gian hiện đại hơn sách cổ không.
+  - Trực Trừ cộng nhẹ ("trừ cũ") và các sao dung mạo / dao kéo trên lá số là suy luận của hệ thống, cần duyệt.
+
 ## 5. Trọng số điểm số và tín hiệu vận hạn
 - `STAR_INFO` (trọng số từng sao) trong `stars.py`
 - `forecast.py`: cách cộng điểm năm (Đại vận 35%, Thái Tuế 35%, Tiểu vận 30%)

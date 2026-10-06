@@ -5,6 +5,7 @@ from datetime import date, timedelta
 
 from .analysis import DOMAIN_OF_CUNG, DOMAINS
 from .chart import Chart
+from .cattoc import haircut_today
 from .chonngay import CAN_XUNG, PURPOSES, good_hours, traditional
 from .constants import CAN, CHI, tam_hop_group
 from .forecast import LUC_HOP, LUC_XUNG, TIPS, _label, day_forecast, month_forecast
@@ -118,4 +119,5 @@ def today_report(chart: Chart, d: date, now_hour: int | None = None) -> dict:
         "month": {"label": month["label"], "score": month["score"], "rating": month["rating"],
                   "focus": month["focus_domain"]} if month else None,
         "week": week, "best_next": best,
+        "cat_toc": haircut_today(chart, d),
     }
