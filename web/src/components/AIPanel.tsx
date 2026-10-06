@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Birth, streamText } from "@/lib/api";
+import { Birth, streamText, TarotPick } from "@/lib/api";
 
 // Markdown tối giản: tiêu đề, gạch đầu dòng, in đậm
 function Md({ text }: { text: string }) {
@@ -25,7 +25,7 @@ export function AIReading({ text, loading, error }: { text: string; loading: boo
   return <Md text={text} />;
 }
 
-export default function AIChat({ birth, enabled }: { birth: Birth; enabled: boolean }) {
+export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enabled: boolean; tarot?: TarotPick | null }) {
   const [history, setHistory] = useState<{ role: "user" | "assistant"; content: string }[]>([]);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,7 +41,7 @@ export default function AIChat({ birth, enabled }: { birth: Birth; enabled: bool
     setBusy(true);
     try {
       let acc = "";
-      await streamText("/api/ai/chat", { birth, history: prev, message: m }, (t) => {
+      await streamText("/api/ai/chat", { birth, history: prev, message: m, tarot: tarot ?? null }, (t) => {
         acc += t;
         setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: acc }]);
       });
@@ -53,13 +53,16 @@ export default function AIChat({ birth, enabled }: { birth: Birth; enabled: bool
     }
   };
 
-  const suggestions = ["Năm nay tôi có nên đổi việc không?", "Tháng nào trong năm thuận lợi để mua nhà?", "Tôi hợp làm nghề gì nhất?", "Tình duyên của tôi thế nào?"];
+  const suggestions = ["Năm nay tôi có nên đổi việc không?", "Tháng nào trong năm thuận lợi để mua nhà?",
+    "Năm nay tôi gặp sao gì, hạn gì?", "Số chủ đạo của tôi nói gì về nghề nghiệp?",
+    ...(tarot ? ["Giải thích kỹ hơn lần rút Tarot vừa rồi"] : [])];
 
   return (
     <div className="card p-5 grid gap-4">
       <div>
         <h3 className="font-serif font-bold text-lg">Hỏi đáp theo lá số</h3>
-        <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm và vận tháng của bạn — kèm căn cứ.</p>
+        <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm, vận tháng, sao hạn, thần số học của bạn
+          {tarot ? " và lần rút Tarot gần nhất" : ""} — kèm căn cứ.</p>
       </div>
       {!enabled && (
         <div className="rounded-lg bg-gold-soft p-3 text-sm">

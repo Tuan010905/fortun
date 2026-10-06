@@ -1,4 +1,4 @@
-"""SQLite: người dùng, phiên đăng nhập, lá số đã lưu. Đổi sang PostgreSQL khi triển khai thật."""
+"""SQLite: người dùng, phiên đăng nhập, lá số đã lưu, lịch sử rút Tarot. Đổi sang PostgreSQL khi triển khai thật."""
 from __future__ import annotations
 
 import os
@@ -44,6 +44,15 @@ CREATE TABLE IF NOT EXISTS feedback (
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (client_id, text_hash)
 );
+CREATE TABLE IF NOT EXISTS tarot_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    spread TEXT NOT NULL,
+    question TEXT NOT NULL DEFAULT '',
+    cards_json TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_tarot_user ON tarot_history(user_id, id);
 CREATE INDEX IF NOT EXISTS idx_feedback_src ON feedback(src);
 CREATE INDEX IF NOT EXISTS idx_profiles_user ON profiles(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);

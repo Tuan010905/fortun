@@ -1,12 +1,12 @@
 "use client";
 
-import { MonthForecast, NarrParagraph, ChartResponse, SaoHan, SaoHanChuaSinh } from "@/lib/api";
+import { MonthForecast, NarrParagraph, ChartResponse, Numerology, SaoHan, SaoHanChuaSinh } from "@/lib/api";
 import { RichText } from "./Narrative";
 
 export type ReportYear = { year: number; can_chi: string; score: number; label: string; story: NarrParagraph[]; months: MonthForecast[]; sao_han?: SaoHan | SaoHanChuaSinh };
 
 /** Báo cáo trọn bộ để in hoặc lưu PDF (dùng hộp thoại in của trình duyệt). Chỉ hiện khi in. */
-export default function Report({ chart, year }: { chart: ChartResponse; year: ReportYear | null }) {
+export default function Report({ chart, year, num = null }: { chart: ChartResponse; year: ReportYear | null; num?: Numerology | null }) {
   const i = chart.info;
   const today = new Date().toLocaleDateString("vi-VN");
   return (
@@ -89,6 +89,38 @@ export default function Report({ chart, year }: { chart: ChartResponse; year: Re
               <p>{year.sao_han.doi_chieu}</p>
             </div>
           )}
+        </section>
+      )}
+
+      {num && (
+        <section className="mb-4" style={{ breakBefore: "page" }}>
+          <h2 className="font-serif text-lg font-bold">Thần số học Pythagoras</h2>
+          <p className="text-[9pt]">Theo ngày sinh dương lịch {num.ngay_sinh.split("-").reverse().join("/")}{num.ten ? ` và họ tên ${num.ten.chu}` : ""} — hệ của David A. Phillips.</p>
+          <p><b>Số chủ đạo {num.so_chu_dao.label} — {num.so_chu_dao.ten}</b> ({num.so_chu_dao.cach_tinh}). {num.so_chu_dao.ban_chat}</p>
+          <p><b>Thế mạnh:</b> {num.so_chu_dao.the_manh} <b>Cần lưu ý:</b> {num.so_chu_dao.luu_y}</p>
+          <p><b>Mục đích sống:</b> {num.so_chu_dao.muc_dich} <b>Nghề hợp:</b> {num.so_chu_dao.nghe}.</p>
+          <p><b>Số ngày sinh {num.so_ngay_sinh.label}:</b> {num.so_ngay_sinh.y}</p>
+          {num.ten && (
+            <p><b>Số tên {num.ten.so_ten.label}</b> · <b>linh hồn {num.ten.linh_hon.label}</b> ({num.ten.linh_hon.y}) ·
+              {" "}<b>biểu đạt {num.ten.bieu_dat.label}</b> ({num.ten.bieu_dat.y}). {num.ten.so_ten.quan_he}</p>
+          )}
+          <div className="flex gap-6 items-start mt-1">
+            <table className="border-collapse text-center text-[10pt]">
+              <tbody>
+                {num.bieu_do.luoi.map((row, r) => (
+                  <tr key={r}>{row.map((c) => (
+                    <td key={c.so} className="border border-gray-400 w-12 h-8 font-bold">{c.lan ? String(c.so).repeat(Math.min(c.lan, 4)) : ""}</td>
+                  ))}</tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="text-[9pt] flex-1">
+              <div><b>Mũi tên:</b> {num.mui_ten.length ? num.mui_ten.map((a) => `${a.ten} (${a.so.join("-")}${a.loai === "trong" ? " trống" : ""})`).join("; ") : "không có"}.</div>
+              {num.mui_ten.map((a) => <div key={a.ten}>– {a.ten}: {a.y}</div>)}
+            </div>
+          </div>
+          <p className="mt-1"><b>Kim tự tháp:</b> {num.kim_tu_thap.map((p) => `đỉnh ${p.thu} số ${p.so} ở ${p.tuoi} tuổi (${p.nam})`).join("; ")}.</p>
+          <p><b>Năm cá nhân {num.nam_ca_nhan.nam}: số {num.nam_ca_nhan.so} — {num.nam_ca_nhan.ten}.</b> {num.nam_ca_nhan.y}</p>
         </section>
       )}
 

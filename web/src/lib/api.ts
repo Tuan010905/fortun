@@ -221,10 +221,14 @@ export type TarotSpread = { ten: string; mo_ta: string; so_la: number; vi_tri: {
 export type TarotReading = {
   spread: string; ten: string; cau_hoi: string;
   positions: { vi_tri: string; vi_tri_sach: string; vi_tri_en?: string; y_vi_tri: string; card: TarotCard; cau: string; doc: string }[];
-  tom_tat: string; nguoc_giai_thich: string | null;
+  tom_tat: string; nguoc_giai_thich: string | null; history_id?: number; created_at?: string;
   tong_the: string[]; lap_lai: { bac: string; so_la: number; chieu: string; y: string; en: string }[];
   ghi_chu?: string; nguon: Record<string, string>;
 };
+
+export type TarotHistoryItem = { id: number; spread: string; ten: string; question: string; created_at: string;
+  cards: { id: string; reversed: boolean; ten_vi: string }[] };
+export type TarotPick = { spread: string; question: string; cards: { id: string; reversed: boolean }[] };
 
 export type NumCell = { so: number; lan: number };
 export type NumArrow = { loai: "manh" | "trong"; so: number[]; ten: string; y: string };
@@ -387,6 +391,9 @@ export const api = {
   tarotCards: () => fetch("/api/tarot/cards").then((r) => r.json() as Promise<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>),
   tarotDraw: (spread: string, question: string, picks: number[] | null, reversals: boolean) =>
     post<TarotReading>("/api/tarot/draw", { spread, question, picks, reversals }),
+  tarotHistory: () => send<{ items: TarotHistoryItem[] }>("GET", "/api/tarot/history"),
+  tarotHistoryItem: (id: number) => send<TarotReading>("GET", `/api/tarot/history/${id}`),
+  tarotHistoryDelete: (id: number) => send<{ ok: boolean }>("DELETE", `/api/tarot/history/${id}`),
   numerology: (b: Birth, year: number) => post<Numerology>("/api/than-so-hoc", { birth: b, year }),
   compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>

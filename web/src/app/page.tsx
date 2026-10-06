@@ -16,7 +16,7 @@ import Today from "@/components/Today";
 import ThanSoHoc from "@/components/ThanSoHoc";
 import Tarot from "@/components/Tarot";
 import Verify from "@/components/Verify";
-import { api, auth, profiles, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
+import { api, auth, profiles, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 type Tab = "hom_nay" | "la_so" | "van_han" | "than_so" | "tarot" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
@@ -61,6 +61,9 @@ export default function Home() {
   const [editing, setEditing] = useState<SavedProfile | null>(null);
   const [reportYear, setReportYear] = useState<ReportYear | null>(null);
   const [printing, setPrinting] = useState(false);
+  const [soloTarot, setSoloTarot] = useState(false);          // rút Tarot không cần lập lá số
+  const [lastTarot, setLastTarot] = useState<TarotPick | null>(null);
+  const [reportNum, setReportNum] = useState<Numerology | null>(null);
 
   const printReport = async () => {
     if (!birth || !chart) return;
@@ -69,6 +72,7 @@ export default function Home() {
       const y = meta?.current_year ?? new Date().getFullYear();
       const d = await api.year(birth, y);
       setReportYear({ year: y, can_chi: d.year.can_chi, score: d.year.score, label: d.year.label, story: d.year_story, months: d.months, sao_han: d.sao_han });
+      setReportNum(await api.numerology(birth, y).catch(() => null));
     } catch {
       setReportYear(null);
     }
@@ -79,6 +83,7 @@ export default function Home() {
   useEffect(() => {
     auth.me().then((d) => setUser(d.user)).catch(() => {});
     api.meta().then(setMeta).catch(() => {});
+    if (new URLSearchParams(window.location.search).get("xem") === "tarot") setSoloTarot(true);
     const saved = loadBirth();
     if (saved) {
       setInitial(saved);
@@ -173,7 +178,14 @@ export default function Home() {
 
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
-      {!chart && (
+      {!chart && soloTarot && (
+        <div className="grid gap-3 max-w-4xl w-full mx-auto">
+          <button type="button" className="btn-ghost justify-self-start" onClick={() => setSoloTarot(false)}>← Về trang chính</button>
+          <Tarot aiEnabled={aiEnabled} user={user} onLogin={() => setShowAuth(true)} onReading={setLastTarot} />
+        </div>
+      )}
+
+      {!chart && !soloTarot && (
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
           <div className="grid gap-4">
             {storedBirth && <Today birth={storedBirth} compact onOpen={() => submit(storedBirth, null, "hom_nay")} />}
@@ -181,6 +193,11 @@ export default function Home() {
             <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />
           </div>
           <div className="grid gap-3 text-sm">
+            <button type="button" onClick={() => { setSoloTarot(true); window.scrollTo({ top: 0 }); }}
+              className="card p-4 text-left border-gold hover:bg-gold-soft transition-colors">
+              <div className="font-serif font-bold text-base">🂠 Rút bài Tarot ngay →</div>
+              <div className="text-muted">Không cần ngày giờ sinh. Bộ Rider–Waite–Smith gốc 1909, nghĩa theo sách của Waite và cách hiểu ngày nay.</div>
+            </button>
             {[
               ["Chính xác & minh bạch", "An đủ ~110 sao theo Nam phái, xử lý tháng nhuận, giờ Tý, lịch Việt Nam trước 1968. Đối chiếu tự động với hàng nghìn lá số."],
               ["Luận có căn cứ", "Mỗi nhận định ghi rõ sao nào, cung nào, cách cục nào — bấm vào là thấy ngay trên lá số."],
@@ -276,7 +293,7 @@ export default function Home() {
 
               {tab === "than_so" && <ThanSoHoc birth={birth} currentYear={currentYear} />}
 
-              {tab === "tarot" && <Tarot aiEnabled={aiEnabled} />}
+              {tab === "tarot" && <Tarot aiEnabled={aiEnabled} user={user} onLogin={() => setShowAuth(true)} onReading={setLastTarot} />}
 
               {tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
 
@@ -287,7 +304,7 @@ export default function Home() {
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />
               )}
 
-              {tab === "hoi_ai" && <AIChat birth={birth} enabled={aiEnabled} />}
+              {tab === "hoi_ai" && <AIChat birth={birth} enabled={aiEnabled} tarot={lastTarot} />}
 
               <p className="text-xs text-muted">{chart.reading.overview.disclaimer}</p>
             </div>
@@ -295,7 +312,7 @@ export default function Home() {
         </>
       )}
     </main>
-    {chart && <Report chart={chart} year={reportYear} />}
+    {chart && <Report chart={chart} year={reportYear} num={reportNum} />}
     <footer className="no-print mx-auto w-full max-w-6xl px-4 pb-8 text-xs text-muted flex gap-4">
       <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
       <a href="/bao-mat" className="underline">Chính sách bảo mật</a>

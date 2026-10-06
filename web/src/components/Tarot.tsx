@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { api, streamText, TarotCard, TarotReading, TarotSpread } from "@/lib/api";
+import { api, streamText, TarotCard, TarotHistoryItem, TarotPick, TarotReading, TarotSpread, User } from "@/lib/api";
 import { AIReading } from "./AIPanel";
 
 const ORDER = ["mot_la", "ba_la", "lua_chon", "celtic"];
@@ -93,7 +93,55 @@ function CelticLayout({ r, onPick }: { r: TarotReading; onPick: (i: number) => v
   );
 }
 
-export default function Tarot({ aiEnabled }: { aiEnabled: boolean }) {
+const pickOf = (r: TarotReading): TarotPick => ({
+  spread: r.spread, question: r.cau_hoi, cards: r.positions.map((p) => ({ id: p.card.id, reversed: p.card.nguoc_la })),
+});
+
+function History({ user, onLogin, onOpen, refresh, currentId }: {
+  user: User | null; onLogin?: () => void; onOpen: (id: number) => void; refresh: number; currentId?: number;
+}) {
+  const [items, setItems] = useState<TarotHistoryItem[] | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    api.tarotHistory().then((d) => setItems(d.items)).catch(() => setItems([]));
+  }, [user, refresh]);
+  if (!user) {
+    return (
+      <p className="text-xs text-muted">
+        <button type="button" className="underline" onClick={onLogin}>Đăng nhập</button> để tự động lưu các lần rút bài và xem lại sau.
+      </p>
+    );
+  }
+  const del = async (id: number) => {
+    if (!confirm("Xóa lần rút bài này khỏi lịch sử?")) return;
+    await api.tarotHistoryDelete(id);
+    setItems((x) => x?.filter((i) => i.id !== id) ?? null);
+  };
+  return (
+    <details className="card p-5">
+      <summary className="cursor-pointer font-serif font-bold">Lịch sử rút bài {items ? `(${items.length})` : ""}</summary>
+      <p className="text-xs text-muted mt-1">Mỗi lần rút khi đã đăng nhập được lưu tự động (giữ 100 lần gần nhất).</p>
+      <div className="grid gap-2 mt-3">
+        {items?.length === 0 && <p className="text-sm text-muted">Chưa có lần rút nào.</p>}
+        {items?.map((it) => (
+          <div key={it.id} className={`rounded-lg border p-2.5 text-sm flex gap-2 items-start ${currentId === it.id ? "border-gold bg-gold-soft" : "border-line"}`}>
+            <button type="button" className="text-left flex-1" onClick={() => onOpen(it.id)}>
+              <div className="text-xs text-muted">{new Date(it.created_at.replace(" ", "T") + "Z").toLocaleString("vi-VN")} · {it.ten}</div>
+              {it.question && <div className="font-medium">«{it.question}»</div>}
+              <div className="text-xs">{it.cards.map((c) => c.ten_vi + (c.reversed ? " (ngược)" : "")).join(" · ")}</div>
+            </button>
+            <button type="button" className="btn-ghost text-xs" onClick={() => del(it.id)} aria-label="Xóa">✕</button>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
+  aiEnabled: boolean; user?: User | null; onLogin?: () => void; onReading?: (p: TarotPick) => void;
+}) {
+  const [histRefresh, setHistRefresh] = useState(0);
   const [deck, setDeck] = useState<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> } | null>(null);
   const [spread, setSpread] = useState("ba_la");
   const [question, setQuestion] = useState("");
@@ -117,6 +165,8 @@ export default function Tarot({ aiEnabled }: { aiEnabled: boolean }) {
     try {
       const r = await api.tarotDraw(spread, question, chosen, reversals);
       setRes(r);
+      onReading?.(pickOf(r));
+      if (r.history_id) setHistRefresh((x) => x + 1);
       setFocus(0);
       setPicking(false);
       setPicks([]);
@@ -192,6 +242,7 @@ export default function Tarot({ aiEnabled }: { aiEnabled: boolean }) {
           <div>
             <h3 className="font-serif font-bold text-lg">{res.ten}</h3>
             {res.cau_hoi && <p className="text-sm">Câu hỏi: <i>{res.cau_hoi}</i></p>}
+            {res.created_at && <p className="text-xs text-muted">Mở lại từ lịch sử — rút lúc {new Date(res.created_at.replace(" ", "T") + "Z").toLocaleString("vi-VN")}</p>}
           </div>
           {res.spread === "celtic"
             ? <CelticLayout r={res} onPick={setFocus} />
@@ -243,6 +294,16 @@ export default function Tarot({ aiEnabled }: { aiEnabled: boolean }) {
           </div>
         </div>
       )}
+
+      <History user={user} onLogin={onLogin} refresh={histRefresh} currentId={res?.history_id}
+        onOpen={async (id) => {
+          try {
+            const r = await api.tarotHistoryItem(id);
+            setRes(r); setFocus(0); setAi({ text: "", loading: false, error: "" }); setPicking(false);
+            onReading?.(pickOf(r));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } catch (e) { setErr((e as Error).message); }
+        }} />
 
       <details className="card p-5">
         <summary className="cursor-pointer font-serif font-bold">Tra cứu 78 lá bài</summary>

@@ -70,3 +70,38 @@ def test_feedback_upsert_and_admin_only():
     assert c.post("/api/feedback", json={**body, "vote": 1, "reason": ""}).status_code == 200  # đổi ý → cập nhật
     assert c.post("/api/feedback", json={**body, "reason": "xyz"}).status_code == 400
     assert c.get("/api/feedback/summary").status_code == 403
+
+
+def test_tarot_history():
+    anon, a, b = TestClient(app), TestClient(app), TestClient(app)
+    r = anon.post("/api/tarot/draw", json={"spread": "ba_la"}).json()
+    assert "history_id" not in r                                   # khách: không lưu
+    assert anon.get("/api/tarot/history").status_code == 401
+    a.post("/api/auth/register", json={"email": "tarot@x.vn", "password": "matkhau123", "accept_terms": True})
+    b.post("/api/auth/register", json={"email": "tarot2@x.vn", "password": "matkhau123", "accept_terms": True})
+    d = a.post("/api/tarot/draw", json={"spread": "celtic", "question": "Công việc?"}).json()
+    hid = d["history_id"]
+    items = a.get("/api/tarot/history").json()["items"]
+    assert items[0]["id"] == hid and items[0]["question"] == "Công việc?" and len(items[0]["cards"]) == 10
+    again = a.get(f"/api/tarot/history/{hid}").json()
+    assert [p["card"]["id"] for p in again["positions"]] == [p["card"]["id"] for p in d["positions"]]
+    assert [p["card"]["nguoc_la"] for p in again["positions"]] == [p["card"]["nguoc_la"] for p in d["positions"]]
+    assert b.get(f"/api/tarot/history/{hid}").status_code == 404   # người khác không xem được
+    assert b.delete(f"/api/tarot/history/{hid}").status_code == 404
+    assert a.delete(f"/api/tarot/history/{hid}").json()["ok"]
+    assert a.get("/api/tarot/history").json()["items"] == []
+    # xóa tài khoản thì lịch sử bị xóa theo
+    a.post("/api/tarot/draw", json={"spread": "mot_la"})
+    a.delete("/api/auth/me")
+    from api.db import connect
+    with connect() as c:
+        assert c.execute("SELECT COUNT(*) FROM tarot_history t LEFT JOIN users u ON u.id = t.user_id "
+                         "WHERE u.id IS NULL").fetchone()[0] == 0
+
+
+def test_ai_chat_context_has_new_systems():
+    from api.main import _extra_ai_context
+    from tuvi.chart import Chart, ChartInput
+    ctx = _extra_ai_context(Chart(ChartInput("Nguyễn Văn An", "nam", 1990, 5, 15, hour=8)), "Nguyễn Văn An")
+    assert ctx["sao_han_nam_nay"]["sao"] and ctx["than_so_hoc"]["so_chu_dao"] == "3"
+    assert ctx["than_so_hoc"]["so_ten"]

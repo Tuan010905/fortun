@@ -1,6 +1,7 @@
 """API Tử Vi. Chạy: uvicorn api.main:app --reload --port 8000"""
 from __future__ import annotations
 
+import json
 import os
 from datetime import date
 from typing import Literal
@@ -15,7 +16,8 @@ from tuvi import ai
 from .auth import router as auth_router
 from .feedback import router as feedback_router
 from .ratelimit import limit
-from .db import init_db
+from .db import connect, init_db
+from .auth import current_user, require_user
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
@@ -164,6 +166,7 @@ class ChatMsg(BaseModel):
 
 class ChatReq(BaseModel):
     birth: BirthInput
+    tarot: TarotAIReq | None = None   # lần rút Tarot gần nhất (nếu có) để AI trả lời câu hỏi về nó
     history: list[ChatMsg] = []
     message: str = Field(min_length=1, max_length=1000)
 
@@ -248,12 +251,64 @@ def tarot_cards():
     return {"cards": tarot.all_cards(), "spreads": tarot.spreads(), "nguon": tarot.kb()["tarot"]["nguon"]}
 
 
+TAROT_HISTORY_MAX = 100
+
+
+def _cards_of(r: dict) -> list[dict]:
+    return [{"id": p["card"]["id"], "reversed": p["card"]["nguoc_la"]} for p in r["positions"]]
+
+
 @app.post("/api/tarot/draw", dependencies=[Depends(limit("chart", 60))])
-def tarot_draw(req: TarotDrawReq):
+def tarot_draw(req: TarotDrawReq, user: dict | None = Depends(current_user)):
+    """Rút bài. Nếu đã đăng nhập, lần rút được lưu vào lịch sử (giữ tối đa 100 lần gần nhất)."""
     try:
-        return tarot.draw(req.spread, req.question, req.picks, req.reversals)
+        r = tarot.draw(req.spread, req.question, req.picks, req.reversals)
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
+    if user:
+        with connect() as c:
+            cur = c.execute("INSERT INTO tarot_history (user_id, spread, question, cards_json) VALUES (?, ?, ?, ?)",
+                            (user["id"], req.spread, r["cau_hoi"], json.dumps(_cards_of(r))))
+            r["history_id"] = cur.lastrowid
+            c.execute("DELETE FROM tarot_history WHERE user_id = ? AND id NOT IN "
+                      "(SELECT id FROM tarot_history WHERE user_id = ? ORDER BY id DESC LIMIT ?)",
+                      (user["id"], user["id"], TAROT_HISTORY_MAX))
+    return r
+
+
+@app.get("/api/tarot/history")
+def tarot_history(user: dict = Depends(require_user)):
+    with connect() as c:
+        rows = c.execute("SELECT id, spread, question, cards_json, created_at FROM tarot_history "
+                         "WHERE user_id = ? ORDER BY id DESC", (user["id"],)).fetchall()
+    sp = tarot.spreads()
+    out = []
+    for r in rows:
+        cards = json.loads(r["cards_json"])
+        out.append({"id": r["id"], "spread": r["spread"], "ten": sp.get(r["spread"], {}).get("ten", r["spread"]),
+                    "question": r["question"], "created_at": r["created_at"],
+                    "cards": [{**x, "ten_vi": tarot.card(x["id"])["ten_vi"]} for x in cards]})
+    return {"items": out}
+
+
+@app.get("/api/tarot/history/{hid}")
+def tarot_history_item(hid: int, user: dict = Depends(require_user)):
+    with connect() as c:
+        r = c.execute("SELECT spread, question, cards_json, created_at FROM tarot_history WHERE id = ? AND user_id = ?",
+                      (hid, user["id"])).fetchone()
+    if not r:
+        raise HTTPException(404, "Không tìm thấy lần rút bài này")
+    res = tarot.reading(r["spread"], [(x["id"], x["reversed"]) for x in json.loads(r["cards_json"])], r["question"])
+    return {**res, "history_id": hid, "created_at": r["created_at"]}
+
+
+@app.delete("/api/tarot/history/{hid}")
+def tarot_history_delete(hid: int, user: dict = Depends(require_user)):
+    with connect() as c:
+        n = c.execute("DELETE FROM tarot_history WHERE id = ? AND user_id = ?", (hid, user["id"])).rowcount
+    if not n:
+        raise HTTPException(404, "Không tìm thấy lần rút bài này")
+    return {"ok": True}
 
 
 @app.post("/api/tarot/ai", dependencies=[Depends(limit("ai", 10))])
@@ -368,6 +423,34 @@ def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
     return ctx
 
 
+def _extra_ai_context(c: Chart, name: str) -> dict:
+    """Sao hạn dân gian và thần số học năm nay — để «Hỏi AI» trả lời được cả những câu này."""
+    y = _this_year()
+    sh = sao_han_year(c, y)
+    if sh.get("chua_sinh"):
+        sao_han = "chưa sinh"
+    else:
+        sao_han = {"tuoi_mu": sh["tuoi"], "sao": sh["sao"]["ten"], "tinh_chat_sao": sh["sao"]["y"],
+                   "thang_ky": sh["sao"]["thang_ky_text"], "han": sh["han"]["ten"] if sh["han"] else None,
+                   "y_han": sh["han"]["y"] if sh["han"] else None,
+                   "tam_tai": sh["tam_tai"]["nam_thu"] if sh["tam_tai"]["pham"] else "không phạm",
+                   "kim_lau": sh["kim_lau"]["ten"] if sh["nguoi_lon"] and sh["kim_lau"]["pham"] else "không phạm/không xét",
+                   "hoang_oc": sh["hoang_oc"]["ten"] if sh["nguoi_lon"] else "không xét (dưới 18 tuổi)",
+                   "thai_tue": sh["thai_tue"], "muc_luu_y": sh["tong"]["label"], "loi_khuyen": sh["loi_khuyen"],
+                   "ghi_chu": "Hệ thống dân gian chỉ dựa vào tuổi và giới tính, khác lá số Tử Vi."}
+    t = thansohoc.report(name, c.solar, y)
+    tsh = {"so_chu_dao": t["so_chu_dao"]["label"], "y_nghia": t["so_chu_dao"]["ban_chat"],
+           "so_ngay_sinh": t["so_ngay_sinh"]["label"],
+           "nam_ca_nhan": {"so": t["nam_ca_nhan"]["so"], "ten": t["nam_ca_nhan"]["ten"], "y": t["nam_ca_nhan"]["y"]},
+           "mui_ten": [a["ten"] for a in t["mui_ten"]],
+           "dinh_cao": [{"tuoi": p["tuoi"], "so": p["so"]} for p in t["kim_tu_thap"]],
+           "ghi_chu": "Thần số học Pythagoras theo sách Phillips; tính theo ngày sinh dương lịch."}
+    if t.get("ten"):
+        tsh["so_ten"] = t["ten"]["so_ten"]["label"]
+        tsh["so_linh_hon"] = t["ten"]["linh_hon"]["label"]
+    return {"sao_han_nam_nay": sao_han, "than_so_hoc": tsh}
+
+
 def _require_ai():
     if not ai.enabled():
         raise HTTPException(503, "Chưa bật AI. Xem hướng dẫn trong README (Ollama miễn phí, Gemini, hoặc Claude).")
@@ -389,5 +472,12 @@ async def ai_chat(req: ChatReq):
     ctx.pop("_det")
     ctx["thang_nam_nay"] = [{k: m[k] for k in ("label", "cung", "score", "rating", "focus_domain")}
                             for m in month_forecast(c, _this_year())]
+    ctx.update(_extra_ai_context(c, req.birth.name))
+    if req.tarot:
+        try:
+            tr = tarot.reading(req.tarot.spread, [(x.id, x.reversed) for x in req.tarot.cards], req.tarot.question)
+            ctx["lan_rut_tarot_gan_nhat"] = tarot.ai_payload(tr)
+        except ValueError:
+            pass
     return StreamingResponse(ai.stream_chat(ctx, [m.model_dump() for m in req.history], req.message),
                              media_type="text/plain; charset=utf-8")

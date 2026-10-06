@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 06/10/2026 · 64/64 test đạt (thêm sao hạn dân gian, thần số học, Tarot).
+> Cập nhật: 06/10/2026 · 66/66 test đạt (thêm sao hạn dân gian, thần số học, Tarot + lịch sử rút bài).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -75,7 +75,10 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Tài khoản: đăng ký (bắt buộc đồng ý điều khoản), đăng nhập, đổi mật khẩu, xóa tài khoản; lưu ≤50 lá số, sửa lá số,
   tự nhận lá số đã lưu (tránh trùng).
 - 👍/👎 kèm lý do trên từng đoạn luận (bảng `feedback`, tổng hợp tại `/api/feedback/summary` cho email trong `TUVI_ADMIN_EMAILS`).
-- In / lưu PDF báo cáo trọn bộ; PWA (cài lên màn hình chính, mở thẳng tab Hôm nay); trang `/dieu-khoan`, `/bao-mat` (bản nháp);
+- Tarot dùng được ngay từ trang đầu, không cần ngày sinh (`/?xem=tarot`); lịch sử rút bài tự lưu khi đăng nhập
+  (bảng `tarot_history`, tối đa 100 lần/người, xóa theo tài khoản).
+- «Hỏi AI» biết thêm sao hạn năm nay, thần số học và lần rút Tarot gần nhất.
+- In / lưu PDF báo cáo trọn bộ (có thêm sao hạn và thần số học); PWA (cài lên màn hình chính, mở thẳng tab Hôm nay); trang `/dieu-khoan`, `/bao-mat` (bản nháp);
   giới hạn lượt gọi theo IP.
 
 ## 6. Hạn chế đã biết
