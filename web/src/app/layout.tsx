@@ -15,10 +15,12 @@ const serif = Noto_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Tử Vi Minh Giải — lá số kiểm chứng được",
+  title: "Minh Giải — Tử vi có căn cứ",
   description:
-    "Lập lá số Tử Vi Đẩu Số chính xác, luận giải từng cung có căn cứ, vận hạn theo năm, tháng, ngày và kiểm chứng quá khứ.",
+    "Minh Giải: lập lá số Tử Vi Đẩu Số chính xác, luận giải từng cung có căn cứ, hôm nay của bạn, vận hạn năm – tháng – ngày, hợp đôi và chọn ngày tốt.",
 };
+
+export const viewport = { themeColor: "#9b2c2c" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

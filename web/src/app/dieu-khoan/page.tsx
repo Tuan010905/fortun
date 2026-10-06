@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Điều khoản sử dụng — Tử Vi Minh Giải" };
+export const metadata: Metadata = { title: "Điều khoản sử dụng — Minh Giải" };
 
 export default function Terms() {
   return (
@@ -10,7 +10,7 @@ export default function Terms() {
       <h1 className="font-serif text-3xl font-bold text-accent">Điều khoản sử dụng</h1>
       <p className="text-muted">Bản nháp — cần luật sư rà soát trước khi phát hành chính thức.</p>
       <h2 className="font-serif text-lg font-bold">1. Bản chất dịch vụ</h2>
-      <p>Tử Vi Minh Giải cung cấp nội dung tham khảo về văn hóa, chiêm nghiệm và giải trí dựa trên phương pháp Tử Vi Đẩu Số
+      <p>Minh Giải cung cấp nội dung tham khảo về văn hóa, chiêm nghiệm và giải trí dựa trên phương pháp Tử Vi Đẩu Số
         truyền thống. Nội dung <b>không phải là lời tiên đoán chắc chắn</b> và không thay thế ý kiến chuyên môn về y tế, pháp lý,
         tài chính hay tâm lý. Bạn tự chịu trách nhiệm với các quyết định của mình.</p>
       <h2 className="font-serif text-lg font-bold">2. Những điều chúng tôi không làm</h2>

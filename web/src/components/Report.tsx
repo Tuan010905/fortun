@@ -16,7 +16,7 @@ export default function Report({ chart, year }: { chart: ChartResponse; year: Re
         <div>{i.am_duong} · tuổi {i.can_chi.nam} · sinh {i.solar.split("-").reverse().join("/")} lúc {i.hour}
           {" "}(âm lịch {i.lunar.day}/{i.lunar.month}{i.lunar.leap ? " nhuận" : ""}/{i.lunar.year}, {i.gio_sinh})</div>
         <div>Bản mệnh {i.ban_menh.ten} · {i.cuc.ten} · Mệnh tại {chart.palaces[i.menh_pos].chi}, Thân cư {i.than_cu} · {i.school_name}</div>
-        <div className="text-xs">Lập ngày {today} — Tử Vi Minh Giải</div>
+        <div className="text-xs">Lập ngày {today} — Minh Giải</div>
       </header>
 
       <section className="mb-4">

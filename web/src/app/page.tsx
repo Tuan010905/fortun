@@ -5,6 +5,7 @@ import { AccountMenu, AuthModal, SaveChartButton, SavedCharts } from "@/componen
 import AIChat, { AIReading } from "@/components/AIPanel";
 import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
 import ChartGrid from "@/components/ChartGrid";
+import Logo from "@/components/Logo";
 import ChonNgay from "@/components/ChonNgay";
 import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
@@ -136,10 +137,7 @@ export default function Home() {
     <>
     <main className="no-print mx-auto w-full max-w-6xl px-4 py-6 sm:py-10 grid gap-6">
       <header className="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-accent">Tử Vi Minh Giải</h1>
-          <p className="text-muted">Lá số kiểm chứng được — mỗi lời luận đều có căn cứ.</p>
-        </div>
+        <h1 className="m-0"><Logo /></h1>
         <div className="flex flex-wrap gap-2 items-center">
           {chart && birth && (
             <SaveChartButton user={user} birth={birth} savedId={savedId} onLogin={() => setShowAuth(true)}

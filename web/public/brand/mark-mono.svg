@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+  <rect x="109.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="185.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="261.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="337.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="109.0" y="185.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="337.0" y="185.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="109.0" y="261.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="337.0" y="261.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="109.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="185.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="261.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
+    <rect x="337.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
+  <path d="M256 168 L276 236 L344 256 L276 276 L256 344 L236 276 L168 256 L236 236 Z"/>
+</svg>
