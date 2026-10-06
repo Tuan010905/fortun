@@ -1,0 +1,119 @@
+# Tarot Rider–Waite–Smith — phần tiếng Việt. Nguyên văn tiếng Anh của Waite ở tarot_waite.yaml.
+# Cần chuyên gia duyệt (docs/KIEM_DUYET.md mục 8).
+#
+# Nguồn:
+#  - A. E. Waite, "The Pictorial Key to the Tarot" (Rider, 1910/1911) — nghĩa bói gốc, trải bài Celtic Cross (Phần III §7).
+#    Bộ bài vẽ bởi Pamela Colman Smith, xuất bản 1909 (Rider & Son). Cả sách và tranh đều thuộc phạm vi công cộng.
+#  - Thứ tự lá: Sức Mạnh là VIII, Công Lý là XI (Waite đổi chỗ so với bộ Marseille — sách ghi rõ 8. Fortitude, 11. Justice).
+#  - Ngũ hành/nguyên tố của 4 bộ theo hội Golden Dawn (Waite là thành viên): Gậy = Lửa, Cốc = Nước, Kiếm = Khí, Tiền = Đất.
+#  - "xuoi"/"nguoc" (nghĩa hiện đại) là đồng thuận của cách đọc RWS ngày nay, do hệ thống viết; khác nghĩa gốc ở nhiều lá.
+#  - "waite_xuoi"/"waite_nguoc": bản dịch sát nguyên văn Waite (giữ cả những nghĩa nay ít dùng).
+#
+# Chính Waite viết (Phần III §3) rằng nghĩa bói gán cho các lá Ẩn chính là "giả tạo và tùy tiện ở mức cao nhất" —
+# hệ thống nêu điều này cho người dùng: Tarot là công cụ suy ngẫm, không phải dự báo có căn cứ khoa học.
+
+nguon:
+  waite: "A. E. Waite, The Pictorial Key to the Tarot (London: Rider, 1910) — phạm vi công cộng"
+  tranh: "Tranh Pamela Colman Smith (1909), bản quét trên Wikimedia Commons — phạm vi công cộng"
+  hien_dai: "Nghĩa hiện đại: đồng thuận cách đọc Rider–Waite–Smith ngày nay, do Minh Giải biên soạn"
+  waite_nhan_xet: "Waite: nghĩa bói của các lá Ẩn chính «giả tạo và tùy tiện ở mức cao nhất» (Pictorial Key, III §3)."
+
+bo:
+  m: {ten: "Ẩn chính", y: "22 lá Ẩn chính nói về những bài học lớn, bước ngoặt của đời người."}
+  w: {ten: "Gậy", en: "Wands", nguyen_to: "Lửa", y: "hành động, đam mê, ý chí, sự nghiệp, sáng tạo"}
+  c: {ten: "Cốc", en: "Cups", nguyen_to: "Nước", y: "cảm xúc, tình yêu, các mối quan hệ, trực giác"}
+  s: {ten: "Kiếm", en: "Swords", nguyen_to: "Khí", y: "lý trí, lời nói, xung đột, sự thật, quyết định"}
+  p: {ten: "Tiền", en: "Pentacles", nguyen_to: "Đất", y: "tiền bạc, công việc, vật chất, sức khỏe, sự ổn định"}
+
+bac:
+  1: "Át"
+  2: "Hai"
+  3: "Ba"
+  4: "Bốn"
+  5: "Năm"
+  6: "Sáu"
+  7: "Bảy"
+  8: "Tám"
+  9: "Chín"
+  10: "Mười"
+  11: "Tiểu Đồng"
+  12: "Hiệp Sĩ"
+  13: "Hoàng Hậu"
+  14: "Vua"
+
+trai_bai:
+  mot_la:
+    ten: "Một lá — thông điệp"
+    mo_ta: "Rút một lá cho câu hỏi hoặc cho ngày hôm nay."
+    vi_tri: [{ten: "Thông điệp", y: "điều cần chú ý nhất lúc này"}]
+  ba_la:
+    ten: "Ba lá — Quá khứ · Hiện tại · Tương lai"
+    mo_ta: "Cách trải phổ biến hiện đại (không có trong sách Waite)."
+    vi_tri:
+      - {ten: "Quá khứ", y: "điều đã qua, đang để lại ảnh hưởng"}
+      - {ten: "Hiện tại", y: "tình hình lúc này"}
+      - {ten: "Tương lai gần", y: "xu hướng nếu mọi việc tiếp tục như hiện tại"}
+  lua_chon:
+    ten: "Ba lá — Tình huống · Thử thách · Lời khuyên"
+    mo_ta: "Cách trải phổ biến hiện đại, hợp khi cần biết nên làm gì."
+    vi_tri:
+      - {ten: "Tình huống", y: "bản chất vấn đề"}
+      - {ten: "Thử thách", y: "điều đang cản trở"}
+      - {ten: "Lời khuyên", y: "hướng nên đi"}
+  celtic:
+    ten: "Thập tự Celtic — 10 lá (Waite, 1910)"
+    mo_ta: "«Phương pháp bói Celtic cổ» trong Pictorial Key, Phần III §7 — Waite cho là hợp nhất để trả lời một câu hỏi cụ thể. Tên và ý nghĩa vị trí dịch sát sách."
+    vi_tri:
+      - {ten: "1. Bao phủ", en: "This covers him", y: "ảnh hưởng chung bao trùm người hỏi hay sự việc — bầu không khí mà mọi dòng chảy khác vận hành trong đó"}
+      - {ten: "2. Cản ngang", en: "This crosses him", y: "bản chất trở ngại; nếu là lá tốt thì lực cản không đáng kể, hoặc điều tốt tự thân lại không sinh lợi trong việc này"}
+      - {ten: "3. Đội trên đầu", en: "This crowns him", y: "mục tiêu, lý tưởng của người hỏi; điều tốt nhất có thể đạt nhưng chưa thành hiện thực"}
+      - {ten: "4. Bên dưới", en: "This is beneath him", y: "nền tảng của sự việc — điều đã thành hiện thực và người hỏi đã nắm trong tay"}
+      - {ten: "5. Phía sau", en: "This is behind him", y: "ảnh hưởng vừa qua hoặc đang qua đi"}
+      - {ten: "6. Phía trước", en: "This is before him", y: "ảnh hưởng sắp đến, sẽ tác động trong tương lai gần"}
+      - {ten: "7. Bản thân", y: "vị thế, thái độ của người hỏi trong hoàn cảnh này"}
+      - {ten: "8. Nhà (môi trường)", y: "môi trường, các khuynh hướng xung quanh: vị trí trong đời, ảnh hưởng của bạn bè thân…"}
+      - {ten: "9. Hy vọng và nỗi sợ", y: "điều người hỏi mong hoặc lo trong việc này"}
+      - {ten: "10. Kết quả", y: "điều sẽ đến — kết cục do các ảnh hưởng của những lá khác đưa lại"}
+    ghi_chu: "Waite: nếu lá 10 mơ hồ, có thể trải lại lấy lá 10 làm lá chủ; nếu lá 10 là lá hoàng gia, kết cục nằm trong tay người mà lá đó đại diện."
+
+# Waite, Pictorial Key III §5 "The Recurrence of Cards in Dealing": khi nhiều lá cùng bậc cùng xuất hiện.
+# Khóa: bậc (1=Át … 10, 11=Tiểu Đồng, 12=Hiệp Sĩ, 13=Hoàng Hậu, 14=Vua) → số lá (2,3,4) → [Việt, nguyên văn].
+# Cách áp dụng của hệ thống (sách không nói rõ khi lẫn xuôi/ngược): đếm riêng lá xuôi và lá ngược của cùng bậc.
+lap_lai:
+  xuoi:
+    14: {4: ["vinh dự lớn", "great honour"], 3: ["sự hội ý", "consultation"], 2: ["lời khuyên nhỏ", "minor counsel"]}
+    13: {4: ["tranh luận lớn", "great debate"], 3: ["bị phụ nữ lừa dối", "deception by women"], 2: ["bạn bè chân thành", "sincere friends"]}
+    12: {4: ["việc hệ trọng", "serious matters"], 3: ["tranh luận sôi nổi", "lively debate"], 2: ["sự thân mật", "intimacy"]}
+    11: {4: ["bệnh nặng", "dangerous illness"], 3: ["tranh chấp", "dispute"], 2: ["bất an", "disquiet"]}
+    10: {4: ["sự kết án", "condemnation"], 3: ["hoàn cảnh mới", "new condition"], 2: ["thay đổi", "change"]}
+    9: {4: ["một người bạn tốt", "a good friend"], 3: ["thành công", "success"], 2: ["nhận được (tiền, vật)", "receipt"]}
+    8: {4: ["đảo ngược", "reverse"], 3: ["hôn nhân", "marriage"], 2: ["hiểu biết mới", "new knowledge"]}
+    7: {4: ["mưu mô", "intrigue"], 3: ["ốm yếu", "infirmity"], 2: ["tin tức", "news"]}
+    6: {4: ["dồi dào", "abundance"], 3: ["thành công", "success"], 2: ["cáu bẳn", "irritability"]}
+    5: {4: ["nề nếp", "regularity"], 3: ["quyết tâm", "determination"], 2: ["những đêm thức trắng", "vigils"]}
+    4: {4: ["chuyến đi gần", "journey near at hand"], 3: ["điều cần suy ngẫm", "a subject of reflection"], 2: ["mất ngủ", "insomnia"]}
+    3: {4: ["tiến bộ", "progress"], 3: ["đoàn kết", "unity"], 2: ["bình yên", "calm"]}
+    2: {4: ["tranh cãi", "contention"], 3: ["an toàn", "security"], 2: ["đồng thuận", "accord"]}
+    1: {4: ["cơ hội thuận lợi", "favourable chance"], 3: ["thành công nhỏ", "small success"], 2: ["mánh lới", "trickery"]}
+  nguoc:
+    14: {4: ["nhanh chóng", "celerity"], 3: ["buôn bán", "commerce"], 2: ["dự định", "projects"]}
+    13: {4: ["bạn xấu", "bad company"], 3: ["ăn uống quá độ", "gluttony"], 2: ["công việc", "work"]}
+    12: {4: ["liên minh", "alliance"], 3: ["đối đầu trực tiếp", "a duel, or personal encounter"], 2: ["dễ phật ý", "susceptibility"]}
+    11: {4: ["thiếu thốn", "privation"], 3: ["nhàn rỗi", "idleness"], 2: ["giao du", "society"]}
+    10: {4: ["một sự kiện xảy ra", "event, happening"], 3: ["thất vọng", "disappointment"], 2: ["kỳ vọng thành sự thật", "expectation justified"]}
+    9: {4: ["cho vay nặng lãi", "usury"], 3: ["thiếu thận trọng", "imprudence"], 2: ["món lợi nhỏ", "a small profit"]}
+    8: {4: ["sai lầm", "error"], 3: ["một màn trình diễn", "a spectacle"], 2: ["điều không may", "misfortune"]}
+    7: {4: ["kẻ hay gây sự", "quarrellers"], 3: ["niềm vui", "joy"], 2: ["người tai tiếng", "women of no repute"]}
+    6: {4: ["sự lo toan", "care"], 3: ["hài lòng", "satisfaction"], 2: ["sa sút", "downfall"]}
+    5: {4: ["trật tự", "order"], 3: ["do dự", "hesitation"], 2: ["thất bại", "reverse"]}
+    4: {4: ["đi dạo, đi xa", "walks abroad"], 3: ["bất an", "disquiet"], 2: ["tranh chấp", "dispute"]}
+    3: {4: ["thành công lớn", "great success"], 3: ["thanh thản", "serenity"], 2: ["an toàn", "safety"]}
+    2: {4: ["hòa giải", "reconciliation"], 3: ["lo sợ", "apprehension"], 2: ["ngờ vực", "mistrust"]}
+    1: {4: ["ô nhục", "dishonour"], 3: ["trác táng", "debauchery"], 2: ["kẻ thù", "enemies"]}
+
+# Gợi ý đọc tổng thể — quy ước phổ biến hiện đại (không có trong sách Waite), do hệ thống áp dụng.
+tong_the:
+  nhieu_an_chinh: "Nhiều lá Ẩn chính: việc đang hỏi gắn với bài học lớn hoặc bước ngoặt, vượt ngoài chuyện thường ngày."
+  nhieu_nguoc: "Nhiều lá ngược: năng lượng đang bị chặn, trì hoãn hoặc hướng vào bên trong — nên nhìn lại trước khi đẩy mạnh."
+  bo_troi: "Bộ {bo} chiếm ưu thế: trọng tâm câu chuyện nằm ở {y}."
+  hoang_gia: "Nhiều lá hoàng gia (Tiểu Đồng, Hiệp Sĩ, Hoàng Hậu, Vua): có nhiều người tham gia vào việc này, hoặc bạn đang thể hiện nhiều vai trò."

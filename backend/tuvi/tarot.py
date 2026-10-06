@@ -1,0 +1,149 @@
+"""Tarot Rider–Waite–Smith: bộ 78 lá, xáo bài, các kiểu trải và luận theo vị trí.
+
+Dữ liệu: knowledge/tarot.yaml (trải bài, bảng lặp lại của Waite), tarot_la.yaml (tiếng Việt), tarot_waite.yaml
+(nguyên văn Waite 1910). Bài được xáo bằng random.SystemRandom (nguồn ngẫu nhiên của hệ điều hành).
+"""
+from __future__ import annotations
+
+import random
+from collections import Counter
+
+from .interpret import kb
+
+SUITS = "wcsp"
+DECK = [f"m{i:02d}" for i in range(22)] + [f"{s}{r:02d}" for s in SUITS for r in range(1, 15)]
+ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV",
+         "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"]
+_rng = random.SystemRandom()
+
+
+def _k() -> dict:
+    return kb()
+
+
+def card(cid: str, reversed_: bool = False) -> dict:
+    k = _k()
+    vi, en, meta = k["tarot_la"][cid], k["tarot_waite"][cid], k["tarot"]
+    bo = cid[0]
+    rank = int(cid[1:])
+    c = {
+        "id": cid, "ten": en["ten"], "ten_vi": vi["ten_vi"], "bo": bo, "bo_ten": meta["bo"][bo]["ten"],
+        "so": rank, "nhan": ROMAN[rank] if bo == "m" else meta["bac"][rank],
+        "an_chinh": bo == "m", "hoang_gia": bo != "m" and rank >= 11,
+        "anh": f"/tarot/{cid}.jpg", "hinh": vi["hinh"],
+        "xuoi": vi["xuoi"], "nguoc": vi["nguoc"], "khuyen": vi["khuyen"],
+        "waite": {"xuoi": vi["waite_xuoi"], "nguoc": vi["waite_nguoc"] or None,
+                  "xuoi_en": en["xuoi"], "nguoc_en": en["nguoc"] or None, "hinh_en": en.get("hinh")},
+        "nguyen_to": meta["bo"][bo].get("nguyen_to"),
+    }
+    c["nguoc_la"] = reversed_
+    c["nghia"] = c["nguoc"] if reversed_ else c["xuoi"]
+    return c
+
+
+def all_cards() -> list[dict]:
+    return [card(cid) for cid in DECK]
+
+
+def spreads() -> dict:
+    return {k: {"ten": v["ten"], "mo_ta": v["mo_ta"], "so_la": len(v["vi_tri"]), "vi_tri": v["vi_tri"]}
+            for k, v in _k()["tarot"]["trai_bai"].items()}
+
+
+def shuffle_and_pick(n: int, picks: list[int] | None = None, reversals: bool = True,
+                     rng: random.Random | None = None) -> list[tuple[str, bool]]:
+    """Xáo 78 lá rồi lấy n lá. picks: chỉ số (0–77) người dùng chọn trên dãy bài úp, không trùng nhau."""
+    rng = rng or _rng
+    deck = DECK[:]
+    rng.shuffle(deck)
+    if picks:
+        if len(picks) != n or len(set(picks)) != n or not all(0 <= i < 78 for i in picks):
+            raise ValueError(f"Cần chọn đúng {n} lá khác nhau")
+        chosen = [deck[i] for i in picks]
+    else:
+        chosen = deck[:n]
+    return [(cid, reversals and rng.random() < 0.5) for cid in chosen]
+
+
+def _recurrence(cards: list[dict]) -> list[dict]:
+    """Waite III §5: lá cùng bậc (Ẩn phụ) xuất hiện 2–4 lần — đếm riêng xuôi và ngược."""
+    table = _k()["tarot"]["lap_lai"]
+    out = []
+    for orient, key in ((False, "xuoi"), (True, "nguoc")):
+        cnt = Counter(c["so"] for c in cards if not c["an_chinh"] and c["nguoc_la"] == orient)
+        for rank, n in sorted(cnt.items(), reverse=True):
+            if n >= 2:
+                vi, en = table[key][rank][min(n, 4)]
+                out.append({"bac": _k()["tarot"]["bac"][rank], "so_la": min(n, 4), "chieu": "ngược" if orient else "xuôi",
+                            "y": vi, "en": en})
+    return out
+
+
+def _overview(cards: list[dict]) -> list[str]:
+    t = _k()["tarot"]["tong_the"]
+    n = len(cards)
+    out = []
+    if n >= 3:
+        majors = sum(c["an_chinh"] for c in cards)
+        if majors / n >= 0.4:
+            out.append(f"{majors}/{n} lá Ẩn chính — " + t["nhieu_an_chinh"].split(": ", 1)[1])
+        rev = sum(c["nguoc_la"] for c in cards)
+        if rev / n > 0.5:
+            out.append(f"{rev}/{n} lá ngược — " + t["nhieu_nguoc"].split(": ", 1)[1])
+        suits = Counter(c["bo"] for c in cards if not c["an_chinh"])
+        if suits:
+            bo, m = suits.most_common(1)[0]
+            if m >= 2 and m / n >= 0.3 and list(suits.values()).count(m) == 1:
+                info = _k()["tarot"]["bo"][bo]
+                out.append(f"{m} lá bộ {info['ten']} ({info['nguyen_to']}) — " +
+                           t["bo_troi"].format(bo=info["ten"], y=info["y"]).split(": ", 1)[1])
+        courts = sum(c["hoang_gia"] for c in cards)
+        if courts >= 3:
+            out.append(f"{courts} lá hoàng gia — " + t["hoang_gia"].split(": ", 1)[1])
+    return out
+
+
+def reading(spread_key: str, picks: list[tuple[str, bool]], question: str = "") -> dict:
+    sp = _k()["tarot"]["trai_bai"].get(spread_key)
+    if not sp:
+        raise ValueError("Kiểu trải bài không hợp lệ")
+    if len(picks) != len(sp["vi_tri"]) or len({cid for cid, _ in picks}) != len(picks) or \
+            not all(cid in _k()["tarot_la"] for cid, _ in picks):
+        raise ValueError("Bộ lá không hợp lệ cho kiểu trải này")
+    cards = [card(cid, rev) for cid, rev in picks]
+    positions = []
+    for pos, c in zip(sp["vi_tri"], cards):
+        positions.append({
+            "vi_tri": pos["ten"], "vi_tri_en": pos.get("en"), "y_vi_tri": pos["y"], "card": c,
+            "doc": f"{c['ten_vi']}{' (ngược)' if c['nguoc_la'] else ''} ở vị trí {pos['ten']}: "
+                   f"{c['nghia'][0].lower() + c['nghia'][1:]}",
+        })
+    return {
+        "spread": spread_key, "ten": sp["ten"], "cau_hoi": question.strip(),
+        "positions": positions,
+        "tong_the": _overview(cards),
+        "lap_lai": _recurrence(cards),
+        "ghi_chu": sp.get("ghi_chu"),
+        "nguon": _k()["tarot"]["nguon"],
+    }
+
+
+def draw(spread_key: str, question: str = "", picks: list[int] | None = None, reversals: bool = True) -> dict:
+    sp = _k()["tarot"]["trai_bai"].get(spread_key)
+    if not sp:
+        raise ValueError("Kiểu trải bài không hợp lệ")
+    return reading(spread_key, shuffle_and_pick(len(sp["vi_tri"]), picks, reversals), question)
+
+
+def ai_payload(r: dict) -> dict:
+    """Dữ liệu gọn cho AI: chỉ những gì engine đã rút và luận."""
+    return {
+        "cau_hoi": r["cau_hoi"] or "(không nêu câu hỏi cụ thể — đọc tổng quát)",
+        "kieu_trai": r["ten"],
+        "cac_la": [{"vi_tri": p["vi_tri"], "y_nghia_vi_tri": p["y_vi_tri"], "la": p["card"]["ten_vi"],
+                    "ten_goc": p["card"]["ten"], "chieu": "ngược" if p["card"]["nguoc_la"] else "xuôi",
+                    "nghia_hien_dai": p["card"]["nghia"], "nghia_goc_waite": p["card"]["waite"]["nguoc" if p["card"]["nguoc_la"] else "xuoi"],
+                    "loi_khuyen_la": p["card"]["khuyen"]} for p in r["positions"]],
+        "nhan_xet_tong_the": r["tong_the"],
+        "lap_lai_theo_waite": [f"{x['so_la']} lá {x['bac']} {x['chieu']}: {x['y']}" for x in r["lap_lai"]],
+    }

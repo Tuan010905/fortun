@@ -26,7 +26,7 @@ from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
-from tuvi import thansohoc
+from tuvi import tarot, thansohoc
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -108,6 +108,24 @@ class HaircutReq(BaseModel):
 class NumerologyReq(BaseModel):
     birth: BirthInput
     year: int | None = Field(None, ge=1901, le=2099)
+
+
+class TarotDrawReq(BaseModel):
+    spread: Literal["mot_la", "ba_la", "lua_chon", "celtic"] = "ba_la"
+    question: str = Field("", max_length=300)
+    picks: list[int] | None = Field(None, max_length=10)
+    reversals: bool = True
+
+
+class TarotCard(BaseModel):
+    id: str = Field(pattern=r"^(m(0\d|1\d|2[01])|[wcsp](0[1-9]|1[0-4]))$")
+    reversed: bool = False
+
+
+class TarotAIReq(BaseModel):
+    spread: Literal["mot_la", "ba_la", "lua_chon", "celtic"]
+    question: str = Field("", max_length=300)
+    cards: list[TarotCard] = Field(min_length=1, max_length=10)
 
 
 class TodayReq(BaseModel):
@@ -220,6 +238,30 @@ def than_so_hoc(req: NumerologyReq):
     """Thần số học dùng ngày sinh dương lịch (lá số tự đổi nếu người dùng nhập âm lịch) và họ tên đầy đủ."""
     c = req.birth.chart()
     return thansohoc.report(req.birth.name, c.solar, req.year or _this_year(), date.today())
+
+
+@app.get("/api/tarot/cards")
+def tarot_cards():
+    """Toàn bộ 78 lá (tra cứu) và các kiểu trải bài."""
+    return {"cards": tarot.all_cards(), "spreads": tarot.spreads(), "nguon": tarot.kb()["tarot"]["nguon"]}
+
+
+@app.post("/api/tarot/draw", dependencies=[Depends(limit("chart", 60))])
+def tarot_draw(req: TarotDrawReq):
+    try:
+        return tarot.draw(req.spread, req.question, req.picks, req.reversals)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.post("/api/tarot/ai", dependencies=[Depends(limit("ai", 10))])
+async def tarot_ai(req: TarotAIReq):
+    _require_ai()
+    try:
+        r = tarot.reading(req.spread, [(c.id, c.reversed) for c in req.cards], req.question)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+    return StreamingResponse(ai.stream_tarot(tarot.ai_payload(r)), media_type="text/plain; charset=utf-8")
 
 
 @app.post("/api/hop-doi")

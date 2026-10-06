@@ -1,0 +1,249 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { api, streamText, TarotCard, TarotReading, TarotSpread } from "@/lib/api";
+import { AIReading } from "./AIPanel";
+
+const ORDER = ["mot_la", "ba_la", "lua_chon", "celtic"];
+
+function CardBack({ onClick, picked, label }: { onClick?: () => void; picked?: boolean; label?: string }) {
+  return (
+    <button type="button" onClick={onClick} disabled={picked} aria-label={label}
+      className={`relative aspect-[33/56] rounded-md border transition-transform ${picked ? "opacity-25" : "hover:-translate-y-1"}`}
+      style={{ background: "repeating-linear-gradient(45deg, var(--accent, #9B2C2C) 0 6px, #7d2222 6px 12px)", borderColor: "var(--gold)" }}>
+      <span className="absolute inset-1 rounded-sm border" style={{ borderColor: "rgba(183,134,43,.7)" }} />
+    </button>
+  );
+}
+
+function CardFace({ c, size = "md", onClick, cross }: { c: TarotCard; size?: "sm" | "md" | "lg"; onClick?: () => void; cross?: boolean }) {
+  const w = { sm: "w-16", md: "w-24 sm:w-28", lg: "w-36" }[size];
+  return (
+    <button type="button" onClick={onClick} className={`${w} shrink-0`} title={`${c.ten_vi}${c.nguoc_la ? " (ngược)" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={c.anh} alt={`${c.ten} — ${c.ten_vi}`} loading="lazy"
+        className="w-full rounded-md border border-line shadow-sm"
+        style={{ transform: `${cross ? "rotate(90deg)" : ""} ${c.nguoc_la ? "rotate(180deg)" : ""}`.trim() || undefined }} />
+    </button>
+  );
+}
+
+function CardDetail({ c, pos }: { c: TarotCard; pos?: { vi_tri: string; vi_tri_en?: string; y_vi_tri: string } }) {
+  return (
+    <div className="grid sm:grid-cols-[9rem_1fr] gap-4">
+      <CardFace c={c} size="lg" />
+      <div className="grid gap-2 text-sm content-start">
+        <div>
+          <div className="font-serif font-bold text-lg">{c.ten_vi}{c.nguoc_la ? " — ngược" : ""}</div>
+          <div className="text-xs text-muted">{c.ten} · {c.an_chinh ? `Ẩn chính ${c.nhan}` : `${c.nhan} ${c.bo_ten} · nguyên tố ${c.nguyen_to}`}</div>
+        </div>
+        {pos && <div className="rounded-md bg-gold-soft p-2"><b>Vị trí {pos.vi_tri}</b>{pos.vi_tri_en ? <i className="text-muted"> («{pos.vi_tri_en}»)</i> : ""}: {pos.y_vi_tri}</div>}
+        <p><b>{c.nguoc_la ? "Nghĩa ngược" : "Nghĩa xuôi"}:</b> {c.nghia}</p>
+        <p className="text-muted">{c.nguoc_la ? `Khi xuôi: ${c.xuoi}` : `Khi ngược: ${c.nguoc}`}</p>
+        <p><b>Lời khuyên:</b> {c.khuyen}</p>
+        <p className="text-muted"><b>Hình:</b> {c.hinh}</p>
+        <details className="rounded-md border border-line p-2">
+          <summary className="cursor-pointer font-semibold">Nghĩa gốc của Waite (1910)</summary>
+          <div className="grid gap-1.5 mt-2">
+            <div><b>Xuôi:</b> {c.waite.xuoi}<div className="text-xs text-muted italic">“{c.waite.xuoi_en}”</div></div>
+            <div><b>Ngược:</b> {c.waite.nguoc ?? "Waite không ghi nghĩa ngược cho lá này."}
+              {c.waite.nguoc_en && <div className="text-xs text-muted italic">“{c.waite.nguoc_en}”</div>}</div>
+            {c.waite.hinh_en && <div className="text-xs text-muted">Waite tả hình: <i>“{c.waite.hinh_en}”</i></div>}
+          </div>
+        </details>
+      </div>
+    </div>
+  );
+}
+
+function CelticLayout({ r, onPick }: { r: TarotReading; onPick: (i: number) => void }) {
+  const p = r.positions;
+  const cell = (i: number, area: string, cross = false) => (
+    <div style={{ gridArea: area }} className={`flex flex-col items-center gap-1 ${cross ? "z-10" : ""}`}>
+      <CardFace c={p[i].card} size="sm" onClick={() => onPick(i)} cross={cross} />
+      {!cross && <span className="text-[10px] text-muted text-center leading-tight">{p[i].vi_tri}</span>}
+    </div>
+  );
+  return (
+    <div className="overflow-x-auto w-0 min-w-full">
+      <div className="grid gap-x-2 sm:gap-x-3 gap-y-2 items-center mx-auto w-max" style={{
+        gridTemplateAreas: `". c3 . . s10" "c6 c1 c5 . s9" ". c4 . . s8" ". . . . s7"`,
+        gridTemplateColumns: "repeat(3, 4.25rem) 0.5rem 4.25rem" }}>
+        {cell(2, "c3")}{cell(5, "c6")}
+        <div style={{ gridArea: "c1" }} className="relative flex flex-col items-center gap-1">
+          <CardFace c={p[0].card} size="sm" onClick={() => onPick(0)} />
+          <div className="absolute top-6"><CardFace c={p[1].card} size="sm" onClick={() => onPick(1)} cross /></div>
+          <span className="text-[10px] text-muted text-center leading-tight">1 · 2 (cản ngang)</span>
+        </div>
+        {cell(4, "c5")}{cell(3, "c4")}
+        {cell(9, "s10")}{cell(8, "s9")}{cell(7, "s8")}{cell(6, "s7")}
+      </div>
+    </div>
+  );
+}
+
+export default function Tarot({ aiEnabled }: { aiEnabled: boolean }) {
+  const [deck, setDeck] = useState<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> } | null>(null);
+  const [spread, setSpread] = useState("ba_la");
+  const [question, setQuestion] = useState("");
+  const [reversals, setReversals] = useState(true);
+  const [picking, setPicking] = useState(false);
+  const [picks, setPicks] = useState<number[]>([]);
+  const [res, setRes] = useState<TarotReading | null>(null);
+  const [focus, setFocus] = useState(0);
+  const [err, setErr] = useState("");
+  const [ai, setAi] = useState({ text: "", loading: false, error: "" });
+  const [lookup, setLookup] = useState<TarotCard | null>(null);
+  const [filter, setFilter] = useState("m");
+
+  useEffect(() => { api.tarotCards().then(setDeck).catch((e) => setErr(e.message)); }, []);
+  const sp = deck?.spreads[spread];
+  const need = sp?.so_la ?? 3;
+
+  const run = async (chosen: number[] | null) => {
+    setErr("");
+    setAi({ text: "", loading: false, error: "" });
+    try {
+      const r = await api.tarotDraw(spread, question, chosen, reversals);
+      setRes(r);
+      setFocus(0);
+      setPicking(false);
+      setPicks([]);
+    } catch (e) { setErr((e as Error).message); }
+  };
+
+  const pick = (i: number) => {
+    const next = [...picks, i];
+    setPicks(next);
+    if (next.length === need) run(next);
+  };
+
+  const askAI = async () => {
+    if (!res) return;
+    setAi({ text: "", loading: true, error: "" });
+    try {
+      await streamText("/api/tarot/ai", {
+        spread: res.spread, question: res.cau_hoi,
+        cards: res.positions.map((p) => ({ id: p.card.id, reversed: p.card.nguoc_la })),
+      }, (t) => setAi((a) => ({ ...a, text: a.text + t })));
+      setAi((a) => ({ ...a, loading: false }));
+    } catch (e) { setAi({ text: "", loading: false, error: (e as Error).message }); }
+  };
+
+  const library = useMemo(() => deck?.cards.filter((c) => c.bo === filter) ?? [], [deck, filter]);
+  if (!deck) return <div className="card p-5 text-sm text-muted">{err || "Đang tải bộ bài…"}</div>;
+
+  return (
+    <div className="grid gap-4">
+      <div className="card p-5 grid gap-4">
+        <div>
+          <h3 className="font-serif font-bold text-lg">Tarot Rider–Waite–Smith</h3>
+          <p className="text-xs text-muted">Bộ bài gốc 1909 (tranh Pamela Colman Smith) và nghĩa theo sách của chính A. E. Waite (1910),
+            kèm nghĩa hiện đại. Tarot là công cụ để suy ngẫm, không phải lời tiên tri.</p>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
+          {ORDER.map((k) => (
+            <button key={k} type="button" onClick={() => { setSpread(k); setPicking(false); setPicks([]); }}
+              className={`rounded-lg border p-2.5 text-left text-sm ${spread === k ? "border-gold bg-gold-soft" : "border-line hover:bg-surface-2"}`}>
+              <div className="font-semibold">{deck.spreads[k].ten}</div>
+              <div className="text-xs text-muted">{deck.spreads[k].so_la} lá</div>
+            </button>
+          ))}
+        </div>
+        {sp && <p className="text-xs text-muted">{sp.mo_ta}</p>}
+        <input className="input" placeholder="Câu hỏi của bạn (không bắt buộc) — ví dụ: Tôi nên làm gì với công việc hiện tại?"
+          value={question} maxLength={300} onChange={(e) => setQuestion(e.target.value)} />
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={reversals} onChange={(e) => setReversals(e.target.checked)} />
+          Dùng lá ngược (Waite có ghi nghĩa ngược; bỏ chọn nếu bạn chỉ muốn đọc lá xuôi)
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn" onClick={() => { setPicking(true); setPicks([]); setRes(null); }}>
+            ✋ Tự chọn {need} lá
+          </button>
+          <button type="button" className="btn-ghost" onClick={() => run(null)}>Rút ngẫu nhiên</button>
+        </div>
+        {err && <p className="text-bad text-sm">{err}</p>}
+        {picking && (
+          <div className="grid gap-2">
+            <p className="text-sm">Bài đã được xáo. Hãy tập trung vào câu hỏi và chọn <b>{need - picks.length}</b> lá nữa.</p>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(2.6rem,1fr))] gap-1.5">
+              {Array.from({ length: 78 }, (_, i) => (
+                <CardBack key={i} picked={picks.includes(i)} onClick={() => pick(i)} label={`Lá úp số ${i + 1}`} />
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {res && (
+        <div className="card p-5 grid gap-4">
+          <div>
+            <h3 className="font-serif font-bold text-lg">{res.ten}</h3>
+            {res.cau_hoi && <p className="text-sm">Câu hỏi: <i>{res.cau_hoi}</i></p>}
+          </div>
+          {res.spread === "celtic"
+            ? <CelticLayout r={res} onPick={setFocus} />
+            : (
+              <div className="flex flex-wrap justify-center gap-4">
+                {res.positions.map((p, i) => (
+                  <div key={i} className={`flex flex-col items-center gap-1 rounded-lg p-1 ${focus === i ? "bg-gold-soft" : ""}`}>
+                    <CardFace c={p.card} onClick={() => setFocus(i)} />
+                    <span className="text-xs font-semibold">{p.vi_tri}</span>
+                    <span className="text-[11px] text-muted">{p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          <div className="rounded-lg border border-line p-3">
+            <CardDetail c={res.positions[focus].card} pos={res.positions[focus]} />
+          </div>
+          <div className="grid gap-1.5 text-sm">
+            <h4 className="font-serif font-bold">Đọc theo từng vị trí</h4>
+            {res.positions.map((p, i) => (
+              <button key={i} type="button" onClick={() => setFocus(i)} className="text-left border-l-2 pl-3 hover:bg-surface-2"
+                style={{ borderColor: p.card.nguoc_la ? "var(--bad)" : "var(--good)" }}>{p.doc}</button>
+            ))}
+          </div>
+          {(res.tong_the.length > 0 || res.lap_lai.length > 0) && (
+            <div className="rounded-lg bg-gold-soft p-3 text-sm grid gap-1.5">
+              <div className="font-semibold">Nhìn tổng thể</div>
+              {res.tong_the.map((t) => <div key={t}>• {t}</div>)}
+              {res.lap_lai.map((x) => (
+                <div key={x.bac + x.chieu}>• {x.so_la} lá {x.bac} {x.chieu} — theo Waite: <b>{x.y}</b> <i className="text-muted">(“{x.en}”)</i></div>
+              ))}
+            </div>
+          )}
+          {res.ghi_chu && <p className="text-xs text-muted">{res.ghi_chu}</p>}
+          <div className="grid gap-2">
+            <button type="button" className="btn justify-self-start" disabled={!aiEnabled || ai.loading} onClick={askAI}>
+              ✦ Nhờ AI kết nối thành câu chuyện
+            </button>
+            {(ai.text || ai.loading || ai.error) && <AIReading text={ai.text} loading={ai.loading} error={ai.error} />}
+          </div>
+        </div>
+      )}
+
+      <details className="card p-5">
+        <summary className="cursor-pointer font-serif font-bold">Tra cứu 78 lá bài</summary>
+        <div className="flex flex-wrap gap-2 mt-3">
+          {[["m", "Ẩn chính"], ["w", "Gậy · Lửa"], ["c", "Cốc · Nước"], ["s", "Kiếm · Khí"], ["p", "Tiền · Đất"]].map(([k, l]) => (
+            <button key={k} type="button" className="btn-ghost" aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
+          ))}
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 mt-3">
+          {library.map((c) => (
+            <div key={c.id} className="flex flex-col items-center gap-0.5">
+              <CardFace c={c} size="sm" onClick={() => setLookup(c)} />
+              <span className="text-[10px] text-center leading-tight">{c.ten_vi}</span>
+            </div>
+          ))}
+        </div>
+        {lookup && <div className="rounded-lg border border-line p-3 mt-3"><CardDetail c={lookup} /></div>}
+      </details>
+
+      <p className="text-xs text-muted">Nguồn: {deck.nguon.waite}. {deck.nguon.tranh}. {deck.nguon.hien_dai}. {deck.nguon.waite_nhan_xet}
+        {" "}Bài được xáo bằng bộ sinh số ngẫu nhiên của hệ điều hành; mỗi lá có 50% khả năng ra ngược khi bật lá ngược.</p>
+    </div>
+  );
+}

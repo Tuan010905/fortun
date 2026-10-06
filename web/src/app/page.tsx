@@ -14,15 +14,17 @@ import { Paragraph } from "@/components/Narrative";
 import Report, { ReportYear } from "@/components/Report";
 import Today from "@/components/Today";
 import ThanSoHoc from "@/components/ThanSoHoc";
+import Tarot from "@/components/Tarot";
 import Verify from "@/components/Verify";
 import { api, auth, profiles, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
-type Tab = "hom_nay" | "la_so" | "van_han" | "than_so" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
+type Tab = "hom_nay" | "la_so" | "van_han" | "than_so" | "tarot" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
   ["hom_nay", "Hôm nay"],
   ["la_so", "Lá số & luận cung"],
   ["van_han", "Vận hạn năm · tháng · ngày"],
   ["than_so", "Thần số học"],
+  ["tarot", "Tarot"],
   ["hop_doi", "Hợp đôi"],
   ["chon_ngay", "Chọn ngày tốt"],
   ["kiem_chung", "Kiểm chứng & định giờ"],
@@ -203,7 +205,7 @@ export default function Home() {
           </nav>
 
           <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 items-start">
-            <div className={`${tab === "hom_nay" ? "hidden lg:grid" : "grid"} gap-3 lg:sticky lg:top-4`}>
+            <div className={`${["hom_nay", "than_so", "tarot"].includes(tab) ? "hidden lg:grid" : "grid"} gap-3 lg:sticky lg:top-4`}>
               <ChartGrid
                 palaces={chart.palaces}
                 info={chart.info}
@@ -272,6 +274,8 @@ export default function Home() {
               {tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} />}
 
               {tab === "than_so" && <ThanSoHoc birth={birth} currentYear={currentYear} />}
+
+              {tab === "tarot" && <Tarot aiEnabled={aiEnabled} />}
 
               {tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
 

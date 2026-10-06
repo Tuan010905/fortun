@@ -210,6 +210,20 @@ export type Question = {
 };
 
 export type CompatParagraph = { text: string; tone: number; basis: string };
+export type TarotCard = {
+  id: string; ten: string; ten_vi: string; bo: string; bo_ten: string; so: number; nhan: string;
+  an_chinh: boolean; hoang_gia: boolean; anh: string; hinh: string; xuoi: string; nguoc: string; khuyen: string;
+  waite: { xuoi: string; nguoc: string | null; xuoi_en: string; nguoc_en: string | null; hinh_en?: string };
+  nguyen_to: string | null; nguoc_la: boolean; nghia: string;
+};
+export type TarotSpread = { ten: string; mo_ta: string; so_la: number; vi_tri: { ten: string; en?: string; y: string }[] };
+export type TarotReading = {
+  spread: string; ten: string; cau_hoi: string;
+  positions: { vi_tri: string; vi_tri_en?: string; y_vi_tri: string; card: TarotCard; doc: string }[];
+  tong_the: string[]; lap_lai: { bac: string; so_la: number; chieu: string; y: string; en: string }[];
+  ghi_chu?: string; nguon: Record<string, string>;
+};
+
 export type NumCell = { so: number; lan: number };
 export type NumArrow = { loai: "manh" | "trong"; so: number[]; ten: string; y: string };
 export type Numerology = {
@@ -368,6 +382,9 @@ export const api = {
     post<TodayReport>("/api/hom-nay", { birth, day, hour: new Date().getHours() }),
   haircut: (birth: Birth, mode: string, start: string, days: number) =>
     post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
+  tarotCards: () => fetch("/api/tarot/cards").then((r) => r.json() as Promise<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>),
+  tarotDraw: (spread: string, question: string, picks: number[] | null, reversals: boolean) =>
+    post<TarotReading>("/api/tarot/draw", { spread, question, picks, reversals }),
   numerology: (b: Birth, year: number) => post<Numerology>("/api/than-so-hoc", { birth: b, year }),
   compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>

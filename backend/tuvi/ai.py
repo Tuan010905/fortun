@@ -64,17 +64,17 @@ def enabled() -> bool:
 _anthropic = None
 
 
-async def _stream_anthropic(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+async def _stream_anthropic(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
     global _anthropic
     import anthropic
     if _anthropic is None:
         _anthropic = anthropic.AsyncAnthropic()
     knowledge = json.dumps(kb(), ensure_ascii=False, sort_keys=True)
     system = [
-        {"type": "text", "text": SYSTEM_RULES},
+        {"type": "text", "text": rules},
         {"type": "text", "text": "KHO KIẾN THỨC THAM KHẢO (JSON):\n" + knowledge,
          "cache_control": {"type": "ephemeral", "ttl": "1h"}},
-    ]
+    ] if rules is SYSTEM_RULES else [{"type": "text", "text": rules}]
     async with _anthropic.beta.messages.stream(
         model=MODELS["anthropic"],
         max_tokens=max_tokens,
@@ -95,7 +95,7 @@ async def _stream_anthropic(messages: list[dict], max_tokens: int) -> AsyncItera
 _gemini = None
 
 
-async def _stream_gemini(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
     global _gemini
     from google import genai
     from google.genai import types
@@ -103,7 +103,7 @@ async def _stream_gemini(messages: list[dict], max_tokens: int) -> AsyncIterator
         _gemini = genai.Client()  # đọc GEMINI_API_KEY / GOOGLE_API_KEY từ môi trường
     contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
                 for m in messages]
-    config = types.GenerateContentConfig(system_instruction=SYSTEM_RULES, max_output_tokens=max_tokens,
+    config = types.GenerateContentConfig(system_instruction=rules, max_output_tokens=max_tokens,
                                          temperature=0.7)
     async for chunk in await _gemini.aio.models.generate_content_stream(
             model=MODELS["gemini"], contents=contents, config=config):
@@ -112,10 +112,10 @@ async def _stream_gemini(messages: list[dict], max_tokens: int) -> AsyncIterator
 
 
 # ---------------- Ollama (cục bộ, miễn phí) ----------------
-async def _stream_ollama(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
+async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
     import httpx
     body = {"model": MODELS["ollama"], "stream": True,
-            "messages": [{"role": "system", "content": SYSTEM_RULES}] + messages,
+            "messages": [{"role": "system", "content": rules}] + messages,
             "options": {"num_predict": max_tokens, "num_ctx": 16384, "temperature": 0.6}}
     async with httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5)) as client:
         try:
@@ -140,8 +140,8 @@ async def _stream_ollama(messages: list[dict], max_tokens: int) -> AsyncIterator
 _STREAMERS = {"anthropic": _stream_anthropic, "gemini": _stream_gemini, "ollama": _stream_ollama}
 
 
-async def _stream(messages: list[dict], max_tokens: int) -> AsyncIterator[str]:
-    async for t in _STREAMERS[provider_name()](messages, max_tokens):
+async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
+    async for t in _STREAMERS[provider_name()](messages, max_tokens, rules):
         yield t
 
 
@@ -165,4 +165,20 @@ async def stream_chat(chart_payload: dict, history: list[dict], message: str) ->
     messages += history[-12:]
     messages.append({"role": "user", "content": message})
     async for chunk in _stream(messages, max_tokens=4000):
+        yield chunk
+
+
+TAROT_RULES = """Bạn là người đọc bài Tarot Rider–Waite–Smith, viết tiếng Việt ấm áp, rõ ràng cho người dùng phổ thông.
+QUY TẮC BẮT BUỘC:
+- Chỉ dựa vào các lá bài, vị trí và ý nghĩa được cung cấp trong JSON. KHÔNG tự đổi lá, không thêm lá, không bịa ý nghĩa mới.
+- Đọc theo từng vị trí rồi kết nối thành một câu chuyện liền mạch trả lời câu hỏi; nêu rõ lá nào nói điều gì.
+- Ưu tiên nghĩa hiện đại ("xuoi"/"nguoc"); có thể nhắc nghĩa gốc của Waite khi nó làm rõ thêm.
+- Không phán đoán chắc chắn về sức khỏe, pháp lý, tài chính, sinh tử; không khuyên hành động nguy hiểm. Nhắc rằng Tarot là
+  công cụ suy ngẫm, quyết định cuối cùng thuộc về người hỏi.
+- Kết thúc bằng 2–3 gợi ý hành động cụ thể. Độ dài vừa phải (350–600 chữ)."""
+
+
+async def stream_tarot(payload: dict) -> AsyncIterator[str]:
+    user = "TRẢI BÀI TAROT CẦN LUẬN (JSON):\n" + _dump(payload)
+    async for chunk in _stream([{"role": "user", "content": user}], max_tokens=3000, rules=TAROT_RULES):
         yield chunk
