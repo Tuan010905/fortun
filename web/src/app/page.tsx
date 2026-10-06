@@ -11,11 +11,13 @@ import Forecast from "@/components/Forecast";
 import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
 import { Paragraph } from "@/components/Narrative";
 import Report, { ReportYear } from "@/components/Report";
+import Today from "@/components/Today";
 import Verify from "@/components/Verify";
 import { api, auth, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
-type Tab = "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
+type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
+  ["hom_nay", "Hôm nay"],
   ["la_so", "Lá số & luận cung"],
   ["van_han", "Vận hạn năm · tháng · ngày"],
   ["hop_doi", "Hợp đôi"],
@@ -48,6 +50,7 @@ export default function Home() {
   const [showLuu, setShowLuu] = useState(true);
   const [ai, setAi] = useState<{ title: string; text: string; loading: boolean; error: string } | null>(null);
   const [user, setUser] = useState<User | null>(null);
+  const [storedBirth, setStoredBirth] = useState<Birth | null>(null);
   const [showAuth, setShowAuth] = useState(false);
   const [savedId, setSavedId] = useState<number | null>(null);
   const [editing, setEditing] = useState<SavedProfile | null>(null);
@@ -72,16 +75,20 @@ export default function Home() {
     auth.me().then((d) => setUser(d.user)).catch(() => {});
     api.meta().then(setMeta).catch(() => {});
     const saved = loadBirth();
-    if (saved) setInitial(saved);
+    if (saved) {
+      setInitial(saved);
+      setStoredBirth(saved);
+      if (new URLSearchParams(window.location.search).get("tab") === "hom_nay") submit(saved, null, "hom_nay");
+    }
   }, []);
 
   const openSaved = (p: SavedProfile) => {
     setEditing(p);
     setInitial(p.birth);
-    submit(p.birth, p.id);
+    submit(p.birth, p.id, "hom_nay");
   };
 
-  const submit = async (b: Birth, fromSaved: number | null = null) => {
+  const submit = async (b: Birth, fromSaved: number | null = null, openTab: Tab = "la_so") => {
     setLoading(true);
     setErr("");
     if (!meta) api.meta().then(setMeta).catch(() => {});
@@ -95,6 +102,8 @@ export default function Home() {
       setYearStars(c.year);
       setAi(null);
       setSavedId(fromSaved);
+      setTab(openTab);
+      setStoredBirth(b);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
     } catch (e) {
       setErr((e as Error).message);
@@ -157,6 +166,7 @@ export default function Home() {
       {!chart && (
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
           <div className="grid gap-4">
+            {storedBirth && <Today birth={storedBirth} compact onOpen={() => submit(storedBirth, null, "hom_nay")} />}
             <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b)} />
             <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />
           </div>
@@ -185,7 +195,7 @@ export default function Home() {
           </nav>
 
           <div className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 items-start">
-            <div className="grid gap-3 lg:sticky lg:top-4">
+            <div className={`${tab === "hom_nay" ? "hidden lg:grid" : "grid"} gap-3 lg:sticky lg:top-4`}>
               <ChartGrid
                 palaces={chart.palaces}
                 info={chart.info}
@@ -250,6 +260,8 @@ export default function Home() {
                   onHighlight={setHighlight}
                   onAskAI={(task, year, month) => runAI(task === "nam" ? `Vận hạn năm ${year}` : `Vận hạn tháng ${month}/${year}`, { task, year, month })} />
               )}
+
+              {tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} />}
 
               {tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
 

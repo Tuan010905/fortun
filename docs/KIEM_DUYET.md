@@ -46,6 +46,9 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
   trọng số giữa lịch truyền thống và lá số riêng. Ngày giao tiết được tính lúc 12h trưa nên có thể lệch 1 ngày
   khi tiết rơi vào buổi chiều tối.
 
+- `backend/tuvi/today.py`: hướng Hỷ thần / Tài thần theo can ngày (`HY_THAN`, `TAI_THAN`) lấy theo lịch vạn niên
+  phổ biến — các nguồn có chỗ khác nhau, cần đối chiếu.
+
 ## 5. Trọng số điểm số và tín hiệu vận hạn
 - `STAR_INFO` (trọng số từng sao) trong `stars.py`
 - `forecast.py`: cách cộng điểm năm (Đại vận 35%, Thái Tuế 35%, Tiểu vận 30%)

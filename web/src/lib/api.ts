@@ -207,6 +207,20 @@ export type PickedDay = {
 };
 export type PickResult = { purpose: string; days: PickedDay[]; top: PickedDay[]; note: string };
 
+export type TodayReport = {
+  date: string; weekday: string; score: number; rating: string;
+  lunar: { day: number; month: number; year: number; leap: boolean; text: string };
+  can_chi: string;
+  reasons: { text: string; tone: number; pos?: number }[];
+  do: string[]; avoid: string[]; hop_viec: string[];
+  cung: string | null; pos: number | null;
+  lich: { than: string; hoang_dao: boolean; truc: string; tam_nuong: boolean; nguyet_ky: boolean; hy_than: string; tai_than: string };
+  hours: { chi: string; khung: string; than: string; now: boolean }[];
+  month: { label: string; score: number; rating: string; focus: string } | null;
+  week: { date: string; weekday: string; lunar: string; score: number; rating: string }[];
+  best_next: { date: string; weekday: string; lunar: string; score: number; rating: string };
+};
+
 export type Meta = {
   schools: Record<string, string>;
   event_kinds: Record<string, string>;
@@ -280,6 +294,8 @@ export const api = {
     post<{ year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[] }>("/api/year", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
+  today: (birth: Birth, day?: string) =>
+    post<TodayReport>("/api/hom-nay", { birth, day, hour: new Date().getHours() }),
   compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>
     post<PickResult>("/api/chon-ngay", { births, purpose, start, days }),

@@ -23,6 +23,7 @@ from tuvi.combos import Context
 from tuvi.narrative import Narrator, detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, pick_days
+from tuvi.today import today_report
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -92,6 +93,12 @@ class PickDaysReq(BaseModel):
     purpose: str
     start: date
     days: int = Field(60, ge=7, le=180)
+
+
+class TodayReq(BaseModel):
+    birth: BirthInput
+    day: date | None = None
+    hour: int | None = Field(None, ge=0, le=23)
 
 
 class VerifyScoreReq(BaseModel):
@@ -169,6 +176,14 @@ def days(req: DayReq):
         return {"days": day_forecast(c, req.year, req.month, req.leap)}
     except (StopIteration, ValueError) as e:
         raise HTTPException(400, "Tháng không hợp lệ") from e
+
+
+@app.post("/api/hom-nay", dependencies=[Depends(limit("chart", 60))])
+def hom_nay(req: TodayReq):
+    d = req.day or date.today()
+    if d.year < 1902 or d.year > 2098:
+        raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
+    return today_report(req.birth.chart(), d, req.hour)
 
 
 @app.post("/api/hop-doi")

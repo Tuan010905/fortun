@@ -1,0 +1,191 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { api, Birth, TodayReport } from "@/lib/api";
+import { RichText } from "./Narrative";
+
+const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const fmt = (s: string) => s.split("-").reverse().join("/");
+
+type InstallEvent = Event & { prompt: () => Promise<void> };
+
+function InstallHint() {
+  const [evt, setEvt] = useState<InstallEvent | null>(null);
+  const [ios, setIos] = useState(false);
+  const [installed, setInstalled] = useState(false);
+  useEffect(() => {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches;
+    setInstalled(standalone);
+    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone);
+    const h = (e: Event) => { e.preventDefault(); setEvt(e as InstallEvent); };
+    window.addEventListener("beforeinstallprompt", h);
+    return () => window.removeEventListener("beforeinstallprompt", h);
+  }, []);
+  if (installed) return null;
+  if (evt) {
+    return <button type="button" className="btn-ghost" onClick={() => evt.prompt()}>📲 Cài lên màn hình chính để xem mỗi ngày</button>;
+  }
+  if (ios) {
+    return <p className="text-xs text-muted">📲 Mẹo: trên iPhone, bấm nút Chia sẻ → “Thêm vào MH chính” để mở “Hôm nay của bạn” như một app.</p>;
+  }
+  return <p className="text-xs text-muted">📲 Mẹo: dùng menu trình duyệt → “Cài đặt ứng dụng / Thêm vào màn hình chính” để xem mỗi ngày.</p>;
+}
+
+export default function Today({
+  birth,
+  onHighlight,
+  compact = false,
+  onOpen,
+}: {
+  birth: Birth;
+  onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
+  compact?: boolean;
+  onOpen?: () => void;
+}) {
+  const [day, setDay] = useState(() => iso(new Date()));
+  const [r, setR] = useState<TodayReport | null>(null);
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    setErr("");
+    api.today(birth, day).then((x) => alive && setR(x)).catch((e) => alive && setErr(e.message));
+    return () => { alive = false; };
+  }, [birth, day]);
+
+  const shift = (n: number) => {
+    const d = new Date(day + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    setDay(iso(d));
+  };
+  const isToday = day === iso(new Date());
+
+  if (err) return <div className="card p-4 text-sm text-bad">{err}</div>;
+  if (!r) return <div className="card p-4 text-sm text-muted">Đang xem ngày…</div>;
+
+  if (compact) {
+    return (
+      <div className="card p-4 grid gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <div className="text-xs uppercase tracking-wider text-muted">Hôm nay của {birth.name || "bạn"}</div>
+            <div className="font-serif font-bold">{r.weekday}, {fmt(r.date)} · ÂL {r.lunar.day}/{r.lunar.month}</div>
+          </div>
+          <div className="text-right">
+            <div className="text-3xl font-bold tabular-nums" style={{ color: tone(r.score) }}>{r.score}</div>
+            <div className="text-xs font-semibold">{r.rating}</div>
+          </div>
+        </div>
+        {r.reasons[0] && <p className="text-sm"><RichText text={r.reasons[0].text} /></p>}
+        {r.do[0] && <p className="text-sm text-good">✓ {r.do[0]}</p>}
+        {r.avoid[0] && <p className="text-sm text-bad">⚠ {r.avoid[0]}</p>}
+        {onOpen && <button type="button" className="btn justify-self-start" onClick={onOpen}>Xem đầy đủ hôm nay →</button>}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-4">
+      <div className="card p-5 grid gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="text-xs uppercase tracking-wider text-muted">{isToday ? "Hôm nay của bạn" : "Xem ngày"}</div>
+            <h3 className="font-serif text-xl font-bold">{r.weekday}, {fmt(r.date)}</h3>
+            <div className="text-sm text-muted">Âm lịch {r.lunar.text} · ngày {r.can_chi}</div>
+          </div>
+          <div className="flex gap-1.5">
+            <button type="button" className="btn-ghost" onClick={() => shift(-1)}>‹</button>
+            {!isToday && <button type="button" className="btn-ghost" onClick={() => setDay(iso(new Date()))}>Hôm nay</button>}
+            <button type="button" className="btn-ghost" onClick={() => shift(1)}>›</button>
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
+          <div className="rounded-xl p-4 text-center bg-surface-2 min-w-28">
+            <div className="text-4xl font-bold tabular-nums" style={{ color: tone(r.score) }}>{r.score}</div>
+            <div className="text-sm font-semibold">{r.rating}</div>
+          </div>
+          <div className="grid gap-2">
+            <div className="text-sm font-semibold">Vì sao?</div>
+            {r.reasons.map((x, i) => (
+              <p key={i}
+                className={`text-sm leading-relaxed border-l-2 pl-3 ${x.pos !== undefined && onHighlight ? "cursor-pointer hover:bg-hl/60" : ""}`}
+                style={{ borderColor: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--line)" }}
+                onClick={() => x.pos !== undefined && onHighlight?.({ positions: [x.pos], stars: [] })}>
+                <RichText text={x.text} />
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3 text-sm">
+          <div className="rounded-lg bg-good-soft p-3 grid gap-1.5">
+            <div className="font-semibold text-good">✓ Nên làm</div>
+            {r.do.length ? r.do.map((x) => <div key={x}>{x}</div>) : <div className="text-muted">Giữ nhịp bình thường.</div>}
+          </div>
+          <div className="rounded-lg bg-bad-soft p-3 grid gap-1.5">
+            <div className="font-semibold text-bad">⚠ Nên tránh</div>
+            {r.avoid.length ? r.avoid.map((x) => <div key={x}>{x}</div>) : <div className="text-muted">Không có điều gì đáng ngại.</div>}
+          </div>
+        </div>
+
+        <div className="text-sm grid gap-1.5">
+          <div className="font-semibold">Hôm nay hợp với</div>
+          {r.hop_viec.length ? (
+            <div className="flex flex-wrap gap-1.5">{r.hop_viec.map((x) => <span key={x} className="btn-ghost">{x}</span>)}</div>
+          ) : (
+            <div className="text-muted">Không phải ngày đẹp để khởi sự việc lớn — hợp làm việc thường ngày, chuẩn bị, sắp xếp.</div>
+          )}
+        </div>
+
+        <div className="text-sm grid gap-1.5">
+          <div className="font-semibold">Giờ tốt (hoàng đạo, không xung tuổi)</div>
+          <div className="flex flex-wrap gap-1.5">
+            {r.hours.map((h) => (
+              <span key={h.chi} className={`btn-ghost ${h.now && isToday ? "!border-good !bg-good-soft font-semibold" : ""}`}>
+                {h.chi} {h.khung}{h.now && isToday ? " · đang là giờ tốt" : ""}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-2 text-sm">
+          <div className="rounded-lg border border-line p-2.5">
+            <div className="text-muted text-xs">Ngày</div>
+            <div>{r.lich.hoang_dao ? "Hoàng đạo" : "Hắc đạo"} ({r.lich.than}) · Trực {r.lich.truc}</div>
+            {(r.lich.tam_nuong || r.lich.nguyet_ky) && <div className="text-bad">{r.lich.tam_nuong ? "Tam Nương" : "Nguyệt Kỵ"}</div>}
+          </div>
+          <div className="rounded-lg border border-line p-2.5">
+            <div className="text-muted text-xs">Hướng xuất hành</div>
+            <div>Hỷ thần: {r.lich.hy_than} · Tài thần: {r.lich.tai_than}</div>
+          </div>
+          {r.month && (
+            <div className="rounded-lg border border-line p-2.5">
+              <div className="text-muted text-xs">{r.month.label} âm lịch</div>
+              <div><b style={{ color: tone(r.month.score) }}>{r.month.score}</b> · {r.month.rating} · trọng tâm {r.month.focus.toLowerCase()}</div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="card p-5 grid gap-3">
+        <h3 className="font-serif font-bold">7 ngày tới</h3>
+        <div className="grid grid-cols-7 gap-1.5">
+          {r.week.map((w) => (
+            <button key={w.date} type="button" onClick={() => setDay(w.date)}
+              className={`rounded-lg border p-1.5 text-center ${w.date === r.date ? "border-gold bg-gold-soft" : "border-line hover:bg-surface-2"}`}>
+              <div className="text-xs font-semibold">{w.weekday}</div>
+              <div className="text-[11px] text-muted">{w.date.slice(8, 10)}/{w.date.slice(5, 7)}</div>
+              <div className="font-bold tabular-nums" style={{ color: tone(w.score) }}>{w.score}</div>
+            </button>
+          ))}
+        </div>
+        <p className="text-sm">
+          Ngày khá nhất trong tuần tới: <b>{r.best_next.weekday} {fmt(r.best_next.date)}</b> (ÂL {r.best_next.lunar}, điểm {r.best_next.score}).
+        </p>
+        <InstallHint />
+      </div>
+    </div>
+  );
+}
