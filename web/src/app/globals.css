@@ -102,3 +102,12 @@ body {
 .prose-tv p { margin: .45rem 0; line-height: 1.7; }
 .prose-tv ul { list-style: disc; padding-left: 1.25rem; margin: .4rem 0; }
 .prose-tv li { margin: .2rem 0; line-height: 1.6; }
+
+/* ---------- In / lưu PDF ---------- */
+.print-root { display: none; }
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  .no-print { display: none !important; }
+  .print-root { display: block !important; }
+  body { background: #fff !important; color: #000 !important; }
+}

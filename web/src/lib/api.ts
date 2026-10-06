@@ -144,7 +144,7 @@ export type ChartInfo = {
   school_name: string;
 };
 
-export type NarrParagraph = { text: string; basis: { positions: number[]; stars: string[] }; tone: number };
+export type NarrParagraph = { text: string; basis: { positions: number[]; stars: string[] }; tone: number; src?: string };
 export type NarrSection = { key: string; title: string; paragraphs: NarrParagraph[] };
 export type PalaceNarrative = { cung: string; pos: number; sections: NarrSection[] };
 export type DaiVanStory = {
@@ -239,9 +239,30 @@ function post<T>(path: string, body: unknown) {
 export const auth = {
   me: () => send<{ user: User | null }>("GET", "/api/auth/me"),
   login: (email: string, password: string) => post<User>("/api/auth/login", { email, password }),
-  register: (email: string, password: string, name: string) => post<User>("/api/auth/register", { email, password, name }),
+  register: (email: string, password: string, name: string) =>
+    post<User>("/api/auth/register", { email, password, name, accept_terms: true }),
+  changePassword: (old_password: string, new_password: string) =>
+    post<{ ok: boolean }>("/api/auth/password", { old_password, new_password }),
   logout: () => post<{ ok: boolean }>("/api/auth/logout", {}),
   deleteAccount: () => send<{ ok: boolean }>("DELETE", "/api/auth/me"),
+};
+
+export function clientId(): string {
+  try {
+    let id = localStorage.getItem("tuvi.client");
+    if (!id) {
+      id = (crypto.randomUUID?.() ?? `${Date.now()}-${Math.random()}`).replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
+      localStorage.setItem("tuvi.client", id);
+    }
+    return id;
+  } catch {
+    return "anonymous-client";
+  }
+}
+
+export const feedback = {
+  send: (p: { src: string; cung: string; section: string; text: string; vote: 1 | -1; reason?: string }) =>
+    post<{ ok: boolean }>("/api/feedback", { ...p, reason: p.reason ?? "", client_id: clientId() }),
 };
 
 export const profiles = {

@@ -5,7 +5,7 @@ import os
 from datetime import date
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
@@ -13,6 +13,8 @@ from pydantic import BaseModel, Field
 from tuvi import ai
 
 from .auth import router as auth_router
+from .feedback import router as feedback_router
+from .ratelimit import limit
 from .db import init_db
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
@@ -30,6 +32,7 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credenti
                    allow_methods=["*"], allow_headers=["*"])
 init_db()
 app.include_router(auth_router)
+app.include_router(feedback_router)
 
 
 class UserContext(BaseModel):
@@ -143,7 +146,7 @@ def meta():
             "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year()}
 
 
-@app.post("/api/chart")
+@app.post("/api/chart", dependencies=[Depends(limit("chart", 60))])
 def chart(birth: BirthInput):
     c = birth.chart()
     y = _this_year()
@@ -173,7 +176,7 @@ def hop_doi(req: CompatReq):
     return compatibility(req.a.chart(), req.b.chart(), req.kind, _this_year())
 
 
-@app.post("/api/chon-ngay")
+@app.post("/api/chon-ngay", dependencies=[Depends(limit("heavy", 30))])
 def chon_ngay(req: PickDaysReq):
     if req.purpose not in PURPOSES:
         raise HTTPException(400, "Việc cần làm không hợp lệ")
@@ -192,7 +195,7 @@ def verify_score(req: VerifyScoreReq):
     return score_answers(req.answers)
 
 
-@app.post("/api/rectify")
+@app.post("/api/rectify", dependencies=[Depends(limit("heavy", 30))])
 def rectify_hour(req: RectifyReq):
     for e in req.events:
         if e.kind not in EVENT_KINDS:
@@ -272,7 +275,7 @@ def _require_ai():
         raise HTTPException(503, "Chưa bật AI. Xem hướng dẫn trong README (Ollama miễn phí, Gemini, hoặc Claude).")
 
 
-@app.post("/api/ai/reading")
+@app.post("/api/ai/reading", dependencies=[Depends(limit("ai", 10))])
 async def ai_reading(req: AIReadingReq):
     _require_ai()
     c = req.birth.chart()
@@ -280,7 +283,7 @@ async def ai_reading(req: AIReadingReq):
     return StreamingResponse(ai.stream_reading(req.task, payload, req.question), media_type="text/plain; charset=utf-8")
 
 
-@app.post("/api/ai/chat")
+@app.post("/api/ai/chat", dependencies=[Depends(limit("ai", 10))])
 async def ai_chat(req: ChatReq):
     _require_ai()
     c = req.birth.chart()

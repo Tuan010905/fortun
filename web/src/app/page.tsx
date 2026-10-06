@@ -10,6 +10,7 @@ import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
 import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
 import { Paragraph } from "@/components/Narrative";
+import Report, { ReportYear } from "@/components/Report";
 import Verify from "@/components/Verify";
 import { api, auth, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
@@ -49,6 +50,22 @@ export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [showAuth, setShowAuth] = useState(false);
   const [savedId, setSavedId] = useState<number | null>(null);
+  const [editing, setEditing] = useState<SavedProfile | null>(null);
+  const [reportYear, setReportYear] = useState<ReportYear | null>(null);
+  const [printing, setPrinting] = useState(false);
+
+  const printReport = async () => {
+    if (!birth || !chart) return;
+    setPrinting(true);
+    try {
+      const y = meta?.current_year ?? new Date().getFullYear();
+      const d = await api.year(birth, y);
+      setReportYear({ year: y, can_chi: d.year.can_chi, score: d.year.score, label: d.year.label, story: d.year_story, months: d.months });
+    } catch {
+      setReportYear(null);
+    }
+    setTimeout(() => { window.print(); setPrinting(false); }, 300);
+  };
   const [savedRefresh, setSavedRefresh] = useState(0);
 
   useEffect(() => {
@@ -59,6 +76,7 @@ export default function Home() {
   }, []);
 
   const openSaved = (p: SavedProfile) => {
+    setEditing(p);
     setInitial(p.birth);
     submit(p.birth, p.id);
   };
@@ -106,7 +124,8 @@ export default function Home() {
   const aiEnabled = !!meta?.ai_enabled;
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:py-10 grid gap-6">
+    <>
+    <main className="no-print mx-auto w-full max-w-6xl px-4 py-6 sm:py-10 grid gap-6">
       <header className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-accent">Tử Vi Minh Giải</h1>
@@ -115,14 +134,20 @@ export default function Home() {
         <div className="flex flex-wrap gap-2 items-center">
           {chart && birth && (
             <SaveChartButton user={user} birth={birth} savedId={savedId} onLogin={() => setShowAuth(true)}
-              onSaved={(p) => { setSavedId(p.id); setSavedRefresh((x) => x + 1); }} />
+              editing={editing && editing.id !== savedId ? editing : null}
+              onSaved={(p) => { setSavedId(p.id); setEditing(p); setSavedRefresh((x) => x + 1); }} />
+          )}
+          {chart && (
+            <button type="button" className="btn-ghost" onClick={printReport} disabled={printing}>
+              {printing ? "Đang chuẩn bị…" : "⎙ In / Lưu PDF"}
+            </button>
           )}
           {chart && (
             <button type="button" className="btn-ghost" onClick={() => { setChart(null); setBirth(null); }}>
               ← Lập lá số khác
             </button>
           )}
-          <AccountMenu user={user} onLogin={() => setShowAuth(true)} onUser={(u) => { setUser(u); setSavedId(null); }} />
+          <AccountMenu user={user} onLogin={() => setShowAuth(true)} onUser={(u) => { setUser(u); setSavedId(null); setEditing(null); }} />
         </div>
       </header>
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
@@ -242,5 +267,11 @@ export default function Home() {
         </>
       )}
     </main>
+    {chart && <Report chart={chart} year={reportYear} />}
+    <footer className="no-print mx-auto w-full max-w-6xl px-4 pb-8 text-xs text-muted flex gap-4">
+      <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
+      <a href="/bao-mat" className="underline">Chính sách bảo mật</a>
+    </footer>
+    </>
   );
 }

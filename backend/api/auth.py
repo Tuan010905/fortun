@@ -106,6 +106,7 @@ class RegisterReq(BaseModel):
     email: str = Field(max_length=200)
     password: str = Field(min_length=8, max_length=200)
     name: str = Field("", max_length=80)
+    accept_terms: bool = False
 
 
 class LoginReq(BaseModel):
@@ -115,6 +116,8 @@ class LoginReq(BaseModel):
 
 @router.post("/auth/register")
 def register(req: RegisterReq, resp: Response, request: Request):
+    if not req.accept_terms:
+        raise HTTPException(400, "Bạn cần đồng ý Điều khoản sử dụng và Chính sách bảo mật.")
     email = req.email.strip().lower()
     if not EMAIL_RE.match(email):
         raise HTTPException(400, "Email không hợp lệ.")
@@ -158,6 +161,26 @@ def logout(resp: Response, tv_session: str | None = Cookie(default=None)):
 @router.get("/auth/me")
 def me(user: dict | None = Depends(current_user)):
     return {"user": user}
+
+
+class PasswordReq(BaseModel):
+    old_password: str = Field(max_length=200)
+    new_password: str = Field(min_length=8, max_length=200)
+
+
+@router.post("/auth/password")
+def change_password(req: PasswordReq, resp: Response, user: dict = Depends(require_user)):
+    key = f"pw:{user['id']}"
+    _check_rate(key)
+    with connect() as c:
+        row = c.execute("SELECT pw_hash FROM users WHERE id = ?", (user["id"],)).fetchone()
+        if not verify_password(req.old_password, row["pw_hash"]):
+            _fail(key)
+            raise HTTPException(400, "Mật khẩu hiện tại không đúng.")
+        c.execute("UPDATE users SET pw_hash = ? WHERE id = ?", (hash_password(req.new_password), user["id"]))
+        c.execute("DELETE FROM sessions WHERE user_id = ?", (user["id"],))  # đăng xuất mọi thiết bị khác
+    _start_session(resp, user["id"])
+    return {"ok": True}
 
 
 @router.delete("/auth/me")

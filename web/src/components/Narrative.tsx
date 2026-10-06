@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { NarrParagraph, NarrSection } from "@/lib/api";
+import { feedback, NarrParagraph, NarrSection } from "@/lib/api";
 
 type HL = (h: { positions: number[]; stars: string[] }) => void;
 
@@ -17,22 +17,51 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
-export function Paragraph({ p, onHighlight }: { p: NarrParagraph; onHighlight: HL }) {
-  const border = p.tone > 0 ? "var(--good)" : p.tone < 0 ? "var(--bad)" : "var(--line)";
-  const clickable = p.basis.positions.length > 0;
+const REASONS: [string, string][] = [["chung_chung", "Chung chung"], ["khong_dung", "Không đúng với tôi"], ["kho_hieu", "Khó hiểu"]];
+
+function Feedback({ p, cung, section }: { p: NarrParagraph; cung: string; section: string }) {
+  const [vote, setVote] = useState<1 | -1 | 0>(0);
+  const [reason, setReason] = useState("");
+  const send = (v: 1 | -1, r = "") => {
+    setVote(v);
+    setReason(r);
+    feedback.send({ src: p.src ?? section, cung, section, text: p.text, vote: v, reason: r }).catch(() => {});
+  };
   return (
-    <p
-      className={`text-sm leading-relaxed border-l-2 pl-3 ${clickable ? "cursor-pointer hover:bg-hl/60 rounded-r" : ""}`}
-      style={{ borderColor: border }}
-      onClick={clickable ? () => onHighlight(p.basis) : undefined}
-      title={clickable ? "Bấm để xem căn cứ trên lá số" : undefined}
-    >
-      <RichText text={p.text} />
-    </p>
+    <div className={`flex flex-wrap items-center gap-1.5 text-xs text-muted mt-1 transition-opacity ${vote === 0 ? "sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100" : ""}`}
+      onClick={(e) => e.stopPropagation()}>
+      <button type="button" aria-label="Đoạn này đúng / hữu ích" aria-pressed={vote === 1}
+        className={`rounded px-1.5 py-0.5 border ${vote === 1 ? "border-good text-good bg-good-soft" : "border-transparent hover:border-line"}`}
+        onClick={() => send(1)}>👍</button>
+      <button type="button" aria-label="Đoạn này chưa đúng / chung chung" aria-pressed={vote === -1}
+        className={`rounded px-1.5 py-0.5 border ${vote === -1 ? "border-bad text-bad bg-bad-soft" : "border-transparent hover:border-line"}`}
+        onClick={() => send(-1, reason)}>👎</button>
+      {vote === -1 && REASONS.map(([k, l]) => (
+        <button key={k} type="button" className="btn-ghost !py-0.5 !px-2 !text-xs" aria-pressed={reason === k} onClick={() => send(-1, k)}>{l}</button>
+      ))}
+      {vote !== 0 && <span>Cảm ơn bạn — phản hồi giúp luận giải chính xác hơn.</span>}
+    </div>
   );
 }
 
-export default function NarrativeSections({ sections, onHighlight }: { sections: NarrSection[]; onHighlight: HL }) {
+export function Paragraph({ p, onHighlight, cung = "", section = "" }: { p: NarrParagraph; onHighlight: HL; cung?: string; section?: string }) {
+  const border = p.tone > 0 ? "var(--good)" : p.tone < 0 ? "var(--bad)" : "var(--line)";
+  const clickable = p.basis.positions.length > 0;
+  return (
+    <div className="group border-l-2 pl-3" style={{ borderColor: border }}>
+      <p
+        className={`text-sm leading-relaxed ${clickable ? "cursor-pointer hover:bg-hl/60 rounded-r" : ""}`}
+        onClick={clickable ? () => onHighlight(p.basis) : undefined}
+        title={clickable ? "Bấm để xem căn cứ trên lá số" : undefined}
+      >
+        <RichText text={p.text} />
+      </p>
+      {p.src && <Feedback p={p} cung={cung} section={section} />}
+    </div>
+  );
+}
+
+export default function NarrativeSections({ sections, onHighlight, cung = "" }: { sections: NarrSection[]; onHighlight: HL; cung?: string }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   return (
     <div className="grid gap-4">
@@ -45,12 +74,12 @@ export default function NarrativeSections({ sections, onHighlight }: { sections:
           </button>
           {!collapsed[s.key] && (
             <div className="grid gap-2">
-              {s.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} />)}
+              {s.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={s.key} />)}
             </div>
           )}
         </section>
       ))}
-      <p className="text-xs text-muted">Mẹo: bấm vào một đoạn để tô sáng các cung, sao làm căn cứ trên lá số.</p>
+      <p className="text-xs text-muted">Mẹo: bấm vào một đoạn để tô sáng căn cứ trên lá số. Bấm 👍/👎 để cho biết đoạn nào đúng hoặc còn chung chung.</p>
     </div>
   );
 }

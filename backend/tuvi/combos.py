@@ -159,7 +159,7 @@ class ComboEngine:
             if extra:
                 text += " " + " ".join(extra)
             out.append({"id": r["id"], "skip": r.get("bo_qua_neu", []), "muc_do": r.get("muc_do", 1),
-                        "p": {"text": text, "tone": r.get("tone", 0),
+                        "p": {"text": text, "tone": r.get("tone", 0), "src": r["id"],
                               "basis": {"positions": self._tp(pos)[:1], "stars": []}}})
         out = [x for x in out if not set(x["skip"]) & matched]
         out.sort(key=lambda x: -x["muc_do"])

@@ -75,7 +75,7 @@ export default function PalacePanel({
       )}
 
       {narrative ? (
-        <NarrativeSections sections={narrative.sections} onHighlight={onHighlight} />
+        <NarrativeSections sections={narrative.sections} onHighlight={onHighlight} cung={narrative.cung} />
       ) : (
         <div className="grid gap-3">
           <h3 className="font-serif font-bold">Luận giải</h3>

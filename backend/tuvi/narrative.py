@@ -414,6 +414,9 @@ class Narrator:
             ("thoi_diem", "Thời điểm ứng nghiệm", self.timing(pos, cung, dom, cur_year)),
             ("loi_khuyen", "Lời khuyên", self.advice(pos, cung, dom, score, mains)),
         ]
+        for k, _, ps in sections:
+            for i, p in enumerate(ps):
+                p.setdefault("src", f"{k}:{i}")
         return {"cung": cung, "pos": pos,
                 "sections": [{"key": k, "title": t, "paragraphs": ps} for k, t, ps in sections if ps]}
 

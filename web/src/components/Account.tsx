@@ -15,10 +15,15 @@ export function AuthModal({ onClose, onUser }: { onClose: () => void; onUser: (u
   const [name, setName] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [agree, setAgree] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr("");
+    if (mode === "register" && !agree) {
+      setErr("Vui lòng đồng ý Điều khoản sử dụng và Chính sách bảo mật.");
+      return;
+    }
     setBusy(true);
     try {
       const u = mode === "login" ? await auth.login(email, password) : await auth.register(email, password, name);
@@ -52,6 +57,14 @@ export function AuthModal({ onClose, onUser }: { onClose: () => void; onUser: (u
             autoComplete={mode === "login" ? "current-password" : "new-password"}
             value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
+        {mode === "register" && (
+          <label className="flex items-start gap-2 text-xs">
+            <input type="checkbox" className="mt-0.5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <span>Tôi đồng ý với <a href="/dieu-khoan" target="_blank" className="underline">Điều khoản sử dụng</a> và{" "}
+              <a href="/bao-mat" target="_blank" className="underline">Chính sách bảo mật</a>, đồng ý để hệ thống lưu ngày giờ sinh
+              tôi nhập nhằm cung cấp dịch vụ.</span>
+          </label>
+        )}
         {err && <p className="text-sm text-bad">{err}</p>}
         <button className="btn" disabled={busy}>{busy ? "Đang xử lý…" : mode === "login" ? "Đăng nhập" : "Đăng ký"}</button>
         <button type="button" className="text-sm text-muted underline"
@@ -63,15 +76,47 @@ export function AuthModal({ onClose, onUser }: { onClose: () => void; onUser: (u
   );
 }
 
+function PasswordModal({ onClose }: { onClose: () => void }) {
+  const [oldPw, setOldPw] = useState("");
+  const [newPw, setNewPw] = useState("");
+  const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
+  return (
+    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={onClose}>
+      <form className="card p-6 w-full max-w-sm grid gap-3" onClick={(e) => e.stopPropagation()}
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setErr(""); setMsg("");
+          try { await auth.changePassword(oldPw, newPw); setMsg("Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất."); }
+          catch (e) { setErr((e as Error).message); }
+        }}>
+        <h2 className="font-serif text-xl font-bold text-accent">Đổi mật khẩu</h2>
+        <label className="grid gap-1 text-sm"><span className="text-muted">Mật khẩu hiện tại</span>
+          <input className="input" type="password" required autoComplete="current-password" value={oldPw} onChange={(e) => setOldPw(e.target.value)} /></label>
+        <label className="grid gap-1 text-sm"><span className="text-muted">Mật khẩu mới (tối thiểu 8 ký tự)</span>
+          <input className="input" type="password" required minLength={8} autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} /></label>
+        {err && <p className="text-sm text-bad">{err}</p>}
+        {msg && <p className="text-sm text-good">{msg}</p>}
+        <button className="btn">Lưu mật khẩu mới</button>
+        <button type="button" className="text-sm text-muted underline" onClick={onClose}>Đóng</button>
+      </form>
+    </div>
+  );
+}
+
 export function AccountMenu({ user, onLogin, onUser }: { user: User | null; onLogin: () => void; onUser: (u: User | null) => void }) {
   const [open, setOpen] = useState(false);
+  const [pw, setPw] = useState(false);
   if (!user) return <button type="button" className="btn-ghost" onClick={onLogin}>Đăng nhập</button>;
   return (
     <div className="relative">
+      {pw && <PasswordModal onClose={() => setPw(false)} />}
       <button type="button" className="btn-ghost" onClick={() => setOpen((v) => !v)}>👤 {user.name || user.email}</button>
       {open && (
         <div className="absolute right-0 mt-2 card p-2 grid gap-1 w-56 z-40 text-sm">
           <div className="px-2 py-1 text-muted truncate">{user.email}</div>
+          <button type="button" className="text-left px-2 py-1.5 rounded hover:bg-surface-2"
+            onClick={() => { setPw(true); setOpen(false); }}>Đổi mật khẩu</button>
           <button type="button" className="text-left px-2 py-1.5 rounded hover:bg-surface-2"
             onClick={async () => { await auth.logout(); onUser(null); setOpen(false); }}>Đăng xuất</button>
           <button type="button" className="text-left px-2 py-1.5 rounded hover:bg-bad-soft text-bad"
@@ -147,12 +192,14 @@ export function SaveChartButton({
   user,
   birth,
   savedId,
+  editing,
   onSaved,
   onLogin,
 }: {
   user: User | null;
   birth: Birth;
   savedId: number | null;
+  editing?: SavedProfile | null;
   onSaved: (p: SavedProfile) => void;
   onLogin: () => void;
 }) {
@@ -162,6 +209,17 @@ export function SaveChartButton({
   const [err, setErr] = useState("");
 
   if (savedId) return <span className="btn-ghost" aria-pressed="true">✓ Đã lưu</span>;
+  if (editing && user) {
+    return (
+      <div className="flex gap-2">
+        <button type="button" className="btn-ghost"
+          onClick={async () => { try { onSaved(await profiles.update(editing.id, editing.label, editing.relation, birth)); } catch (e) { alert((e as Error).message); } }}>
+          ↻ Cập nhật “{editing.label}”
+        </button>
+        <SaveChartButton user={user} birth={birth} savedId={null} onSaved={onSaved} onLogin={onLogin} />
+      </div>
+    );
+  }
   return (
     <div className="relative">
       <button type="button" className="btn-ghost" onClick={() => (user ? setOpen((v) => !v) : onLogin())}>☆ Lưu lá số</button>

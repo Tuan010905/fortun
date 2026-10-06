@@ -30,6 +30,21 @@ CREATE TABLE IF NOT EXISTS profiles (
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS feedback (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    client_id TEXT NOT NULL DEFAULT '',
+    src TEXT NOT NULL,
+    cung TEXT NOT NULL DEFAULT '',
+    section TEXT NOT NULL DEFAULT '',
+    text_hash TEXT NOT NULL,
+    text TEXT NOT NULL,
+    vote INTEGER NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (client_id, text_hash)
+);
+CREATE INDEX IF NOT EXISTS idx_feedback_src ON feedback(src);
 CREATE INDEX IF NOT EXISTS idx_profiles_user ON profiles(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 """

@@ -58,6 +58,17 @@ Tùy chọn chung: `TUVI_AI_MODEL` để đổi model (mặc định: `qwen2.5:7
 Đăng ký/đăng nhập bằng email + mật khẩu, lưu tối đa 50 lá số mỗi tài khoản. Dữ liệu nằm ở `backend/data/app.db`
 (SQLite, không đưa lên git). Khi triển khai thật: đặt `TUVI_SECURE_COOKIE=1` (HTTPS) và `TUVI_ORIGINS` là tên miền web.
 
+### Phản hồi người dùng (👍/👎)
+
+Mỗi đoạn luận giải có nút 👍/👎 kèm lý do (chung chung, không đúng, khó hiểu). Dữ liệu lưu trong bảng `feedback`,
+gắn với mã luật (`src`) để biết luật nào cần viết lại. Xem tổng hợp: đặt `TUVI_ADMIN_EMAILS=email@cua-ban` khi chạy API,
+đăng nhập bằng email đó rồi mở `/api/feedback/summary`.
+
+### Khác
+- In / lưu PDF: nút "⎙ In / Lưu PDF" khi xem lá số → chọn "Lưu dưới dạng PDF" trong hộp thoại in.
+- Giới hạn lượt gọi theo IP: lập lá số 60/phút, chọn ngày & định giờ 30/phút, AI 10/phút.
+- Trang `/dieu-khoan` và `/bao-mat` là bản nháp — cần luật sư rà soát.
+
 ## Kiểm thử
 
 ```bash
