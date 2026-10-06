@@ -91,6 +91,16 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
               ))}
             </div>
           </section>
+          {res.than_so_hoc && (
+            <section className="grid gap-2">
+              <h4 className="font-serif font-bold">Góc nhìn thần số học (số chủ đạo {res.than_so_hoc.a} và {res.than_so_hoc.b})</h4>
+              {res.than_so_hoc.paragraphs.map((p, i) => (
+                <div key={i} className="text-sm leading-relaxed border-l-2 pl-3"
+                  style={{ borderColor: p.tone > 0 ? "var(--good)" : p.tone < 0 ? "var(--bad)" : "var(--line)" }}>{p.text}</div>
+              ))}
+              <p className="text-xs text-muted">Căn cứ: {res.than_so_hoc.nguon}. Phần này không tính vào điểm hợp đôi theo Tử Vi.</p>
+            </section>
+          )}
           <section className="rounded-lg bg-gold-soft p-3 grid gap-1.5 text-sm">
             <div className="font-semibold">Lời khuyên</div>
             {res.advice.map((a) => <p key={a}>{a}</p>)}

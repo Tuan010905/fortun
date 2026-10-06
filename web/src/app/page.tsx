@@ -13,14 +13,16 @@ import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
 import { Paragraph } from "@/components/Narrative";
 import Report, { ReportYear } from "@/components/Report";
 import Today from "@/components/Today";
+import ThanSoHoc from "@/components/ThanSoHoc";
 import Verify from "@/components/Verify";
 import { api, auth, profiles, Birth, ChartResponse, Meta, SavedProfile, streamText, User, YearForecast } from "@/lib/api";
 
-type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
+type Tab = "hom_nay" | "la_so" | "van_han" | "than_so" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
 const TABS: [Tab, string][] = [
   ["hom_nay", "Hôm nay"],
   ["la_so", "Lá số & luận cung"],
   ["van_han", "Vận hạn năm · tháng · ngày"],
+  ["than_so", "Thần số học"],
   ["hop_doi", "Hợp đôi"],
   ["chon_ngay", "Chọn ngày tốt"],
   ["kiem_chung", "Kiểm chứng & định giờ"],
@@ -268,6 +270,8 @@ export default function Home() {
               )}
 
               {tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} />}
+
+              {tab === "than_so" && <ThanSoHoc birth={birth} currentYear={currentYear} />}
 
               {tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
 

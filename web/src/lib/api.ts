@@ -210,6 +210,37 @@ export type Question = {
 };
 
 export type CompatParagraph = { text: string; tone: number; basis: string };
+export type NumCell = { so: number; lan: number };
+export type NumArrow = { loai: "manh" | "trong"; so: number[]; ten: string; y: string };
+export type Numerology = {
+  ngay_sinh: string;
+  so_chu_dao: { so: number; label: string; tong: number; cach_tinh: string; ten: string; ban_chat: string; muc_dich: string;
+    the_manh: string; luu_y: string; nghe: string; mat_phang: string; mat_phang_ten: string };
+  so_ngay_sinh: { so: number; label: string; y: string; trung_chu_dao: boolean };
+  bieu_do: { luoi: NumCell[][]; so: { so: number; lan: number; chu_de: string; y: string }[];
+    mat_phang: { key: string; ten: string; y: string; so_luong: number; manh_nhat: boolean }[] };
+  mui_ten: NumArrow[];
+  khong_mui_ten?: string;
+  co_lap: { so: number; y: string }[];
+  kim_tu_thap: { thu: number; so: number; tuoi: number; nam: number; cach_tinh: string; y: string }[];
+  nam_ca_nhan: { nam: number; so: number; ten: string; y: string; thang: { thang: number; so: number }[];
+    chu_ky: { nam: number; so: number }[] };
+  ngay_ca_nhan?: { ngay: string; so: number };
+  decoz: { duong_doi: number; cach_tinh: string; no_nghiep: { so: number; y: string }[];
+    thu_thach: { thu: number; so: number; giai_doan: string; y: string }[]; thai_do: { so: number; y: string } };
+  ten?: {
+    chu: string;
+    linh_hon: { tong: number; so: number; label: string; y: string };
+    bieu_dat: { tong: number; so: number; label: string; y: string };
+    so_ten: { tong: number; so: number; label: string; quan_he: string };
+    luoi_ten: NumCell[][];
+    bu_dap: number[]; van_thieu: number[]; mui_ten_tong_hop: NumArrow[];
+    ten_goi: { chu: string; linh_hon: number; bieu_dat: number; so_ten: string } | null;
+  };
+  nguon: { chinh: string; phu: string };
+};
+export type NumerologyCompat = { a: string; b: string; kieu: string; paragraphs: { text: string; tone: number }[]; nguon: string };
+
 export type CompatResult = {
   kind: string;
   a: { name: string; tuoi: string; menh: string };
@@ -221,6 +252,7 @@ export type CompatResult = {
   years: { year: number; a: number; b: number; both: number }[];
   advice: string[];
   note: string;
+  than_so_hoc?: NumerologyCompat;
 };
 
 export type PickedDay = {
@@ -244,6 +276,7 @@ export type TodayReport = {
   week: { date: string; weekday: string; lunar: string; score: number; rating: string }[];
   best_next: { date: string; weekday: string; lunar: string; score: number; rating: string };
   cat_toc: { score: number; rating: string; avoid: boolean; reason: string };
+  than_so?: { ngay: number; ngay_y: string; nam: number; nam_ten: string };
 };
 
 export type HaircutDay = {
@@ -335,6 +368,7 @@ export const api = {
     post<TodayReport>("/api/hom-nay", { birth, day, hour: new Date().getHours() }),
   haircut: (birth: Birth, mode: string, start: string, days: number) =>
     post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
+  numerology: (b: Birth, year: number) => post<Numerology>("/api/than-so-hoc", { birth: b, year }),
   compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>
     post<PickResult>("/api/chon-ngay", { births, purpose, start, days }),

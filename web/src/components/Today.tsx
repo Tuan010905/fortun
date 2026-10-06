@@ -139,6 +139,11 @@ export default function Today({
           )}
         </div>
 
+        {r.than_so && (
+          <div className="text-sm rounded-lg p-2.5 border border-line">
+            <b>🔢 Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân {r.than_so.nam} ({r.than_so.nam_ten}).
+          </div>
+        )}
         <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>
           <b>✂ Cắt tóc hôm nay:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
         </div>

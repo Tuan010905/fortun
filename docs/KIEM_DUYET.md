@@ -84,3 +84,29 @@ File `backend/tuvi/knowledge/sao_han.yaml` + `backend/tuvi/saohan.py`. Đây là
 - Ngày dâng sao hằng tháng (8, 19, 21, 15, 27, 29, 18, 26, 25) — 3 nguồn trùng nhau. **Không đưa** số nến,
   hướng lạy, màu bài vị vì các nguồn ghi khác nhau.
 - Điểm "mức lưu ý" của năm (`_summary` trong saohan.py) và câu đối chiếu với điểm lá số là quy tắc của hệ thống.
+
+## 7. Thần số học (Pythagoras)
+File `backend/tuvi/knowledge/than_so_hoc.yaml` + `backend/tuvi/thansohoc.py`, tab "Thần số học".
+- **Hệ chính: David A. Phillips, *The Complete Book of Numerology* (Hay House, 1992)** — nền của thần số học phổ biến
+  ở Việt Nam (sách của Lê Đỗ Quỳnh Hương dựa trên sách này). Quy tắc tính đã đối chiếu trực tiếp với văn bản sách và
+  **kiểm bằng chính các ví dụ trong sách** (`tests/test_thansohoc.py`): 12 ví dụ số chủ đạo, 14 mũi tên + ví dụ
+  "không mũi tên", kim tự tháp của Nữ hoàng Elizabeth II (7-3-10-4 ở tuổi 29-38-47-56), năm cá nhân,
+  số tên Abraham / Elizabeth / John, quy tắc chữ Y (Shirley, Lyn).
+- Điểm sách nói rõ, hệ thống làm theo (khác nhiều trang mạng): **không có số chủ đạo 1** (tổng 19/28/37/46 → 10);
+  **33 không phải số bậc thầy**; cộng tất cả chữ số ngày sinh một lượt (không rút gọn riêng ngày/tháng/năm).
+- Điểm hệ thống phải suy luận, cần chuyên gia xác nhận:
+  - Tuổi đỉnh 1 của số chủ đạo 10, 11, 22/4 = 26, 25, 32 (sách chỉ nói khoảng 25–34 và công thức 36 − số chủ đạo;
+    bảng tra trong sách là hình ảnh, không đọc được).
+  - Tên tiếng Việt: bỏ dấu, Đ = D, tính trên **cả họ tên** (cách phổ biến ở VN); Phillips coi trọng tên gọi hằng ngày
+    nên hệ thống hiện thêm tên gọi (từ cuối). Số linh hồn giữ 22 nếu tổng đúng 22 (sách chỉ nói tên tiếng Anh không đủ nguyên âm để ra 22).
+  - Chữ Y theo quy tắc Phillips (nguyên âm chỉ khi từ không có A, E, I, O, U). Một số trang VN dùng quy tắc
+    "Y giữa hai phụ âm" — kết quả thường giống nhau với tên Việt.
+  - Tháng cá nhân = năm cá nhân + tháng; ngày cá nhân = tháng cá nhân + ngày (công thức phổ biến, sách không nêu).
+- **Lời luận do hệ thống viết lại bằng tiếng Việt** theo ý sách (không chép nguyên văn, tránh vi phạm bản quyền);
+  đã lược bỏ các khẳng định nặng về bệnh tật/tâm thần sách nêu với một số tổ hợp hiếm.
+- Phần phụ **trường phái Hans Decoz** (đường đời rút gọn riêng từng phần, giữ 11/22/33; 4 thử thách; nợ nghiệp 13/14/16/19;
+  số thái độ) — kiểm bằng ví dụ của Decoz (12/8/1990 → 3; 22/11/1983 → 9; 15/10/1998 → nợ 16). Lời luận thử thách,
+  nợ nghiệp là bản ngắn do hệ thống viết.
+- Hợp đôi thần số học theo chương 14 (bổ sung / tương đồng, so mặt phẳng số chủ đạo) — sách không có bảng chấm điểm,
+  nên hệ thống **không chấm điểm** mà chỉ mô tả.
+

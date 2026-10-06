@@ -26,6 +26,7 @@ from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
+from tuvi import thansohoc
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -102,6 +103,11 @@ class HaircutReq(BaseModel):
     mode: Literal["thuong", "doi_kieu", "tre_em"] = "thuong"
     start: date
     days: int = Field(60, ge=7, le=180)
+
+
+class NumerologyReq(BaseModel):
+    birth: BirthInput
+    year: int | None = Field(None, ge=1901, le=2099)
 
 
 class TodayReq(BaseModel):
@@ -194,7 +200,12 @@ def hom_nay(req: TodayReq):
     d = req.day or date.today()
     if d.year < 1902 or d.year > 2098:
         raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
-    return today_report(req.birth.chart(), d, req.hour)
+    c = req.birth.chart()
+    r = today_report(c, d, req.hour)
+    pd, py = thansohoc.personal_day(c.solar, d), thansohoc.personal_year(c.solar, d.year)
+    tsh = thansohoc.kb()["than_so_hoc"]
+    r["than_so"] = {"ngay": pd, "ngay_y": tsh["ngay_ca_nhan"][pd], "nam": py, "nam_ten": tsh["nam_ca_nhan"][py]["ten"]}
+    return r
 
 
 @app.post("/api/cat-toc", dependencies=[Depends(limit("heavy", 30))])
@@ -204,9 +215,19 @@ def cat_toc(req: HaircutReq):
     return pick_haircut(req.birth.chart(), req.mode, req.start, req.days)
 
 
+@app.post("/api/than-so-hoc", dependencies=[Depends(limit("chart", 60))])
+def than_so_hoc(req: NumerologyReq):
+    """Thần số học dùng ngày sinh dương lịch (lá số tự đổi nếu người dùng nhập âm lịch) và họ tên đầy đủ."""
+    c = req.birth.chart()
+    return thansohoc.report(req.birth.name, c.solar, req.year or _this_year(), date.today())
+
+
 @app.post("/api/hop-doi")
 def hop_doi(req: CompatReq):
-    return compatibility(req.a.chart(), req.b.chart(), req.kind, _this_year())
+    ca, cb = req.a.chart(), req.b.chart()
+    res = compatibility(ca, cb, req.kind, _this_year())
+    res["than_so_hoc"] = thansohoc.compatibility(req.a.name, ca.solar, req.b.name, cb.solar, _this_year())
+    return res
 
 
 @app.post("/api/chon-ngay", dependencies=[Depends(limit("heavy", 30))])

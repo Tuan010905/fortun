@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 06/10/2026 · 46/46 test đạt (thêm sao hạn dân gian).
+> Cập nhật: 06/10/2026 · 55/55 test đạt (thêm sao hạn dân gian, thần số học).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -17,7 +17,7 @@
 - Bộ nhận diện: `docs/BRAND.md`, trang trực quan https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
   (logo 12 ô cung + sao trung cung; màu Son #9B2C2C, Đồng #B7862B, Giấy dó #FAF6EF, Mực #1F1A17; chữ Noto Serif + Be Vietnam Pro).
 - Định hướng & nghiên cứu thị trường/đối thủ: `docs/PRODUCT.md`.
-- Lộ trình chung: Tử vi trước → sau đó mở rộng Thần số học, Tarot, Bản đồ sao.
+- Lộ trình chung: Tử vi trước → Thần số học (ĐÃ CÓ, theo sách Phillips) → Tarot, Bản đồ sao.
 
 ## 3. Chạy hệ thống (macOS, máy M1 Pro 16GB)
 - Thư mục: `/Users/macbook/Documents/AI Tử Vi` (git, nhánh main, chưa có remote).
@@ -47,20 +47,21 @@ backend/tuvi/   engine (Python, không phụ thuộc web)
   hopdoi.py       hợp đôi (tình cảm / làm ăn)
   chonngay.py     chọn ngày tốt 7 loại việc (Hoàng đạo, 12 Trực theo tiết khí, Tam Nương, Nguyệt Kỵ + lá số)
   cattoc.py       chọn ngày cắt tóc (Ngọc Hạp Ký + Bành Tổ + 4 bảng dân gian + lá số)
+  thansohoc.py    thần số học Pythagoras theo Phillips (+ phần phụ Decoz), hợp đôi thần số
   saohan.py       sao hạn dân gian: Cửu Diệu + 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc, Thái Tuế + bảng 12 năm làm nhà/cưới
   verify.py       kiểm chứng quá khứ + định giờ sinh bằng sự kiện đời
   interpret.py    nạp kho kiến thức YAML
   ai.py           Ollama / Gemini / Claude — AI chỉ diễn đạt dữ liệu engine, không tự an sao
   knowledge/*.yaml  kho kiến thức (bản nháp, cần chuyên gia duyệt):
     chinh_tinh, chinh_tinh_mo_rong, to_hop (24 cặp), to_hop_sau (159 luật — chuyên gia sửa trực tiếp),
-    phu_tinh_linh_vuc, cung_phu_tinh, cat_toc, sao_han
+    phu_tinh_linh_vuc, cung_phu_tinh, cat_toc, sao_han, than_so_hoc
 backend/api/    FastAPI: main.py (endpoint), auth.py (email+mật khẩu scrypt, cookie HttpOnly, lưu lá số),
                 db.py (SQLite), feedback.py (👍/👎), ratelimit.py
 backend/tools/compare_lasotuvi.py   đối chiếu engine với thư viện lasotuvi
 web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next bản mới, xem docs trong node_modules/next/dist/docs
   src/app/page.tsx            trang chính (form + 7 tab)
   src/components/             BirthForm, ChartGrid, PalacePanel, Narrative, Forecast, Today, HopDoi, ChonNgay,
-                              CatToc (nhúng trong ChonNgay), SaoHan (nhúng trong Forecast), Verify, AIPanel, Account, PartnerPicker, Report, Logo
+                              CatToc (nhúng trong ChonNgay), SaoHan (nhúng trong Forecast), ThanSoHoc, Verify, AIPanel, Account, PartnerPicker, Report, Logo
   next.config.ts              proxy /api → :8000, experimental.proxyTimeout 10 phút (AI cục bộ chậm)
 ```
 
@@ -68,7 +69,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Lập lá số chính xác (đối chiếu 3.000 lá số với lasotuvi; khớp lịch 1901–2099), lá số tương tác, sao lưu năm.
 - Luận giải bằng luật (không cần AI): 6 lớp/cung, 159 luật tổ hợp, 43 cách cục, "Dành riêng cho bạn" theo bối cảnh
   (hôn nhân, công việc, con cái, quan tâm, mục tiêu), năm có duyên / thăng tiến / tài chính.
-- 7 tab: **Hôm nay** · Lá số & luận cung · Vận hạn (đại vận, năm, **sao hạn dân gian**, 12 tháng, lịch ngày) · Hợp đôi ·
+- 8 tab: **Hôm nay** · Lá số & luận cung · Vận hạn (đại vận, năm, **sao hạn dân gian**, 12 tháng, lịch ngày) · **Thần số học** · Hợp đôi (+ góc nhìn thần số) ·
   **Chọn ngày tốt** (7 loại việc + "Cắt tóc, làm tóc" với 3 chế độ) · Kiểm chứng & định giờ · Hỏi AI.
 - Tài khoản: đăng ký (bắt buộc đồng ý điều khoản), đăng nhập, đổi mật khẩu, xóa tài khoản; lưu ≤50 lá số, sửa lá số,
   tự nhận lá số đã lưu (tránh trùng).

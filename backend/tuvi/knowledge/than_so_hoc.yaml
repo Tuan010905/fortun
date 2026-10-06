@@ -1,0 +1,340 @@
+# Thần số học (Numerology) — kho kiến thức. Bản nháp, cần chuyên gia duyệt (docs/KIEM_DUYET.md mục 7).
+#
+# HỆ CHÍNH: Pythagoras theo David A. Phillips, "The Complete Book of Numerology" (Hay House, 1992).
+#   Đây là nguồn gốc của trường phái phổ biến nhất ở Việt Nam (sách "Thay đổi cuộc sống với Nhân số học"
+#   của Lê Đỗ Quỳnh Hương dựa trên sách này). Phillips học từ bà Hettie Templeton (Úc).
+#   Các quy tắc tính đã đối chiếu trực tiếp với văn bản sách (chương 5–11, 13):
+#   - Số chủ đạo (Ruling Number): cộng TẤT CẢ chữ số của ngày/tháng/năm sinh dương lịch, rút gọn;
+#     KHÔNG có số 1 — tổng 19, 28, 37, 46 → 10; tổng 29, 38, 47 → 11; tổng đúng 22 → 22/4;
+#     33 không phải số bậc thầy (33/6 là số 6). Ví dụ trong sách: 5/9/1949 = 37/10; 5/1/1949 = 29/11; 5/3/1940 = 22/4.
+#   - Số ngày sinh (Day Number): rút gọn ngày sinh như trên, nhưng ngày 1 là số 1.
+#   - Biểu đồ ngày sinh: lưới 3×3 — hàng trên 3 6 9 (Trí tuệ), giữa 2 5 8 (Tâm hồn), dưới 1 4 7 (Thể chất);
+#     cột 1-2-3 (Tư duy), 4-5-6 (Ý chí), 7-8-9 (Hành động). Số 0 không đặt vào biểu đồ.
+#   - Mũi tên: 3 ô thẳng hàng đều có số = mũi tên sức mạnh; đều trống = mũi tên trống. 14 mũi tên đã kiểm bằng
+#     chính ngày sinh ví dụ trong sách (xem tests/test_thansohoc.py).
+#   - Số cô lập: số ở góc (1, 3, 7, 9) khi cả 3 ô kề đều trống.
+#   - Kim tự tháp: đáy = tháng, ngày, năm (mỗi phần rút về 1 chữ số); đỉnh 1 = tháng+ngày, đỉnh 2 = ngày+năm,
+#     đỉnh 3 = đỉnh1+đỉnh2, đỉnh 4 = tháng+năm; đỉnh 3 và 4 giữ nguyên 10, 11. Tuổi đỉnh 1 = 36 − số chủ đạo
+#     (sách: tuổi bước vào trưởng thành "từ 25 đến 34" ⇒ 11 → 25, 10 → 26, 22/4 → 32); các đỉnh cách nhau 9 năm.
+#   - Năm cá nhân: số của năm dương lịch + các chữ số của ngày và tháng sinh, rút về 1–9. Tính theo năm dương lịch
+#     (1/1–31/12), không phụ thuộc đã qua sinh nhật hay chưa.
+#   - Số tên: bảng Pythagoras (A J S = 1 … I R = 9). Số linh hồn = nguyên âm, số biểu đạt = phụ âm,
+#     số tên = cả tên. Rút gọn giữ 10, 11 (và 22/4 với phụ âm và cả tên). Y là phụ âm (7), chỉ là nguyên âm khi
+#     từ đó không có A, E, I, O, U (ví dụ: My, Ly, Vy).
+#
+# PHẦN PHỤ — trường phái phương Tây hiện đại (Hans Decoz, worldnumerology.com), ghi rõ là trường phái khác:
+#   - Đường đời kiểu Decoz: rút gọn riêng tháng, ngày, năm (giữ 11, 22, 33) rồi cộng, giữ 11/22/33.
+#   - Thử thách: |tháng − ngày|, |ngày − năm|, |TT1 − TT2|, |tháng − năm| (mỗi phần rút về 1 chữ số).
+#   - Nợ nghiệp 13, 14, 16, 19: xuất hiện ở tổng trung gian của đường đời, ngày sinh hoặc số tên.
+#   - Số thái độ: ngày + tháng sinh rút gọn (phổ biến trên các trang Việt Nam).
+#
+# Lời luận dưới đây do hệ thống viết lại bằng tiếng Việt theo ý của sách, KHÔNG chép nguyên văn.
+# Đã lược bỏ các khẳng định nặng về bệnh tật / tâm thần mà sách nêu với một số tổ hợp hiếm.
+
+nguon:
+  chinh: "David A. Phillips, The Complete Book of Numerology (Hay House, 1992) — trường phái Pythagoras, nền của thần số học phổ biến ở Việt Nam"
+  phu: "Hans Decoz, Numerology: Key to Your Inner Self — trường phái phương Tây hiện đại"
+
+mat_phang:
+  tri_tue: {ten: "Trí tuệ", so: [3, 6, 9], y: "suy nghĩ, ghi nhớ, phân tích, tưởng tượng, trách nhiệm và lý tưởng"}
+  tam_hon: {ten: "Tâm hồn", so: [2, 5, 8], y: "cảm xúc, trực giác, tình yêu, tự do, nghệ thuật và sự khôn ngoan"}
+  the_chat: {ten: "Thể chất", so: [1, 4, 7], y: "lời nói, hành động, tổ chức, kiên nhẫn, vật chất và học qua trải nghiệm"}
+
+# Số chủ đạo: ban_chat, muc_dich, the_manh, luu_y, nghe, mat_phang
+so_chu_dao:
+  2:
+    ten: "Người hỗ trợ trực giác"
+    ban_chat: "Nhạy cảm, trực giác tốt, khiêm tốn và đáng tin. Bạn mạnh nhất khi làm việc cùng người khác thay vì đứng một mình ở vị trí dẫn đầu."
+    muc_dich: "Bổ trợ: dùng trực giác và sự tận tụy để giúp một người lãnh đạo, một tổ chức hay một tập thể đi đúng hướng."
+    the_manh: "Hòa giải giỏi, cảm nhận nhanh không khí xung quanh, chu đáo, có năng khiếu nghệ thuật (hợp với vai trò trong nhóm hơn là đơn ca)."
+    luu_y: "Dễ bất an khi bị dồn ép, thúc giục liên tục; dễ tổn thương và tự ti nếu không được ghi nhận. Cần được làm việc theo nhịp của mình."
+    nghe: "trợ lý điều hành, công tác xã hội, giáo dục, ngoại giao, thư ký, nghệ thuật theo nhóm (dàn nhạc, hợp xướng, múa)"
+    mat_phang: tam_hon
+  3:
+    ten: "Người tư duy"
+    ban_chat: "Đầu óc nhanh, nhạy, thích phân tích, lập kế hoạch và ghi nhớ; hài hước, có duyên trong giao tiếp."
+    muc_dich: "Phục vụ bằng trí tuệ: suy nghĩ, phân tích, lập kế hoạch, truyền đạt."
+    the_manh: "Học nhanh, sắc sảo, vui vẻ, là linh hồn của những buổi gặp mặt; tự tin vào khả năng tư duy."
+    luu_y: "Dễ thiếu kiên nhẫn với người chậm hiểu, hay phê phán, sống nhiều trong đầu mà ít bày tỏ cảm xúc. Cần cân bằng giữa nghĩ và cảm."
+    nghe: "khoa học, nghiên cứu, kế toán, quản trị, lập trình, phân tích hệ thống, viết lách, phê bình, giải trí nhẹ nhàng"
+    mat_phang: tri_tue
+  4:
+    ten: "Người thực tế"
+    ban_chat: "Thực tế, ngăn nắp, giỏi tổ chức và làm việc bằng tay; coi trọng sự ổn định và những gì nhìn thấy, sờ thấy được."
+    muc_dich: "Học và trưởng thành qua trải nghiệm thực tế; khi chín chắn thì chuyển dần sang vai trò tổ chức, xây dựng."
+    the_manh: "Chăm chỉ, đáng tin, kiên trì, khéo tay, giỏi biến ý tưởng thành việc cụ thể."
+    luu_y: "Dễ nặng về vật chất, bảo thủ, cứng nhắc; nghi ngờ những điều trừu tượng. Nên mở lòng với cảm xúc và đời sống tinh thần."
+    nghe: "kỹ thuật, thợ lành nghề, quản lý, thể thao, kinh tế, y khoa, làm vườn, xây dựng"
+    mat_phang: the_chat
+  5:
+    ten: "Người yêu tự do"
+    ban_chat: "Giàu cảm xúc, yêu tự do, thích thay đổi và trải nghiệm; biểu đạt bản thân qua nghệ thuật, lời nói, hành động."
+    muc_dich: "Học cách làm chủ cảm xúc thông qua tự do biểu đạt — tự do là phương tiện để trưởng thành chứ không phải mục đích."
+    the_manh: "Nhiệt tình, cuốn hút, linh hoạt, sáng tạo, giỏi thuyết phục và thích nghi."
+    luu_y: "Dễ thất thường, bốc đồng, ngại khuôn khổ và giờ giấc cố định; khi bị gò bó dễ cáu kỉnh, chán nản."
+    nghe: "diễn xuất, bán hàng, chính trị, du lịch, khách sạn, viết lách, thiết kế, khởi nghiệp, phát minh, công tác xã hội"
+    mat_phang: tam_hon
+  6:
+    ten: "Người sáng tạo và chăm lo"
+    ban_chat: "Sáng tạo, giàu tình thương, yêu gia đình, công bằng và có trách nhiệm; tiềm năng sáng tạo rất lớn."
+    muc_dich: "Dùng khả năng sáng tạo và chăm sóc để làm đẹp cuộc sống của người khác — nhưng phải học cách yêu thương mà không ôm đồm."
+    the_manh: "Tận tụy, vị tha, có mắt thẩm mỹ, năng khiếu nghệ thuật và biểu diễn."
+    luu_y: "Hay lo lắng, căng thẳng, ôm trách nhiệm quá mức, đôi khi bi kịch hóa mọi chuyện. Cần học cách buông bớt."
+    nghe: "nghệ thuật, thiết kế, chăm sóc sức khỏe, tổ chức nhân đạo, ca hát, diễn xuất, giáo dục"
+    mat_phang: tri_tue
+  7:
+    ten: "Người học qua trải nghiệm"
+    ban_chat: "Học bằng trải nghiệm của chính mình, kể cả những mất mát; từ đó hình thành triết lý sống sâu sắc và khả năng dạy lại người khác."
+    muc_dich: "Trải nghiệm — đúc kết — chia sẻ. Dạy học là cách học trọn vẹn nhất với số 7."
+    the_manh: "Độc lập, thẳng thắn, đáng tin, có chiều sâu, giỏi truyền đạt từ kinh nghiệm thật."
+    luu_y: "Không thích bị áp đặt kỷ luật từ bên ngoài, đôi khi phải trả giá (sức khỏe, tình cảm, tiền bạc) để học bài học. Nên chủ động hy sinh những gì không cần thiết."
+    nghe: "luật, tư pháp, giảng dạy, phẫu thuật, nghề cần sự khéo léo và chính xác, tư vấn, nghiên cứu triết học"
+    mat_phang: the_chat
+  8:
+    ten: "Người độc lập khôn ngoan"
+    ban_chat: "Coi trọng độc lập, có trí khôn thực tế, bản lĩnh và đáng tin cậy; giỏi về tài chính."
+    muc_dich: "Học cách bày tỏ tình cảm và sự trân trọng với người khác — điều này không làm mất đi sự độc lập mà còn tăng uy tín."
+    the_manh: "Tự tin, tỉ mỉ, có óc kinh doanh, quan tâm sâu sắc tới người yếu thế."
+    luu_y: "Khó nói lời yêu thương, dễ bị xem là lạnh lùng; nếu sống tiêu cực thì bất ổn, hay thay đổi chỗ ở, công việc."
+    nghe: "điều hành doanh nghiệp, ngân hàng, tài chính, chứng khoán, hàng không, hàng hải, chăm sóc trẻ em và người già"
+    mat_phang: tam_hon
+  9:
+    ten: "Người lý tưởng"
+    ban_chat: "Tham vọng, trách nhiệm và lý tưởng — luôn đặt con người lên trên vật chất; rất trung thực và nghiêm túc."
+    muc_dich: "Biến lý tưởng thành việc làm thực tế để phục vụ cộng đồng."
+    the_manh: "Có tầm nhìn, nhân hậu, đáng tin, giỏi nắm bức tranh lớn."
+    luu_y: "Lý tưởng đôi khi xa thực tế, dễ phê phán người không cùng chí hướng; khó tiết kiệm tiền; nên chú ý cả chi tiết."
+    nghe: "tổ chức phúc lợi, giáo dục (quản lý), nghiên cứu, tư vấn, chữa lành, nghệ thuật nghiêm túc, điều tra"
+    mat_phang: tri_tue
+  10:
+    ten: "Người thích nghi"
+    ban_chat: "Linh hoạt, dễ thích nghi, tự tin, vui vẻ, có duyên — biên độ rất rộng: có thể rất thành công hoặc chơi vơi nếu thiếu định hướng."
+    muc_dich: "Thích nghi và giúp người khác thích nghi với thay đổi; dám đi tiên phong."
+    the_manh: "Không ngại thử điều mới, cuốn hút, khéo bán hàng và thuyết phục, nhạy với cái đẹp."
+    luu_y: "Dễ mất phương hướng, bất an khi sống tiêu cực; cần mục tiêu rõ ràng để không phung phí tài năng."
+    nghe: "thể thao, giải trí, thiết kế nội thất, thời trang, ẩm thực, bán hàng, chính trị, gây quỹ, quản lý kinh doanh"
+    mat_phang: the_chat
+  11:
+    ten: "Người truyền cảm hứng tâm linh"
+    ban_chat: "Nhạy cảm, giàu trực giác và lòng trắc ẩn; yêu cái đẹp, cái tinh tế, có tiềm năng tâm linh cao."
+    muc_dich: "Dẫn dắt, truyền cảm hứng cho người khác về các giá trị sống và sự tỉnh thức."
+    the_manh: "Trung thực, giàu lòng trắc ẩn, trực giác mạnh, có thể là nhà thiết kế, nhà phát minh giỏi."
+    luu_y: "Dễ bị cuốn vào các thú vui vật chất mà xa rời tiềm năng; thường không giỏi quản lý tiền; ngại môi trường kinh doanh khốc liệt."
+    nghe: "giáo dục, công tác xã hội, tôn giáo, đào tạo phát triển bản thân, văn hóa nghệ thuật, thiết kế, phát minh"
+    mat_phang: tam_hon
+  22:
+    ten: "Bậc thầy kiến tạo (22/4)"
+    ban_chat: "Số bậc thầy duy nhất theo Phillips: tiềm năng gần như không giới hạn, tự tin, trực giác mạnh, kiểm soát cảm xúc tốt."
+    muc_dich: "Dẫn dắt và kiến tạo những điều lớn, thường từ phía sau hậu trường — nơi đưa ra quyết định và thiết kế tổng thể."
+    the_manh: "Thành công ở hầu hết lĩnh vực đã chọn; vừa có tầm nhìn vừa có sự thực tế của số 4."
+    luu_y: "Hai thái cực: khi sống tích cực thì làm được việc lớn, khi buông xuôi thì trì trệ, bỏ phí năng lực. Cẩn thận đừng trở nên tàn nhẫn khi theo đuổi mục tiêu."
+    nghe: "lãnh đạo tổ chức, chính trị, ngoại giao, nghệ thuật, viết lách, chuyên gia hiệu suất, công nghệ, giảng dạy"
+    mat_phang: the_chat
+
+# Số ngày sinh — "con người thứ hai" bổ trợ cho số chủ đạo (yếu hơn số chủ đạo)
+ngay_sinh:
+  1: "Cái tôi rõ ràng, thẳng thắn, muốn tự mình làm và tự khẳng định."
+  2: "Thêm nhạy cảm và trực giác, biết lắng nghe, giỏi hợp tác."
+  3: "Thêm sự nhanh trí, hài hước và khả năng phân tích, ghi nhớ."
+  4: "Thêm tính ngăn nắp, thực tế, thích làm việc có kế hoạch rõ ràng."
+  5: "Thêm nhu cầu tự do, cảm xúc dồi dào, thích đổi mới và đi đây đó."
+  6: "Thêm yêu thương, sáng tạo, quan tâm gia đình và cái đẹp."
+  7: "Thêm chiều sâu triết lý, học qua trải nghiệm, thích tự tìm hiểu."
+  8: "Thêm tính độc lập, cẩn trọng, tỉ mỉ và óc tài chính."
+  9: "Thêm lý tưởng, trách nhiệm và mong muốn giúp ích cho người khác."
+  10: "Thêm khả năng thích nghi, sự tự tin và duyên dáng trong giao tiếp."
+  11: "Thêm trực giác tinh tế, lòng trắc ẩn và thiên hướng tâm linh."
+  22: "Thêm khả năng tổ chức tầm lớn, thực tế mà vẫn có tầm nhìn."
+
+# Biểu đồ ngày sinh: ý nghĩa từng số theo số lần xuất hiện (0 = thiếu; 4 = từ 4 lần trở lên)
+bieu_do:
+  1:
+    y: "cách thể hiện bản thân bằng lời nói, cái tôi"
+    0: "Thiếu số 1 (chỉ gặp ở người sinh từ năm 2000): cần chủ động học cách khẳng định bản thân và nói ra suy nghĩ của mình."
+    1: "Khó diễn đạt cảm xúc bên trong thành lời dù có thể nói rất hay về chủ đề khác; khi bị chạm tự ái dễ nói ngược ý mình. Viết nhật ký mỗi tối giúp cải thiện rõ."
+    2: "Diễn đạt cân bằng — nhìn được cả hai mặt vấn đề, hiểu người, hợp với vai trò công chúng."
+    3: "Thường là người hoạt ngôn, vui vẻ; nếu không có số nào ở hàng Tâm hồn thì lại trầm, dễ ngại người lạ và diễn đạt tốt hơn qua chữ viết."
+    4: "Khó nói ra cảm xúc nên hay bị hiểu lầm, thường che giấu bằng nụ cười; cần học cách giải tỏa thay vì dồn nén."
+  2:
+    y: "trực giác, sự nhạy cảm"
+    0: "Trực giác và sự nhạy cảm chưa phát triển sẵn — cần chủ động rèn luyện, nhất là khả năng lắng nghe cảm xúc người khác."
+    1: "Có nền tảng trực giác tốt; cần thời gian thư giãn, gần thiên nhiên để giữ cân bằng giữa môi trường cạnh tranh."
+    2: "Trực giác cân bằng — đánh giá người khá chuẩn từ ấn tượng đầu, dễ nhận ra ai thật lòng. Đừng ôm quá nhiều việc của người khác."
+    3: "Quá nhạy cảm: dễ để cảm xúc người khác đè lên mình, hay thu mình để tự vệ; có năng khiếu nhập vai, biểu diễn."
+    4: "Rất dễ bị tác động, dễ hiểu sai và phản ứng thái quá; cần rèn tính kiên nhẫn và kiểm soát cảm xúc."
+  3:
+    y: "trí nhớ, tư duy"
+    0: "Không có số 3 không có nghĩa là kém thông minh — chỉ là cần nỗ lực hơn trong học tập, ghi nhớ và tránh lười suy nghĩ."
+    1: "Trí nhớ và đầu óc tỉnh táo, học hành thuận, thường lạc quan và tự tin."
+    2: "Trí tưởng tượng phong phú, có khả năng viết lách; cần kỷ luật để tưởng tượng không lấn át thực tế."
+    3: "Trí tưởng tượng rất mạnh, dễ sống trong thế giới riêng, khó tập trung vào hiện tại; nên làm việc tay chân, nghệ thuật để cân bằng."
+    4: "Đầu óc quá hoạt động, dễ lo xa, sợ hãi vô cớ; rất cần hoạt động thực hành để đưa suy nghĩ về thực tế."
+  4:
+    y: "tính thực tế, trật tự, kiên nhẫn"
+    0: "Thiếu số 4 thường thiếu kiên nhẫn; có thể khắc phục bằng cách chú ý chi tiết và quan tâm nhu cầu người khác."
+    1: "Thực tế, ngăn nắp, giỏi tổ chức và làm việc cụ thể; thích làm hơn nói, dễ sốt ruột khi việc bị trì hoãn."
+    2: "Thiên nhiều về vật chất và thể chất — cần cân bằng với đời sống tinh thần, chọn bạn bè có chiều sâu."
+    3: "Rất nặng về làm việc tay chân, dễ làm tới kiệt sức; bài học là làm chủ công việc chứ không làm nô lệ cho nó. Nên giữ gìn đôi chân."
+    4: "Kéo mạnh về thể chất — cần đặc biệt cẩn trọng trong mọi hoạt động và mở lòng với những điều phi vật chất."
+  5:
+    y: "cảm xúc, tình yêu, tự do"
+    0: "Thiếu số 5 ở trung tâm: cần chủ động học cách bày tỏ yêu thương và cảm xúc tích cực; các số ở góc dễ bị cô lập."
+    1: "Số 5 đơn ở trung tâm là cơ hội tốt nhất cho một tính cách cân bằng: kiểm soát cảm xúc tốt, giàu lòng trắc ẩn, bản lĩnh."
+    2: "Rất quyết liệt và nhiệt huyết, ánh mắt mạnh; dễ làm quá mọi chuyện, nên chú ý hệ tiêu hóa và giữ bình tĩnh trước bữa ăn."
+    3: "Cường độ cảm xúc rất lớn, cần rèn kỷ luật bản thân từ nhỏ; nghĩ trước khi nói và làm."
+    4: "Cảm xúc dồn nén mạnh, dễ gặp va vấp; rất cần người dẫn dắt khôn ngoan."
+  6:
+    y: "sáng tạo, gia đình"
+    0: "Thiếu số 6: cần chủ động nuôi dưỡng khả năng sáng tạo; nếu có số 3 thì việc này dễ hơn."
+    1: "Yêu gia đình, có trách nhiệm; sáng tạo thật sự nằm ở nghệ thuật — đến tuổi trưởng thành nên dành chỗ cho âm nhạc, hội họa…"
+    2: "Hoặc là thử thách lớn hoặc là gánh nặng: dễ lo âu, cáu bẳn quanh chuyện nhà; nên hướng sự quan tâm ra các hoạt động sáng tạo và nghỉ ngơi đủ."
+    3: "Lo lắng quá mức cho gia đình, dễ bao bọc con cái thái quá; cần cân bằng bằng sáng tạo, nghỉ ngơi và ăn uống điều độ."
+    4: "Tiềm năng sáng tạo rất lớn nhưng dễ thành người lo âu triền miên; cần được yêu thương, dẫn dắt kiên nhẫn."
+  7:
+    y: "học qua trải nghiệm và hy sinh"
+    0: "Thiếu số 7: hoặc đã qua dạng bài học này, hoặc cần chủ động tìm hiểu triết lý của sự cho đi."
+    1: "Sẽ gặp những mất mát (sức khỏe, tình cảm hoặc tiền bạc) như một phần của bài học — buông bớt sự chiếm hữu để trưởng thành."
+    2: "Bài học đến mạnh hơn, thường ở hai trong ba mặt sức khỏe – tình cảm – tiền bạc; nếu tích cực sẽ có chiều sâu triết lý và khả năng chữa lành, nâng đỡ người khác."
+    3: "Nhiều thử thách ở cả ba mặt; người hiểu được ý nghĩa của chúng sẽ có bản lĩnh và sự thông thái hiếm có."
+    4: "Bài học dồn dập — cần kỷ luật bản thân và thay đổi thái độ: nhìn nửa ly đầy thay vì nửa ly vơi."
+  8:
+    y: "sự khôn ngoan, tính độc lập"
+    0: "Thiếu số 8: cần chủ động rèn sự độc lập và trí khôn thực tế."
+    1: "Ngăn nắp, tỉ mỉ, hiệu quả khi sống tích cực; khi tiêu cực thì bất ổn, hay thay đổi."
+    2: "Óc đánh giá sắc bén, xuất sắc ở việc đòi hỏi chi tiết; cần đi xa để thỏa nhu cầu khám phá, tránh độc đoán."
+    3: "Hoặc rất bồn chồn bi quan, hoặc (nếu tích cực) rất khôn ngoan, độc lập và vui sống."
+    4: "Rất hiếu động, bồn chồn; cần được vận động, đi lại nhiều và có định hướng rõ."
+  9:
+    y: "tham vọng, trách nhiệm, lý tưởng"
+    0: "Thiếu số 9 (thường gặp ở người sinh từ năm 2000): cần chủ động nuôi dưỡng tham vọng và tinh thần trách nhiệm với cộng đồng."
+    1: "Tham vọng, trách nhiệm và lý tưởng ở mức cân bằng nếu biết điều độ."
+    2: "Lý tưởng mạnh, suy nghĩ sâu, muốn giúp ích; cần giữ thực tế và tránh phê phán người khác."
+    3: "Lý tưởng và tham vọng rất mạnh, dễ xé nhỏ ra to; cần nhìn sự việc đúng tỷ lệ."
+    4: "Dễ sống trong lý tưởng xa rời thực tế hoặc trở nên gay gắt với người không như ý; cần được hướng dẫn."
+
+# Mũi tên: so = 3 số; manh = mũi tên khi đủ 3 số; trong = mũi tên khi trống cả 3
+mui_ten:
+  - so: [1, 5, 9]
+    manh: {ten: "Mũi tên Quyết tâm", y: "Kiên trì và quyết tâm cao, theo đuổi mục tiêu tới cùng; cẩn thận kẻo thành bướng bỉnh, bất chấp."}
+    trong: {ten: "Mũi tên Trì hoãn", y: "Hay để việc chậm lại hoặc bỏ dở; nên chia nhỏ mục tiêu, đặt hạn chót và hoàn thành từng việc một."}
+  - so: [3, 5, 7]
+    manh: {ten: "Mũi tên Tâm linh", y: "Bình thản, có chiều sâu triết lý và niềm tin; dễ hướng tới các giá trị tinh thần."}
+    trong: {ten: "Mũi tên Hoài nghi (Người tìm hiểu)", y: "Không dễ tin điều mới, cần tự kiểm chứng; khi đã tin thì rất kiên định."}
+  - so: [3, 6, 9]
+    manh: {ten: "Mũi tên Trí tuệ", y: "Đầu óc hoạt động mạnh, trí nhớ tốt, giỏi phân tích; phải dùng thường xuyên kẻo mai một."}
+    trong: {ten: "Mũi tên Trí nhớ kém", y: "Phải rèn luyện trí nhớ liên tục cả đời — đọc, học, ghi chép — vì lười dùng đầu óc sẽ giảm sút nhanh."}
+  - so: [2, 5, 8]
+    manh: {ten: "Mũi tên Cân bằng cảm xúc", y: "Cảm xúc cân bằng, hiểu người, có chiều sâu tinh thần."}
+    trong: {ten: "Mũi tên Nhạy cảm", y: "Dễ tổn thương, ngại thể hiện cảm xúc, nhất là khi còn trẻ; cần môi trường an toàn và sự động viên."}
+  - so: [1, 4, 7]
+    manh: {ten: "Mũi tên Thực tế", y: "Người của hành động: khéo tay, thích làm việc cụ thể; nên suy nghĩ kỹ trước khi làm."}
+    trong: {ten: "Mũi tên Thiếu trật tự", y: "Thiên về lý thuyết, dễ lộn xộn, thiếu thực hành; cần tập thói quen làm việc cụ thể, sắp xếp ngăn nắp."}
+  - so: [1, 2, 3]
+    manh: {ten: "Mũi tên Kế hoạch", y: "Yêu trật tự, phương pháp, giỏi lập kế hoạch; đôi khi giỏi lên kế hoạch hơn là thực hiện."}
+    trong: null   # không thể xảy ra vì năm sinh luôn có số 1 hoặc 2
+  - so: [4, 5, 6]
+    manh: {ten: "Mũi tên Ý chí", y: "Ý chí mạnh, động lực lớn; cẩn thận áp đặt và bỏ qua lời khuyên của người khác."}
+    trong: {ten: "Mũi tên Uất giận (Thất vọng)", y: "Dễ thất vọng vì kỳ vọng ở người khác nhiều hơn mình cho đi; cần điều chỉnh kỳ vọng và chủ động hành động."}
+  - so: [7, 8, 9]
+    manh: {ten: "Mũi tên Hoạt động", y: "Năng động, nhiều năng lượng, thích hành động; cần tránh làm quá sức."}
+    trong: {ten: "Mũi tên Thụ động", y: "Thiên về suy nghĩ, lập kế hoạch, hướng dẫn từ phía sau; muốn đạt thành tựu cần rèn tính bền bỉ."}
+
+co_lap:
+  1: {can: [2, 4, 5], y: "Số 1 bị cô lập: dễ thấy mình bị hiểu lầm khi bày tỏ cảm xúc; nên phát triển trực giác (số 2), sự kiên nhẫn thực tế (số 4) và nhất là bày tỏ yêu thương (số 5)."}
+  3: {can: [2, 5, 6], y: "Số 3 bị cô lập: trí tuệ mạnh nhưng khó đưa vào thực tế, dễ tưởng tượng quá đà; nên phát triển số 5, rồi số 2 và số 6 (sáng tạo)."}
+  7: {can: [4, 5, 8], y: "Số 7 bị cô lập: một bài học có thể lặp lại nhiều lần mới thấm; phát triển số 4, 5, 8 giúp rút kinh nghiệm nhanh hơn."}
+  9: {can: [5, 6, 8], y: "Số 9 bị cô lập: tham vọng chưa thành hoặc lý tưởng xa thực tế; nên phát triển số 5, rồi 6 và 8."}
+
+khong_mui_ten: "Biểu đồ không có mũi tên nào: dễ hòa nhập với nhiều môi trường, nhưng cần kiên trì phát triển điểm mạnh và học cách quyết đoán đúng lúc."
+
+# Năm cá nhân (chu kỳ 9 năm). Phillips: đỉnh lớn ở năm 9 và 1, đỉnh nhỏ ở năm 6, đáy ở năm 4 và 7.
+nam_ca_nhan:
+  1: {ten: "Khởi đầu mới", y: "Tiếp nối đỉnh năm 9: gieo hạt cho chu kỳ mới — bắt đầu dự án, công việc, mối quan hệ mới. Hãy chủ động và độc lập."}
+  2: {ten: "Năm của sự sẻ chia", y: "Nhịp chậm lại, thiên về cảm xúc, trực giác và các mối quan hệ; năm để rèn kiên nhẫn và kiểm soát cảm xúc hơn là thay đổi lớn."}
+  3: {ten: "Năm mở mang trí tuệ", y: "Đầu óc tỉnh táo, khát khao học hỏi — hợp để học thêm, nghiên cứu, viết, lên kế hoạch."}
+  4: {ten: "Năm củng cố (đáy)", y: "Năm của làm việc chăm chỉ, ổn định, sắp xếp lại; loại bỏ cái không cần như tỉa cành mùa đông. Tránh thay đổi lớn, chú ý nghỉ ngơi."}
+  5: {ten: "Năm tự do", y: "Cảm xúc và nhu cầu tự do dâng lên; hợp để thay đổi, phát triển tài năng, nghệ thuật, đi lại."}
+  6: {ten: "Năm sáng tạo (đỉnh nhỏ)", y: "Năng lượng sáng tạo dồi dào; thuận cho dự án mới mang tính sáng tạo, việc gia đình, nhà cửa và trách nhiệm."}
+  7: {ten: "Năm tập trung (đáy)", y: "Năm học qua trải nghiệm, nhìn lại để hiểu mình; không nên làm thay đổi lớn. Chú ý sức khỏe, tình cảm, tiền bạc."}
+  8: {ten: "Năm độc lập và khôn ngoan", y: "Đi lên từ đáy với nhiều cơ hội mới; khẳng định sự độc lập, tài chính thường cải thiện."}
+  9: {ten: "Năm thay đổi (đỉnh lớn)", y: "Đỉnh của chu kỳ: đổi việc, đổi nhà, đi xa, kết bạn mới và khép lại những gì đã cũ; tốt để giải quyết nợ nần, hòa giải."}
+
+# Đỉnh kim tự tháp
+dinh_cao:
+  1: "Giai đoạn nỗ lực cá nhân, tự khẳng định; có thể tách khỏi những mối quan hệ, công việc không còn phù hợp."
+  2: "Giai đoạn đề cao giá trị tinh thần, trực giác và cảm xúc; hợp tác và lắng nghe nhiều hơn."
+  3: "Giai đoạn học hỏi, nghiên cứu, phân tích; nhu cầu đi xa để mở mang hiểu biết tăng lên."
+  4: "Giai đoạn sức mạnh vật chất: làm việc chăm chỉ sẽ có thành quả cụ thể, xây dựng nền móng."
+  5: "Giai đoạn thay đổi về cảm xúc, tự do cá nhân nhiều hơn, kiểm soát cảm xúc tốt hơn."
+  6: "Giai đoạn sáng tạo mạnh mẽ, gắn với gia đình, trách nhiệm và cái đẹp."
+  7: "Giai đoạn nhiều thay đổi bất ngờ, được thử thách và được kêu gọi chia sẻ những gì đã học — dạy lại người khác."
+  8: "Giai đoạn độc lập mạnh mẽ; thành công tài chính (nếu số chủ đạo chẵn) hoặc nghệ thuật, học thuật (nếu lẻ)."
+  9: "Giai đoạn hoạt động vì cộng đồng, nhiều cơ hội phục vụ; xem lại nghề nghiệp và các mối quan hệ lâu năm."
+  10: "Giai đoạn chín chắn, có khả năng đặc biệt trong việc giúp người khác vượt qua những lúc thay đổi."
+  11: "Giai đoạn trực giác rất cao, đòi hỏi trách nhiệm tinh thần lớn; hợp với vai trò dẫn dắt, truyền cảm hứng."
+
+# Số linh hồn (nguyên âm) — mong muốn bên trong
+linh_hon:
+  1: "Cần được độc lập, tự khẳng định bản thân."
+  2: "Mong muốn hòa hợp, được yêu thương và gắn bó."
+  3: "Kết hợp cảm xúc với lý trí; khao khát hiểu biết và được trò chuyện."
+  4: "Cần sự ổn định, trật tự và an toàn."
+  5: "Khao khát tự do, cảm xúc mãnh liệt và được biểu đạt."
+  6: "Mong muốn yêu thương, chăm lo gia đình và cái đẹp."
+  7: "Hướng về chiều sâu, triết lý sống, học từ trải nghiệm."
+  8: "Mong muốn độc lập, sống khôn ngoan và có giá trị."
+  9: "Khát vọng lý tưởng, giúp ích cho người khác."
+  10: "Linh hoạt về tinh thần, dễ thích nghi, nhạy với những điều tinh tế."
+  11: "Trực giác mạnh, giàu lòng trắc ẩn, hướng về tâm linh."
+
+# Số biểu đạt (phụ âm) — cách người khác nhìn thấy bạn
+bieu_dat:
+  1: "Người khác thấy bạn là người độc lập, rõ ràng, có cá tính."
+  2: "Thân thiện, dễ gần, thích được vui vẻ cùng mọi người."
+  3: "Nhanh nhẹn, hoạt bát, có duyên, dí dỏm."
+  4: "Đáng tin, thực tế, chín chắn."
+  5: "Sôi nổi, năng động, nhiều cảm xúc."
+  6: "Ấm áp, chu đáo, có trách nhiệm."
+  7: "Kín đáo, sâu sắc, độc lập."
+  8: "Điềm tĩnh, tự tin, có uy."
+  9: "Nghiêm túc, có lý tưởng, đáng kính trọng."
+  10: "Duyên dáng, tự tin, dễ thích nghi."
+  11: "Tinh tế, nhạy cảm, có sức truyền cảm hứng."
+  22: "Bản lĩnh, có tầm, khiến người khác tin cậy giao việc lớn."
+
+ten_vs_chu_dao:
+  trung: "Số tên trùng số chủ đạo — cái tên củng cố mạnh nhất cho con đường chính của bạn."
+  cung_mat_phang: "Số tên cùng mặt phẳng với số chủ đạo — cái tên hỗ trợ, làm vững thêm cách bạn thể hiện."
+  khac_mat_phang: "Số tên khác mặt phẳng với số chủ đạo — cái tên mở rộng thêm một cách biểu đạt khác, giúp bạn cân bằng hơn."
+
+# --- Trường phái phương Tây (Hans Decoz) ---
+thu_thach:
+  0: "Thử thách của sự lựa chọn: không có một bài học cụ thể mà phải tự chọn hướng đi trong rất nhiều khả năng."
+  1: "Học cách tự tin, đứng vững trên đôi chân mình, không phụ thuộc ý kiến người khác."
+  2: "Bớt nhạy cảm thái quá, không để cảm xúc người khác chi phối."
+  3: "Học cách bày tỏ bản thân, vượt qua sự ngại ngùng hoặc phân tán."
+  4: "Rèn tính kỷ luật, kiên nhẫn và làm việc có hệ thống."
+  5: "Học cách dùng tự do có trách nhiệm, tránh bốc đồng."
+  6: "Không áp đặt tiêu chuẩn lên người khác, cân bằng giữa chăm lo và kiểm soát."
+  7: "Học cách tin tưởng, mở lòng, không khép mình."
+  8: "Cân bằng giữa vật chất và tinh thần, dùng quyền lực và tiền bạc đúng đắn."
+
+no_nghiep:
+  13: "13/4 — bài học về sự chăm chỉ: tránh đường tắt, kiên trì làm đến nơi đến chốn."
+  14: "14/5 — bài học về điều độ: dùng tự do có kiểm soát, tránh buông thả."
+  16: "16/7 — bài học về cái tôi: những đổ vỡ giúp xây lại nền tảng khiêm nhường và chân thật hơn."
+  19: "19/1 — bài học về độc lập đúng nghĩa: tự lập nhưng không cô lập, biết nhận sự giúp đỡ."
+
+thai_do: "Số thái độ (ngày + tháng sinh) cho biết ấn tượng đầu tiên bạn tạo ra và cách bạn phản ứng tự nhiên trước tình huống mới."
+
+# Ngày cá nhân = tháng cá nhân + ngày (cách tính phổ biến; Phillips không nêu công thức ngày) — gợi ý ngắn
+ngay_ca_nhan:
+  1: "hợp để bắt đầu việc mới, chủ động"
+  2: "hợp để hợp tác, lắng nghe, kiên nhẫn"
+  3: "hợp để học, viết, trao đổi ý tưởng"
+  4: "hợp để làm việc tỉ mỉ, sắp xếp, dọn dẹp"
+  5: "hợp để thay đổi, đi lại, gặp gỡ"
+  6: "hợp để lo việc nhà, chăm sóc, sáng tạo"
+  7: "hợp để suy ngẫm, nghỉ ngơi, tự học"
+  8: "hợp để giải quyết việc tiền bạc, quyết định độc lập"
+  9: "hợp để hoàn tất, khép lại việc cũ, giúp đỡ người khác"
