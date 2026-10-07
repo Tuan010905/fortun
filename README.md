@@ -9,7 +9,9 @@ kiểm chứng quá khứ, định giờ sinh, và luận giải/hỏi đáp b�
 ## Chạy trên máy
 
 ```bash
-cd backend && python3 -m venv .venv && .venv/bin/pip install fastapi "uvicorn[standard]" pydantic pyyaml pytest httpx anthropic
+cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# Bản đồ sao cần lịch thiên văn NASA JPL DE440s (~32 MB, phạm vi công cộng), không đưa lên git:
+mkdir -p data/ephem && curl -L -o data/ephem/de440s.bsp https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
 ```
 
 ```bash

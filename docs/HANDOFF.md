@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 06/10/2026 · 66/66 test đạt (thêm sao hạn dân gian, thần số học, Tarot + lịch sử rút bài).
+> Cập nhật: 06/10/2026 · 73/73 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -17,7 +17,7 @@
 - Bộ nhận diện: `docs/BRAND.md`, trang trực quan https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
   (logo 12 ô cung + sao trung cung; màu Son #9B2C2C, Đồng #B7862B, Giấy dó #FAF6EF, Mực #1F1A17; chữ Noto Serif + Be Vietnam Pro).
 - Định hướng & nghiên cứu thị trường/đối thủ: `docs/PRODUCT.md`.
-- Lộ trình chung: Tử vi trước → Thần số học (ĐÃ CÓ, sách Phillips) → Tarot (ĐÃ CÓ, sách Waite 1910) → Bản đồ sao.
+- Lộ trình chung: Tử vi trước → Thần số học (ĐÃ CÓ, sách Phillips) → Tarot (ĐÃ CÓ, sách Waite 1910) → Bản đồ sao (ĐÃ CÓ, NASA JPL + Ptolemy).
 
 ## 3. Chạy hệ thống (macOS, máy M1 Pro 16GB)
 - Thư mục: `/Users/macbook/Documents/AI Tử Vi` (git, nhánh main, chưa có remote).
@@ -29,6 +29,8 @@
 - AI miễn phí: Ollama cài ở `~/Applications/Ollama.app`, lệnh `~/.local/bin/ollama`, model `qwen2.5:7b`.
   Nếu không chạy: `~/.local/bin/ollama serve &`. Đổi nhà cung cấp: `TUVI_AI_PROVIDER=gemini|anthropic`.
 - Test: `cd backend && .venv/bin/python -m pytest -q`
+- Bản đồ sao cần file `backend/data/ephem/de440s.bsp` (32 MB, NASA JPL, không có trong git) — lệnh tải trong README.
+  Thư viện Python: `backend/requirements.txt` (Skyfield, giấy phép MIT).
 - Tài khoản thử nghiệm cục bộ: `backend/data/dev_account.json` (không đưa lên git). CSDL: `backend/data/app.db` (SQLite).
 - Lưu ý: chạy uvicorn bằng `.venv/bin/python -m uvicorn` (đường dẫn có dấu cách làm script uvicorn lỗi).
 
@@ -48,6 +50,8 @@ backend/tuvi/   engine (Python, không phụ thuộc web)
   chonngay.py     chọn ngày tốt 7 loại việc (Hoàng đạo, 12 Trực theo tiết khí, Tam Nương, Nguyệt Kỵ + lá số)
   cattoc.py       chọn ngày cắt tóc (Ngọc Hạp Ký + Bành Tổ + 4 bảng dân gian + lá số)
   thansohoc.py    thần số học Pythagoras theo Phillips (+ phần phụ Decoz), hợp đôi thần số
+  bandosao.py     bản đồ sao: Skyfield + NASA JPL DE440s, nhà Placidus/Toàn cung/Đều, múi giờ lịch sử VN
+  bandosao_luan.py  luận bản đồ sao: góc chiếu, phẩm chất Ptolemy, nguyên tố, «vì … nên …»
   tarot.py        Tarot Rider–Waite–Smith: 78 lá, 4 kiểu trải (có Celtic Cross của Waite), xáo SystemRandom
   saohan.py       sao hạn dân gian: Cửu Diệu + 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc, Thái Tuế + bảng 12 năm làm nhà/cưới
   verify.py       kiểm chứng quá khứ + định giờ sinh bằng sự kiện đời
@@ -62,7 +66,7 @@ backend/tools/compare_lasotuvi.py   đối chiếu engine với thư viện laso
 web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next bản mới, xem docs trong node_modules/next/dist/docs
   src/app/page.tsx            trang chính (form + 7 tab)
   src/components/             BirthForm, ChartGrid, PalacePanel, Narrative, Forecast, Today, HopDoi, ChonNgay,
-                              CatToc (nhúng trong ChonNgay), SaoHan (nhúng trong Forecast), ThanSoHoc, Tarot, Verify, AIPanel, Account, PartnerPicker, Report, Logo
+                              CatToc (nhúng trong ChonNgay), SaoHan (nhúng trong Forecast), ThanSoHoc, Tarot, BanDoSao, Verify, AIPanel, Account, PartnerPicker, Report, Logo
   next.config.ts              proxy /api → :8000, experimental.proxyTimeout 10 phút (AI cục bộ chậm)
 ```
 
@@ -70,7 +74,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Lập lá số chính xác (đối chiếu 3.000 lá số với lasotuvi; khớp lịch 1901–2099), lá số tương tác, sao lưu năm.
 - Luận giải bằng luật (không cần AI): 6 lớp/cung, 159 luật tổ hợp, 43 cách cục, "Dành riêng cho bạn" theo bối cảnh
   (hôn nhân, công việc, con cái, quan tâm, mục tiêu), năm có duyên / thăng tiến / tài chính.
-- 9 tab: **Hôm nay** · Lá số & luận cung · Vận hạn (đại vận, năm, **sao hạn dân gian**, 12 tháng, lịch ngày) · **Thần số học** · **Tarot** · Hợp đôi (+ góc nhìn thần số) ·
+- 10 tab: **Hôm nay** · Lá số & luận cung · Vận hạn (đại vận, năm, **sao hạn dân gian**, 12 tháng, lịch ngày) · **Thần số học** · **Tarot** · **Bản đồ sao** · Hợp đôi (+ góc nhìn thần số) ·
   **Chọn ngày tốt** (7 loại việc + "Cắt tóc, làm tóc" với 3 chế độ) · Kiểm chứng & định giờ · Hỏi AI.
 - Tài khoản: đăng ký (bắt buộc đồng ý điều khoản), đăng nhập, đổi mật khẩu, xóa tài khoản; lưu ≤50 lá số, sửa lá số,
   tự nhận lá số đã lưu (tránh trùng).

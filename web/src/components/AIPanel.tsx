@@ -41,7 +41,9 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
     setBusy(true);
     try {
       let acc = "";
-      await streamText("/api/ai/chat", { birth, history: prev, message: m, tarot: tarot ?? null }, (t) => {
+      let natal_place = null;
+      try { natal_place = JSON.parse(localStorage.getItem("tuvi.noi_sinh") || "null"); } catch { /* bỏ qua */ }
+      await streamText("/api/ai/chat", { birth, history: prev, message: m, tarot: tarot ?? null, natal_place: natal_place ?? { id: "ha_noi" } }, (t) => {
         acc += t;
         setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: acc }]);
       });
@@ -54,14 +56,14 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
   };
 
   const suggestions = ["Năm nay tôi có nên đổi việc không?", "Tháng nào trong năm thuận lợi để mua nhà?",
-    "Năm nay tôi gặp sao gì, hạn gì?", "Số chủ đạo của tôi nói gì về nghề nghiệp?",
+    "Năm nay tôi gặp sao gì, hạn gì?", "Số chủ đạo của tôi nói gì về nghề nghiệp?", "Cung Mọc và Mặt Trăng của tôi nói gì?",
     ...(tarot ? ["Giải thích kỹ hơn lần rút Tarot vừa rồi"] : [])];
 
   return (
     <div className="card p-5 grid gap-4">
       <div>
         <h3 className="font-serif font-bold text-lg">Hỏi đáp theo lá số</h3>
-        <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm, vận tháng, sao hạn, thần số học của bạn
+        <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm, vận tháng, sao hạn, thần số học, bản đồ sao của bạn
           {tarot ? " và lần rút Tarot gần nhất" : ""} — kèm căn cứ.</p>
       </div>
       {!enabled && (

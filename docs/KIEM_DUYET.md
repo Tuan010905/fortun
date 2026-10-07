@@ -124,3 +124,23 @@ File `backend/tuvi/tarot.py`; kho: `tarot_waite.yaml` (nguyên văn), `tarot_la.
   là quy ước hiện đại, không có trong sách Waite.
 - Chính Waite viết nghĩa bói của Ẩn chính là "giả tạo và tùy tiện" — trang Tarot nêu rõ đây là công cụ suy ngẫm.
 
+## 9. Bản đồ sao (chiêm tinh phương Tây)
+File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho: `bando_sao.yaml`, `bando_sao_cung.yaml`,
+`bando_sao_nha.yaml`, `noi_sinh.yaml`. Lịch thiên văn `backend/data/ephem/de440s.bsp` (NASA JPL, không lưu trong git).
+- **Phần tính toán đã kiểm chứng tự động** (`tests/test_bandosao.py`):
+  - Vị trí 10 thiên thể khớp **NASA JPL Horizons** (kinh độ hoàng đạo biểu kiến, ecliptic of date) dưới 1″ từ 1950 trở đi;
+    năm 1905 Mặt Trăng lệch ~20″ do khác biệt mô hình ΔT lịch sử (không đáng kể với chiêm tinh).
+  - Cung Mọc, Thiên đỉnh, 12 đỉnh nhà Placidus khớp **Swiss Ephemeris 2.10** (chuẩn của Astro.com) dưới 5″ trên 300 ca ngẫu nhiên
+    (vĩ độ −60°…65°, năm 1901–2099); nút Bắc thật lệch ≤ 52″, nút trung bình ≤ 19″. Cung Mọc còn được kiểm độc lập: độ cao 0°, phía đông.
+    (Swiss Ephemeris chỉ dùng để đối chiếu, KHÔNG đưa vào hệ thống vì giấy phép AGPL.)
+- **Múi giờ Việt Nam** theo IANA tzdb (dựa trên sách Trần Tiến Bình 2005 và Công báo 1945/1955/1959): miền Nam +8 từ 31/12/1959
+  đến 13/6/1975, +9 từ 14/3/1945… Hệ thống tự quy ước: miền Bắc (vĩ độ ≥ 17°) dùng +7 từ 1/7/1955. **Chưa chắc:** miền Bắc
+  1947–1955 (vùng Pháp chiếm +8, vùng kháng chiến +7) — giao diện luôn hiện múi giờ đang dùng và cho sửa tay.
+- Tọa độ 63 tỉnh lỵ (địa giới trước 2025) và 31 thành phố nước ngoài nhập tay — sai số ~1 km, cần rà lại.
+- Cổ điển theo **Ptolemy, Tetrabiblos (bản Ashmand 1822)**: chủ tinh (I.20), vượng địa theo CUNG (I.22), 4 góc chiếu (I.16).
+  Sao Thủy ở Song Ngư vừa hãm vừa tù — hệ thống chỉ ghi "hãm".
+- **Quy ước hệ thống tự đặt, cần chuyên gia duyệt:** orb góc chiếu (hợp/đối 8°, vuông/tam hợp 7°, lục hợp 5°, +2° với Mặt Trời/Mặt Trăng,
+  nút 4°, góc tới ASC/MC tối đa 5°); cân bằng nguyên tố (Mặt Trời, Mặt Trăng, Cung Mọc tính 2 điểm); mặc định nhà Placidus và nút «thật»;
+  vùng cực tự chuyển Porphyry.
+- **Lời luận** (hành tinh trong 12 cung, trong 12 nhà, góc chiếu, nét thế hệ của 3 hành tinh ngoài) là cách hiểu hiện đại do Minh Giải biên soạn.
+

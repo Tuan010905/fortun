@@ -196,6 +196,13 @@ def _planes(counts: dict[int, int]) -> list[dict]:
     return out
 
 
+def _meaning(table: dict, n: int, kind: str) -> str:
+    """Ý nghĩa số tên; tên không có nguyên âm / phụ âm nào thì số bằng 0 — không luận."""
+    if not n:
+        return f"Tên không có {kind} nên không tính được số này."
+    return table.get(n) or table[single(n)]
+
+
 def report(name: str, d: date, year: int, today: date | None = None) -> dict:
     data = _d()
     total, rn = ruling_number(d)
@@ -240,10 +247,10 @@ def report(name: str, d: date, year: int, today: date | None = None) -> dict:
         combined = {n: counts[n] + nb["counts"][n] for n in range(1, 10)}
         res["ten"] = {
             "chu": nb["chu"],
-            "linh_hon": {**nb["linh_hon"], "label": label(nb["linh_hon"]["so"]),
-                         "y": data["linh_hon"].get(nb["linh_hon"]["so"]) or data["linh_hon"][single(nb["linh_hon"]["so"])]},
-            "bieu_dat": {**nb["bieu_dat"], "label": label(nb["bieu_dat"]["so"]),
-                         "y": data["bieu_dat"].get(nb["bieu_dat"]["so"]) or data["bieu_dat"][single(nb["bieu_dat"]["so"])]},
+            "linh_hon": {**nb["linh_hon"], "label": label(nb["linh_hon"]["so"]) if nb["linh_hon"]["so"] else "—",
+                         "y": _meaning(data["linh_hon"], nb["linh_hon"]["so"], "nguyên âm")},
+            "bieu_dat": {**nb["bieu_dat"], "label": label(nb["bieu_dat"]["so"]) if nb["bieu_dat"]["so"] else "—",
+                         "y": _meaning(data["bieu_dat"], nb["bieu_dat"]["so"], "phụ âm")},
             "so_ten": {**nb["ten"], "label": label(tn), "quan_he": rel},
             "luoi_ten": [[{"so": n, "lan": nb["counts"][n]} for n in row] for row in GRID],
             "bu_dap": [n for n in range(1, 10) if not counts[n] and nb["counts"][n]],

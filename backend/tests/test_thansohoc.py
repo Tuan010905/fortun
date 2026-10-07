@@ -95,3 +95,10 @@ def test_report_and_api():
     # nhập âm lịch → phải đổi sang dương lịch trước khi tính
     bl = {**b, "calendar": "am", "year": 1990, "month": 4, "day": 21}   # 21/4 âm 1990 = 15/5/1990
     assert cl.post("/api/than-so-hoc", json={"birth": bl, "year": 2026}).json()["ngay_sinh"] == "1990-05-15"
+
+
+def test_names_without_vowels_or_consonants():
+    for nm in ("A", "Y", "Nh", "Ê"):
+        r = report(nm, date(1990, 5, 15), 2026)
+        assert r["ten"]["linh_hon"]["y"] and r["ten"]["bieu_dat"]["y"]
+    assert report("A", date(1990, 5, 15), 2026)["ten"]["bieu_dat"]["label"] == "—"

@@ -1,0 +1,96 @@
+# Bản đồ sao (chiêm tinh phương Tây, hoàng đạo nhiệt đới) — kho kiến thức. Cần chuyên gia duyệt (KIEM_DUYET.md mục 9).
+#
+# Nguồn cổ điển: Ptolemy, Tetrabiblos (thế kỷ 2), bản dịch J. M. Ashmand (London, 1822, phạm vi công cộng):
+#   I.5 sao cát/hung · I.14 cung Tiên phong (tropical/equinoctial), Kiên định (fixed), Song thể (bicorporeal)
+#   I.16 góc chiếu: đối (180°), tam hợp (120°), vuông (90°), lục hợp (60°) · I.20 nhà (chủ tinh) của hành tinh
+#   I.22 vượng địa (exaltation) — Ptolemy chỉ nêu CUNG, không nêu độ.
+# Ba hành tinh ngoài (Thiên Vương 1781, Hải Vương 1846, Diêm Vương 1930) và chủ tinh hiện đại (Bọ Cạp–Diêm Vương,
+#   Bảo Bình–Thiên Vương, Song Ngư–Hải Vương) là quy ước chiêm tinh hiện đại, không có trong Ptolemy.
+# Lời luận (hành tinh trong cung/nhà, góc chiếu) là cách hiểu hiện đại phổ biến, do Minh Giải biên soạn.
+
+nguon:
+  co_dien: "Ptolemy, Tetrabiblos (thế kỷ 2), bản dịch J. M. Ashmand, 1822 — phạm vi công cộng"
+  tinh_toan: "Lịch thiên văn NASA JPL DE440s (qua Skyfield) — đối chiếu JPL Horizons và Swiss Ephemeris"
+  hien_dai: "Lời luận: cách hiểu chiêm tinh hiện đại phổ biến, do Minh Giải biên soạn"
+
+nguyen_to:
+  lua: {ten: "Lửa", cung: [0, 4, 8], y: "nhiệt huyết, hành động, tự tin, cảm hứng"}
+  dat: {ten: "Đất", cung: [1, 5, 9], y: "thực tế, bền bỉ, coi trọng vật chất và kết quả cụ thể"}
+  khi: {ten: "Khí", cung: [2, 6, 10], y: "tư duy, giao tiếp, kết nối, ý tưởng"}
+  nuoc: {ten: "Nước", cung: [3, 7, 11], y: "cảm xúc, trực giác, sự gắn bó, lòng trắc ẩn"}
+the_thuc:
+  tien_phong: {ten: "Tiên phong", cung: [0, 3, 6, 9], y: "khởi xướng, mở đầu, chủ động"}
+  kien_dinh: {ten: "Kiên định", cung: [1, 4, 7, 10], y: "giữ vững, bền bỉ, khó thay đổi"}
+  linh_hoat: {ten: "Linh hoạt", cung: [2, 5, 8, 11], y: "thích nghi, chuyển đổi, nhiều mặt"}
+thieu_nguyen_to:
+  lua: "Ít yếu tố Lửa: cần chủ động nuôi nhiệt huyết, dễ thiếu tự tin khi phải khởi xướng."
+  dat: "Ít yếu tố Đất: dễ lơ là chuyện thực tế (tiền bạc, giấy tờ, sức khỏe) — nên lập kế hoạch cụ thể."
+  khi: "Ít yếu tố Khí: có thể khó diễn đạt hoặc khó nhìn vấn đề một cách khách quan, tách mình ra."
+  nuoc: "Ít yếu tố Nước: có thể ngại bộc lộ cảm xúc; nên tập lắng nghe cảm xúc của mình và người khác."
+troi_nguyen_to:
+  lua: "Nổi trội Lửa: sống hăng hái, thích dẫn đầu và hành động nhanh."
+  dat: "Nổi trội Đất: vững vàng, thực tế, làm gì cũng muốn thấy kết quả rõ ràng."
+  khi: "Nổi trội Khí: sống bằng ý tưởng, thích trao đổi, học hỏi, kết nối."
+  nuoc: "Nổi trội Nước: giàu cảm xúc, nhạy cảm, đặt nặng sự gắn bó."
+
+# Cung hoàng đạo. chu: chủ tinh cổ điển (Ptolemy I.20); chu_hd: chủ tinh hiện đại (nếu khác)
+cung:
+  - {ten: "Bạch Dương", en: "Aries", chu: mars, tu_khoa: "dũng cảm, thẳng thắn, nóng vội", y: "Năng lượng khởi đầu: dám làm trước, thích thử thách, đôi khi thiếu kiên nhẫn."}
+  - {ten: "Kim Ngưu", en: "Taurus", chu: venus, tu_khoa: "bền bỉ, thực tế, hưởng thụ", y: "Năng lượng giữ gìn: chậm mà chắc, yêu sự ổn định và cái đẹp hữu hình, có thể cố chấp."}
+  - {ten: "Song Tử", en: "Gemini", chu: mercury, tu_khoa: "nhanh nhạy, tò mò, hay đổi", y: "Năng lượng kết nối: ham học, giỏi giao tiếp, nhiều mối quan tâm cùng lúc."}
+  - {ten: "Cự Giải", en: "Cancer", chu: moon, tu_khoa: "che chở, nhạy cảm, gắn bó", y: "Năng lượng nuôi dưỡng: coi trọng gia đình, cảm xúc sâu, dễ thu mình khi tổn thương."}
+  - {ten: "Sư Tử", en: "Leo", chu: sun, tu_khoa: "tự tin, hào phóng, cần được ghi nhận", y: "Năng lượng tỏa sáng: ấm áp, sáng tạo, thích là trung tâm, trọng danh dự."}
+  - {ten: "Xử Nữ", en: "Virgo", chu: mercury, tu_khoa: "tỉ mỉ, chu đáo, cầu toàn", y: "Năng lượng hoàn thiện: phân tích, sắp xếp, giúp ích bằng việc cụ thể; dễ tự khắt khe."}
+  - {ten: "Thiên Bình", en: "Libra", chu: venus, tu_khoa: "hài hòa, công bằng, lịch thiệp", y: "Năng lượng cân bằng: giỏi hợp tác, trọng thẩm mỹ và công bằng, đôi khi khó quyết định."}
+  - {ten: "Bọ Cạp", en: "Scorpio", chu: mars, chu_hd: pluto, tu_khoa: "sâu sắc, mãnh liệt, kín đáo", y: "Năng lượng chuyển hóa: cảm xúc mãnh liệt, trung thành, muốn hiểu tận gốc, khó tha thứ."}
+  - {ten: "Nhân Mã", en: "Sagittarius", chu: jupiter, tu_khoa: "lạc quan, tự do, ham hiểu biết", y: "Năng lượng mở rộng: thích đi xa, học hỏi, triết lý sống; thẳng thắn đến vụng về."}
+  - {ten: "Ma Kết", en: "Capricorn", chu: saturn, tu_khoa: "kỷ luật, tham vọng, trách nhiệm", y: "Năng lượng xây dựng: kiên nhẫn leo từng bậc, trọng thành tựu lâu dài, dễ nghiêm khắc."}
+  - {ten: "Bảo Bình", en: "Aquarius", chu: saturn, chu_hd: uranus, tu_khoa: "độc lập, khác biệt, vì cộng đồng", y: "Năng lượng đổi mới: tư duy độc lập, quan tâm tập thể, có thể xa cách về cảm xúc."}
+  - {ten: "Song Ngư", en: "Pisces", chu: jupiter, chu_hd: neptune, tu_khoa: "trắc ẩn, mơ mộng, trực giác", y: "Năng lượng hòa tan: giàu cảm thông, nghệ sĩ, nhạy cảm; dễ mơ hồ, thiếu ranh giới."}
+
+# Vượng địa (Ptolemy I.22) — tù (fall) là cung đối diện; hãm (detriment) là cung đối diện chủ tinh.
+vuong:
+  sun: 0
+  moon: 1
+  mercury: 5
+  venus: 11
+  mars: 9
+  jupiter: 3
+  saturn: 6
+
+nha:
+  - {so: 1, ten: "Nhà 1 — Bản thân", y: "con người bạn thể hiện ra ngoài, dáng vẻ, cách bắt đầu mọi việc"}
+  - {so: 2, ten: "Nhà 2 — Tiền bạc", y: "tiền bạc, tài sản, giá trị bản thân, điều bạn coi là quý"}
+  - {so: 3, ten: "Nhà 3 — Giao tiếp", y: "giao tiếp, học hành cơ bản, anh chị em, hàng xóm, đi lại gần"}
+  - {so: 4, ten: "Nhà 4 — Gia đình", y: "gia đình, cội nguồn, nhà cửa, đời sống nội tâm, cha mẹ"}
+  - {so: 5, ten: "Nhà 5 — Sáng tạo", y: "sáng tạo, niềm vui, tình yêu đôi lứa, con cái, giải trí"}
+  - {so: 6, ten: "Nhà 6 — Công việc hằng ngày", y: "công việc hằng ngày, thói quen, sức khỏe, sự phục vụ"}
+  - {so: 7, ten: "Nhà 7 — Hôn nhân, đối tác", y: "hôn nhân, đối tác, các mối quan hệ một-một, cả đối thủ công khai"}
+  - {so: 8, ten: "Nhà 8 — Chuyển hóa", y: "tiền chung, nợ, thừa kế, sự gắn bó sâu, những thay đổi lớn"}
+  - {so: 9, ten: "Nhà 9 — Mở rộng", y: "học vấn cao, đi xa, niềm tin, triết lý sống, nước ngoài"}
+  - {so: 10, ten: "Nhà 10 — Sự nghiệp", y: "sự nghiệp, danh tiếng, vị trí xã hội, mục tiêu đời người"}
+  - {so: 11, ten: "Nhà 11 — Bạn bè, cộng đồng", y: "bạn bè, nhóm, cộng đồng, hy vọng và ước mơ"}
+  - {so: 12, ten: "Nhà 12 — Thế giới bên trong", y: "tiềm thức, sự tĩnh lặng, điều ẩn giấu, sự hy sinh, nghỉ ngơi"}
+
+# Hành tinh. kw: cụm danh từ ngắn dùng trong câu ghép; loai: cát/hung theo Ptolemy I.5 (chỉ 7 sao cổ)
+hanh_tinh:
+  sun: {kw: "bản ngã và ý chí sống", y: "Bản chất cốt lõi, ý chí, sức sống, điều bạn muốn trở thành.", loai: "trung"}
+  moon: {kw: "cảm xúc và nhu cầu an toàn", y: "Cảm xúc, bản năng, nhu cầu được an toàn, cách bạn tự chăm sóc mình.", loai: "cat"}
+  mercury: {kw: "cách suy nghĩ và giao tiếp", y: "Tư duy, lời nói, học tập, cách xử lý thông tin.", loai: "trung"}
+  venus: {kw: "tình yêu và giá trị", y: "Tình yêu, sự hòa hợp, cái đẹp, điều bạn trân trọng, tiền bạc.", loai: "cat"}
+  mars: {kw: "hành động và ham muốn", y: "Năng lượng hành động, dũng khí, ham muốn, cách bạn tranh đấu.", loai: "hung"}
+  jupiter: {kw: "sự mở rộng và may mắn", y: "Phát triển, lạc quan, niềm tin, cơ hội, sự rộng lượng.", loai: "cat"}
+  saturn: {kw: "kỷ luật và trách nhiệm", y: "Giới hạn, kỷ luật, trách nhiệm, bài học cần thời gian.", loai: "hung"}
+  uranus: {kw: "sự đổi mới và tự do", y: "Đổi mới, bất ngờ, độc lập, muốn phá khuôn (hành tinh thế hệ, đi chậm).", loai: "hien_dai"}
+  neptune: {kw: "trực giác và mơ ước", y: "Mơ ước, trực giác, lòng trắc ẩn, nghệ thuật; cũng là ảo tưởng (hành tinh thế hệ).", loai: "hien_dai"}
+  pluto: {kw: "sức mạnh chuyển hóa", y: "Chuyển hóa sâu, quyền lực, buông bỏ và tái sinh (hành tinh thế hệ).", loai: "hien_dai"}
+  node: {kw: "hướng phát triển của đời này", y: "Nút Bắc: hướng cần học và phát triển; Nút Nam đối diện là thói quen cũ, vùng an toàn.", loai: "diem"}
+
+# Góc chiếu. Bốn góc của Ptolemy (I.16) + hợp (0°). orb: độ sai cho phép — quy ước hiện đại phổ biến,
+# cộng thêm 2° nếu có Mặt Trời hoặc Mặt Trăng; Nút Mặt Trăng chỉ xét hợp và đối với orb 4°.
+goc_chieu:
+  - {key: hop, ten: "Hợp", ky_hieu: "☌", goc: 0, orb: 8, tinh: 0, y: "hai năng lượng hòa làm một, khó tách rời"}
+  - {key: luc_hop, ten: "Lục hợp", ky_hieu: "⚹", goc: 60, orb: 5, tinh: 1, y: "hỗ trợ nhẹ, mở ra cơ hội khi bạn chủ động"}
+  - {key: vuong, ten: "Vuông", ky_hieu: "□", goc: 90, orb: 7, tinh: -1, y: "căng thẳng thúc đẩy hành động — khó chịu nhưng tạo động lực"}
+  - {key: tam_hop, ten: "Tam hợp", ky_hieu: "△", goc: 120, orb: 7, tinh: 1, y: "hài hòa tự nhiên, tài năng sẵn có"}
+  - {key: doi, ten: "Đối", ky_hieu: "☍", goc: 180, orb: 8, tinh: -1, y: "kéo về hai phía — cần học cách cân bằng"}

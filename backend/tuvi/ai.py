@@ -161,7 +161,7 @@ async def stream_chat(chart_payload: dict, history: list[dict], message: str) ->
     """Hỏi đáp theo lá số. history: [{"role": "user"|"assistant", "content": str}]"""
     first = ("Đây là lá số và phân tích của tôi (JSON). Hãy trả lời các câu hỏi dựa trên dữ liệu này.\n"
              "Ngoài Tử Vi, dữ liệu còn có: «sao_han_nam_nay» (sao hạn dân gian — Cửu Diệu, 8 hạn, Tam Tai, Kim Lâu, "
-             "Hoang Ốc), «than_so_hoc» (thần số học Pythagoras) và có thể có «lan_rut_tarot_gan_nhat». Khi tôi hỏi về "
+             "Hoang Ốc), «than_so_hoc» (thần số học Pythagoras), có thể có «ban_do_sao» (chiêm tinh phương Tây) và «lan_rut_tarot_gan_nhat». Khi tôi hỏi về "
              "những mục này, hãy dùng đúng mục tương ứng, nói rõ đó là hệ thống khác Tử Vi, không trộn lẫn kết luận.\n"
              + _dump(chart_payload))
     messages = [{"role": "user", "content": first},

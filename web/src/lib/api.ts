@@ -230,6 +230,27 @@ export type TarotHistoryItem = { id: number; spread: string; ten: string; questi
   cards: { id: string; reversed: boolean; ten_vi: string }[] };
 export type TarotPick = { spread: string; question: string; cards: { id: string; reversed: boolean }[] };
 
+export type NatalPlace = { id?: string | null; ten: string; lat: number; lon: number; tz: string; nhom?: string };
+export type NatalBody = { key: string; ten: string; ky_hieu: string; lon: number; lat: number; toc_do: number; nghich_hanh: boolean;
+  cung: number; cung_ten: string; do: string; nha: number };
+export type NatalPoint = { ten: string; lon: number; cung: number; cung_ten: string; do: string };
+export type NatalAspect = { a: string; b: string; a_ten: string; b_ten: string; a_kh: string; b_kh: string; loai: string; ten: string;
+  ky_hieu: string; tinh: number; lech: number; lech_txt: string; chinh_xac: boolean; y: string };
+export type Natal = {
+  utc: string; offset: number; lat: number; lon: number; tz: string; he_nha: string; ghi_chu_nha: string | null;
+  bodies: NatalBody[]; points: Record<"asc" | "mc" | "dsc" | "ic", NatalPoint>;
+  cusps: { nha: number; lon: number; cung: number; cung_ten: string; do: string }[];
+  ban_ngay: boolean; pha_trang: number;
+  big3: { key: string; tieu_de: string; y: string }[];
+  planets: { key: string; ten: string; ky_hieu: string; cung: number; cung_ten: string; do: string; nha: number; nha_ten: string;
+    nghich_hanh: boolean; pham_chat: string | null; pham_chat_txt: string | null; y_hanh_tinh: string; vi: string; nen: string }[];
+  aspects: NatalAspect[];
+  elements: { key: string; ten: string; diem: number; phan_tram: number }[];
+  modes: { key: string; ten: string; diem: number; phan_tram: number }[];
+  overview: string[]; nha_y: string[]; nguon: Record<string, string>;
+  noi_sinh: NatalPlace; gio_dia_phuong: string;
+};
+
 export type NumCell = { so: number; lan: number };
 export type NumArrow = { loai: "manh" | "trong"; so: number[]; ten: string; y: string };
 export type Numerology = {
@@ -394,6 +415,9 @@ export const api = {
   tarotHistory: () => send<{ items: TarotHistoryItem[] }>("GET", "/api/tarot/history"),
   tarotHistoryItem: (id: number) => send<TarotReading>("GET", `/api/tarot/history/${id}`),
   tarotHistoryDelete: (id: number) => send<{ ok: boolean }>("DELETE", `/api/tarot/history/${id}`),
+  natalPlaces: () => fetch("/api/ban-do-sao/noi-sinh").then((r) => r.json() as Promise<{ places: NatalPlace[] }>),
+  natal: (birth: Birth, place: Partial<NatalPlace>, house_system: string) =>
+    post<Natal>("/api/ban-do-sao", { birth, place, house_system }),
   numerology: (b: Birth, year: number) => post<Numerology>("/api/than-so-hoc", { birth: b, year }),
   compat: (a: Birth, b: Birth, kind: string) => post<CompatResult>("/api/hop-doi", { a, b, kind }),
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>

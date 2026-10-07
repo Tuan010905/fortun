@@ -29,6 +29,7 @@ from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
 from tuvi import tarot, thansohoc
+from tuvi import bandosao_luan
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -130,6 +131,20 @@ class TarotAIReq(BaseModel):
     cards: list[TarotCard] = Field(min_length=1, max_length=10)
 
 
+class NatalPlace(BaseModel):
+    id: str | None = Field(None, max_length=40)        # mã nơi sinh trong danh sách
+    ten: str = Field("", max_length=120)
+    lat: float | None = Field(None, ge=-89.9, le=89.9)
+    lon: float | None = Field(None, ge=-180, le=180)
+    tz: str | None = Field(None, max_length=40)          # tên IANA hoặc "+07:00" để người dùng tự sửa múi giờ
+
+
+class NatalReq(BaseModel):
+    birth: BirthInput
+    place: NatalPlace = NatalPlace(id="ha_noi")
+    house_system: Literal["placidus", "whole", "equal"] = "placidus"
+
+
 class TodayReq(BaseModel):
     birth: BirthInput
     day: date | None = None
@@ -166,7 +181,8 @@ class ChatMsg(BaseModel):
 
 class ChatReq(BaseModel):
     birth: BirthInput
-    tarot: TarotAIReq | None = None   # lần rút Tarot gần nhất (nếu có) để AI trả lời câu hỏi về nó
+    tarot: TarotAIReq | None = None
+    natal_place: NatalPlace | None = None   # nơi sinh đã chọn ở tab Bản đồ sao (nếu có)   # lần rút Tarot gần nhất (nếu có) để AI trả lời câu hỏi về nó
     history: list[ChatMsg] = []
     message: str = Field(min_length=1, max_length=1000)
 
@@ -321,6 +337,40 @@ async def tarot_ai(req: TarotAIReq):
     return StreamingResponse(ai.stream_tarot(tarot.ai_payload(r)), media_type="text/plain; charset=utf-8")
 
 
+@app.get("/api/ban-do-sao/noi-sinh")
+def natal_places():
+    return {"places": list(bandosao_luan.places().values())}
+
+
+def _natal_for(birth: BirthInput, pl: NatalPlace, house_system: str) -> dict:
+    """Bản đồ sao: ngày dương lịch + giờ phút địa phương lúc sinh (không áp quy ước giờ Tý của Tử Vi)."""
+    from datetime import datetime as _dt
+    import re
+    c = birth.chart()
+    known = bandosao_luan.places().get(pl.id or "")
+    lat = pl.lat if pl.lat is not None else (known or {}).get("lat")
+    lon = pl.lon if pl.lon is not None else (known or {}).get("lon")
+    tz = pl.tz or (known or {}).get("tz") or "Asia/Ho_Chi_Minh"
+    if lat is None or lon is None:
+        raise HTTPException(400, "Cần chọn nơi sinh hoặc nhập vĩ độ, kinh độ")
+    if not (re.fullmatch(r"[+-]\d{1,2}(:\d{2})?", tz) or re.fullmatch(r"[A-Za-z_]+(/[A-Za-z_+-]+)+", tz)):
+        raise HTTPException(400, "Múi giờ không hợp lệ")
+    local = _dt(c.solar.year, c.solar.month, c.solar.day, birth.hour, birth.minute)
+    try:
+        r = bandosao_luan.natal(local, lat, lon, tz, house_system)
+    except Exception as e:  # tz không tồn tại…
+        raise HTTPException(400, f"Không tính được bản đồ sao: {e}") from e
+    r["noi_sinh"] = {"id": pl.id if known else None, "ten": pl.ten or (known or {}).get("ten", "Tọa độ tự nhập"),
+                     "lat": lat, "lon": lon, "tz": tz}
+    r["gio_dia_phuong"] = local.isoformat()
+    return r
+
+
+@app.post("/api/ban-do-sao", dependencies=[Depends(limit("chart", 60))])
+def natal_chart(req: NatalReq):
+    return _natal_for(req.birth, req.place, req.house_system)
+
+
 @app.post("/api/hop-doi")
 def hop_doi(req: CompatReq):
     ca, cb = req.a.chart(), req.b.chart()
@@ -473,6 +523,19 @@ async def ai_chat(req: ChatReq):
     ctx["thang_nam_nay"] = [{k: m[k] for k in ("label", "cung", "score", "rating", "focus_domain")}
                             for m in month_forecast(c, _this_year())]
     ctx.update(_extra_ai_context(c, req.birth.name))
+    if req.natal_place:
+        try:
+            nr = _natal_for(req.birth, req.natal_place, "placidus")
+            ctx["ban_do_sao"] = {
+                "noi_sinh": nr["noi_sinh"]["ten"], "bo_ba": [b["tieu_de"] + ": " + b["y"] for b in nr["big3"]],
+                "hanh_tinh": [f"{p['ten']} ở {p['cung_ten']} {p['do']}, {p['nha_ten']}"
+                              + (" (nghịch hành)" if p["nghich_hanh"] else "") for p in nr["planets"]],
+                "goc_chieu_chinh": [f"{a['a_ten']} {a['ten']} {a['b_ten']} (lệch {a['lech_txt']})" for a in nr["aspects"][:10]],
+                "tong_quan": nr["overview"],
+                "ghi_chu": "Chiêm tinh phương Tây, hoàng đạo nhiệt đới, nhà Placidus; khác hoàn toàn Tử Vi.",
+            }
+        except HTTPException:
+            pass
     if req.tarot:
         try:
             tr = tarot.reading(req.tarot.spread, [(x.id, x.reversed) for x in req.tarot.cards], req.tarot.question)
