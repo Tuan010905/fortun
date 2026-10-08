@@ -54,8 +54,8 @@ export default function Hero({ onStart, onTarot }: { onStart: () => void; onTaro
       <div className="grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center pt-2 sm:pt-6">
         <div className="grid gap-5">
           <div className="eyebrow">Tử Vi · Thần số học · Tarot · Bản đồ sao</div>
-          <h2 className="font-serif font-bold leading-[1.12] text-[2.25rem] sm:text-5xl lg:text-[3.4rem] tracking-tight">
-            Hiểu mình <em className="text-accent">có căn cứ</em>,<br className="hidden sm:block" /> đi đường có hướng.
+          <h2 className="font-serif font-bold leading-[1.12] text-[2.1rem] sm:text-[2.6rem] xl:text-[3.4rem] tracking-tight text-balance">
+            Hiểu mình <em className="text-accent whitespace-nowrap">có căn cứ</em>,<br className="hidden xl:block" /> đi đường có hướng.
           </h2>
           <p className="text-base sm:text-lg leading-relaxed text-muted max-w-xl">
             Lá số an chính xác, mỗi lời luận chỉ rõ <b className="text-ink font-semibold">sao nào, cung nào</b> dẫn tới nhận định ấy.
