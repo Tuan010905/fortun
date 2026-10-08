@@ -195,7 +195,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
   if (!deck) return <div className="card p-5 text-sm text-muted">{err || "Đang tải bộ bài…"}</div>;
 
   return (
-    <div className="grid gap-4">
+    <div className="night night-panel grid gap-4">
       <div className="card p-5 grid gap-4">
         <div>
           <h3 className="font-serif font-bold text-lg">Tarot Rider–Waite–Smith</h3>

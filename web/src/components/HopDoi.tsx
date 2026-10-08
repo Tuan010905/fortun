@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ScoreDial from "./ScoreDial";
 import { api, Birth, CompatResult, User } from "@/lib/api";
 import { RichText } from "./Narrative";
 import PartnerPicker from "./PartnerPicker";
@@ -55,10 +56,7 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
       {res && (
         <div className="card p-5 grid gap-4">
           <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
-            <div className="rounded-xl p-4 text-center bg-surface-2">
-              <div className="text-4xl font-bold tabular-nums" style={{ color: tone(res.score) }}>{res.score}</div>
-              <div className="text-sm font-semibold">{res.label}</div>
-            </div>
+            <ScoreDial score={res.score} label={res.label} />
             <div className="text-sm grid gap-1">
               <div className="font-semibold">{res.kind}</div>
               <div>{res.a.name}: tuổi {res.a.tuoi} · mệnh {res.a.menh}</div>

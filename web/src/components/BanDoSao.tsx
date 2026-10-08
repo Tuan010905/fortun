@@ -5,7 +5,7 @@ import { api, Birth, Natal, NatalPlace } from "@/lib/api";
 
 const T = "︎"; // buộc hiển thị ký hiệu dạng chữ, không thành emoji
 const SIGN_GLYPH = "♈♉♊♋♌♍♎♏♐♑♒♓";
-const EL_COLOR = ["#c2410c", "#4d7c0f", "#0e7490", "#1d4ed8"]; // Lửa, Đất, Khí, Nước (theo thứ tự cung % 4)
+const EL_COLOR = ["var(--el-0)", "var(--el-1)", "var(--el-2)", "var(--el-3)"]; // Lửa, Đất, Khí, Nước (cung % 4)
 const PLACE_KEY = "tuvi.noi_sinh";
 const DIGNITY: Record<string, string> = { nha: "Cung nhà", vuong: "Vượng", ham: "Hãm", tu: "Tù" };
 
@@ -130,7 +130,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
   const offTxt = (o: number) => `UTC${o >= 0 ? "+" : "−"}${Math.floor(Math.abs(o))}${Math.abs(o) % 1 ? ":" + String(Math.round((Math.abs(o) % 1) * 60)).padStart(2, "0") : ""}`;
 
   return (
-    <div className="grid gap-4">
+    <div className="night night-panel grid gap-4">
       <div className="card p-5 grid gap-3">
         <div>
           <h3 className="font-serif font-bold text-lg">Bản đồ sao (chiêm tinh phương Tây)</h3>

@@ -6,6 +6,7 @@ import AIChat, { AIReading } from "@/components/AIPanel";
 import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
 import ChartGrid from "@/components/ChartGrid";
 import Logo from "@/components/Logo";
+import Hero from "@/components/Hero";
 import ChonNgay from "@/components/ChonNgay";
 import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
@@ -20,17 +21,11 @@ import Verify from "@/components/Verify";
 import { api, auth, profiles, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 type Tab = "hom_nay" | "la_so" | "van_han" | "than_so" | "tarot" | "ban_do_sao" | "hop_doi" | "chon_ngay" | "kiem_chung" | "hoi_ai";
-const TABS: [Tab, string][] = [
-  ["hom_nay", "Hôm nay"],
-  ["la_so", "Lá số & luận cung"],
-  ["van_han", "Vận hạn năm · tháng · ngày"],
-  ["than_so", "Thần số học"],
-  ["tarot", "Tarot"],
-  ["ban_do_sao", "Bản đồ sao"],
-  ["hop_doi", "Hợp đôi"],
-  ["chon_ngay", "Chọn ngày tốt"],
-  ["kiem_chung", "Kiểm chứng & định giờ"],
-  ["hoi_ai", "Hỏi AI"],
+const TAB_GROUPS: { label: string; tabs: [Tab, string][] }[] = [
+  { label: "Tử Vi", tabs: [["hom_nay", "Hôm nay"], ["la_so", "Lá số"], ["van_han", "Vận hạn"], ["hop_doi", "Hợp đôi"],
+    ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"]] },
+  { label: "Khám phá", tabs: [["than_so", "Thần số học"], ["tarot", "Tarot"], ["ban_do_sao", "Bản đồ sao"]] },
+  { label: "Hỏi đáp", tabs: [["hoi_ai", "✦ Hỏi AI"]] },
 ];
 const STORE_KEY = "tuvi.birth";
 
@@ -154,10 +149,13 @@ export default function Home() {
 
   return (
     <>
-    <main className="no-print mx-auto w-full max-w-6xl px-4 py-6 sm:py-10 grid gap-6">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <h1 className="m-0"><Logo /></h1>
-        <div className="flex flex-wrap gap-2 items-center">
+    <header className="no-print sticky top-0 z-30 border-b backdrop-blur-md"
+      style={{ borderColor: "var(--line)", background: "color-mix(in srgb, var(--bg) 82%, transparent)" }}>
+      <div className="mx-auto w-full max-w-6xl px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+        <button type="button" className="m-0" aria-label="Về trang chủ" onClick={() => { setChart(null); setBirth(null); setSoloTarot(false); }}>
+          <Logo />
+        </button>
+        <div className="flex gap-1.5 sm:gap-2 items-center justify-end">
           {chart && birth && (
             <SaveChartButton user={user} birth={birth} savedId={savedId} onLogin={() => setShowAuth(true)}
               editing={editing && editing.id !== savedId ? editing : null}
@@ -165,63 +163,79 @@ export default function Home() {
           )}
           {chart && (
             <button type="button" className="btn-ghost" onClick={printReport} disabled={printing}>
-              {printing ? "Đang chuẩn bị…" : "⎙ In / Lưu PDF"}
+              {printing ? "Đang chuẩn bị…" : <>⎙<span className="hidden sm:inline"> In / PDF</span></>}
             </button>
           )}
           {chart && (
-            <button type="button" className="btn-ghost" onClick={() => { setChart(null); setBirth(null); }}>
-              ← Lập lá số khác
+            <button type="button" className="btn-ghost" aria-label="Lập lá số khác" onClick={() => { setChart(null); setBirth(null); }}>
+              ←<span className="hidden sm:inline"> Lá số khác</span>
             </button>
           )}
           <AccountMenu user={user} onLogin={() => setShowAuth(true)} onUser={(u) => { setUser(u); setSavedId(null); setEditing(null); }} />
         </div>
-      </header>
+      </div>
+    </header>
+    <main className="no-print mx-auto w-full max-w-6xl px-4 py-6 sm:py-10 grid gap-6">
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
 
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {!chart && soloTarot && (
-        <div className="grid gap-3 max-w-4xl w-full mx-auto">
+        <div className="grid gap-3 max-w-5xl w-full mx-auto">
           <button type="button" className="btn-ghost justify-self-start" onClick={() => setSoloTarot(false)}>← Về trang chính</button>
           <Tarot aiEnabled={aiEnabled} user={user} onLogin={() => setShowAuth(true)} onReading={setLastTarot} />
         </div>
       )}
 
       {!chart && !soloTarot && (
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start">
-          <div className="grid gap-4">
-            {storedBirth && <Today birth={storedBirth} compact onOpen={() => submit(storedBirth, null, "hom_nay")} />}
-            <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b)} />
-            <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />
+        <>
+          <Hero onStart={() => document.getElementById("lap-la-so")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            onTarot={() => { setSoloTarot(true); window.scrollTo({ top: 0 }); }} />
+          <div className="ornament mt-4">✦ Lập lá số của bạn ✦</div>
+          <div id="lap-la-so" className="grid lg:grid-cols-[1.1fr_1fr] gap-6 items-start scroll-mt-24">
+            <div className="grid gap-4">
+              {storedBirth && <Today birth={storedBirth} compact onOpen={() => submit(storedBirth, null, "hom_nay")} />}
+              <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b)} />
+              <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />
+            </div>
+            <div className="grid gap-3 text-sm">
+              {[
+                ["1", "Chính xác & minh bạch", "An đủ ~110 sao theo Nam phái, xử lý tháng nhuận, giờ Tý, lịch Việt Nam trước 1968. Đối chiếu tự động với hàng nghìn lá số."],
+                ["2", "Luận có căn cứ", "Mỗi nhận định ghi rõ sao nào, cung nào, cách cục nào — bấm vào là thấy ngay trên lá số."],
+                ["3", "Kiểm chứng quá khứ", "Trả lời vài câu về những năm đã qua để biết lá số khớp với đời bạn bao nhiêu phần trăm."],
+                ["4", "Đồng hành từng tháng", "Điểm vận từng năm, từng tháng, lịch ngày thuận / cẩn trọng và việc nên làm cụ thể."],
+              ].map(([n, t, d]) => (
+                <div key={t} className="card p-4 flex gap-4 items-start">
+                  <span className="font-serif text-2xl font-bold leading-none" style={{ color: "var(--gold)" }}>{n}</span>
+                  <div>
+                    <div className="font-serif font-bold text-base">{t}</div>
+                    <div className="text-muted leading-relaxed">{d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="grid gap-3 text-sm">
-            <button type="button" onClick={() => { setSoloTarot(true); window.scrollTo({ top: 0 }); }}
-              className="card p-4 text-left border-gold hover:bg-gold-soft transition-colors">
-              <div className="font-serif font-bold text-base">🂠 Rút bài Tarot ngay →</div>
-              <div className="text-muted">Không cần ngày giờ sinh. Bộ Rider–Waite–Smith gốc 1909, nghĩa theo sách của Waite và cách hiểu ngày nay.</div>
-            </button>
-            {[
-              ["Chính xác & minh bạch", "An đủ ~110 sao theo Nam phái, xử lý tháng nhuận, giờ Tý, lịch Việt Nam trước 1968. Đối chiếu tự động với hàng nghìn lá số."],
-              ["Luận có căn cứ", "Mỗi nhận định ghi rõ sao nào, cung nào, cách cục nào — bấm vào là thấy ngay trên lá số."],
-              ["Kiểm chứng quá khứ", "Trả lời vài câu về những năm đã qua để biết lá số khớp với đời bạn bao nhiêu phần trăm."],
-              ["Đồng hành từng tháng", "Điểm vận từng năm, từng tháng, lịch ngày thuận/cẩn trọng và việc nên làm cụ thể."],
-            ].map(([t, d]) => (
-              <div key={t} className="card p-4">
-                <div className="font-serif font-bold text-base">{t}</div>
-                <div className="text-muted">{d}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+        </>
       )}
 
       {chart && birth && (
         <>
-          <nav className="flex gap-1.5 overflow-x-auto pb-1">
-            {TABS.map(([k, l]) => (
-              <button key={k} type="button" className="btn-ghost whitespace-nowrap" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>
-            ))}
-          </nav>
+          <div className="grid gap-3">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold">{chart.info.name || "Lá số của bạn"}</h2>
+              <span className="text-sm text-muted">{chart.info.am_duong} · tuổi {chart.info.can_chi.nam} · {chart.info.ban_menh.ten} · {chart.info.cuc.ten}</span>
+            </div>
+            <nav className="tabnav card px-1 py-1" role="tablist" aria-label="Các phần của lá số">
+              {TAB_GROUPS.map((g) => (
+                <div key={g.label} className="grp">
+                  <span className="grp-label hidden sm:inline">{g.label}</span>
+                  {g.tabs.map(([k, l]) => (
+                    <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>
+                  ))}
+                </div>
+              ))}
+            </nav>
+          </div>
 
           {/* Thần số học và Tarot không dùng lá số Tử Vi → ẩn lá số, nội dung chiếm trọn bề ngang */}
           <div className={`grid gap-6 items-start ${["than_so", "tarot", "ban_do_sao"].includes(tab) ? "max-w-5xl w-full mx-auto" : "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"}`}>
@@ -317,9 +331,14 @@ export default function Home() {
       )}
     </main>
     {chart && <Report chart={chart} year={reportYear} num={reportNum} />}
-    <footer className="no-print mx-auto w-full max-w-6xl px-4 pb-8 text-xs text-muted flex gap-4">
-      <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
-      <a href="/bao-mat" className="underline">Chính sách bảo mật</a>
+    <footer className="no-print mt-8 border-t" style={{ borderColor: "var(--line)" }}>
+      <div className="mx-auto w-full max-w-6xl px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <span className="font-serif">Minh Giải — Tử vi có căn cứ. Mang tính tham khảo, không thay lời khuyên chuyên môn.</span>
+        <span className="flex gap-4">
+          <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
+          <a href="/bao-mat" className="underline">Chính sách bảo mật</a>
+        </span>
+      </div>
     </footer>
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ScoreDial from "./ScoreDial";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
 
@@ -72,10 +73,7 @@ export default function Today({
             <div className="text-xs uppercase tracking-wider text-muted">Hôm nay của {birth.name || "bạn"}</div>
             <div className="font-serif font-bold">{r.weekday}, {fmt(r.date)} · ÂL {r.lunar.day}/{r.lunar.month}</div>
           </div>
-          <div className="text-right">
-            <div className="text-3xl font-bold tabular-nums" style={{ color: tone(r.score) }}>{r.score}</div>
-            <div className="text-xs font-semibold">{r.rating}</div>
-          </div>
+          <ScoreDial score={r.score} label={r.rating} size={78} />
         </div>
         {r.reasons[0] && <p className="text-sm"><RichText text={r.reasons[0].text} /></p>}
         {r.do[0] && <p className="text-sm text-good">✓ {r.do[0]}</p>}
@@ -102,10 +100,7 @@ export default function Today({
         </div>
 
         <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
-          <div className="rounded-xl p-4 text-center bg-surface-2 min-w-28">
-            <div className="text-4xl font-bold tabular-nums" style={{ color: tone(r.score) }}>{r.score}</div>
-            <div className="text-sm font-semibold">{r.rating}</div>
-          </div>
+          <ScoreDial score={r.score} label={r.rating} />
           <div className="grid gap-2">
             <div className="text-sm font-semibold">Vì sao?</div>
             {r.reasons.map((x, i) => (

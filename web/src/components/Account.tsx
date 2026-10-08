@@ -111,7 +111,7 @@ export function AccountMenu({ user, onLogin, onUser }: { user: User | null; onLo
   return (
     <div className="relative">
       {pw && <PasswordModal onClose={() => setPw(false)} />}
-      <button type="button" className="btn-ghost" onClick={() => setOpen((v) => !v)}>👤 {user.name || user.email}</button>
+      <button type="button" className="btn-ghost" aria-label="Tài khoản" onClick={() => setOpen((v) => !v)}>👤<span className="hidden sm:inline"> {user.name || user.email}</span></button>
       {open && (
         <div className="absolute right-0 mt-2 card p-2 grid gap-1 w-56 z-40 text-sm">
           <div className="px-2 py-1 text-muted truncate">{user.email}</div>
@@ -208,7 +208,7 @@ export function SaveChartButton({
   const [relation, setRelation] = useState("ban_than");
   const [err, setErr] = useState("");
 
-  if (savedId) return <span className="btn-ghost" aria-pressed="true">✓ Đã lưu</span>;
+  if (savedId) return <span className="btn-ghost" aria-pressed="true" title="Đã lưu">✓<span className="hidden sm:inline"> Đã lưu</span></span>;
   if (editing && user) {
     return (
       <div className="flex gap-2">
@@ -222,7 +222,7 @@ export function SaveChartButton({
   }
   return (
     <div className="relative">
-      <button type="button" className="btn-ghost" onClick={() => (user ? setOpen((v) => !v) : onLogin())}>☆ Lưu lá số</button>
+      <button type="button" className="btn-ghost" aria-label="Lưu lá số" onClick={() => (user ? setOpen((v) => !v) : onLogin())}>☆<span className="hidden sm:inline"> Lưu lá số</span></button>
       {open && (
         <form className="absolute right-0 mt-2 card p-3 grid gap-2 w-64 z-40 text-sm"
           onSubmit={async (e) => {

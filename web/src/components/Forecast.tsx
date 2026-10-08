@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ScoreDial from "./ScoreDial";
 import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearForecast, YearResponse } from "@/lib/api";
 import { Paragraph, RichText } from "./Narrative";
 import { ScoreBar } from "./PalacePanel";
@@ -144,10 +145,7 @@ export default function Forecast({
         {y && y.tuoi >= 1 && (
           <>
             <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
-              <div className="rounded-xl p-4 text-center" style={{ background: "var(--surface-2)" }}>
-                <div className="text-4xl font-bold tabular-nums" style={{ color: tone(y.score) }}>{y.score}</div>
-                <div className="text-sm font-semibold">{y.label}</div>
-              </div>
+              <ScoreDial score={y.score} label={y.label} />
               <div className="text-sm grid gap-1">
                 <div>Đại vận: cung <b>{y.dai_van_cung}</b>{y.dai_van ? ` (${y.dai_van[0]}–${y.dai_van[1]} tuổi)` : ""}</div>
                 <div>Lưu Thái Tuế: cung <b>{y.thai_tue_cung}</b> · Tiểu vận: cung <b>{y.tieu_van_cung}</b></div>

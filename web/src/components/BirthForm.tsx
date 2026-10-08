@@ -86,12 +86,18 @@ export default function BirthForm({
 
   return (
     <form
-      className={compact ? "grid gap-3 rounded-xl border border-line p-4" : "card p-5 sm:p-6 grid gap-4"}
+      className={compact ? "grid gap-3 rounded-xl border border-line p-4" : "card card-accent p-5 sm:p-6 grid gap-4"}
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit(b);
       }}
     >
+      {!compact && (
+        <div>
+          <h3 className="font-serif font-bold text-xl">Thông tin ngày giờ sinh</h3>
+          <p className="text-xs text-muted mt-1">Giờ sinh càng chính xác, lá số càng đúng. Chưa chắc giờ? Dùng tab «Kiểm chứng» để định giờ sau.</p>
+        </div>
+      )}
       <div className="grid sm:grid-cols-[1fr_auto] gap-3">
         <label className="grid gap-1 text-sm">
           <span className="text-muted">Họ và tên</span>

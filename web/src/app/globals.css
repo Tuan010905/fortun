@@ -1,40 +1,105 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Minh Giải — hệ thiết kế «Giấy dó – Thư pháp» (sáng) + «Đêm sao» (tối, Tarot, Bản đồ sao)
+   Tên biến giữ nguyên để mọi thành phần tự đổi theo.
+   ============================================================ */
 :root {
-  --bg: #faf6ef;
-  --surface: #ffffff;
-  --surface-2: #f3ece0;
-  --ink: #1f1a17;
-  --muted: #6b6259;
-  --line: #e4d9c7;
-  --accent: #9b2c2c;      /* đỏ son */
-  --accent-soft: #f6e3df;
-  --gold: #b7862b;
-  --gold-soft: #f7ecd4;
-  --good: #2f7d4f;
-  --good-soft: #e3f2e8;
+  --bg: #f6efe2;
+  --surface: #fffbf3;
+  --surface-2: #f3e9d6;
+  --ink: #241a14;
+  --muted: #6f6254;
+  --line: #e3d4b9;
+  --line-strong: #cfb88f;
+  --accent: #9b2c2c;      /* son */
+  --accent-deep: #6e1d1d;
+  --accent-soft: #f6e1da;
+  --gold: #b7862b;        /* đồng */
+  --gold-soft: #f6e8c8;
+  --good: #2f7d4f;        /* ngọc */
+  --good-soft: #e1f0e5;
   --bad: #b23b3b;
-  --bad-soft: #f9e2e2;
-  --hl: #fff4c9;
+  --bad-soft: #f8e0dc;
+  --hl: #fff1c2;
+  --ink-card: #2a1f17;    /* khối mực đậm */
+  --on-ink: #f6efe2;
+  --shadow: 0 1px 0 rgba(120, 85, 40, .06), 0 14px 32px -20px rgba(90, 55, 20, .35);
+  --shadow-lift: 0 2px 0 rgba(120, 85, 40, .08), 0 22px 44px -22px rgba(90, 55, 20, .45);
+  --el-0: #c2410c; --el-1: #4d7c0f; --el-2: #0e7490; --el-3: #1d4ed8;   /* Lửa Đất Khí Nước */
+  --page-texture:
+    radial-gradient(rgba(155, 44, 44, .045) 1px, transparent 1.2px),
+    radial-gradient(rgba(183, 134, 43, .06) 1px, transparent 1.2px),
+    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, .7), transparent 60%);
+  --page-texture-size: 22px 22px, 37px 37px, 100% 100%;
 }
 
+/* ---------- Đêm sao: dùng cho chế độ tối và vùng .night ---------- */
+:root[data-theme="dark"], .night {
+  --bg: #0b1026;
+  --surface: rgba(255, 255, 255, .055);
+  --surface-2: rgba(255, 255, 255, .09);
+  --ink: #ece8f8;
+  --muted: #a9a5c6;
+  --line: rgba(255, 255, 255, .13);
+  --line-strong: rgba(243, 213, 138, .45);
+  --accent: #f3d58a;
+  --accent-deep: #c99a3b;
+  --accent-soft: rgba(243, 213, 138, .12);
+  --gold: #f3d58a;
+  --gold-soft: rgba(243, 213, 138, .12);
+  --good: #86d9a8;
+  --good-soft: rgba(134, 217, 168, .13);
+  --bad: #f4a3a3;
+  --bad-soft: rgba(244, 163, 163, .13);
+  --hl: rgba(243, 213, 138, .22);
+  --ink-card: rgba(255, 255, 255, .07);
+  --on-ink: #ece8f8;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .02), 0 18px 40px -24px rgba(0, 0, 0, .8);
+  --shadow-lift: 0 0 0 1px rgba(243, 213, 138, .15), 0 22px 50px -24px rgba(0, 0, 0, .9);
+  --el-0: #fb923c; --el-1: #a3e635; --el-2: #67e8f9; --el-3: #93c5fd;
+  --page-texture:
+    radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 70%, #ffe9b0 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 60%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 55% 45%, #cfd8ff 50%, transparent 51%),
+    radial-gradient(ellipse at 80% 0%, rgba(110, 90, 200, .35), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(155, 44, 44, .25), transparent 50%);
+  --page-texture-size: 260px 260px, 330px 330px, 410px 410px, 290px 290px, 230px 230px, 100% 100%, 100% 100%;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14110f;
-    --surface: #1d1916;
-    --surface-2: #26201b;
-    --ink: #efe7dc;
-    --muted: #a99d90;
-    --line: #3a322a;
-    --accent: #e0736a;
-    --accent-soft: #3a2220;
-    --gold: #d8ad57;
-    --gold-soft: #33291a;
-    --good: #6cc191;
-    --good-soft: #1d3326;
-    --bad: #ec7d7d;
-    --bad-soft: #3a2222;
-    --hl: #3b3317;
+    --bg: #0b1026;
+    --surface: #141a36;
+    --surface-2: #1b2244;
+    --ink: #ece8f8;
+    --muted: #a9a5c6;
+    --line: #2a3158;
+    --line-strong: #5d5236;
+    --accent: #f3d58a;
+    --accent-deep: #c99a3b;
+    --accent-soft: #2b2a33;
+    --gold: #f3d58a;
+    --gold-soft: #29263a;
+    --good: #86d9a8;
+    --good-soft: #17302a;
+    --bad: #f4a3a3;
+    --bad-soft: #3a2230;
+    --hl: #3b3517;
+    --ink-card: #1b2244;
+    --on-ink: #ece8f8;
+    --shadow: 0 18px 40px -24px rgba(0, 0, 0, .8);
+    --shadow-lift: 0 22px 50px -24px rgba(0, 0, 0, .9);
+    --el-0: #fb923c; --el-1: #a3e635; --el-2: #67e8f9; --el-3: #93c5fd;
+    --page-texture:
+      radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 40% 70%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(ellipse at 80% 0%, rgba(110, 90, 200, .3), transparent 55%);
+    --page-texture-size: 260px 260px, 330px 330px, 410px 410px, 100% 100%;
+    color-scheme: dark;
   }
 }
 
@@ -58,50 +123,146 @@
   --font-serif: var(--font-serif);
 }
 
+html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--page-texture);
+  background-size: var(--page-texture-size);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .font-serif { font-family: var(--font-serif), Georgia, serif; }
+::selection { background: var(--gold-soft); }
 
+/* ---------- Thẻ ---------- */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }
+.card > h3.font-serif:first-child,
+.card > div:first-child > h3.font-serif:first-child {
+  letter-spacing: -.01em;
+}
+.card > h3.font-serif:first-child::before,
+.card > div:first-child > h3.font-serif:first-child::before {
+  content: "✦";
+  color: var(--gold);
+  font-size: .72em;
+  margin-right: .5em;
+  vertical-align: .12em;
+}
+.card-accent { border-top: 3px solid var(--accent); }
+.card-ink {
+  background: var(--ink-card);
+  color: var(--on-ink);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lift);
+}
+.card-ink .text-muted { color: color-mix(in srgb, var(--on-ink) 70%, transparent); }
+.lift { transition: transform .18s ease, box-shadow .18s ease; }
+.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 
+/* ---------- Ô nhập ---------- */
 .input {
   width: 100%;
-  background: var(--surface);
+  min-width: 0;       /* ô chọn có tên dài không được đẩy khung rộng ra trên điện thoại */
+  background: color-mix(in srgb, var(--surface) 92%, white);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
   color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
 }
-.input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.night .input, :root[data-theme="dark"] .input { background: rgba(255, 255, 255, .06); }
+.input:hover { border-color: var(--line-strong); }
+.input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
 
+/* ---------- Nút ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  border-radius: 10px; padding: .6rem 1.1rem; font-weight: 600;
-  background: var(--accent); color: #fff; transition: opacity .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  border-radius: 8px; padding: .65rem 1.2rem; font-weight: 600;
+  background: var(--accent); color: #fff8ee;
+  box-shadow: 0 3px 0 var(--accent-deep), 0 10px 20px -12px var(--accent);
+  transition: transform .12s, box-shadow .12s, opacity .15s;
 }
-.btn:hover { opacity: .9; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-deep); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.night .btn, :root[data-theme="dark"] .btn {
+  background: linear-gradient(135deg, #f3d58a, #c99a3b); color: #1a1530;
+  box-shadow: 0 0 24px rgba(243, 213, 138, .3);
+}
 .btn-ghost {
   display: inline-flex; align-items: center; gap: .35rem;
-  border-radius: 999px; padding: .35rem .8rem; font-size: .85rem;
+  border-radius: 999px; padding: .38rem .85rem; font-size: .85rem;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  transition: border-color .15s, background .15s;
 }
-.btn-ghost[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn-ghost:hover { border-color: var(--line-strong); }
+.btn-ghost[aria-pressed="true"] { background: var(--accent); color: #fff8ee; border-color: var(--accent); }
+.night .btn-ghost[aria-pressed="true"] { color: #1a1530; }
+
+/* ---------- Thanh tab ---------- */
+.tabnav { display: flex; align-items: stretch; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 900px) {
+  .tabnav { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+}
+.tabnav::-webkit-scrollbar { display: none; }
+.tabnav .grp { display: flex; align-items: center; gap: .15rem; padding: 0 .35rem; }
+.tabnav .grp + .grp { border-left: 1px solid var(--line); }
+.tabnav .grp-label { font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: .35rem; white-space: nowrap; }
+.tabnav button {
+  position: relative; white-space: nowrap; padding: .55rem .7rem; font-size: .9rem; font-weight: 500;
+  color: var(--muted); border-radius: 6px; transition: color .15s, background .15s;
+}
+.tabnav button:hover { color: var(--ink); background: var(--surface-2); }
+.tabnav button[aria-selected="true"] { color: var(--accent); }
+.tabnav button[aria-selected="true"]::after {
+  content: ""; position: absolute; left: .7rem; right: .7rem; bottom: .15rem; height: 2px; border-radius: 2px; background: var(--gold);
+}
+
+/* ---------- Vùng Đêm sao (Tarot, Bản đồ sao) ---------- */
+.night-panel {
+  min-width: 0;
+  background-color: #0b1026;
+  background-image: var(--page-texture);
+  background-size: var(--page-texture-size);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: 1px solid rgba(243, 213, 138, .2);
+  box-shadow: 0 30px 60px -30px rgba(11, 16, 38, .8);
+}
+@media (min-width: 640px) { .night-panel { padding: 1.75rem; } }
+.night .card { backdrop-filter: blur(6px); }
+.night h3.font-serif, .night h4.font-serif { color: #fff; }
+
+/* ---------- Họa tiết ---------- */
+.ornament { display: flex; align-items: center; gap: .75rem; color: var(--gold); font-size: .8rem; }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
+.seal {
+  display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; color: var(--accent);
+  border: 1.5px solid var(--accent); padding: .25rem .55rem; border-radius: 3px; transform: rotate(-2deg);
+}
+.eyebrow { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 
 .prose-tv h1, .prose-tv h2, .prose-tv h3 { font-family: var(--font-serif), Georgia, serif; font-weight: 700; margin: 1rem 0 .4rem; }
-.prose-tv h2 { font-size: 1.15rem; }
+.prose-tv h2 { font-size: 1.15rem; color: var(--accent); }
 .prose-tv h3 { font-size: 1.02rem; }
-.prose-tv p { margin: .45rem 0; line-height: 1.7; }
+.prose-tv p { margin: .45rem 0; line-height: 1.75; }
 .prose-tv ul { list-style: disc; padding-left: 1.25rem; margin: .4rem 0; }
-.prose-tv li { margin: .2rem 0; line-height: 1.6; }
+.prose-tv li { margin: .25rem 0; line-height: 1.65; }
+.prose-tv li::marker { color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lift, .btn { transition: none; }
+}
 
 /* ---------- In / lưu PDF ---------- */
 .print-root { display: none; }

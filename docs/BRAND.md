@@ -11,3 +11,11 @@ Trang trực quan: https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
   (tỉ lệ dùng 60 giấy · 20 mực · 12 son · 5 đồng · 3 ngọc). Token trong `web/src/app/globals.css`.
 - **Chữ:** Noto Serif (tiêu đề, tên cung) · Be Vietnam Pro (nội dung).
 - **Giọng nói:** có căn cứ ("vì … nên …"), định hướng không phán xét, ấm mà thẳng, không hù dọa / không bán giải hạn.
+
+## Hệ giao diện (10/2026)
+- **Chủ đạo «Giấy dó – Thư pháp»:** nền giấy ấm có chấm hoa văn mờ, thẻ giấy viền đồng có bóng nhẹ, tiêu đề thẻ có dấu ✦ vàng,
+  nút son có gờ đáy, con dấu son (`.seal`), dòng hoa văn (`.ornament`), chữ đầu (`.eyebrow`).
+- **«Đêm sao»:** nền xanh đêm có trời sao, chữ vàng, thẻ kính mờ — dùng cho **Tarot, Bản đồ sao** (lớp `.night .night-panel`)
+  và cho **chế độ tối** của cả ứng dụng (tự theo cài đặt máy).
+- Thanh tab chia nhóm Tử Vi / Khám phá / Hỏi đáp; vòng điểm `ScoreDial` dùng chung cho Hôm nay, Vận hạn, Hợp đôi.
+- Mọi màu là biến CSS trong `web/src/app/globals.css` — đổi màu chỉ cần sửa ở đó.
