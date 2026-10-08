@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 06/10/2026 · 73/73 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao).
+> Cập nhật: 06/10/2026 · 79/79 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -57,6 +57,8 @@ backend/tuvi/   engine (Python, không phụ thuộc web)
   verify.py       kiểm chứng quá khứ + định giờ sinh bằng sự kiện đời
   interpret.py    nạp kho kiến thức YAML
   ai.py           Ollama / Gemini / Claude — AI chỉ diễn đạt dữ liệu engine, không tự an sao
+  hoidap.py       Hỏi AI: nhận diện chủ đề → gói căn cứ (cung chính + tam phương tứ chính, điểm, 12 tháng, năm then chốt)
+                  → nhận định sơ bộ bằng điểm số → khuôn trả lời → tự kiểm sao đặt sai cung (knowledge/hoi_dap.yaml)
   knowledge/*.yaml  kho kiến thức (bản nháp, cần chuyên gia duyệt):
     chinh_tinh, chinh_tinh_mo_rong, to_hop (24 cặp), to_hop_sau (159 luật — chuyên gia sửa trực tiếp),
     phu_tinh_linh_vuc, cung_phu_tinh, cat_toc, sao_han, than_so_hoc, tarot*, tarot_waite (nguyên văn Waite 1910)

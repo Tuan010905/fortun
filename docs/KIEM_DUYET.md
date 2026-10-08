@@ -144,3 +144,12 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
   vùng cực tự chuyển Porphyry.
 - **Lời luận** (hành tinh trong 12 cung, trong 12 nhà, góc chiếu, nét thế hệ của 3 hành tinh ngoài) là cách hiểu hiện đại do Minh Giải biên soạn.
 
+## 10. Hỏi AI — định tuyến câu hỏi
+`backend/tuvi/knowledge/hoi_dap.yaml` + `backend/tuvi/hoidap.py`.
+- Bảng chủ đề → cung chính (theo nghĩa 12 cung) + tam phương tứ chính do engine tính; bộ sao tốt/xấu cho năm then chốt
+  lấy đúng bộ engine đang dùng. **Cần chuyên gia duyệt** việc chọn cung cho từng chủ đề (vd học hành: Quan Lộc + Phụ Mẫu;
+  kinh doanh: Tài Bạch + Quan Lộc) và bổ sung từ khóa.
+- Ngưỡng nhận định sơ bộ do hệ thống đặt: lĩnh vực ≥ 58 và đại vận ≥ 50 → NÊN; lĩnh vực < 45 (hoặc đại vận < 45 và lĩnh vực < 50)
+  → CHƯA NÊN VỘI; còn lại → CÓ THỂ NẾU CÓ ĐIỀU KIỆN. Câu hỏi «khi nào» với việc lớn trả lời theo năm then chốt trước.
+- Tự kiểm: đối chiếu «sao X tại cung Y» / «cung Y có sao X» với vị trí gốc, lưu năm và các vị trí có trong gói căn cứ.
+

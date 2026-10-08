@@ -64,7 +64,8 @@ def enabled() -> bool:
 _anthropic = None
 
 
-async def _stream_anthropic(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
+async def _stream_anthropic(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
+                            temperature: float = 0.6) -> AsyncIterator[str]:
     global _anthropic
     import anthropic
     if _anthropic is None:
@@ -95,7 +96,8 @@ async def _stream_anthropic(messages: list[dict], max_tokens: int, rules: str = 
 _gemini = None
 
 
-async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
+async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
+                         temperature: float = 0.6) -> AsyncIterator[str]:
     global _gemini
     from google import genai
     from google.genai import types
@@ -104,7 +106,7 @@ async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYS
     contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
                 for m in messages]
     config = types.GenerateContentConfig(system_instruction=rules, max_output_tokens=max_tokens,
-                                         temperature=0.7)
+                                         temperature=temperature)
     async for chunk in await _gemini.aio.models.generate_content_stream(
             model=MODELS["gemini"], contents=contents, config=config):
         if chunk.text:
@@ -112,11 +114,12 @@ async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYS
 
 
 # ---------------- Ollama (cục bộ, miễn phí) ----------------
-async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
+async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
+                         temperature: float = 0.6) -> AsyncIterator[str]:
     import httpx
     body = {"model": MODELS["ollama"], "stream": True,
             "messages": [{"role": "system", "content": rules}] + messages,
-            "options": {"num_predict": max_tokens, "num_ctx": 16384, "temperature": 0.6}}
+            "options": {"num_predict": max_tokens, "num_ctx": 16384, "temperature": temperature}}
     async with httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5)) as client:
         try:
             async with client.stream("POST", f"{OLLAMA_URL}/api/chat", json=body) as r:
@@ -140,8 +143,9 @@ async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYS
 _STREAMERS = {"anthropic": _stream_anthropic, "gemini": _stream_gemini, "ollama": _stream_ollama}
 
 
-async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES) -> AsyncIterator[str]:
-    async for t in _STREAMERS[provider_name()](messages, max_tokens, rules):
+async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
+                  temperature: float = 0.6) -> AsyncIterator[str]:
+    async for t in _STREAMERS[provider_name()](messages, max_tokens, rules, temperature):
         yield t
 
 
@@ -185,4 +189,43 @@ QUY TẮC BẮT BUỘC:
 async def stream_tarot(payload: dict) -> AsyncIterator[str]:
     user = "TRẢI BÀI TAROT CẦN LUẬN (JSON):\n" + _dump(payload)
     async for chunk in _stream([{"role": "user", "content": user}], max_tokens=3000, rules=TAROT_RULES):
+        yield chunk
+
+
+CHAT_RULES = """Bạn là chuyên gia Tử Vi Đẩu Số (Nam phái) trả lời câu hỏi của một người về chính lá số của họ, bằng tiếng Việt.
+Hệ thống đã chọn sẵn «GÓI CĂN CỨ» (JSON) đúng với câu hỏi: các cung liên quan (cung chính + tam phương tứ chính),
+điểm số, tín hiệu vận năm, 12 tháng tới chấm theo đúng chủ đề, năm then chốt, và «nhan_dinh_so_bo_cua_he_thong».
+
+QUY TẮC BẮT BUỘC
+1. Chỉ dùng thông tin trong GÓI CĂN CỨ. Không bịa sao, cung, cách cục, con số. Tên sao viết đúng như trong gói.
+2. GIỮ ĐÚNG «ket_luan» trong «nhan_dinh_so_bo_cua_he_thong»: nếu là NÊN / CHƯA NÊN VỘI / CÓ THỂ NẾU CÓ ĐIỀU KIỆN
+   thì không được kết luận ngược lại — nhiệm vụ của bạn là giải thích VÌ SAO và nêu điều kiện, cách làm cụ thể;
+   nếu là ĐÁNH GIÁ thì trả lời thẳng điều được hỏi (vd nghề hợp, tính cách) và dùng đánh giá đó làm nền.
+3. Bám đúng câu hỏi. Chỉ nói về lĩnh vực được hỏi; không lan sang sức khỏe, nhà cửa… nếu người dùng không hỏi.
+4. Phải cụ thể: nêu điểm số (vd 45/100), tên cung, tên sao, tháng âm lịch kèm ngày dương lịch bắt đầu («tu_ngay»),
+   năm then chốt. Cá nhân hóa theo «hoan_canh» của người hỏi nếu có.
+5. Không phán chắc chắn, không hù dọa, không nói về cái chết hay chẩn đoán bệnh; không khuyên cúng giải hạn,
+   không khuyên mã cổ phiếu/khoản đầu tư cụ thể. Nếu người hỏi có dấu hiệu khủng hoảng hoặc ý định tự hại: dừng luận,
+   khuyên họ liên hệ người thân hoặc gọi 115.
+6. Câu hỏi về sao hạn, thần số học, bản đồ sao, Tarot: dùng đúng mục tương ứng trong gói và nói rõ đó là hệ thống khác Tử Vi.
+
+KHUÔN TRẢ LỜI (Markdown, 300–550 chữ):
+## Trả lời ngắn
+1–2 câu trả lời thẳng câu hỏi theo đúng kết luận của hệ thống, kèm lý do chính và ĐIỂM SỐ (vd «Công danh 45/100»).
+## Vì sao — căn cứ trên lá số
+3–5 gạch đầu dòng, mỗi dòng dạng «Vì [căn cứ cụ thể: sao, cung, điểm] nên …».
+## Thời điểm
+Nếu gói có «tra_loi_thoi_diem» thì làm đúng theo đó: nêu NĂM thuận trước, rồi mới tới tháng thuận để xúc tiến.
+Ghi tháng thuận nhất và tháng nên tránh kèm ngày dương lịch bắt đầu.
+## Nên làm
+3 việc cụ thể, thực tế, gắn với đúng câu hỏi.
+## Cần tránh
+1–2 điều, nêu rõ vì sao."""
+
+
+async def stream_answer(pack: dict, history: list[dict], message: str) -> AsyncIterator[str]:
+    """Trả lời một câu hỏi bằng gói căn cứ đã chọn lọc (hoidap.build_pack)."""
+    messages = history[-6:] + [{"role": "user", "content":
+                                "GÓI CĂN CỨ (JSON):\n" + _dump(pack) + f"\n\nCÂU HỎI: {message}"}]
+    async for chunk in _stream(messages, max_tokens=2500, rules=CHAT_RULES, temperature=0.3):
         yield chunk

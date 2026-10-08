@@ -103,12 +103,13 @@ def test_ai_chat_gets_natal_summary(monkeypatch):
     import api.main as m
     captured = {}
 
-    async def fake_stream(ctx, history, message):
-        captured.update(ctx)
+    async def fake_answer(pack, history, message):
+        captured.update(pack)
         yield "ok"
     monkeypatch.setattr(m.ai, "enabled", lambda: True)
-    monkeypatch.setattr(m.ai, "stream_chat", fake_stream)
+    monkeypatch.setattr(m.ai, "stream_answer", fake_answer)
     b = {"name": "A", "gender": "nam", "year": 1990, "month": 5, "day": 15, "hour": 8}
-    r = TestClient(app).post("/api/ai/chat", json={"birth": b, "message": "Cung Mọc?", "natal_place": {"id": "ha_noi"}})
+    r = TestClient(app).post("/api/ai/chat", json={"birth": b, "message": "Cung Mọc của tôi nói gì?",
+                                                   "natal_place": {"id": "ha_noi"}})
     assert r.status_code == 200
     assert captured["ban_do_sao"]["bo_ba"][2].startswith("Cung Mọc Cự Giải")

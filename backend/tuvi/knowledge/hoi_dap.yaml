@@ -1,0 +1,140 @@
+# Định tuyến câu hỏi cho «Hỏi AI»: nhận diện chủ đề → chọn đúng căn cứ trên lá số để gửi AI.
+#
+# Căn cứ chọn cung (Tử Vi Đẩu Số, Nam phái — Thái Thứ Lang «Tử Vi Đẩu Số Tân Biên»):
+#   mỗi việc xem ở cung chủ của việc đó, và luôn xét cả TAM PHƯƠNG TỨ CHÍNH của cung ấy
+#   (cung bản + hai cung tam hợp + cung xung chiếu) — engine tự tính bằng analysis.tam_phuong.
+# Bộ sao tốt/xấu để tìm năm then chốt lấy đúng bộ engine đang dùng (combos.context_paragraphs).
+# tu_khoa: viết KHÔNG DẤU, chữ thường; so khớp NGUYÊN CỤM TỪ sau khi bỏ dấu câu hỏi. Tránh từ một chữ dễ nhầm khi
+#   bỏ dấu (thi/thì, cưới/cuối, đau/đầu, mổ/mở, bố/bỏ, vợ/vỡ). Cụm nhiều chữ được tính điểm cao hơn.
+
+chu_de:
+  kinh_doanh:
+    ten: "Kinh doanh, làm chủ, đầu tư"
+    tu_khoa: ["kinh doanh", "buon ban", "khoi nghiep", "mo cong ty", "mo quan", "mo cua hang", "lam chu", "ra rieng",
+              "lam an", "dau tu", "hun von", "gop von", "doi tac", "lam rieng", "startup"]
+    cung: ["Tài Bạch", "Quan Lộc"]
+    linh_vuc: [tai_chinh, su_nghiep]
+    sao_tot: ["Hóa Lộc", "Lộc Tồn", "Hóa Quyền", "Thiên Khôi", "Thiên Việt"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [2, 10], hanh_tinh: [jupiter, saturn, mars]}
+  su_nghiep:
+    ten: "Công việc, sự nghiệp"
+    tu_khoa: ["cong viec", "viec lam", "nghe nghiep", "su nghiep", "thang tien", "doi viec", "nghi viec", "xin viec",
+              "chuyen viec", "bo viec", "nghi lam", "di lam", "phong van", "sep", "cong ty", "chuc vu", "len chuc", "cong danh", "hop nghe", "nghe gi",
+              "lam gi", "luong"]
+    cung: ["Quan Lộc"]
+    linh_vuc: [su_nghiep, tai_chinh]
+    sao_tot: ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Lộc Tồn", "Thiên Khôi", "Thiên Việt"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [10, 6], hanh_tinh: [sun, saturn, mars]}
+  tai_chinh:
+    ten: "Tiền bạc, tài chính"
+    tu_khoa: ["tien", "tai chinh", "tai loc", "thu nhap", "giau", "no nan", "vay", "cho vay", "tiet kiem", "mat tien",
+              "co phieu", "chung khoan", "vang"]
+    cung: ["Tài Bạch"]
+    linh_vuc: [tai_chinh, tai_san]
+    sao_tot: ["Hóa Lộc", "Lộc Tồn", "Hóa Quyền"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [2, 8], hanh_tinh: [venus, jupiter]}
+  nha_cua:
+    ten: "Nhà cửa, đất đai"
+    tu_khoa: ["nha", "dat", "mua nha", "xay nha", "chuyen nha", "sua nha", "bat dong san", "can ho", "dien trach"]
+    cung: ["Điền Trạch"]
+    linh_vuc: [tai_san, tai_chinh]
+    sao_tot: ["Hóa Lộc", "Lộc Tồn", "Hóa Quyền"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    sao_han: true      # Kim Lâu, Hoang Ốc, Tam Tai — dân gian xét khi làm nhà
+    ban_do_sao: {nha: [4], hanh_tinh: [moon, saturn]}
+  tinh_duyen:
+    ten: "Tình duyên, hôn nhân"
+    tu_khoa: ["tinh duyen", "tinh yeu", "nguoi yeu", "hon nhan", "dam cuoi", "cuoi hoi", "cuoi vo", "cuoi chong", "ket hon", "vo toi", "chong toi", "vo chong", "lay vo", "lay chong", "ly hon",
+              "chia tay", "ban doi", "hen ho", "duyen", "phu the", "ngoai tinh"]
+    cung: ["Phu Thê"]
+    linh_vuc: [tinh_cam]
+    sao_tot: ["Hóa Lộc", "Hóa Khoa", "Lộc Tồn"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    sao_duyen: ["Hồng Loan", "Thiên Hỷ", "Đào Hoa"]
+    sao_han: true      # Kim Lâu (cưới hỏi), Tam Tai
+    ban_do_sao: {nha: [7, 5], hanh_tinh: [venus, moon, mars]}
+  con_cai:
+    ten: "Con cái"
+    tu_khoa: ["con cai", "sinh con", "co con", "mang thai", "co bau", "dua con", "nuoi con", "con trai", "con gai"]
+    cung: ["Tử Tức"]
+    linh_vuc: [gia_dinh]
+    sao_tot: ["Hóa Lộc", "Hóa Khoa", "Lộc Tồn"]
+    sao_xau: ["Hóa Kỵ"]
+    sao_duyen: ["Thiên Hỷ", "Hồng Loan"]
+    ban_do_sao: {nha: [5], hanh_tinh: [moon, jupiter]}
+  gia_dinh:
+    ten: "Gia đình, cha mẹ, anh chị em"
+    tu_khoa: ["gia dinh", "bo me", "cha me", "bo toi", "me toi", "anh chi em", "anh em", "ho hang", "gia dao"]
+    cung: ["Phụ Mẫu", "Huynh Đệ"]
+    linh_vuc: [gia_dinh]
+    sao_tot: ["Hóa Lộc", "Hóa Khoa", "Hóa Quyền"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [4], hanh_tinh: [moon, sun]}
+  suc_khoe:
+    ten: "Sức khỏe"
+    tu_khoa: ["suc khoe", "benh", "om dau", "bi om", "bi dau", "dau dau", "phau thuat", "tai nan", "an uong", "giac ngu", "mat ngu", "met moi", "the luc"]
+    cung: ["Tật Ách"]
+    linh_vuc: [suc_khoe]
+    sao_tot: ["Hóa Khoa", "Thiên Giải", "Địa Giải", "Giải Thần"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    sao_han: true
+    ban_do_sao: {nha: [6, 1], hanh_tinh: [mars, saturn]}
+    luu_y: "Tuyệt đối không chẩn đoán bệnh; chỉ nói xu hướng cần giữ gìn và khuyên khám bác sĩ khi có triệu chứng."
+  hoc_tap:
+    ten: "Học hành, thi cử"
+    tu_khoa: ["hoc hanh", "hoc tap", "thi cu", "di thi", "ky thi", "thi dai hoc", "dai hoc", "du hoc", "bang cap", "on thi", "hoc them", "nganh hoc"]
+    cung: ["Quan Lộc", "Phụ Mẫu"]
+    linh_vuc: [su_nghiep, ban_than]
+    sao_tot: ["Hóa Khoa", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Hóa Quyền"]
+    sao_xau: ["Hóa Kỵ"]
+    ban_do_sao: {nha: [3, 9], hanh_tinh: [mercury, jupiter]}
+  di_xa:
+    ten: "Đi xa, xuất ngoại, đổi chỗ ở"
+    tu_khoa: ["di xa", "xuat ngoai", "nuoc ngoai", "du hoc", "dinh cu", "du lich", "xuat khau lao dong", "di lam xa", "chuyen vung"]
+    cung: ["Thiên Di"]
+    linh_vuc: [quan_he]
+    sao_tot: ["Hóa Lộc", "Hóa Khoa", "Thiên Mã", "Lộc Tồn"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [9], hanh_tinh: [jupiter]}
+  ban_be:
+    ten: "Bạn bè, đồng nghiệp, cấp dưới"
+    tu_khoa: ["ban be", "dong nghiep", "nhan vien", "cap duoi", "tieu nhan", "quy nhan", "giao tiep"]
+    cung: ["Nô Bộc"]
+    linh_vuc: [quan_he]
+    sao_tot: ["Hóa Lộc", "Hóa Khoa", "Thiên Khôi", "Thiên Việt"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [11], hanh_tinh: [venus]}
+  ban_than:
+    ten: "Bản thân, tính cách, hướng đi"
+    tu_khoa: ["tinh cach", "ban than", "diem manh", "diem yeu", "toi la nguoi", "con nguoi toi", "so menh", "cuoc doi",
+              "huong di", "menh"]
+    cung: ["Mệnh"]
+    linh_vuc: [ban_than, tinh_than]
+    sao_tot: ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Lộc Tồn"]
+    sao_xau: ["Hóa Kỵ", "Kình Dương", "Đà La"]
+    ban_do_sao: {nha: [1], hanh_tinh: [sun, moon]}
+  tinh_than:
+    ten: "Tinh thần, phúc đức"
+    tu_khoa: ["tinh than", "ap luc", "cang thang", "lo au", "phuc duc", "tam linh", "binh an"]
+    cung: ["Phúc Đức"]
+    linh_vuc: [tinh_than]
+    sao_tot: ["Hóa Khoa", "Hóa Lộc"]
+    sao_xau: ["Hóa Kỵ"]
+    ban_do_sao: {nha: [12], hanh_tinh: [moon, neptune]}
+
+# Câu hỏi dạng quyết định (nên/không) → hệ thống mới đưa kết luận NÊN / CHƯA NÊN / CÓ ĐIỀU KIỆN
+quyet_dinh: ["co nen", "nen khong", "nen hay", "co tot khong", "duoc khong", "co on khong", "co kha nang", "lieu",
+             "co dau", "co do", "co thanh cong", "co nen khong"]
+# Hỏi về thời điểm → nhấn mạnh xếp hạng tháng và năm then chốt
+thoi_diem: ["khi nao", "thang nao", "nam nao", "luc nao", "bao gio", "thoi diem", "ngay nao", "som nhat", "thang may"]
+# Hỏi trực tiếp các hệ thống khác
+he_khac:
+  sao_han: ["sao gi", "sao chieu", "han gi", "tam tai", "kim lau", "hoang oc", "cung sao", "giai han", "sao han",
+            "la hau", "ke do", "thai bach", "nam tuoi"]
+  than_so: ["than so", "so chu dao", "nam ca nhan", "so menh", "nhan so"]
+  ban_do_sao: ["ban do sao", "chiem tinh", "cung hoang dao", "cung moc", "mat trang", "mat troi", "hanh tinh", "zodiac"]
+  tarot: ["tarot", "la bai", "rut bai", "trai bai"]
+  hom_nay: ["hom nay", "ngay mai", "tuan nay", "sang nay", "toi nay"]

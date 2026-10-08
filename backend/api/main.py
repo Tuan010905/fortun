@@ -29,7 +29,7 @@ from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
 from tuvi import tarot, thansohoc
-from tuvi import bandosao_luan
+from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
@@ -516,31 +516,44 @@ async def ai_reading(req: AIReadingReq):
 
 @app.post("/api/ai/chat", dependencies=[Depends(limit("ai", 10))])
 async def ai_chat(req: ChatReq):
+    """Hỏi đáp: chọn căn cứ đúng chủ đề câu hỏi (hoidap), AI diễn đạt, rồi tự kiểm tên sao."""
     _require_ai()
     c = req.birth.chart()
-    ctx = _ai_context(c, req.birth.user_context())
-    ctx.pop("_det")
-    ctx["thang_nam_nay"] = [{k: m[k] for k in ("label", "cung", "score", "rating", "focus_domain")}
-                            for m in month_forecast(c, _this_year())]
-    ctx.update(_extra_ai_context(c, req.birth.name))
+    y = _this_year()
+    extra = _extra_ai_context(c, req.birth.name)
     if req.natal_place:
         try:
             nr = _natal_for(req.birth, req.natal_place, "placidus")
-            ctx["ban_do_sao"] = {
-                "noi_sinh": nr["noi_sinh"]["ten"], "bo_ba": [b["tieu_de"] + ": " + b["y"] for b in nr["big3"]],
-                "hanh_tinh": [f"{p['ten']} ở {p['cung_ten']} {p['do']}, {p['nha_ten']}"
-                              + (" (nghịch hành)" if p["nghich_hanh"] else "") for p in nr["planets"]],
-                "goc_chieu_chinh": [f"{a['a_ten']} {a['ten']} {a['b_ten']} (lệch {a['lech_txt']})" for a in nr["aspects"][:10]],
-                "tong_quan": nr["overview"],
-                "ghi_chu": "Chiêm tinh phương Tây, hoàng đạo nhiệt đới, nhà Placidus; khác hoàn toàn Tử Vi.",
+            extra["ban_do_sao"] = {
+                "bo_ba": [b["tieu_de"] + ": " + b["y"] for b in nr["big3"]], "tong_quan": nr["overview"],
+                "theo_chu_de": [{"k": {f"nha:{p['nha']}", f"ht:{p['key']}"},
+                                 "y": f"{p['ten']} ở {p['cung_ten']} {p['do']}, {p['nha_ten']}. {p['vi']} {p['nen']}"}
+                                for p in nr["planets"]],
             }
         except HTTPException:
             pass
     if req.tarot:
         try:
-            tr = tarot.reading(req.tarot.spread, [(x.id, x.reversed) for x in req.tarot.cards], req.tarot.question)
-            ctx["lan_rut_tarot_gan_nhat"] = tarot.ai_payload(tr)
+            extra["tarot"] = tarot.ai_payload(tarot.reading(req.tarot.spread,
+                                                            [(x.id, x.reversed) for x in req.tarot.cards], req.tarot.question))
         except ValueError:
             pass
-    return StreamingResponse(ai.stream_chat(ctx, [m.model_dump() for m in req.history], req.message),
-                             media_type="text/plain; charset=utf-8")
+    previous = next((m.content for m in reversed(req.history) if m.role == "user"), "")
+    if "hom_nay" in hoidap.detect(req.message, previous)["he_khac"]:
+        tr = today_report(c, date.today())
+        extra["hom_nay"] = {"ngay": f"{tr['weekday']} {tr['date']} (âm lịch {tr['lunar']['text']}, ngày {tr['can_chi']})",
+                            "diem": tr["score"], "xep_loai": tr["rating"], "cung": tr["cung"],
+                            "ly_do": [r if isinstance(r, str) else r.get("text", "") for r in tr["reasons"]],
+                            "nen": tr["do"], "tranh": tr["avoid"], "gio_tot": [h.get("ten", h.get("chi")) for h in tr["hours"]],
+                            "thang_nay": tr["month"]}
+    built = hoidap.build_pack(c, req.birth.user_context(), req.message, y, date.today(), previous, extra)
+
+    async def gen():
+        acc = []
+        async for t in ai.stream_answer(built["pack"], [m.model_dump() for m in req.history], req.message):
+            acc.append(t)
+            yield t
+        warn = hoidap.check_answer("".join(acc), c, y, built["pack"])
+        if warn:
+            yield warn
+    return StreamingResponse(gen(), media_type="text/plain; charset=utf-8")
