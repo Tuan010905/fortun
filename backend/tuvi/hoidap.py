@@ -33,6 +33,140 @@ def _hits(text: str, words: list[str]) -> int:
     return sum(len(w.split()) for w in words if f" {w} " in text)
 
 
+# ---------------- ngày / khoảng ngày được hỏi ----------------
+# Xét trên chữ CÓ dấu, vì bỏ dấu thì «mai» lẫn với «mãi», «mái».
+_REL = [
+    (2, re.compile(r"(?<!\w)(ngày kia|ngày mốt|mốt)(?!\w)")),
+    (1, re.compile(r"(?<!\w)mai(?!\s+(mối|táng|sau|này))(?!\w)")),
+    (0, re.compile(r"(?<!\w)(hôm nay|sáng nay|chiều nay|tối nay|trưa nay|bữa nay)(?!\w)")),
+]
+_NUM_DATE = re.compile(r"(?<![\d/.-])(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{1,4}))?(?![\d/.-])")
+_WORD_DATE = re.compile(r"ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})(?:\s+năm\s+(\d{4}))?(\s+(âm|al\b))?")
+_DAY_ONLY = re.compile(r"(?:ngày|mùng|mồng)\s+(\d{1,2})(?!\s*(?:/|tháng|ngày|\d))")
+_HOI_NGAY = re.compile(r"(ngày nào|hôm nào|những ngày|ngày tốt|ngày đẹp|chọn ngày|xem ngày|ngày hợp|bữa nào)")
+_MAX_RANGE = 62
+
+
+def _safe(y: int, m: int, d: int) -> date | None:
+    try:
+        r = date(y, m, d)
+    except ValueError:
+        return None
+    return r if 1902 <= r.year <= 2098 else None
+
+
+def _month_end(d: date) -> date:
+    return (d.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+
+
+def _lunar_month_range(month: int, today: date) -> tuple[date, date] | None:
+    from .lunar import lunar_to_solar, solar_to_lunar
+    ly = solar_to_lunar(today.day, today.month, today.year).year
+    for y in (ly, ly + 1):
+        try:
+            a = date(*reversed(lunar_to_solar(1, month, y)))
+            b = date(*reversed(lunar_to_solar(1, month % 12 + 1, y + (month == 12)))) - timedelta(days=1)
+        except ValueError:
+            continue
+        if b >= today:
+            return max(a, today), b
+    return None
+
+
+def asked_when(message: str, today: date) -> dict | None:
+    """Ngày người hỏi nhắc tới. Trả {"ngay": date, "nhan": ...} cho một ngày cụ thể, {"tu", "den", "nhan"} khi hỏi
+    «ngày nào trong tháng này/tháng sau/tháng 11/tuần sau…», hoặc None nếu câu hỏi không nhắc ngày."""
+    t = " ".join(message.lower().split())
+    am = re.search(r"(?<!\w)(âm lịch|âm|al)(?!\w)", t) is not None
+
+    def one(d: date | None, nhan: str) -> dict | None:
+        return {"ngay": d, "nhan": nhan} if d else None
+
+    m = _WORD_DATE.search(t)
+    if m:
+        dd, mm, yy = int(m[1]), int(m[2]), int(m[3]) if m[3] else None
+        if m[4]:                                             # ngày âm lịch
+            from .lunar import lunar_to_solar, solar_to_lunar
+            ly = yy or solar_to_lunar(today.day, today.month, today.year).year
+            for y in ([ly] if yy else [ly, ly + 1]):
+                try:
+                    d = date(*reversed(lunar_to_solar(dd, mm, y)))
+                except ValueError:
+                    continue
+                if yy or d >= today:
+                    return one(d, f"ngày {dd}/{mm} âm lịch")
+            return None
+        d = _safe(yy, mm, dd) if yy else (_safe(today.year, mm, dd) if (mm, dd) >= (today.month, today.day)
+                                           else _safe(today.year + 1, mm, dd))
+        return one(d, "ngày được hỏi")
+    m = _NUM_DATE.search(t)
+    if m:
+        dd, mm, y = int(m[1]), int(m[2]), m[3]
+        yy = int(y) if y and len(y) == 4 else 2000 + int(y) if y and len(y) == 2 else None   # năm gõ thiếu số → bỏ qua
+        d = _safe(yy, mm, dd) if yy else (_safe(today.year, mm, dd) if (mm, dd) >= (today.month, today.day)
+                                           else _safe(today.year + 1, mm, dd))
+        if d:
+            return one(d, "ngày được hỏi")
+
+    if _HOI_NGAY.search(t):
+        if m := re.search(r"tháng\s+(\d{1,2})(?!\d)", t):
+            mm = int(m[1])
+            if 1 <= mm <= 12:
+                if am:
+                    rg = _lunar_month_range(mm, today)
+                    if rg:
+                        return {"tu": rg[0], "den": rg[1], "nhan": f"tháng {mm} âm lịch"}
+                else:
+                    y = today.year if mm >= today.month else today.year + 1
+                    a = date(y, mm, 1)
+                    return {"tu": max(a, today), "den": _month_end(a), "nhan": f"tháng {mm}/{y}"}
+        if re.search(r"tháng (sau|tới|tiếp)", t):
+            a = _month_end(today) + timedelta(days=1)
+            return {"tu": a, "den": _month_end(a), "nhan": f"tháng {a.month}/{a.year}"}
+        if re.search(r"tuần (sau|tới)", t):
+            a = today + timedelta(days=7 - today.weekday())
+            return {"tu": a, "den": a + timedelta(days=6), "nhan": "tuần sau"}
+        if "tuần này" in t:
+            return {"tu": today, "den": today + timedelta(days=6 - today.weekday()), "nhan": "tuần này"}
+        if m := re.search(r"(\d{1,2})\s+ngày\s+(tới|sắp tới|nữa)", t):
+            n = min(int(m[1]), _MAX_RANGE)
+            return {"tu": today, "den": today + timedelta(days=max(n - 1, 0)), "nhan": f"{n} ngày tới"}
+        if "tháng này" in t:
+            return {"tu": today, "den": _month_end(today), "nhan": f"tháng {today.month}/{today.year}"}
+        return {"tu": today, "den": today + timedelta(days=29), "nhan": "30 ngày tới"}
+
+    for off, rx in _REL:
+        if rx.search(t):
+            return one(today + timedelta(days=off), ["hôm nay", "ngày mai", "ngày kia"][off])
+    m = _DAY_ONLY.search(t)
+    if m and 1 <= int(m[1]) <= 31:
+        dd = int(m[1])
+        if am:
+            from .lunar import lunar_to_solar, solar_to_lunar
+            lt = solar_to_lunar(today.day, today.month, today.year)
+            for mm, yy in ((lt.month, lt.year), (lt.month % 12 + 1, lt.year + (lt.month == 12))):
+                try:
+                    d = date(*reversed(lunar_to_solar(dd, mm, yy)))
+                except ValueError:
+                    continue
+                if d >= today:
+                    return one(d, f"mùng {dd} âm lịch")
+            return None
+        d = _safe(today.year, today.month, dd)
+        if not d or d < today:
+            nx = _month_end(today) + timedelta(days=1)
+            d = _safe(nx.year, nx.month, dd)
+        return one(d, "ngày được hỏi")
+    return None
+
+
+def asked_day(message: str, today: date | None = None) -> int | None:
+    """Số ngày tính từ hôm nay tới ngày cụ thể được hỏi (None nếu không hỏi một ngày cụ thể)."""
+    today = today or date.today()
+    w = asked_when(message, today)
+    return (w["ngay"] - today).days if w and "ngay" in w else None
+
+
 def detect(message: str, previous: str = "") -> dict:
     cfg = _cfg()
     t = plain(message)
@@ -44,7 +178,8 @@ def detect(message: str, previous: str = "") -> dict:
     topics = [k for k, v in sorted(scores.items(), key=lambda kv: -kv[1]) if v and v >= best * 0.5][:2]
     he_khac = [k for k, ws in cfg["he_khac"].items() if _hits(t, ws)]
     return {"topics": topics, "thoi_diem": bool(_hits(t, cfg["thoi_diem"])), "he_khac": he_khac,
-            "quyet_dinh": bool(_hits(t, cfg["quyet_dinh"])), "tong_quat": not topics and not he_khac}
+            "quyet_dinh": bool(_hits(t, cfg["quyet_dinh"])), "tong_quat": not topics and not he_khac,
+            "ngay": asked_day(message)}
 
 
 # ---------------- gói căn cứ ----------------
@@ -114,6 +249,105 @@ def _label(score: float) -> str:
     return "thuận" if score >= 58 else ("bình" if score >= 45 else "chưa thuận")
 
 
+# Việc cần chọn ngày, theo chủ đề câu hỏi (bảng việc ở chonngay.PURPOSES)
+_VIEC_CHUNG = {"label": "Bắt đầu việc quan trọng", "cung": ["Mệnh", "Phúc Đức", "Quan Lộc"],
+               "good": {"Thành", "Khai", "Định", "Mãn"}, "bad": {"Phá", "Bế", "Nguy"}}
+
+
+def _purpose(topics: list[str], message: str) -> str | None:
+    t = plain(message)
+    if any(f" {w} " in t for w in ("khai truong", "mo cua hang", "mo quan", "mo cong ty", "mo hang", "mo shop")):
+        return "khai_truong"
+    if any(f" {w} " in t for w in ("ky hop dong", "ky ket", "giao dich", "dau tu", "xuong tien", "gop von", "mua ban")):
+        return "ky_hop_dong"
+    if any(f" {w} " in t for w in ("chuyen nha", "nhap trach", "ve nha moi")):
+        return "nhap_trach"
+    if any(f" {w} " in t for w in ("dong tho", "khoi cong", "do mong")):
+        return "dong_tho"
+    if any(f" {w} " in t for w in ("cuoi", "an hoi", "dam hoi")) and " cuoi nam " not in t and " cuoi thang " not in t:
+        return "cuoi_hoi"
+    if any(f" {w} " in t for w in ("xuat hanh", "di xa", "len duong")):
+        return "xuat_hanh"
+    if any(f" {w} " in t for w in ("phong van", "nhan chuc", "di thi", "thi cu")):
+        return "phong_van"
+    for tp in topics:
+        if tp in ("kinh_doanh", "tai_chinh"):
+            return "ky_hop_dong"
+        if tp == "tinh_duyen" and any(f" {w} " in t for w in ("cuoi", "an hoi", "dam hoi", "dang ky ket hon")):
+            return "cuoi_hoi"
+        if tp == "nha_cua":
+            if any(f" {w} " in t for w in ("chuyen nha", "nhap trach", "ve nha moi", "don nha")):
+                return "nhap_trach"
+            if any(f" {w} " in t for w in ("dong tho", "xay", "sua nha", "lam nha")):
+                return "dong_tho"
+            return "ky_hop_dong"
+        if tp in ("su_nghiep", "hoc_tap"):
+            return "phong_van"
+        if tp == "di_xa":
+            return "xuat_hanh"
+    return None
+
+
+def _picker(chart: Chart, purpose: str | None):
+    from .chonngay import Picker
+    pk = Picker([chart], purpose or "khai_truong")
+    if not purpose:
+        pk.p = _VIEC_CHUNG
+    return pk
+
+
+def _join(reasons: list[dict], tone: int, n: int = 3) -> str:
+    """Nối tối đa n lý do cùng chiều tốt/xấu, giữ nguyên câu (không cắt giữa chữ)."""
+    same = [x["text"].rstrip(".") + "." for x in reasons if (x["tone"] > 0) == (tone > 0)]
+    return " ".join(same[:n])
+
+
+def _brief(r: dict) -> str:
+    why = _join(r["reasons"], 1) or "không có điểm xấu lớn"
+    return f"{r['weekday']} {date.fromisoformat(r['date']).strftime('%d/%m/%Y')} (âm {r['lunar']}, ngày {r['can_chi']}) — {r['score']}/100: {why}"
+
+
+def _day_pack(chart: Chart, when: dict, topics: list[str], message: str, today: date) -> dict:
+    from .chonngay import good_hours, traditional
+    purpose = _purpose(topics, message)
+    pk = _picker(chart, purpose)
+    viec = pk.p["label"]
+    if "ngay" in when:
+        d = when["ngay"]
+        r = pk.score_day(d)
+        tr = traditional(d)
+        xau = [x for x, on in (("Tam Nương", tr["tam_nuong"]), ("Nguyệt Kỵ", tr["nguyet_ky"])) if on] \
+            + [x["text"] for x in r["reasons"] if x["tone"] < 0 and "xung" in x["text"]]
+        quanh = [pk.score_day(d + timedelta(days=i)) for i in range(-3, 8) if i and d + timedelta(days=i) >= today]
+        tot = sorted([q for q in quanh if not q["hard_bad"] and q["score"] >= max(r["score"] + 5, 60)],
+                     key=lambda q: -q["score"])[:3]
+        return {"ngay_duoc_hoi": {
+            "ngay": f"{r['weekday']} {d.strftime('%d/%m/%Y')} (âm lịch {r['lunar']}, ngày {r['can_chi']})"
+                    + (" — NGÀY ĐÃ QUA" if d < today else ""),
+            "viec": viec, "diem_cho_viec_nay": r["score"], "xep_loai": _label(r["score"]),
+            "lich": f"ngày {'Hoàng đạo' if r['hoang_dao'] else 'Hắc đạo'} ({r['than']}), trực {r['truc']}",
+            "ly_do": [x["text"] for x in r["reasons"]], "xau_theo_lich": xau,
+            "gio_tot": [f"{h['chi']} ({h['khung']})" for h in good_hours(tr["chi"], [chart.year_chi])],
+            "ngay_tot_hon_gan_do": [_brief(q) for q in tot],
+            "phuong_phap": "Lịch truyền thống (Hoàng đạo/Hắc đạo, 12 Trực, Tam Nương, Nguyệt Kỵ) kết hợp lá số "
+                           "riêng (xung/hợp tuổi, lưu nhật, Tứ Hóa theo can ngày, vận tháng).",
+        }}
+    days = min((when["den"] - when["tu"]).days + 1, _MAX_RANGE)
+    res = pk.run(when["tu"], days)
+    return {"chon_ngay": {
+        "khoang": f"{when['nhan']} (từ {when['tu'].strftime('%d/%m/%Y')} đến "
+                  f"{(when['tu'] + timedelta(days=days - 1)).strftime('%d/%m/%Y')})",
+        "viec": viec,
+        "ngay_tot_nhat": [_brief(r) + " Giờ tốt: " + ", ".join(f"{h['chi']} ({h['khung']})" for h in r["hours"][:3]) + "."
+                          for r in res["top"]],
+        "ngay_nen_tranh": [f"{date.fromisoformat(r['date']).strftime('%d/%m')} (âm {r['lunar']}): "
+                           + _join(r["reasons"], -1)
+                           for r in sorted([r for r in res["days"] if r["tag"] == "tranh"], key=lambda r: r["score"])[:4]],
+        "phuong_phap": "Chấm từng ngày bằng lịch truyền thống (Hoàng đạo/Hắc đạo, 12 Trực, Tam Nương, Nguyệt Kỵ) "
+                       "và lá số riêng (xung/hợp tuổi, lưu nhật, Tứ Hóa theo can ngày, vận tháng).",
+    }}
+
+
 def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date, previous: str = "",
                extra: dict | None = None) -> dict:
     """Gói căn cứ gọn, đúng trọng tâm câu hỏi. extra: dữ liệu hệ thống khác (sao hạn, thần số, bản đồ sao, tarot)."""
@@ -132,6 +366,10 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
                       "hoan_canh": ctx.__dict__ if not ctx.empty() else "chưa cung cấp"},
         "nam_dang_xem": f"{year} ({fc['can_chi']}), hôm nay {today.strftime('%d/%m/%Y')}",
     }
+
+    when = asked_when(message, today)
+    if when:
+        pack.update(_day_pack(chart, when, topics, message, today))
 
     cung_chinh, cung_tp, domains, sao_tot, sao_xau, sao_duyen = [], [], [], set(), set(), set()
     for t in topics:
@@ -203,7 +441,31 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
             "thang_nen_tranh": [f"{m['thang']} — từ {m['tu_ngay']}" for m in bad] or ["không có tháng xấu rõ"],
             "nam_thuan_sap_toi": pack["nam_then_chot_8_nam"]["thuan"][:2],
         }
-        if d["thoi_diem"]:
+        if when and "ngay" in when:
+            cn = pack["ngay_duoc_hoi"]
+            xau = cn["xau_theo_lich"] or cn["diem_cho_viec_nay"] < 50
+            if xau:     # ngày xấu thì kết luận chính phải nói rõ, model nhỏ chỉ bám «ket_luan»
+                verdict["ket_luan"] = (f"KHÔNG NÊN LÀM VÀO NGÀY ĐÓ — ngày {cn['ngay'].split(' (')[0]} chỉ "
+                                       f"{cn['diem_cho_viec_nay']}/100 cho việc này"
+                                       + (f" ({', '.join(cn['xau_theo_lich'])})" if cn["xau_theo_lich"] else "")
+                                       + (f"; nên dời sang {cn['ngay_tot_hon_gan_do'][0].split(' — ')[0]}"
+                                          if cn["ngay_tot_hon_gan_do"] else "")
+                                       + f". Về vận: {verdict['ket_luan']}")
+            verdict["ngay_cu_the"] = (
+                f"Người hỏi định làm vào {cn['ngay']}. Tách 2 ý: (1) KHẢ NĂNG THÀNH CÔNG của việc lớn do vận năm, đại vận, "
+                f"cung chủ quyết định — theo «ket_luan» ở trên, một ngày không thay đổi được; (2) NGÀY ĐÓ có hợp để "
+                f"{cn['viec'].lower()} không: {cn['diem_cho_viec_nay']}/100. "
+                + (f"Ngày này KHÔNG thuận — khuyên dời sang: {'; '.join(cn['ngay_tot_hon_gan_do'][:2])}."
+                   if xau and cn["ngay_tot_hon_gan_do"] else
+                   "Ngày này không thuận, gần đó cũng không có ngày tốt rõ — nên chờ." if xau else
+                   f"Ngày này dùng được; nên bắt đầu vào giờ tốt: {', '.join(cn['gio_tot'][:3])}."))
+        if when and "tu" in when:
+            verdict["chon_ngay"] = (
+                f"Người hỏi muốn biết NGÀY NÀO trong {when['nhan']} hợp để {pack['chon_ngay']['viec'].lower()}. "
+                "Trả lời bằng danh sách «ngay_tot_nhat» (ngày dương, âm lịch, điểm, lý do ngắn, giờ tốt) và «ngay_nen_tranh»; "
+                "rồi mới nói vận năm/tháng ở mức nào để người hỏi biết nên làm mạnh hay vừa phải. "
+                "Không hứa «gặp may chắc chắn».")
+        if d["thoi_diem"] and not (when and "tu" in when):
             yrs = [r["year"] for r in ky["good"]]
             verdict["tra_loi_thoi_diem"] = (
                 (f"Câu hỏi về THỜI ĐIỂM: trả lời bằng NĂM trước — năm thuận nhất cho việc này: "
@@ -233,11 +495,51 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
                 bc = cfg["chu_de"][t].get("ban_do_sao", {})
                 want |= {f"nha:{h}" for h in bc.get("nha", [])} | {f"ht:{p}" for p in bc.get("hanh_tinh", [])}
             pack["ban_do_sao_lien_quan"] = [x["y"] for x in bds["theo_chu_de"] if x["k"] & want][:6]
-    if "hom_nay" in d["he_khac"] and extra.get("hom_nay"):
+    if "hom_nay" in d["he_khac"] and extra.get("hom_nay") and not (when and when.get("ngay") != today):
         pack["hom_nay"] = extra["hom_nay"]
     if "tarot" in d["he_khac"] and extra.get("tarot"):
         pack["lan_rut_tarot_gan_nhat"] = extra["tarot"]
     return {"pack": pack, "detect": d, "topics": topics, "verdict": verdict}
+
+
+# ---------------- bảng ngày do hệ thống tính, nối sau câu trả lời ----------------
+def day_headline(pack: dict) -> str | None:
+    """Một dòng kết luận về ngày do hệ thống tính, in TRƯỚC lời AI."""
+    if nd := pack.get("ngay_duoc_hoi"):
+        xau = nd["xau_theo_lich"] or nd["diem_cho_viec_nay"] < 50
+        ngay = nd["ngay"].split(" (")[0]
+        line = (f"**Hệ thống chấm {ngay}: {nd['diem_cho_viec_nay']}/100 cho việc {nd['viec'].lower()} — "
+                + ("không nên khởi sự việc lớn" if xau else "dùng được") + "**"
+                + (f" ({', '.join(nd['xau_theo_lich'])})" if nd["xau_theo_lich"] else ""))
+        if xau and nd["ngay_tot_hon_gan_do"]:
+            line += ". Ngày gần đó tốt hơn: " + "; ".join(
+                x.split(" — ")[0] + " " + x.split(" — ")[1].split(":")[0] for x in nd["ngay_tot_hon_gan_do"][:2])
+        return line + ".\n\n"
+    if cn := pack.get("chon_ngay"):
+        if cn["ngay_tot_nhat"]:
+            top = cn["ngay_tot_nhat"][0]
+            return (f"**Hệ thống chọn ngày tốt nhất {cn['khoang'].split(' (')[0]} cho việc {cn['viec'].lower()}: "
+                    f"{top.split(' — ')[0]} — {top.split(' — ')[1].split(':')[0]}** (bảng đầy đủ ở cuối).\n\n")
+    return None
+
+
+def day_table(pack: dict) -> str | None:
+    """Ngày tính bằng luật lịch + lá số, in nguyên văn để không phụ thuộc AI chép lại."""
+    if cn := pack.get("chon_ngay"):
+        rows = "\n".join(f"- {x}" for x in cn["ngay_tot_nhat"]) or "Không có ngày nổi bật."
+        out = f"\n\n### Bảng chọn ngày — {cn['viec']}, {cn['khoang']}\n\n**Ngày tốt nhất:**\n{rows}"
+        if cn["ngay_nen_tranh"]:
+            out += "\n\n**Nên tránh:**\n" + "\n".join(f"- {x}" for x in cn["ngay_nen_tranh"])
+        return out + f"\n\nCách tính: {cn['phuong_phap']}"
+    if nd := pack.get("ngay_duoc_hoi"):
+        out = (f"\n\n### Ngày bạn hỏi — {nd['viec']}\n**{nd['ngay']}: {nd['diem_cho_viec_nay']}/100 "
+               f"({nd['xep_loai']})** · {nd['lich']}\n\n" + "\n".join(f"- {x}" for x in nd["ly_do"]))
+        if nd["gio_tot"]:
+            out += "\n\n**Giờ tốt trong ngày:** " + ", ".join(nd["gio_tot"])
+        if nd["ngay_tot_hon_gan_do"]:
+            out += "\n\n**Ngày gần đó tốt hơn:**\n" + "\n".join(f"- {x}" for x in nd["ngay_tot_hon_gan_do"])
+        return out + f"\n\nCách tính: {nd['phuong_phap']}"
+    return None
 
 
 # ---------------- tự kiểm câu trả lời ----------------

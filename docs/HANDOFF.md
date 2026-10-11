@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 06/10/2026 · 79/79 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm).
+> Cập nhật: 11/10/2026 · 84/84 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -84,6 +84,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Tarot dùng được ngay từ trang đầu, không cần ngày sinh (`/?xem=tarot`); lịch sử rút bài tự lưu khi đăng nhập
   (bảng `tarot_history`, tối đa 100 lần/người, xóa theo tài khoản).
 - «Hỏi AI» biết thêm sao hạn năm nay, thần số học và lần rút Tarot gần nhất.
+- «Hỏi AI» hiểu ngày trong câu hỏi (mai, 12/10/2026, ngày 15 tháng 8 âm, «ngày nào trong tháng này/tháng sau») → chấm ngày bằng chonngay.py, in kết luận đầu + bảng ngày cuối. Xem KIEM_DUYET §10.1.
 - In / lưu PDF báo cáo trọn bộ (có thêm sao hạn và thần số học); PWA (cài lên màn hình chính, mở thẳng tab Hôm nay); trang `/dieu-khoan`, `/bao-mat` (bản nháp);
   giới hạn lượt gọi theo IP.
 

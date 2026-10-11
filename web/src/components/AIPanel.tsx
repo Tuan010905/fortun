@@ -43,7 +43,9 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
       let acc = "";
       let natal_place = null;
       try { natal_place = JSON.parse(localStorage.getItem("tuvi.noi_sinh") || "null"); } catch { /* bỏ qua */ }
-      await streamText("/api/ai/chat", { birth, history: prev, message: m, tarot: tarot ?? null, natal_place: natal_place ?? { id: "ha_noi" } }, (t) => {
+      // Bảng ngày do hệ thống in thêm thì AI không cần đọc lại; giữ lịch sử gọn dưới giới hạn máy chủ
+      const sent = prev.map((h) => ({ ...h, content: h.content.split(/\n+### (?:Bảng chọn ngày|Ngày bạn hỏi)/)[0].slice(0, 3800) }));
+      await streamText("/api/ai/chat", { birth, history: sent, message: m, tarot: tarot ?? null, natal_place: natal_place ?? { id: "ha_noi" } }, (t) => {
         acc += t;
         setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: acc }]);
       });
@@ -56,7 +58,7 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
   };
 
   const suggestions = ["Năm nay tôi có nên đổi việc không?", "Tháng nào trong năm thuận lợi để mua nhà?",
-    "Năm nay tôi gặp sao gì, hạn gì?", "Số chủ đạo của tôi nói gì về nghề nghiệp?", "Cung Mọc và Mặt Trăng của tôi nói gì?",
+    "Năm nay tôi gặp sao gì, hạn gì?", "Ngày nào trong tháng này nên ký hợp đồng, đầu tư?", "Số chủ đạo của tôi nói gì về nghề nghiệp?", "Cung Mọc và Mặt Trăng của tôi nói gì?",
     ...(tarot ? ["Giải thích kỹ hơn lần rút Tarot vừa rồi"] : [])];
 
   return (

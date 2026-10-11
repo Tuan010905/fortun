@@ -153,3 +153,19 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
   → CHƯA NÊN VỘI; còn lại → CÓ THỂ NẾU CÓ ĐIỀU KIỆN. Câu hỏi «khi nào» với việc lớn trả lời theo năm then chốt trước.
 - Tự kiểm: đối chiếu «sao X tại cung Y» / «cung Y có sao X» với vị trí gốc, lưu năm và các vị trí có trong gói căn cứ.
 
+
+### 10.1. Hỏi AI về ngày cụ thể / chọn ngày (11/10/2026)
+- Nhận ngày trong câu hỏi (xét chữ CÓ dấu để «mai» không lẫn «mãi», «mái», «mai mối», «mai sau»): hôm nay/mai/ngày kia,
+  `12/10/2026`, `12/10` (năm gõ thiếu như `206` thì lấy ngày gần nhất), «ngày 20 tháng 11 năm 2026», «ngày 15 tháng 10 âm»,
+  «ngày 15» (tháng này, đã qua thì tháng sau), «mùng 5 âm».
+- Hỏi «ngày nào…» kèm khoảng: tháng này / tháng sau / tháng 12 / tháng 10 âm / tuần này / tuần sau / N ngày tới;
+  không nói khoảng thì lấy 30 ngày tới (tối đa 62 ngày).
+- Chấm ngày bằng bộ chọn ngày sẵn có (chonngay.py: Hoàng đạo/Hắc đạo, 12 Trực, Tam Nương, Nguyệt Kỵ + xung/hợp tuổi,
+  lưu nhật, Tứ Hóa can ngày, vận tháng). Loại việc suy từ câu hỏi: đầu tư/ký hợp đồng/giao dịch → «Ký hợp đồng, giao dịch»;
+  khai trương → «Khai trương»; chuyển nhà, động thổ, cưới hỏi, xuất hành, phỏng vấn tương ứng; không rõ → «Bắt đầu việc quan trọng».
+- Tách 2 ý: khả năng thành công do vận năm/đại vận (một ngày không đổi được); ngày đó có hợp để khởi sự không.
+- Ngày xấu (dưới 50 điểm, Tam Nương, Nguyệt Kỵ, xung tuổi) → «ket_luan» đổi thành «KHÔNG NÊN LÀM VÀO NGÀY ĐÓ» kèm ngày gần đó tốt hơn,
+  vì model nhỏ (qwen2.5:7b) chỉ bám chắc mục kết luận.
+- Hệ thống tự in 1 dòng kết luận ở đầu và bảng ngày ở cuối (không để AI chép ngày, đã thấy AI chép sai tên tháng).
+- Kiểm tra lịch: sóc tháng 10 âm Bính Ngọ là 9/11/2026 nên rằm = 23/11/2026; 12/10/2026 = mùng 3/9 âm (Tam Nương).
+- Lịch sử chat gửi lại bỏ phần bảng ngày, giới hạn 3.800 ký tự/tin (máy chủ nhận tối đa 8.000) — trước đây câu hỏi thứ 2 bị lỗi 422.

@@ -127,7 +127,8 @@ chu_de:
 
 # Câu hỏi dạng quyết định (nên/không) → hệ thống mới đưa kết luận NÊN / CHƯA NÊN / CÓ ĐIỀU KIỆN
 quyet_dinh: ["co nen", "nen khong", "nen hay", "co tot khong", "duoc khong", "co on khong", "co kha nang", "lieu",
-             "co dau", "co do", "co thanh cong", "co nen khong"]
+             "co dau", "co do", "co thanh cong", "co nen khong", "de thanh cong", "thanh cong khong", "co thuan",
+             "co suon se", "co loi khong", "co lai khong", "co nen lam"]
 # Hỏi về thời điểm → nhấn mạnh xếp hạng tháng và năm then chốt
 thoi_diem: ["khi nao", "thang nao", "nam nao", "luc nao", "bao gio", "thoi diem", "ngay nao", "som nhat", "thang may"]
 # Hỏi trực tiếp các hệ thống khác

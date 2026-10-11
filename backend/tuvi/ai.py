@@ -215,6 +215,11 @@ KHUÔN TRẢ LỜI (Markdown, 300–550 chữ):
 ## Vì sao — căn cứ trên lá số
 3–5 gạch đầu dòng, mỗi dòng dạng «Vì [căn cứ cụ thể: sao, cung, điểm] nên …».
 ## Thời điểm
+Nếu nhận định có «ngay_cu_the» (người hỏi nhắc một ngày cụ thể) thì làm đúng theo đó: nói khả năng thành công theo
+vận năm trước, rồi đánh giá riêng ngày đó (điểm, Hoàng/Hắc đạo, trực, giờ tốt, hoặc ngày nên dời sang).
+Nếu có «chon_ngay» (hỏi ngày nào trong tháng/tuần): hệ thống TỰ IN bảng ngày đầy đủ ngay sau câu trả lời, nên ở đây
+chỉ nêu 1–2 ngày đầu của «ngay_tot_nhat» (chép NGUYÊN VĂN ngày dương và âm lịch, không đổi tên tháng) và nhắc vận
+năm/tháng đang ở mức nào để biết nên làm mạnh hay vừa phải. Không tự bịa ngày.
 Nếu gói có «tra_loi_thoi_diem» thì làm đúng theo đó: nêu NĂM thuận trước, rồi mới tới tháng thuận để xúc tiến.
 Ghi tháng thuận nhất và tháng nên tránh kèm ngày dương lịch bắt đầu.
 ## Nên làm

@@ -176,7 +176,7 @@ class AIReadingReq(BaseModel):
 
 class ChatMsg(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(max_length=4000)
+    content: str = Field(max_length=8000)
 
 
 class ChatReq(BaseModel):
@@ -549,10 +549,16 @@ async def ai_chat(req: ChatReq):
     built = hoidap.build_pack(c, req.birth.user_context(), req.message, y, date.today(), previous, extra)
 
     async def gen():
+        head = hoidap.day_headline(built["pack"])
+        if head:
+            yield head
         acc = []
         async for t in ai.stream_answer(built["pack"], [m.model_dump() for m in req.history], req.message):
             acc.append(t)
             yield t
+        table = hoidap.day_table(built["pack"])
+        if table:
+            yield table
         warn = hoidap.check_answer("".join(acc), c, y, built["pack"])
         if warn:
             yield warn

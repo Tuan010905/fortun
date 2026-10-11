@@ -1,6 +1,6 @@
 """Hỏi AI đúng trọng tâm: nhận diện chủ đề, gói căn cứ chọn lọc, nhận định sơ bộ, tự kiểm tên sao."""
 import json
-from datetime import date
+from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
 
@@ -99,3 +99,93 @@ def test_timing_questions_answer_by_year_and_respect_context():
     assert not any("chia tay" in x.lower() or "gia đình đôi bên" in x.lower() for x in tranh)
     assert "tra_loi_thoi_diem" not in build_pack(C, Context.from_dict(None), "Có nên đổi việc không?",
                                                  2026, date(2026, 10, 8))["verdict"]
+
+
+def test_asked_when_parses_dates_and_ranges():
+    from tuvi.hoidap import asked_when
+    T = date(2026, 10, 11)      # Chủ Nhật
+
+    def one(q):
+        w = asked_when(q, T)
+        return w and w.get("ngay")
+    assert one("mai tôi định đầu tư lớn thì có dễ thành công không") == date(2026, 10, 12)
+    assert one("Sáng mai ký hợp đồng được không?") == date(2026, 10, 12)
+    assert one("Ngày kia khai trương có tốt không?") == date(2026, 10, 13)
+    assert one("12/10/2026 tôi đầu tư có ổn không") == date(2026, 10, 12)
+    assert one("12/10/206 đầu tư được không") == date(2026, 10, 12)          # năm gõ thiếu → hiểu là gần nhất
+    assert one("ngày 5/1 có nên mở cửa hàng") == date(2027, 1, 5)              # đã qua trong năm → năm sau
+    assert one("Ngày 20 tháng 11 năm 2026 ký hợp đồng") == date(2026, 11, 20)
+    assert one("ngày 15 có nên đầu tư không") == date(2026, 10, 15)
+    assert one("ngày 3 có nên đầu tư không") == date(2026, 11, 3)
+    # sóc tháng 10 âm Bính Ngọ: trăng mới 9/11/2026 → rằm = 23/11/2026
+    assert one("ngày 15 tháng 10 âm khai trương được không") == date(2026, 11, 23)
+    # «mãi», «mái», «mai mối», «mai sau» không phải ngày mai
+    for q in ("Sao tôi làm mãi không giàu?", "Có nên sửa mái nhà?", "Ai mai mối cho tôi?", "Mai sau tôi có giàu không?"):
+        assert asked_when(q, T) is None, q
+
+    w = asked_when("ngày nào trong tháng nên đầu tư mạnh dễ gặp may", T)
+    assert (w["tu"], w["den"]) == (T, T + timedelta(days=29))
+    w = asked_when("Tháng này ngày nào nên đầu tư?", T)
+    assert (w["tu"], w["den"]) == (T, date(2026, 10, 31))
+    w = asked_when("tháng sau chọn ngày nào ký hợp đồng", T)
+    assert (w["tu"], w["den"]) == (date(2026, 11, 1), date(2026, 11, 30))
+    w = asked_when("Tháng 12 ngày nào tốt để khai trương?", T)
+    assert (w["tu"], w["den"]) == (date(2026, 12, 1), date(2026, 12, 31))
+    w = asked_when("tuần sau ngày nào đẹp để đầu tư", T)
+    assert (w["tu"], w["den"]) == (date(2026, 10, 12), date(2026, 10, 18))
+    w = asked_when("tháng 10 âm ngày nào tốt để khai trương", T)
+    assert w["tu"] == date(2026, 11, 9) and w["den"] == date(2026, 12, 8)
+
+
+def test_asked_day_and_day_verdict(monkeypatch):
+    d = detect("mai tôi định đầu tư lớn thì có dễ thành công không")
+    assert d["topics"] == ["kinh_doanh"] and d["quyet_dinh"] and d["ngay"] == 1
+
+    import api.main as m
+    seen = {}
+
+    async def fake_answer(pack, history, message):
+        seen.clear()
+        seen.update(pack)
+        yield "ok"
+    monkeypatch.setattr(m.ai, "enabled", lambda: True)
+    monkeypatch.setattr(m.ai, "stream_answer", fake_answer)
+    b = {"name": "A", "gender": "nam", "year": 1990, "month": 5, "day": 15, "hour": 8}
+    r = TestClient(app).post("/api/ai/chat", json={"birth": b, "message": "mai tôi định đầu tư lớn thì có dễ thành công không"})
+    assert r.status_code == 200
+    assert (date.today() + timedelta(days=1)).strftime("%d/%m/%Y") in seen["ngay_duoc_hoi"]["ngay"]
+    assert seen["ngay_duoc_hoi"]["viec"] == "Ký hợp đồng, giao dịch" and seen["ngay_duoc_hoi"]["gio_tot"]
+    v = seen["nhan_dinh_so_bo_cua_he_thong"]
+    assert "ngay_cu_the" in v and not v["ket_luan"].startswith("ĐÁNH GIÁ")
+    TestClient(app).post("/api/ai/chat", json={"birth": b, "message": "ngày nào trong tháng nên đầu tư mạnh dễ gặp may"})
+    assert len(seen["chon_ngay"]["ngay_tot_nhat"]) == 5 and "chon_ngay" in seen["nhan_dinh_so_bo_cua_he_thong"]
+    assert "tra_loi_thoi_diem" not in seen["nhan_dinh_so_bo_cua_he_thong"]
+
+
+def test_day_table_printed_verbatim():
+    from tuvi.hoidap import day_table
+    r = build_pack(C, Context.from_dict(None), "ngày nào trong tháng nên đầu tư mạnh", 2026, date(2026, 10, 11))
+    t = day_table(r["pack"])
+    assert "Bảng chọn ngày" in t and t.split("Nên tránh")[0].count("\n- ") == 5
+    r = build_pack(C, Context.from_dict(None), "12/10/2026 tôi đầu tư lớn có thành công không", 2026, date(2026, 10, 11))
+    t = day_table(r["pack"])
+    assert "12/10/2026" in t and "Tam Nương" in t
+    assert day_table(build_pack(C, Context.from_dict(None), "Năm nay có nên đầu tư?", 2026, date(2026, 10, 11))["pack"]) is None
+
+
+def test_bad_day_overrides_conclusion_and_headline():
+    from tuvi.hoidap import day_headline
+    r = build_pack(C, Context.from_dict(None), "12/10/2026 tôi định đầu tư lớn có dễ thành công không", 2026, date(2026, 10, 11))
+    assert r["verdict"]["ket_luan"].startswith("KHÔNG NÊN LÀM VÀO NGÀY ĐÓ")      # 12/10/2026 là Tam Nương, Hắc đạo
+    h = day_headline(r["pack"])
+    assert "12/10/2026" in h and "không nên" in h and "19/10/2026" in h
+    r = build_pack(C, Context.from_dict(None), "ngày nào trong tháng nên đầu tư", 2026, date(2026, 10, 11))
+    assert "06/11/2026" in day_headline(r["pack"])
+
+
+def test_purpose_from_words():
+    from tuvi.hoidap import _purpose
+    assert _purpose([], "19/10/2026 ký hợp đồng được không") == "ky_hop_dong"
+    assert _purpose([], "ngày nào khai trương cửa hàng") == "khai_truong"
+    assert _purpose([], "cuối năm chuyển nhà ngày nào") == "nhap_trach"
+    assert _purpose([], "cuối tháng ngày nào tốt") is None
