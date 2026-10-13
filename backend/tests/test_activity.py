@@ -53,3 +53,13 @@ def test_device_names():
     assert activity._device(IPHONE + " standalone") == "iPhone · Safari (app)"
     assert activity._device("Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36 Zalo") == "Android · Zalo"
     assert activity._device("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/130 Safari/537.36") == "Mac · Chrome"
+
+
+def test_login_response_has_admin_flag():
+    ADMINS.add("quan-tri-2@example.com")
+    c = TestClient(app)
+    r = c.post("/api/auth/register", json={"email": "quan-tri-2@example.com", "password": "matkhau123", "name": "Q", "accept_terms": True})
+    assert r.json()["is_admin"] is True
+    c.post("/api/auth/logout", json={})
+    assert c.post("/api/auth/login", json={"email": "quan-tri-2@example.com", "password": "matkhau123"}).json()["is_admin"] is True
+    ADMINS.discard("quan-tri-2@example.com")

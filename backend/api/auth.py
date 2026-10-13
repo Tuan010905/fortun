@@ -130,7 +130,7 @@ def register(req: RegisterReq, resp: Response, request: Request):
                         (email, req.name.strip(), hash_password(req.password)))
         uid = cur.lastrowid
     _start_session(resp, uid)
-    return {"id": uid, "email": email, "name": req.name.strip()}
+    return _public({"id": uid, "email": email, "name": req.name.strip()})
 
 
 @router.post("/auth/login")
@@ -146,7 +146,7 @@ def login(req: LoginReq, resp: Response, request: Request):
         _fail(key)
         raise HTTPException(401, "Email hoặc mật khẩu không đúng.")
     _start_session(resp, row["id"])
-    return {"id": row["id"], "email": row["email"], "name": row["name"]}
+    return _public({"id": row["id"], "email": row["email"], "name": row["name"]})
 
 
 @router.post("/auth/logout")
@@ -158,12 +158,15 @@ def logout(resp: Response, tv_session: str | None = Cookie(default=None)):
     return {"ok": True}
 
 
+def _public(user: dict) -> dict:
+    """Thông tin tài khoản trả cho trình duyệt — kèm cờ quản trị để hiện lối vào /admin ngay sau khi đăng nhập."""
+    from .feedback import ADMINS
+    return {**user, "is_admin": user["email"].lower() in ADMINS}
+
+
 @router.get("/auth/me")
 def me(user: dict | None = Depends(current_user)):
-    from .feedback import ADMINS
-    if user:
-        user = {**user, "is_admin": user["email"].lower() in ADMINS}
-    return {"user": user}
+    return {"user": _public(user) if user else None}
 
 
 class PasswordReq(BaseModel):
