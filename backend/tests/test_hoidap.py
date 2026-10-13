@@ -178,7 +178,7 @@ def test_bad_day_overrides_conclusion_and_headline():
     r = build_pack(C, Context.from_dict(None), "12/10/2026 tôi định đầu tư lớn có dễ thành công không", 2026, date(2026, 10, 11))
     assert r["verdict"]["ket_luan"].startswith("KHÔNG NÊN LÀM VÀO NGÀY ĐÓ")      # 12/10/2026 là Tam Nương, Hắc đạo
     h = day_headline(r["pack"])
-    assert "12/10/2026" in h and "không nên" in h and "19/10/2026" in h
+    assert "12/10/2026" in h and "không nên" in h and "13/10/2026" in h and "19/10/2026" not in h
     r = build_pack(C, Context.from_dict(None), "ngày nào trong tháng nên đầu tư", 2026, date(2026, 10, 11))
     assert "06/11/2026" in day_headline(r["pack"])
 
@@ -189,3 +189,26 @@ def test_purpose_from_words():
     assert _purpose([], "ngày nào khai trương cửa hàng") == "khai_truong"
     assert _purpose([], "cuối năm chuyển nhà ngày nào") == "nhap_trach"
     assert _purpose([], "cuối tháng ngày nào tốt") is None
+
+
+def test_today_and_picker_agree():
+    """Tab «Hôm nay» và «Chọn ngày» không được nói ngược nhau: vận riêng là cùng một số,
+    và ngày vận riêng thấp không lọt vào «ngày tốt nhất»."""
+    from tuvi.chonngay import PERSONAL_FLOOR, Picker
+    from tuvi.today import today_report
+    pk = Picker([C], "ky_hop_dong")
+    res = pk.run(date(2026, 10, 11), 60)
+    for r in res["days"]:
+        d = date.fromisoformat(r["date"])
+        assert r["van_rieng"] == today_report(C, d)["score"], r["date"]
+    assert all(r["van_rieng"] >= PERSONAL_FLOOR for r in res["top"])
+    d19 = next(r for r in res["days"] if r["date"] == "2026-10-19")      # lịch đẹp nhưng vận riêng 31
+    assert d19["van_rieng_thap"] and d19["score"] <= 55 and d19 not in res["top"]
+
+
+def test_caution_for_money_health():
+    from tuvi.hoidap import caution
+    assert "tiền bạc" in caution(["kinh_doanh"], "mai tôi đầu tư lớn được không")
+    assert "chứng khoán" not in (caution([], "có nên mua chứng khoán") or "") and caution([], "có nên mua chứng khoán")
+    assert "bác sĩ" in caution(["suc_khoe"], "sức khỏe năm nay thế nào")
+    assert caution(["tinh_duyen"], "khi nào tôi lấy vợ") is None

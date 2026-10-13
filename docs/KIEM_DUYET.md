@@ -169,3 +169,18 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - Hệ thống tự in 1 dòng kết luận ở đầu và bảng ngày ở cuối (không để AI chép ngày, đã thấy AI chép sai tên tháng).
 - Kiểm tra lịch: sóc tháng 10 âm Bính Ngọ là 9/11/2026 nên rằm = 23/11/2026; 12/10/2026 = mùng 3/9 âm (Tam Nương).
 - Lịch sử chat gửi lại bỏ phần bảng ngày, giới hạn 3.800 ký tự/tin (máy chủ nhận tối đa 8.000) — trước đây câu hỏi thứ 2 bị lỗi 422.
+
+### 10.2. Thống nhất điểm ngày giữa «Hôm nay» và «Chọn ngày» (13/10/2026)
+- Phát hiện khi rà soát: cùng ngày 19/10/2026 (lá số thử 1990), «Hôm nay» chấm 31 (xấu) nhưng «Chọn ngày» chấm 72 (tốt nhất),
+  vì Chọn ngày chỉ tính 25% vận riêng và bỏ qua phần trừ điểm xung tuổi.
+- Cách sửa: tách rõ 2 khái niệm — **vận riêng** (điểm ngày theo lá số, tab Hôm nay) và **hợp việc** (lịch truyền thống + vận riêng).
+  Vận riêng dùng chung một hàm `personal_day_score`; chiếm 40% trong điểm hợp việc; vận riêng < 40 thì điểm hợp việc bị chặn ở 55,
+  không vào «tốt nhất», không được gợi ý «ngày gần đó tốt hơn», và tab Hôm nay không ghi «hợp với việc …».
+- Test `test_today_and_picker_agree` kiểm 60 ngày liên tiếp: vận riêng hai tab trùng nhau.
+- Các trọng số 40% / ngưỡng 40 / chặn 55 là quy ước của dự án (không có trong sách) — ghi rõ để hiệu chỉnh khi có dữ liệu người dùng.
+
+### 10.3. Cách nói về điểm số
+- Cạnh mọi điểm (Hôm nay, Vận hạn, Hợp đôi, Chọn ngày) có dòng: điểm là quy đổi luật truyền thống, không phải xác suất.
+- Trang chủ: «có căn cứ» = truy được nguồn sách và luật tính, không phải lời tiên tri chắc chắn.
+- Hỏi AI: câu hỏi về tiền/đầu tư/vay mượn, sức khỏe, kiện tụng → hệ thống tự in lời lưu ý cố định ở cuối (`hoidap.caution`);
+  luật cho AI cấm viết «chắc chắn thành công», «nhất định gặp may».

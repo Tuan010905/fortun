@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ScoreDial from "./ScoreDial";
+import ScoreDial, { ScoreNote } from "./ScoreDial";
 import { api, Birth, CompatResult, User } from "@/lib/api";
 import { RichText } from "./Narrative";
 import PartnerPicker from "./PartnerPicker";
@@ -62,6 +62,7 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
               <div>{res.a.name}: tuổi {res.a.tuoi} · mệnh {res.a.menh}</div>
               <div>{res.b.name}: tuổi {res.b.tuoi} · mệnh {res.b.menh}</div>
               <div className="text-muted">{res.summary.good} điểm hợp · {res.summary.bad} điểm cần lưu ý</div>
+              <ScoreNote />
             </div>
           </div>
           {res.sections.map((s) => (

@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 11/10/2026 · 84/84 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
+> Cập nhật: 11/10/2026 · 87/87 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.

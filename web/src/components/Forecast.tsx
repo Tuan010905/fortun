@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ScoreDial from "./ScoreDial";
+import ScoreDial, { ScoreNote } from "./ScoreDial";
 import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearForecast, YearResponse } from "@/lib/api";
 import { Paragraph, RichText } from "./Narrative";
 import { ScoreBar } from "./PalacePanel";
@@ -150,6 +150,7 @@ export default function Forecast({
                 <div>Đại vận: cung <b>{y.dai_van_cung}</b>{y.dai_van ? ` (${y.dai_van[0]}–${y.dai_van[1]} tuổi)` : ""}</div>
                 <div>Lưu Thái Tuế: cung <b>{y.thai_tue_cung}</b> · Tiểu vận: cung <b>{y.tieu_van_cung}</b></div>
                 <div className="text-muted text-xs">Sao lưu năm đang hiển thị màu vàng trên lá số.</div>
+                <ScoreNote />
               </div>
             </div>
             {data && data.year_story.length > 0 && (

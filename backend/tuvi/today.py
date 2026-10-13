@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from .analysis import DOMAIN_OF_CUNG, DOMAINS
 from .chart import Chart
 from .cattoc import haircut_today
-from .chonngay import CAN_XUNG, PURPOSES, good_hours, traditional
+from .chonngay import CAN_XUNG, PERSONAL_FLOOR, PURPOSES, good_hours, personal_day_score, traditional
 from .constants import CAN, CHI, tam_hop_group
 from .forecast import LUC_HOP, LUC_XUNG, TIPS, _label, day_forecast, month_forecast
 from .schools import HOA_NAMES
@@ -48,7 +48,7 @@ def day_summary(chart: Chart, d: date) -> dict:
     xung = LUC_XUNG[t["chi"]] == chart.year_chi
     hard = xung and CAN_XUNG.get(t["can"]) == chart.year_can
     if xung:
-        score = max(5, score - 6)
+        score = personal_day_score(score, True)
         reasons.append({"text": f"Ngày {CAN[t['can']]} {CHI[t['chi']]} {'thiên khắc địa xung' if hard else 'xung'} với tuổi "
                                 f"{CAN[chart.year_can]} {CHI[chart.year_chi]} của bạn, nên dễ gặp trục trặc, va chạm.", "tone": -1})
         avoid.append("Tránh khởi sự việc lớn, ký kết quan trọng hay tranh luận gay gắt")
@@ -81,7 +81,7 @@ def day_summary(chart: Chart, d: date) -> dict:
             avoid.append(TIPS[dom]["bad"])
     if t["tam_nuong"] or t["nguyet_ky"]:
         avoid.append(f"Mùng {t['lunar'].day} là ngày {'Tam Nương' if t['tam_nuong'] else 'Nguyệt Kỵ'} — dân gian kiêng khởi sự việc lớn")
-    hop_viec = [] if (xung or t["tam_nuong"]) else [p["label"] for p in PURPOSES.values()
+    hop_viec = [] if (xung or t["tam_nuong"] or score < PERSONAL_FLOOR) else [p["label"] for p in PURPOSES.values()
                                                        if t["truc"] in p["good"] and t["hoang_dao"]]
     return {"date": d.isoformat(), "score": score, "rating": _label(score), "t": t,
             "reasons": reasons, "do": list(dict.fromkeys(do))[:3], "avoid": list(dict.fromkeys(avoid))[:3],

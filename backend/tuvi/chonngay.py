@@ -25,6 +25,19 @@ CAN_XUNG = {0: 6, 6: 0, 1: 7, 7: 1, 2: 8, 8: 2, 3: 9, 9: 3}
 TAM_NUONG = {3, 7, 13, 18, 22, 27}
 NGUYET_KY = {5, 14, 23}
 
+# Ghép lịch với vận riêng: vận riêng (điểm ngày theo lá số, như tab «Hôm nay») chiếm 40% phần chênh so với 50;
+# vận riêng dưới 40 thì ngày không được xếp «tốt nhất» và điểm bị chặn ở mức «bình» — để hai tab không nói ngược nhau.
+PERSONAL_WEIGHT = 0.4
+PERSONAL_FLOOR = 40
+LOW_PERSONAL_CAP = 55
+
+
+
+def personal_day_score(day_score: int, xung: bool) -> int:
+    """Vận riêng trong ngày — CÙNG một con số ở tab «Hôm nay» và trong «Chọn ngày»."""
+    return max(5, day_score - 6) if xung else day_score
+
+
 PURPOSES = {
     "cuoi_hoi": {"label": "Cưới hỏi, ăn hỏi", "cung": ["Phu Thê", "Mệnh", "Phúc Đức"],
                  "good": {"Thành", "Định", "Khai", "Mãn"}, "bad": {"Phá", "Nguy", "Bế", "Kiến"}},
@@ -122,7 +135,7 @@ class Picker:
             s -= 10
             reasons.append({"text": f"Mùng {t['lunar'].day} âm lịch là ngày Nguyệt Kỵ — nên tránh khởi sự.", "tone": -1})
 
-        people = []
+        people, van_rieng = [], []
         for c in self.charts:
             name = c.inp.name or "Bạn"
             ps = 0.0
@@ -137,7 +150,12 @@ class Picker:
                 pr.append({"text": f"Ngày {CHI[t['chi']]} hợp tuổi {CHI[c.year_chi]} của {name}.", "tone": 1})
             day = self._person_day(c, t["lunar"])
             if day:
-                ps += (day["score"] - 50) * 0.25
+                vr = personal_day_score(day["score"], LUC_XUNG[t["chi"]] == c.year_chi)
+                ps += (day["score"] - 50) * PERSONAL_WEIGHT
+                van_rieng.append(vr)
+                if vr < PERSONAL_FLOOR:
+                    pr.append({"text": f"Vận riêng của {name} ngày này thấp ({vr}/100 theo lá số, cung "
+                                       f"{day['cung']}), nên dù lịch đẹp cũng không xếp vào ngày tốt nhất.", "tone": -1})
                 if day["cung"] in self.p["cung"]:
                     bonus = 8 if day["score"] >= 50 else 2
                     ps += bonus
@@ -165,6 +183,9 @@ class Picker:
         if people:
             s += sum(p["points"] for p in people) / len(people)
         score = int(max(5, min(95, round(s))))
+        low = bool(van_rieng) and min(van_rieng) < PERSONAL_FLOOR
+        if low:
+            score = min(score, LOW_PERSONAL_CAP)
         lun = t["lunar"]
         return {
             "date": d.isoformat(), "weekday": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy",
@@ -173,12 +194,14 @@ class Picker:
             "than": t["than"], "hoang_dao": t["hoang_dao"], "truc": t["truc"], "score": score,
             "hard_bad": any(r["tone"] < 0 and ("xung" in r["text"]) for r in reasons) or t["tam_nuong"],
             "reasons": reasons, "people": people,
+            "van_rieng": min(van_rieng) if van_rieng else None, "van_rieng_thap": low,
         }
 
     def run(self, start: date, days: int) -> dict:
         res = [self.score_day(start + timedelta(days=i)) for i in range(days)]
         year_chis = [c.year_chi for c in self.charts]
-        ranked = sorted([r for r in res if not r["hard_bad"]], key=lambda r: -r["score"])
+        ok = [r for r in res if not r["hard_bad"]]
+        ranked = sorted([r for r in ok if not r["van_rieng_thap"]] or ok, key=lambda r: -r["score"])
         top = ranked[:5]
         for r in top:
             jd = jd_from_date(*reversed([int(x) for x in r["date"].split("-")]))
@@ -187,8 +210,9 @@ class Picker:
             r["tag"] = ("tot_nhat" if r in top else "tot" if r["score"] >= 65 and not r["hard_bad"]
                         else "tranh" if r["hard_bad"] or r["score"] < 40 else "")
         return {"purpose": self.p["label"], "days": res, "top": top,
-                "note": "Ngày tốt kết hợp lịch truyền thống và lá số riêng; nên cân nhắc thêm điều kiện thực tế "
-                        "(thời tiết, lịch làm việc, sức khỏe)."}
+                "note": "Điểm «hợp việc» ghép lịch truyền thống (Hoàng đạo, Trực, Tam Nương, Nguyệt Kỵ) với vận riêng theo "
+                        "lá số (chính là điểm ở tab «Hôm nay»). Đây là quy đổi theo luật truyền thống để dễ so sánh, không "
+                        "phải xác suất thành công — hãy cân nhắc thêm điều kiện thực tế."}
 
 
 def pick_days(charts: list[Chart], purpose: str, start: date, days: int) -> dict:

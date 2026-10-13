@@ -299,6 +299,7 @@ export type CompatResult = {
 export type PickedDay = {
   date: string; weekday: string; lunar: string; can_chi: string; than: string; hoang_dao: boolean; truc: string;
   score: number; hard_bad: boolean; tag: "tot_nhat" | "tot" | "tranh" | "";
+  van_rieng: number | null; van_rieng_thap: boolean;
   reasons: { text: string; tone: number }[];
   hours?: { chi: string; khung: string; than: string }[];
 };

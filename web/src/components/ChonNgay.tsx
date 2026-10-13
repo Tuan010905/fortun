@@ -109,7 +109,10 @@ export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight
                   <div className="font-semibold">
                     {i + 1}. {d.weekday}, {fmt(d.date)} <span className="font-normal text-muted">(âm lịch {d.lunar} · {d.can_chi})</span>
                   </div>
-                  <span className="text-2xl font-bold tabular-nums" style={{ color: tone(d.score) }}>{d.score}</span>
+                  <span className="text-right leading-tight">
+                    <span className="text-2xl font-bold tabular-nums" style={{ color: tone(d.score) }}>{d.score}</span>
+                    <span className="block text-[11px] text-muted">hợp việc{d.van_rieng !== null ? ` · vận riêng ${d.van_rieng}` : ""}</span>
+                  </span>
                 </div>
                 <Reasons d={d} />
                 {d.hours && d.hours.length > 0 && (
@@ -139,12 +142,13 @@ export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight
             {sel && (
               <div className="rounded-lg border border-line p-3 grid gap-2">
                 <div className="font-semibold">
-                  {sel.weekday}, {fmt(sel.date)} — âm lịch {sel.lunar}, ngày {sel.can_chi} · {sel.than} · Trực {sel.truc} · điểm {sel.score}
+                  {sel.weekday}, {fmt(sel.date)} — âm lịch {sel.lunar}, ngày {sel.can_chi} · {sel.than} · Trực {sel.truc} · hợp việc {sel.score}{sel.van_rieng !== null ? ` · vận riêng ${sel.van_rieng}` : ""}
                 </div>
                 <Reasons d={sel} />
               </div>
             )}
             <p className="text-xs text-muted">{res.note}</p>
+            <p className="text-xs text-muted">«Vận riêng» là đúng con số ở tab Hôm nay. Ngày vận riêng dưới 40 không được xếp vào «tốt nhất» dù lịch đẹp.</p>
           </div>
         </>
       )}

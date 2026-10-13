@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ScoreDial from "./ScoreDial";
+import ScoreDial, { ScoreNote } from "./ScoreDial";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
 
@@ -73,7 +73,7 @@ export default function Today({
             <div className="text-xs uppercase tracking-wider text-muted">Hôm nay của {birth.name || "bạn"}</div>
             <div className="font-serif font-bold">{r.weekday}, {fmt(r.date)} · ÂL {r.lunar.day}/{r.lunar.month}</div>
           </div>
-          <ScoreDial score={r.score} label={r.rating} size={78} />
+          <ScoreDial score={r.score} label={r.rating} size={78} caption="vận riêng" />
         </div>
         {r.reasons[0] && <p className="text-sm"><RichText text={r.reasons[0].text} /></p>}
         {r.do[0] && <p className="text-sm text-good">✓ {r.do[0]}</p>}
@@ -100,9 +100,9 @@ export default function Today({
         </div>
 
         <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
-          <ScoreDial score={r.score} label={r.rating} />
+          <ScoreDial score={r.score} label={r.rating} caption="Vận riêng theo lá số" />
           <div className="grid gap-2">
-            <div className="text-sm font-semibold">Vì sao?</div>
+            <div className="text-sm font-semibold">Vì sao vận riêng ngày này ở mức {r.rating.toLowerCase()}?</div>
             {r.reasons.map((x, i) => (
               <p key={i}
                 className={`text-sm leading-relaxed border-l-2 pl-3 ${x.pos !== undefined && onHighlight ? "cursor-pointer hover:bg-hl/60" : ""}`}
@@ -132,6 +132,11 @@ export default function Today({
           ) : (
             <div className="text-muted">Không phải ngày đẹp để khởi sự việc lớn — hợp làm việc thường ngày, chuẩn bị, sắp xếp.</div>
           )}
+          <div className="text-xs text-muted">
+            Điểm ở đây là <b>vận riêng</b> của bạn trong ngày. Muốn chấm ngày cho một việc cụ thể (ký kết, khai trương, chuyển nhà…)
+            hãy dùng tab <b>Chọn ngày</b> — điểm «hợp việc» ở đó ghép lịch truyền thống với chính vận riêng này.
+          </div>
+          <ScoreNote />
         </div>
 
         {r.than_so && (

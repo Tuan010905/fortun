@@ -559,6 +559,9 @@ async def ai_chat(req: ChatReq):
         table = hoidap.day_table(built["pack"])
         if table:
             yield table
+        note = hoidap.caution(built["topics"], req.message)
+        if note:
+            yield note
         warn = hoidap.check_answer("".join(acc), c, y, built["pack"])
         if warn:
             yield warn

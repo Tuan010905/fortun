@@ -317,14 +317,17 @@ def _day_pack(chart: Chart, when: dict, topics: list[str], message: str, today: 
         r = pk.score_day(d)
         tr = traditional(d)
         xau = [x for x, on in (("Tam Nương", tr["tam_nuong"]), ("Nguyệt Kỵ", tr["nguyet_ky"])) if on] \
+            + (["vận riêng thấp"] if r["van_rieng_thap"] else []) \
             + [x["text"] for x in r["reasons"] if x["tone"] < 0 and "xung" in x["text"]]
         quanh = [pk.score_day(d + timedelta(days=i)) for i in range(-3, 8) if i and d + timedelta(days=i) >= today]
-        tot = sorted([q for q in quanh if not q["hard_bad"] and q["score"] >= max(r["score"] + 5, 60)],
+        tot = sorted([q for q in quanh if not q["hard_bad"] and not q["van_rieng_thap"]
+                      and q["score"] >= max(r["score"] + 5, 60)],
                      key=lambda q: -q["score"])[:3]
         return {"ngay_duoc_hoi": {
             "ngay": f"{r['weekday']} {d.strftime('%d/%m/%Y')} (âm lịch {r['lunar']}, ngày {r['can_chi']})"
                     + (" — NGÀY ĐÃ QUA" if d < today else ""),
             "viec": viec, "diem_cho_viec_nay": r["score"], "xep_loai": _label(r["score"]),
+            "van_rieng_trong_ngay": r["van_rieng"],
             "lich": f"ngày {'Hoàng đạo' if r['hoang_dao'] else 'Hắc đạo'} ({r['than']}), trực {r['truc']}",
             "ly_do": [x["text"] for x in r["reasons"]], "xau_theo_lich": xau,
             "gio_tot": [f"{h['chi']} ({h['khung']})" for h in good_hours(tr["chi"], [chart.year_chi])],
@@ -503,6 +506,29 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
 
 
 # ---------------- bảng ngày do hệ thống tính, nối sau câu trả lời ----------------
+_CAUTION = {
+    "tien": "**Lưu ý về tiền bạc:** điểm số và ngày tốt ở đây là quy đổi theo luật Tử Vi và lịch truyền thống để tham khảo, "
+            "không phải xác suất lãi lỗ. Quyết định đầu tư, vay mượn, mua bán lớn cần dựa trên số liệu thật, hợp đồng rõ ràng "
+            "và ý kiến người có chuyên môn; chỉ dùng số tiền bạn chấp nhận được nếu mất.",
+    "suc_khoe": "**Lưu ý về sức khỏe:** Tử Vi không chẩn đoán bệnh. Có triệu chứng bất thường hãy đi khám bác sĩ.",
+    "phap_ly": "**Lưu ý:** việc kiện tụng, giấy tờ pháp lý cần hỏi luật sư hoặc cơ quan có thẩm quyền.",
+}
+
+
+def caution(topics: list[str], message: str) -> str | None:
+    """Cảnh báo cố định cho câu hỏi về tiền, sức khỏe, pháp lý — hệ thống tự in, không để AI tùy ý."""
+    t = plain(message)
+    keys = []
+    if {"tai_chinh", "kinh_doanh", "nha_cua"} & set(topics) or any(
+            f" {w} " in t for w in ("dau tu", "chung khoan", "co phieu", "vang", "tien ao", "crypto", "vay", "cho vay")):
+        keys.append("tien")
+    if "suc_khoe" in topics:
+        keys.append("suc_khoe")
+    if any(f" {w} " in t for w in ("kien", "tranh chap", "toa an", "hau toa", "luat su")):
+        keys.append("phap_ly")
+    return "\n\n" + "\n\n".join(_CAUTION[k] for k in keys) if keys else None
+
+
 def day_headline(pack: dict) -> str | None:
     """Một dòng kết luận về ngày do hệ thống tính, in TRƯỚC lời AI."""
     if nd := pack.get("ngay_duoc_hoi"):
@@ -532,8 +558,10 @@ def day_table(pack: dict) -> str | None:
             out += "\n\n**Nên tránh:**\n" + "\n".join(f"- {x}" for x in cn["ngay_nen_tranh"])
         return out + f"\n\nCách tính: {cn['phuong_phap']}"
     if nd := pack.get("ngay_duoc_hoi"):
-        out = (f"\n\n### Ngày bạn hỏi — {nd['viec']}\n**{nd['ngay']}: {nd['diem_cho_viec_nay']}/100 "
-               f"({nd['xep_loai']})** · {nd['lich']}\n\n" + "\n".join(f"- {x}" for x in nd["ly_do"]))
+        out = (f"\n\n### Ngày bạn hỏi — {nd['viec']}\n**{nd['ngay']}: hợp việc {nd['diem_cho_viec_nay']}/100 "
+               f"({nd['xep_loai']})**"
+               + (f" · vận riêng {nd['van_rieng_trong_ngay']}/100" if nd.get("van_rieng_trong_ngay") is not None else "")
+               + f" · {nd['lich']}\n\n" + "\n".join(f"- {x}" for x in nd["ly_do"]))
         if nd["gio_tot"]:
             out += "\n\n**Giờ tốt trong ngày:** " + ", ".join(nd["gio_tot"])
         if nd["ngay_tot_hon_gan_do"]:

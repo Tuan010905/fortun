@@ -60,6 +60,7 @@ export default function Hero({ onStart, onTarot }: { onStart: () => void; onTaro
           <p className="text-base sm:text-lg leading-relaxed text-muted max-w-xl">
             Lá số an chính xác, mỗi lời luận chỉ rõ <b className="text-ink font-semibold">sao nào, cung nào</b> dẫn tới nhận định ấy.
             Kèm vận hạn từng tháng, thần số học, Tarot và bản đồ sao — tất cả từ sách gốc và dữ liệu thật.
+            «Có căn cứ» nghĩa là truy được nguồn sách và luật tính, để bạn tham khảo — không phải lời tiên tri chắc chắn.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <button type="button" className="btn text-base px-6 py-3" onClick={onStart}>Lập lá số miễn phí →</button>
