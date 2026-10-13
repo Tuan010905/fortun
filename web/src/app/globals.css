@@ -226,6 +226,42 @@ body {
   content: ""; position: absolute; left: .7rem; right: .7rem; bottom: .15rem; height: 2px; border-radius: 2px; background: var(--gold);
 }
 
+/* ---------- Điều hướng chính: 6 mục ngang hàng ---------- */
+.nav-main {
+  align-items: stretch; gap: .25rem; padding: .3rem; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.nav-main button {
+  flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; white-space: nowrap;
+  padding: .6rem .5rem; border-radius: 9px; font-size: .92rem; font-weight: 600; color: var(--muted);
+  transition: background .15s, color .15s;
+}
+.nav-main button:hover { color: var(--ink); background: var(--surface-2); }
+.nav-main button[aria-current="page"] { background: var(--accent); color: #fff8ee; }
+.nav-main button[aria-current="page"] svg { color: var(--gold-soft); }
+
+.nav-bottom {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: repeat(6, 1fr);
+  padding: .25rem .25rem calc(.25rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgb(0 0 0 / .05);
+}
+.nav-bottom button {
+  display: grid; justify-items: center; gap: .1rem; padding: .35rem 0 .25rem; min-width: 0;
+  font-size: .64rem; font-weight: 600; color: var(--muted); border-radius: 8px;
+}
+.nav-bottom button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-bottom button[aria-current="page"] { color: var(--accent); }
+.nav-bottom button[aria-current="page"] svg { stroke-width: 2.2; }
+@media (min-width: 768px) { .nav-bottom { display: none; } }
+@media (max-width: 767px) { .has-bottom-nav { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); } }
+
+.profile-chip {
+  display: inline-flex; align-items: center; gap: .5rem; min-width: 0; max-width: 100%;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .25rem .3rem .25rem .8rem; font-size: .85rem;
+}
+.profile-chip .who { min-width: 3.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* ---------- Vùng Đêm sao (Tarot, Bản đồ sao) ---------- */
 .night-panel {
   min-width: 0;

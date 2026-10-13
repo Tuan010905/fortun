@@ -68,7 +68,7 @@ export default function BirthForm({
   initial,
   loading,
   onSubmit,
-  submitLabel = "Lập lá số",
+  submitLabel = "Xem kết quả",
   compact = false,
 }: {
   initial: Birth;
@@ -94,8 +94,9 @@ export default function BirthForm({
     >
       {!compact && (
         <div>
-          <h3 className="font-serif font-bold text-xl">Thông tin ngày giờ sinh</h3>
-          <p className="text-xs text-muted mt-1">Giờ sinh càng chính xác, lá số càng đúng. Chưa chắc giờ? Dùng tab «Kiểm chứng» để định giờ sau.</p>
+          <h3 className="font-serif font-bold text-xl">Hồ sơ của bạn</h3>
+          <p className="text-xs text-muted mt-1">Dùng chung cho cả bốn hệ thống. Giờ sinh càng chính xác, kết quả càng đúng —
+            chưa chắc giờ thì dùng Tử Vi › Kiểm chứng để định giờ sau.</p>
         </div>
       )}
       <div className="grid sm:grid-cols-[1fr_auto] gap-3">
@@ -202,7 +203,7 @@ export default function BirthForm({
         </div>
       )}
 
-      <button className="btn" disabled={loading}>{loading ? "Đang an sao…" : submitLabel}</button>
+      <button className="btn" disabled={loading}>{loading ? "Đang tính…" : submitLabel}</button>
       {!compact && <p className="text-xs text-muted">
         Thông tin chỉ dùng để tính lá số và lưu trên trình duyệt của bạn. Nội dung mang tính tham khảo, chiêm nghiệm.
       </p>}

@@ -40,7 +40,7 @@ export function AuthModal({ onClose, onUser }: { onClose: () => void; onUser: (u
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={onClose}>
       <form className="card p-6 w-full max-w-sm grid gap-3" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
         <h2 className="font-serif text-xl font-bold text-accent">{mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}</h2>
-        <p className="text-sm text-muted">Lưu lá số của bạn và người thân để xem lại bất cứ lúc nào.</p>
+        <p className="text-sm text-muted">Lưu hồ sơ của bạn và người thân để xem lại bất cứ lúc nào.</p>
         {mode === "register" && (
           <label className="grid gap-1 text-sm">
             <span className="text-muted">Tên hiển thị</span>
@@ -154,7 +154,7 @@ export function SavedCharts({
   if (!user) {
     return (
       <div className="card p-4 text-sm grid gap-2">
-        <div className="font-serif font-bold text-base">Lá số của tôi</div>
+        <div className="font-serif font-bold text-base">Hồ sơ đã lưu</div>
         <p className="text-muted">Đăng nhập để lưu lá số của bạn và người thân, xem lại mọi lúc.</p>
         <button type="button" className="btn-ghost justify-self-start" onClick={onLogin}>Đăng nhập / Đăng ký</button>
       </div>
@@ -162,9 +162,9 @@ export function SavedCharts({
   }
   return (
     <div className="card p-4 grid gap-2">
-      <div className="font-serif font-bold text-base">Lá số của tôi ({items.length})</div>
+      <div className="font-serif font-bold text-base">Hồ sơ đã lưu ({items.length})</div>
       {err && <p className="text-sm text-bad">{err}</p>}
-      {items.length === 0 && <p className="text-sm text-muted">Chưa có lá số nào. Lập lá số rồi bấm “Lưu lá số”.</p>}
+      {items.length === 0 && <p className="text-sm text-muted">Chưa có hồ sơ nào. Nhập hồ sơ rồi bấm “Lưu” ở đầu trang.</p>}
       <div className="grid gap-1.5">
         {items.map((p) => (
           <div key={p.id} className="flex items-center gap-2 rounded-lg border border-line px-3 py-2">
@@ -222,7 +222,7 @@ export function SaveChartButton({
   }
   return (
     <div className="relative">
-      <button type="button" className="btn-ghost" aria-label="Lưu lá số" onClick={() => (user ? setOpen((v) => !v) : onLogin())}>☆<span className="hidden sm:inline"> Lưu lá số</span></button>
+      <button type="button" className="btn-ghost" aria-label="Lưu hồ sơ" onClick={() => (user ? setOpen((v) => !v) : onLogin())}>☆<span className="hidden sm:inline"> Lưu hồ sơ</span></button>
       {open && (
         <form className="absolute right-0 mt-2 card p-3 grid gap-2 w-64 z-40 text-sm"
           onSubmit={async (e) => {

@@ -86,7 +86,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
           {t && <Big n={t.bieu_dat.label} label="Số biểu đạt" sub="phụ âm" />}
           <Big n={String(d.nam_ca_nhan.so)} label={`Năm cá nhân ${year}`} sub={d.nam_ca_nhan.ten} />
         </div>
-        {!t && <p className="text-sm rounded-lg bg-gold-soft p-3">Nhập <b>họ và tên khai sinh</b> ở ô «Họ và tên» (bấm «Lập lá số khác»)
+        {!t && <p className="text-sm rounded-lg bg-gold-soft p-3">Nhập <b>họ và tên khai sinh</b> ở ô «Họ và tên» (bấm «Đổi» ở đầu trang)
           để xem thêm số tên, số linh hồn, số biểu đạt và biểu đồ tên.</p>}
       </div>
 

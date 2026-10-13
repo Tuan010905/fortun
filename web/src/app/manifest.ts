@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Minh Giải — Tử vi có căn cứ",
+    name: "Minh Giải — Hiểu mình có căn cứ",
     short_name: "Minh Giải",
-    description: "Lá số kiểm chứng được — hôm nay của bạn, vận hạn năm tháng ngày, hợp đôi, chọn ngày tốt.",
+    description: "Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — có căn cứ, để tham khảo.",
     start_url: "/?tab=hom_nay",
     display: "standalone",
     background_color: "#faf6ef",

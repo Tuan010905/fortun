@@ -15,14 +15,14 @@ export function LogoMark({ size = 40, mono = false }: { size?: number; mono?: bo
   );
 }
 
-export default function Logo({ tagline = true }: { tagline?: boolean }) {
+export default function Logo({ tagline = true, compact = false }: { tagline?: boolean; compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-3">
       <span className="sm:hidden"><LogoMark size={34} /></span>
       <span className="hidden sm:inline"><LogoMark size={44} /></span>
-      <span className="grid leading-tight">
+      <span className={`${compact ? "hidden sm:grid" : "grid"} leading-tight`}>
         <span className="font-serif text-xl sm:text-3xl font-bold text-accent tracking-tight whitespace-nowrap">Minh Giải</span>
-        {tagline && <span className="hidden sm:block text-xs uppercase tracking-[0.18em] text-muted whitespace-nowrap">Tử vi có căn cứ</span>}
+        {tagline && <span className="hidden sm:block text-xs uppercase tracking-[0.18em] text-muted whitespace-nowrap">Hiểu mình có căn cứ</span>}
       </span>
     </span>
   );

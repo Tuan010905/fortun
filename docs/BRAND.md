@@ -19,3 +19,12 @@ Trang trực quan: https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
   và cho **chế độ tối** của cả ứng dụng (tự theo cài đặt máy).
 - Thanh tab chia nhóm Tử Vi / Khám phá / Hỏi đáp; vòng điểm `ScoreDial` dùng chung cho Hôm nay, Vận hạn, Hợp đôi.
 - Mọi màu là biến CSS trong `web/src/app/globals.css` — đổi màu chỉ cần sửa ở đó.
+
+## Cấu trúc điều hướng (13/10/2026)
+- Một **hồ sơ** (họ tên, giới tính, ngày giờ sinh) dùng chung cho cả 4 hệ thống; Bản đồ sao hỏi thêm nơi sinh.
+- Thanh chính 6 mục ngang hàng, thứ tự theo cách dùng: **Hôm nay** (tổng hợp) → **Tử Vi** → **Thần số học** → **Bản đồ sao**
+  → **Tarot** (không cần ngày sinh) → **Hỏi AI** (tổng hợp). Máy tính: thanh ngang; điện thoại: thanh dưới đáy.
+- Mục nhiều phần có menu con (Tử Vi: Lá số · Vận hạn · Hợp đôi · Chọn ngày · Kiểm chứng). Lá số chỉ hiện cạnh Lá số,
+  Vận hạn, Kiểm chứng. Địa chỉ trang ghi `?tab=…` để tải lại/chia sẻ về đúng chỗ.
+- Khẩu hiệu trung tính «Hiểu mình có căn cứ» (không còn «Tử vi có căn cứ»); trang chủ trình bày 4 hệ thống bằng nhau,
+  ghi rõ mỗi hệ thống cần dữ liệu gì.
