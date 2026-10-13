@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, streamText, TarotCard, TarotHistoryItem, TarotPick, TarotReading, TarotSpread, User } from "@/lib/api";
 import { AIReading } from "./AIPanel";
+import { KeyFacts, Sources } from "./Section";
 
 const ORDER = ["mot_la", "ba_la", "lua_chon", "celtic"];
 
@@ -195,12 +196,11 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
   if (!deck) return <div className="card p-5 text-sm text-muted">{err || "Đang tải bộ bài…"}</div>;
 
   return (
-    <div className="night night-panel grid gap-4">
+    <div className="grid gap-4">
       <div className="card p-5 grid gap-4">
         <div>
-          <h3 className="font-serif font-bold text-lg">Tarot Rider–Waite–Smith</h3>
-          <p className="text-xs text-muted">Bộ bài gốc 1909 (tranh Pamela Colman Smith) và nghĩa theo sách của chính A. E. Waite (1910),
-            kèm nghĩa hiện đại. Tarot là công cụ để suy ngẫm, không phải lời tiên tri.</p>
+          <h3 className="font-serif font-bold text-lg">Chọn kiểu trải bài</h3>
+          <p className="text-xs text-muted">Tarot là công cụ để suy ngẫm, không phải lời tiên tri.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
           {ORDER.map((k) => (
@@ -236,6 +236,16 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
           </div>
         )}
       </div>
+
+      {res && (
+        <KeyFacts title="Tóm tắt lần rút" facts={[
+          { label: "Kiểu trải", value: res.ten },
+          { label: "Số lá", value: String(res.positions.length) },
+          { label: "Ẩn chính", value: String(res.positions.filter((p) => p.card.an_chinh).length),
+            note: "lá «bước ngoặt lớn»" },
+          { label: "Lá ngược", value: String(res.positions.filter((p) => p.card.nguoc_la).length), note: "năng lượng bị chặn/hướng vào trong" },
+        ]} />
+      )}
 
       {res && (
         <div className="card p-5 grid gap-4">
@@ -323,8 +333,8 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
         {lookup && <div className="rounded-lg border border-line p-3 mt-3"><CardDetail c={lookup} /></div>}
       </details>
 
-      <p className="text-xs text-muted">Nguồn: {deck.nguon.waite}. {deck.nguon.tranh}. {deck.nguon.hien_dai}. {deck.nguon.waite_nhan_xet}
-        {" "}Bài được xáo bằng bộ sinh số ngẫu nhiên của hệ điều hành; mỗi lá có 50% khả năng ra ngược khi bật lá ngược.</p>
+      <Sources method="Bài được xáo bằng bộ sinh số ngẫu nhiên của hệ điều hành; mỗi lá có 50% khả năng ra ngược khi bật lá ngược. Không có điểm số."
+        items={[`${deck.nguon.waite}.`, `${deck.nguon.tranh}.`, `${deck.nguon.hien_dai}.`, deck.nguon.waite_nhan_xet]} />
     </div>
   );
 }

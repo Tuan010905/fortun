@@ -4,6 +4,7 @@ import { useState } from "react";
 import { api, Birth, PickedDay, PickResult, User } from "@/lib/api";
 import CatToc from "./CatToc";
 import PartnerPicker from "./PartnerPicker";
+import { KeyFacts, Sources } from "./Section";
 
 const tone = (s: number) => (s >= 65 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 const fmt = (iso: string) => iso.split("-").reverse().join("/");
@@ -100,6 +101,13 @@ export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight
 
       {res && purpose !== "cat_toc" && (
         <>
+          <KeyFacts title="Tóm tắt kết quả" facts={[
+            { label: "Việc", value: res.purpose },
+            ...(res.top[0] ? [{ label: "Ngày tốt nhất", value: `${res.top[0].date.slice(8, 10)}/${res.top[0].date.slice(5, 7)}`, score: res.top[0].score,
+              note: `${res.top[0].weekday} · âm ${res.top[0].lunar} · ${res.top[0].score}/100` }] : []),
+            { label: "Ngày tốt", value: String(res.days.filter((d) => d.tag === "tot_nhat" || d.tag === "tot").length), note: `trong ${res.days.length} ngày` },
+            { label: "Nên tránh", value: String(res.days.filter((d) => d.tag === "tranh").length), note: "xung tuổi, Tam Nương…" },
+          ]} />
           <div className="card p-5 grid gap-3">
             <h3 className="font-serif font-bold text-lg">5 ngày tốt nhất cho việc {res.purpose.toLowerCase()}</h3>
             {res.top.length === 0 && <p className="text-sm text-muted">Không tìm được ngày phù hợp trong khoảng này — hãy mở rộng thời gian.</p>}
@@ -152,6 +160,14 @@ export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight
           </div>
         </>
       )}
+
+      <Sources method="Điểm «hợp việc» = lịch truyền thống (Hoàng đạo/Hắc đạo, Trực hợp/kỵ với việc, Tam Nương, Nguyệt Kỵ) + vận riêng theo lá số (40%) + xung/hợp tuổi, Tứ Hóa theo can ngày, vận tháng. Vận riêng dưới 40 thì điểm bị chặn ở 55."
+        items={[
+          "12 thần Hoàng đạo/Hắc đạo, 12 Trực theo tiết khí, Tam Nương, Nguyệt Kỵ, giờ hoàng đạo: lịch vạn niên truyền thống.",
+          "Trực hợp/kỵ từng loại việc: tổng hợp từ Ngọc Hạp Thông Thư và lịch vạn sự phổ biến.",
+          "Cắt tóc: Ngọc Hạp Thông Thư (ngày tốt/kiêng theo ngày âm lịch).",
+          "Trọng số và ngưỡng là quy ước của Minh Giải.",
+        ]} />
     </div>
   );
 }

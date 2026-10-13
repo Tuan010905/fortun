@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, Birth, Question } from "@/lib/api";
+import { KeyFacts, Sources } from "./Section";
 
 const ANSWERS: [string, string][] = [
   ["dung", "Đúng"],
@@ -43,6 +44,13 @@ export default function Verify({
 
   return (
     <div className="grid gap-4">
+      {(result || rect) && (
+        <KeyFacts title="Tóm tắt kết quả" facts={[
+          ...(result ? [{ label: "Độ khớp lá số", value: result.match !== null ? `${result.match}%` : "—", note: result.label,
+            score: result.match ?? undefined }, { label: "Đã trả lời", value: `${result.answered}/${qs.length}`, note: "câu hỏi quá khứ" }] : []),
+          ...(rect && rect[0] ? [{ label: "Giờ sinh khớp nhất", value: rect[0].label, note: `${rect[0].matched}/${rect[0].total} sự kiện · Mệnh ${rect[0].menh}` }] : []),
+        ]} />
+      )}
       <div className="card p-5 grid gap-4">
         <div>
           <h3 className="font-serif font-bold text-lg">Kiểm chứng quá khứ</h3>
@@ -121,6 +129,12 @@ export default function Verify({
           </div>
         )}
       </div>
+
+      <Sources method="Mỗi câu hỏi lấy từ sao lưu của một năm đã qua (vd lưu Hóa Lộc vào Tài Bạch → năm đó tiền bạc khá hơn). Định giờ: thử cả 12 giờ sinh, đếm sự kiện bạn nhập khớp với vận năm của từng giờ."
+        items={[
+          "Quy tắc «sao lưu vào cung → sự kiện»: tổng hợp từ sách Tử Vi Nam phái, ghi trong mã nguồn (verify.py).",
+          "Độ khớp chỉ cho biết lá số mô tả quá khứ của bạn tốt đến đâu theo các quy tắc này, không chứng minh dự báo tương lai sẽ đúng.",
+        ]} />
     </div>
   );
 }

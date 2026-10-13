@@ -5,6 +5,7 @@ import ScoreDial, { ScoreNote } from "./ScoreDial";
 import { api, Birth, CompatResult, User } from "@/lib/api";
 import { RichText } from "./Narrative";
 import PartnerPicker from "./PartnerPicker";
+import { KeyFacts, Sources } from "./Section";
 
 const tone = (s: number) => (s >= 60 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 
@@ -52,6 +53,15 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
         )}
         {err && <p className="text-bad text-sm">{err}</p>}
       </div>
+
+      {res && (
+        <KeyFacts title="Tóm tắt kết quả" facts={[
+          { label: "Mức hợp", value: `${res.score}/100`, note: res.label, score: res.score },
+          { label: "Kiểu xem", value: res.kind },
+          { label: "Điểm hợp", value: String(res.summary.good), note: "căn cứ thuận" },
+          { label: "Cần lưu ý", value: String(res.summary.bad), note: "căn cứ nghịch" },
+        ]} />
+      )}
 
       {res && (
         <div className="card p-5 grid gap-4">
@@ -107,6 +117,13 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
           <p className="text-xs text-muted">{res.note}</p>
         </div>
       )}
+
+      <Sources method="So tuổi (can chi, ngũ hành nạp âm, xung – hợp) kết hợp đối chiếu lá số hai người (cung Phu Thê/Nô Bộc, Tứ Hóa chiếu nhau) và vận năm chung."
+        items={[
+          "Tuổi, nạp âm, lục xung – lục hợp – tam hợp: lịch pháp truyền thống.",
+          "Đối chiếu lá số: Tử Vi Đẩu Số Nam phái.",
+          "Góc nhìn thần số học (số chủ đạo): David A. Phillips — chỉ để tham khảo, không cộng vào điểm.",
+        ]} />
     </div>
   );
 }

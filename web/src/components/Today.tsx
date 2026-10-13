@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
 import Reminder from "./Reminder";
+import { KeyFacts, Sources } from "./Section";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
 
@@ -99,7 +100,18 @@ export default function Today({
             <button type="button" className="btn-ghost" onClick={() => shift(1)}>›</button>
           </div>
         </div>
+      </div>
 
+      <KeyFacts facts={[
+        { label: "Vận riêng", value: `${r.score}/100`, note: r.rating, score: r.score },
+        { label: "Theo lịch", value: r.lich.hoang_dao ? "Hoàng đạo" : "Hắc đạo",
+          note: <>Trực {r.lich.truc}{r.lich.tam_nuong ? " · Tam Nương" : ""}{r.lich.nguyet_ky ? " · Nguyệt Kỵ" : ""}</> },
+        ...(r.than_so ? [{ label: "Ngày cá nhân", value: `Số ${r.than_so.ngay}`, note: "Thần số học" }] : []),
+        { label: "Giờ tốt", value: r.hours.slice(0, 2).map((h) => h.chi).join(", ") || "—",
+          note: r.hours[0] ? `${r.hours[0].khung}${r.hours.length > 2 ? ` · +${r.hours.length - 2} giờ khác` : ""}` : undefined },
+      ]} />
+
+      <div className="card p-5 grid gap-4">
         <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
           <ScoreDial score={r.score} label={r.rating} caption="Vận riêng theo lá số" />
           <div className="grid gap-2">
@@ -197,6 +209,14 @@ export default function Today({
         <InstallHint />
         {isToday && <Reminder birth={birth} />}
       </div>
+
+      <Sources method="Vận riêng = điểm của cung lưu nhật trên lá số (có tính sao lưu năm, lưu tháng), trừ điểm khi ngày xung tuổi."
+        items={[
+          "Lưu nhật, sao lưu năm/tháng: Tử Vi Đẩu Số Nam phái (Thái Thứ Lang).",
+          "Hoàng đạo/Hắc đạo, 12 Trực, Tam Nương, Nguyệt Kỵ, giờ hoàng đạo: lịch vạn niên truyền thống; trực tính theo tiết khí.",
+          "Ngày cá nhân: thần số học Pythagoras (David A. Phillips).",
+          "Ngày cắt tóc: Ngọc Hạp Thông Thư.",
+        ]} />
     </div>
   );
 }

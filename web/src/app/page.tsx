@@ -19,6 +19,7 @@ import Tarot from "@/components/Tarot";
 import BanDoSao from "@/components/BanDoSao";
 import Verify from "@/components/Verify";
 import { MainNav, SECTIONS, Section, SubNav, Tab, sectionOf } from "@/components/AppNav";
+import { KeyFacts, Sources } from "@/components/Section";
 import { api, auth, profiles, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
@@ -167,6 +168,8 @@ export default function Home() {
   const section = sectionOf(tab);
   const sec = SECTIONS.find((x) => x.key === section)!;
   const showGrid = !!chart && CHART_TABS.includes(tab);
+  const menhP = chart?.palaces.find((p) => p.pos === chart.info.menh_pos);
+  const doms = chart ? Object.values(chart.reading.domains).sort((a, b) => b.score - a.score) : [];
   const who = birth ?? (soloTarot ? null : storedBirth);
   const birthLine = (b: Birth) =>
     `${String(b.day).padStart(2, "0")}/${String(b.month).padStart(2, "0")}/${b.year}${b.calendar === "am" ? " (âm lịch)" : ""} · ${String(b.hour).padStart(2, "0")}:${String(b.minute ?? 0).padStart(2, "0")}`;
@@ -313,6 +316,16 @@ export default function Home() {
 
               {chart && birth && tab === "la_so" && (
                 <>
+                  {menhP && (
+                    <KeyFacts facts={[
+                      { label: "Cung Mệnh", value: menhP.stars.filter((s) => s.group === "chinh").map((s) => s.name).join(", ") || "Vô chính diệu",
+                        note: `tại ${menhP.can} ${menhP.chi}` },
+                      { label: "Thân cư", value: chart.info.than_cu, note: `Mệnh chủ ${chart.info.menh_chu} · Thân chủ ${chart.info.than_chu}` },
+                      { label: "Bản mệnh · Cục", value: chart.info.ban_menh.ten, note: `${chart.info.cuc.ten} · ${chart.info.menh_cuc}` },
+                      ...(doms.length ? [{ label: "Mạnh nhất", value: doms[0].label, score: doms[0].score,
+                        note: `${doms[0].score}/100 · cần lưu ý: ${doms[doms.length - 1].label.toLowerCase()} (${doms[doms.length - 1].score})` }] : []),
+                    ]} />
+                  )}
                   {chart.detailed.personal.length > 0 && selected === chart.info.menh_pos && (
                     <div className="card p-5 grid gap-2 border-gold">
                       <h3 className="font-serif font-bold text-lg">Dành riêng cho bạn</h3>
@@ -338,6 +351,13 @@ export default function Home() {
                     <PalacePanel reading={reading} narrative={narrative} onHighlight={setHighlight} aiEnabled={aiEnabled}
                       onAskAI={() => runAI(`Luận cung ${reading.cung}`, { task: "cung", cung: reading.cung })} />
                   )}
+                  <Sources method={`An sao theo ${chart.info.school_name}; điểm từng cung cộng trọng số sao (miếu/vượng/đắc/hãm, cát/hung tinh, Tứ Hóa, Tuần/Triệt) cùng tam phương tứ chính.`}
+                    items={[
+                      "Đối chiếu tự động với thư viện mã nguồn mở lasotuvi trên 3.000 lá số ngẫu nhiên.",
+                      "Lịch âm: thuật toán Hồ Ngọc Đức, khớp 73.000 ngày (1901–2099); giờ Việt Nam trước 1968 được xử lý riêng.",
+                      "Ý nghĩa sao và cách cục: tổng hợp từ sách Tử Vi Nam phái; mỗi đoạn luận ghi rõ sao, cung làm căn cứ — bấm để tô sáng trên lá số.",
+                      "Trọng số điểm là quy ước của Minh Giải, chưa được hiệu chỉnh bằng dữ liệu người dùng thật.",
+                    ]} />
                 </>
               )}
 

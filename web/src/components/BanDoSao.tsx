@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { api, Birth, Natal, NatalPlace } from "@/lib/api";
+import { KeyFacts, Sources } from "./Section";
 
 const T = "︎"; // buộc hiển thị ký hiệu dạng chữ, không thành emoji
 const SIGN_GLYPH = "♈♉♊♋♌♍♎♏♐♑♒♓";
@@ -130,12 +131,11 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
   const offTxt = (o: number) => `UTC${o >= 0 ? "+" : "−"}${Math.floor(Math.abs(o))}${Math.abs(o) % 1 ? ":" + String(Math.round((Math.abs(o) % 1) * 60)).padStart(2, "0") : ""}`;
 
   return (
-    <div className="night night-panel grid gap-4">
+    <div className="grid gap-4">
       <div className="card p-5 grid gap-3">
         <div>
-          <h3 className="font-serif font-bold text-lg">Bản đồ sao (chiêm tinh phương Tây)</h3>
-          <p className="text-xs text-muted">Vị trí thật của Mặt Trời, Mặt Trăng và các hành tinh lúc bạn sinh, tính bằng lịch thiên văn NASA JPL.
-            Cần đúng <b>giờ phút</b> và <b>nơi sinh</b> — sai 4 phút giờ sinh có thể đổi Cung Mọc khoảng 1°.</p>
+          <h3 className="font-serif font-bold text-lg">Nơi sinh</h3>
+          <p className="text-xs text-muted">Bản đồ sao cần đúng <b>giờ phút</b> và <b>nơi sinh</b> — sai 4 phút giờ sinh có thể đổi Cung Mọc khoảng 1°.</p>
         </div>
         <div className="grid sm:grid-cols-[1fr_auto] gap-2 items-end">
           <label className="grid gap-1 text-sm">
@@ -190,6 +190,12 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
 
       {d && (
         <>
+          <KeyFacts facts={[
+            ...d.bodies.filter((b) => b.key === "sun" || b.key === "moon").map((b) => ({
+              label: b.ten, value: `${b.cung_ten}`, note: `${b.do} · nhà ${b.nha}` })),
+            { label: "Cung Mọc", value: d.points.asc.cung_ten, note: d.points.asc.do },
+            { label: "Thiên đỉnh (MC)", value: d.points.mc.cung_ten, note: d.points.mc.do },
+          ]} />
           <div className="card p-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
             <Wheel d={d} />
             <div className="grid gap-1 text-sm">
@@ -302,6 +308,13 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
               {" "}Cổ điển: {d.nguon.co_dien}. {d.nguon.hien_dai}.
             </p>
           </details>
+          <Sources method="Vị trí hành tinh tính từ lịch thiên văn NASA JPL DE440s, hoàng đạo nhiệt đới, tọa độ biểu kiến của ngày sinh; Cung Mọc và 12 nhà tính từ giờ sao địa phương."
+            items={[
+              `Tính toán: ${d.nguon.tinh_toan}. Khớp NASA JPL Horizons dưới 1″ (từ 1950); Cung Mọc, đỉnh nhà khớp Swiss Ephemeris dưới 5″.`,
+              `Ý nghĩa cổ điển: ${d.nguon.co_dien}.`,
+              `Diễn giải hiện đại: ${d.nguon.hien_dai}.`,
+              "Múi giờ Việt Nam theo lịch sử thật (CSDL IANA, miền Bắc +7 từ 1955).",
+            ]} />
         </>
       )}
     </div>

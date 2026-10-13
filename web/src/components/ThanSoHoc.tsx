@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, Birth, NumArrow, NumCell, Numerology } from "@/lib/api";
+import { KeyFacts, Sources } from "./Section";
 
 const PLANE_ROWS = ["Trí tuệ", "Tâm hồn", "Thể chất"];
 
@@ -72,11 +73,17 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
 
   return (
     <div className="grid gap-4">
+      <KeyFacts facts={[
+        { label: "Số chủ đạo", value: r.label, note: r.ten },
+        ...(t ? [{ label: "Số linh hồn", value: t.linh_hon.label, note: "điều bạn khao khát bên trong" }] : []),
+        { label: `Năm cá nhân ${year}`, value: String(d.nam_ca_nhan.so), note: d.nam_ca_nhan.ten },
+        ...(curPeak ? [{ label: "Đỉnh cao hiện tại", value: String(curPeak.so), note: `từ ${curPeak.tuoi} tuổi` }] : []),
+      ]} />
       <div className="card p-5 grid gap-4">
         <div>
-          <h3 className="font-serif font-bold text-lg">Thần số học Pythagoras</h3>
+          <h3 className="font-serif font-bold text-lg">Các con số của bạn</h3>
           <p className="text-xs text-muted">Theo ngày sinh dương lịch {d.ngay_sinh.split("-").reverse().join("/")}
-            {t ? ` và họ tên ${t.chu}` : ""}. Hệ chính theo David A. Phillips — nền của thần số học phổ biến ở Việt Nam.</p>
+            {t ? ` và họ tên ${t.chu}` : ""}.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
           <Big n={r.label} label="Số chủ đạo" sub={r.ten} />
@@ -238,8 +245,9 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
         </div>
       </details>
 
-      <p className="text-xs text-muted">Nguồn: {d.nguon.chinh}. Phần phụ: {d.nguon.phu}. Lời luận do Minh Giải viết lại, mang tính tham khảo để hiểu mình,
-        không phải căn cứ khoa học.</p>
+      <Sources method="Số chủ đạo = cộng mọi chữ số của ngày sinh dương lịch (giữ 10, 11, 22); số tên theo bảng Pythagoras (A=1 … I=9); biểu đồ ngày sinh xếp các chữ số vào lưới 3×3."
+        items={[`Nguồn chính: ${d.nguon.chinh}.`, `Phần phụ: ${d.nguon.phu}.`,
+          "Lời luận do Minh Giải viết lại từ sách gốc, mang tính tham khảo để hiểu mình, không phải căn cứ khoa học."]} />
     </div>
   );
 }

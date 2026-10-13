@@ -6,6 +6,7 @@ import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearFore
 import { Paragraph, RichText } from "./Narrative";
 import { ScoreBar } from "./PalacePanel";
 import SaoHan from "./SaoHan";
+import { KeyFacts, Sources } from "./Section";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 
@@ -125,21 +126,38 @@ export default function Forecast({
   };
 
   const y = data?.year;
+  const sh = data?.sao_han;
+  const best = data?.months.length ? [...data.months].sort((a, b) => b.score - a.score)[0] : null;
   return (
     <div className="grid gap-4">
+      {/* Chọn năm xem — mọi phần bên dưới đi từ rộng tới hẹp: cả đời → năm → tháng → ngày */}
+      <div className="card p-4 flex flex-wrap items-center gap-3 justify-between">
+        <div className="text-sm"><span className="text-muted">Đang xem năm</span> <b className="font-serif text-lg">{year}{y ? ` · ${y.can_chi}` : ""}</b>
+          {y && y.tuoi >= 1 && <span className="text-muted"> · {y.tuoi} tuổi</span>}</div>
+        <div className="flex items-center gap-2">
+          <button className="btn-ghost whitespace-nowrap" type="button" onClick={() => setYear(year - 1)}>‹ Năm trước</button>
+          <input className="input !w-20 text-center" type="number" value={year} min={1901} max={2099}
+            onChange={(e) => setYear(Number(e.target.value))} aria-label="Năm xem" />
+          <button className="btn-ghost whitespace-nowrap" type="button" onClick={() => setYear(year + 1)}>Năm sau ›</button>
+        </div>
+      </div>
+
+      {y && y.tuoi >= 1 && (
+        <KeyFacts title={`Tóm tắt năm ${year}`} facts={[
+          { label: "Vận năm", value: `${y.score}/100`, note: y.label, score: y.score },
+          { label: "Đại vận", value: `Cung ${y.dai_van_cung}`, note: y.dai_van ? `${y.dai_van[0]}–${y.dai_van[1]} tuổi` : undefined },
+          ...(sh && !("chua_sinh" in sh && sh.chua_sinh) ? [{ label: "Sao hạn", value: sh.sao.ten,
+            note: [sh.han?.ten, sh.tam_tai.pham ? "Tam Tai" : null, sh.kim_lau.pham ? "Kim Lâu" : null].filter(Boolean).join(" · ") || "Không phạm Tam Tai, Kim Lâu" }] : []),
+          ...(best ? [{ label: "Tháng thuận nhất", value: best.label, score: best.score,
+            note: `${best.score}/100 · từ ${best.solar_start.slice(8, 10)}/${best.solar_start.slice(5, 7)}` }] : []),
+        ]} />
+      )}
+
       <Lifetime data={chart.lifetime} stories={chart.detailed.dai_van} birthYear={chart.info.lunar.year} year={year}
         onPick={setYear} onHighlight={onHighlight} />
 
       <div className="card p-5 grid gap-4">
-        <div className="flex flex-wrap items-center gap-3 justify-between">
-          <h3 className="font-serif font-bold text-lg">Vận hạn năm {year}{y ? ` (${y.can_chi}) · ${y.tuoi} tuổi` : ""}</h3>
-          <div className="flex items-center gap-2">
-            <button className="btn-ghost" type="button" onClick={() => setYear(year - 1)}>‹ Năm trước</button>
-            <input className="input w-24 text-center" type="number" value={year} min={1901} max={2099}
-              onChange={(e) => setYear(Number(e.target.value))} aria-label="Năm xem" />
-            <button className="btn-ghost" type="button" onClick={() => setYear(year + 1)}>Năm sau ›</button>
-          </div>
-        </div>
+        <h3 className="font-serif font-bold text-lg">Vận hạn năm {year}{y ? ` (${y.can_chi})` : ""}</h3>
         {err && <p className="text-bad text-sm">{err}</p>}
         {y && y.tuoi < 1 && <p className="text-sm text-muted">Năm {year} bạn chưa sinh nên chưa có vận hạn. Hãy chọn năm khác.</p>}
         {y && y.tuoi >= 1 && (
@@ -208,6 +226,13 @@ export default function Forecast({
           )}
         </div>
       )}
+
+      <Sources method="Điểm năm = Đại vận 35% + Lưu Thái Tuế 35% + Tiểu vận 30%, mỗi phần là điểm cung tương ứng khi có sao lưu năm; tháng dùng lưu nguyệt, ngày dùng lưu nhật."
+        items={[
+          "Đại vận, tiểu vận, lưu niên, lưu nguyệt, lưu nhật: Tử Vi Đẩu Số Nam phái.",
+          "Sao hạn (Cửu Diệu), 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc: tín ngưỡng dân gian Việt Nam — hệ thống khác Tử Vi, đối chiếu nhiều nguồn lịch vạn niên.",
+          "Tỉ lệ 35/35/30 là quy ước của Minh Giải, chưa hiệu chỉnh bằng dữ liệu thật.",
+        ]} />
     </div>
   );
 }

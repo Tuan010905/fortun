@@ -28,3 +28,9 @@ Trang trực quan: https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
   Vận hạn, Kiểm chứng. Địa chỉ trang ghi `?tab=…` để tải lại/chia sẻ về đúng chỗ.
 - Khẩu hiệu trung tính «Hiểu mình có căn cứ» (không còn «Tử vi có căn cứ»); trang chủ trình bày 4 hệ thống bằng nhau,
   ghi rõ mỗi hệ thống cần dữ liệu gì.
+
+## Khuôn chung cho mọi mục (13/10/2026)
+① Tiêu đề mục + 1 dòng mô tả → ② **Tóm tắt** (`KeyFacts`, 3–4 ô số liệu chính) → ③ chi tiết → ④ **Nguồn & cách tính**
+(`Sources`, khung mở/đóng). Mục cần nhập trước (Hợp đôi, Chọn ngày, Kiểm chứng, Tarot): ô nhập đứng đầu, Tóm tắt ở đầu kết quả.
+Vận hạn đi từ rộng tới hẹp: cả đời → năm → sao hạn → tháng → ngày. Bỏ nền tối riêng của Tarot và Bản đồ sao — mọi mục
+cùng một hệ màu (chế độ tối của máy vẫn đổi cả app sang bảng màu Đêm sao). Thành phần: `web/src/components/Section.tsx`.
