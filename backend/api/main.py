@@ -511,7 +511,9 @@ async def ai_reading(req: AIReadingReq):
     _require_ai()
     c = req.birth.chart()
     payload = _ai_payload(c, req)
-    return StreamingResponse(ai.stream_reading(req.task, payload, req.question), media_type="text/plain; charset=utf-8")
+    payload = hoidap.scrub(payload, req.birth.name)
+    question = hoidap.scrub(req.question, req.birth.name) if req.question else req.question
+    return StreamingResponse(ai.stream_reading(req.task, payload, question), media_type="text/plain; charset=utf-8")
 
 
 @app.post("/api/ai/chat", dependencies=[Depends(limit("ai", 10))])
@@ -553,7 +555,9 @@ async def ai_chat(req: ChatReq):
         if head:
             yield head
         acc = []
-        async for t in ai.stream_answer(built["pack"], [m.model_dump() for m in req.history], req.message):
+        async for t in ai.stream_answer(hoidap.scrub(built["pack"], req.birth.name),
+                                        hoidap.scrub([m.model_dump() for m in req.history], req.birth.name),
+                                        hoidap.scrub(req.message, req.birth.name)):
             acc.append(t)
             yield t
         table = hoidap.day_table(built["pack"])

@@ -184,3 +184,12 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - Trang chủ: «có căn cứ» = truy được nguồn sách và luật tính, không phải lời tiên tri chắc chắn.
 - Hỏi AI: câu hỏi về tiền/đầu tư/vay mượn, sức khỏe, kiện tụng → hệ thống tự in lời lưu ý cố định ở cuối (`hoidap.caution`);
   luật cho AI cấm viết «chắc chắn thành công», «nhất định gặp may».
+
+### 10.4. AI chạy bằng Gemini miễn phí (13/10/2026)
+- Model chính `gemini-3.5-flash-lite` (thử thật: ~4–8 giây/câu, tiếng Việt tốt, bám đúng gói căn cứ). `gemini-2.5-*`
+  đã ngừng cho tài khoản mới (lỗi 404); `gemini-3.8-flash` ở gói miễn phí hay báo quá tải (503).
+- Lỗi trước khi trả chữ nào (503/429/404…) → thử `gemini-3.1-flash-lite` → Ollama trên máy (nếu đang chạy) → thông báo
+  «hết lượt/quá tải». Không bao giờ tự chuyển sang dịch vụ trả phí.
+- Họ tên người dùng được thay bằng «bạn» trong mọi dữ liệu gửi cho AI (`hoidap.scrub`), vì gói miễn phí của Google
+  dùng nội dung để cải thiện sản phẩm. Bảng ngày do hệ thống in ở máy mình vẫn giữ tên.
+- Cấu hình ở `backend/.env` (không lên git): TUVI_AI_PROVIDER, GEMINI_API_KEY, tùy chọn TUVI_AI_MODEL, TUVI_AI_FALLBACK.

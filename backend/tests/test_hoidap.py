@@ -212,3 +212,32 @@ def test_caution_for_money_health():
     assert "chứng khoán" not in (caution([], "có nên mua chứng khoán") or "") and caution([], "có nên mua chứng khoán")
     assert "bác sĩ" in caution(["suc_khoe"], "sức khỏe năm nay thế nào")
     assert caution(["tinh_duyen"], "khi nào tôi lấy vợ") is None
+
+
+def test_scrub_name_before_sending_to_ai():
+    from tuvi.hoidap import scrub
+    r = build_pack(Chart(ChartInput("Nguyễn Thử", "nam", 1990, 5, 15, hour=8)), Context.from_dict(None),
+                   "ngày nào trong tháng nên đầu tư", 2026, date(2026, 10, 11))
+    assert "Nguyễn Thử" in json.dumps(r["pack"], ensure_ascii=False)
+    assert "Nguyễn Thử" not in json.dumps(scrub(r["pack"], "Nguyễn Thử"), ensure_ascii=False)
+
+
+def test_gemini_falls_back_when_busy(monkeypatch):
+    import asyncio
+    from tuvi import ai
+    tried = []
+
+    async def fake(messages, max_tokens, rules, temperature, model):
+        tried.append(model)
+        if model == "a":
+            raise RuntimeError("503 UNAVAILABLE")
+        yield "ok"
+        yield f" từ {model}"
+    monkeypatch.setattr(ai, "PROVIDER", "gemini")
+    monkeypatch.setitem(ai.MODELS, "gemini", "a")
+    monkeypatch.setattr(ai, "GEMINI_FALLBACK", ["b"])
+    monkeypatch.setattr(ai, "_stream_gemini", fake)
+
+    async def run():
+        return "".join([t async for t in ai._stream([{"role": "user", "content": "x"}], 10)])
+    assert asyncio.run(run()) == "ok từ b" and tried == ["a", "b"]

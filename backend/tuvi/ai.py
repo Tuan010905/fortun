@@ -2,6 +2,7 @@
 
   TUVI_AI_PROVIDER=ollama     Miễn phí, chạy ngay trên máy (cài Ollama + tải model). Mặc định model qwen2.5:7b.
   TUVI_AI_PROVIDER=gemini     Google Gemini, có hạn mức miễn phí (cần GEMINI_API_KEY từ Google AI Studio).
+                              Mặc định gemini-3.5-flash-lite, lỗi/hết lượt thì tự chuyển model dự phòng rồi Ollama.
   TUVI_AI_PROVIDER=anthropic  Claude — chất lượng cao nhất, trả phí theo lượng dùng (ANTHROPIC_API_KEY).
 
 Nguyên tắc: AI chỉ diễn đạt dữ liệu có cấu trúc + luận giải luật từ engine, không tự an sao.
@@ -17,10 +18,15 @@ from .interpret import kb
 PROVIDER = os.environ.get("TUVI_AI_PROVIDER", "anthropic" if os.environ.get("TUVI_AI_ENABLED") == "1" else "")
 MODELS = {
     "anthropic": os.environ.get("TUVI_AI_MODEL", "claude-opus-5-5"),
-    "gemini": os.environ.get("TUVI_AI_MODEL", "gemini-2.5-flash"),
+    # Flash-Lite: nhanh (~4 giây), hạn mức miễn phí cao hơn Flash, ít bị «quá tải» ở gói miễn phí
+    "gemini": os.environ.get("TUVI_AI_MODEL", "gemini-3.5-flash-lite"),
     "ollama": os.environ.get("TUVI_AI_MODEL", "qwen2.5:7b"),
 }
 EFFORT = os.environ.get("TUVI_AI_EFFORT", "medium")
+# Gemini lỗi (quá tải 503, hết lượt 429, model ngừng 404) trước khi kịp trả chữ nào → thử lần lượt các model này,
+# rồi tới Ollama trên máy (nếu đang chạy). Tất cả đều miễn phí.
+GEMINI_FALLBACK = [m.strip() for m in os.environ.get("TUVI_AI_FALLBACK", "gemini-3.1-flash-lite").split(",") if m.strip()]
+LOCAL_FALLBACK = os.environ.get("TUVI_AI_LOCAL_FALLBACK", "1") == "1"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 
 SYSTEM_RULES = """Bạn là chuyên gia Tử Vi Đẩu Số (Nam phái) viết luận giải bằng tiếng Việt cho người dùng phổ thông.
@@ -97,7 +103,7 @@ _gemini = None
 
 
 async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
-                         temperature: float = 0.6) -> AsyncIterator[str]:
+                         temperature: float = 0.6, model: str | None = None) -> AsyncIterator[str]:
     global _gemini
     from google import genai
     from google.genai import types
@@ -105,10 +111,12 @@ async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYS
         _gemini = genai.Client()  # đọc GEMINI_API_KEY / GOOGLE_API_KEY từ môi trường
     contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
                 for m in messages]
+    model = model or MODELS["gemini"]
+    extra = {} if "lite" in model else {"thinking_config": types.ThinkingConfig(thinking_level="low")}
     config = types.GenerateContentConfig(system_instruction=rules, max_output_tokens=max_tokens,
-                                         temperature=temperature)
+                                         temperature=temperature, **extra)
     async for chunk in await _gemini.aio.models.generate_content_stream(
-            model=MODELS["gemini"], contents=contents, config=config):
+            model=model, contents=contents, config=config):
         if chunk.text:
             yield chunk.text
 
@@ -143,10 +151,41 @@ async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYS
 _STREAMERS = {"anthropic": _stream_anthropic, "gemini": _stream_gemini, "ollama": _stream_ollama}
 
 
+async def _ollama_up() -> bool:
+    import httpx
+    try:
+        async with httpx.AsyncClient(timeout=2) as client:
+            return (await client.get(f"{OLLAMA_URL}/api/tags")).status_code == 200
+    except httpx.HTTPError:
+        return False
+
+
 async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
                   temperature: float = 0.6) -> AsyncIterator[str]:
-    async for t in _STREAMERS[provider_name()](messages, max_tokens, rules, temperature):
-        yield t
+    if provider_name() != "gemini":
+        async for t in _STREAMERS[provider_name()](messages, max_tokens, rules, temperature):
+            yield t
+        return
+    last_err = ""
+    for model in [MODELS["gemini"]] + [m for m in GEMINI_FALLBACK if m != MODELS["gemini"]]:
+        started = False
+        try:
+            async for t in _stream_gemini(messages, max_tokens, rules, temperature, model):
+                started = True
+                yield t
+            return
+        except Exception as e:  # noqa: BLE001 — lỗi mạng/hạn mức của Gemini đều chuyển sang phương án sau
+            if started:          # đã trả một phần thì không ghép câu trả lời của model khác
+                yield "\n\n_(Kết nối AI bị ngắt giữa chừng, bạn hãy hỏi lại.)_"
+                return
+            last_err = str(e)[:120]
+    if LOCAL_FALLBACK and await _ollama_up():
+        async for t in _stream_ollama(messages, max_tokens, rules, temperature):
+            yield t
+        return
+    busy = "429" in last_err or "RESOURCE_EXHAUSTED" in last_err
+    yield ("_(AI miễn phí đã dùng hết lượt hôm nay, bạn hãy thử lại sau. Lá số, luận giải và vận hạn vẫn xem được đầy đủ.)_"
+           if busy else "_(AI đang quá tải, bạn hãy thử lại sau ít phút.)_")
 
 
 def _dump(payload: dict) -> str:

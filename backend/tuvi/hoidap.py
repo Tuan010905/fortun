@@ -505,6 +505,20 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
     return {"pack": pack, "detect": d, "topics": topics, "verdict": verdict}
 
 
+def scrub(obj, name: str):
+    """Thay họ tên người dùng bằng «bạn» trước khi gửi cho AI bên ngoài (gói miễn phí có thể dùng dữ liệu để huấn luyện)."""
+    name = (name or "").strip()
+    if len(name) < 2:
+        return obj
+    if isinstance(obj, str):
+        return obj.replace(name, "bạn")
+    if isinstance(obj, list):
+        return [scrub(x, name) for x in obj]
+    if isinstance(obj, dict):
+        return {k: scrub(v, name) for k, v in obj.items()}
+    return obj
+
+
 # ---------------- bảng ngày do hệ thống tính, nối sau câu trả lời ----------------
 _CAUTION = {
     "tien": "**Lưu ý về tiền bạc:** điểm số và ngày tốt ở đây là quy đổi theo luật Tử Vi và lịch truyền thống để tham khảo, "
