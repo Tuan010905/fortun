@@ -20,10 +20,10 @@ export default function Hero({ onStart, onPick }: { onStart: () => void; onPick:
       <div className="grid gap-4 max-w-3xl">
         <div className="eyebrow">Tử Vi · Thần số học · Bản đồ sao · Tarot</div>
         <h1 className="font-serif font-bold leading-[1.12] text-[2.1rem] sm:text-[2.6rem] xl:text-[3.2rem] tracking-tight text-balance">
-          Hiểu mình <em className="text-accent whitespace-nowrap">có căn cứ</em>, đi đường có hướng.
+          Sao chỉ đường, <em className="text-accent whitespace-nowrap">bạn quyết định</em>.
         </h1>
         <p className="text-base sm:text-lg leading-relaxed text-muted">
-          Bốn hệ thống trong một hồ sơ. Mỗi nhận định ghi rõ nguồn — sao nào, con số nào, hành tinh nào, lá bài nào —
+          Bốn hệ thống trong một hồ sơ, luận giải <b className="text-ink font-semibold">có căn cứ</b>. Mỗi nhận định ghi rõ nguồn — sao nào, con số nào, hành tinh nào, lá bài nào —
           lấy từ sách gốc và dữ liệu thật, để bạn tham khảo chứ không phải lời tiên tri chắc chắn.
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">

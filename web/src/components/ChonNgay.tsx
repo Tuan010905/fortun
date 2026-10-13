@@ -166,7 +166,7 @@ export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight
           "12 thần Hoàng đạo/Hắc đạo, 12 Trực theo tiết khí, Tam Nương, Nguyệt Kỵ, giờ hoàng đạo: lịch vạn niên truyền thống.",
           "Trực hợp/kỵ từng loại việc: tổng hợp từ Ngọc Hạp Thông Thư và lịch vạn sự phổ biến.",
           "Cắt tóc: Ngọc Hạp Thông Thư (ngày tốt/kiêng theo ngày âm lịch).",
-          "Trọng số và ngưỡng là quy ước của Minh Giải.",
+          "Trọng số và ngưỡng là quy ước của ForTun.",
         ]} />
     </div>
   );

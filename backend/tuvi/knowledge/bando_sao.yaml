@@ -6,12 +6,12 @@
 #   I.22 vượng địa (exaltation) — Ptolemy chỉ nêu CUNG, không nêu độ.
 # Ba hành tinh ngoài (Thiên Vương 1781, Hải Vương 1846, Diêm Vương 1930) và chủ tinh hiện đại (Bọ Cạp–Diêm Vương,
 #   Bảo Bình–Thiên Vương, Song Ngư–Hải Vương) là quy ước chiêm tinh hiện đại, không có trong Ptolemy.
-# Lời luận (hành tinh trong cung/nhà, góc chiếu) là cách hiểu hiện đại phổ biến, do Minh Giải biên soạn.
+# Lời luận (hành tinh trong cung/nhà, góc chiếu) là cách hiểu hiện đại phổ biến, do ForTun biên soạn.
 
 nguon:
   co_dien: "Ptolemy, Tetrabiblos (thế kỷ 2), bản dịch J. M. Ashmand, 1822 — phạm vi công cộng"
   tinh_toan: "Lịch thiên văn NASA JPL DE440s (qua Skyfield) — đối chiếu JPL Horizons và Swiss Ephemeris"
-  hien_dai: "Lời luận: cách hiểu chiêm tinh hiện đại phổ biến, do Minh Giải biên soạn"
+  hien_dai: "Lời luận: cách hiểu chiêm tinh hiện đại phổ biến, do ForTun biên soạn"
 
 nguyen_to:
   lua: {ten: "Lửa", cung: [0, 4, 8], y: "nhiệt huyết, hành động, tự tin, cảm hứng"}

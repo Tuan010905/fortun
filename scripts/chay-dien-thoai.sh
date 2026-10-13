@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chạy Minh Giải để dùng trên điện thoại: máy chủ + bản web + đường dẫn https (Cloudflare Tunnel, miễn phí).
+# Chạy ForTun để dùng trên điện thoại: máy chủ + bản web + đường dẫn https (Cloudflare Tunnel, miễn phí).
 # Dùng: bash scripts/chay-dien-thoai.sh      — để cửa sổ Terminal mở; bấm Ctrl+C để tắt hết.
 # Lưu ý: đường dẫn https đổi mỗi lần chạy lại script (bản Cloudflare miễn phí không cần tài khoản).
 set -euo pipefail
@@ -42,7 +42,7 @@ echo "=============================================================="
 echo "  Mở trên iPhone (Safari):  $URL"
 echo "=============================================================="
 echo "  1. Mở đường dẫn trên → lập/mở lá số → tab Hôm nay"
-echo "  2. Bấm Chia sẻ → Thêm vào MH chính → mở app Minh Giải từ màn hình chính"
+echo "  2. Bấm Chia sẻ → Thêm vào MH chính → mở app ForTun từ màn hình chính"
 echo "  3. Vào tab Hôm nay → «Bật nhắc» → Cho phép → «Gửi thử»"
 echo "  Để cửa sổ này mở. Ctrl+C để tắt."
 echo

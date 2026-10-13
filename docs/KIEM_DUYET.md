@@ -142,7 +142,7 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - **Quy ước hệ thống tự đặt, cần chuyên gia duyệt:** orb góc chiếu (hợp/đối 8°, vuông/tam hợp 7°, lục hợp 5°, +2° với Mặt Trời/Mặt Trăng,
   nút 4°, góc tới ASC/MC tối đa 5°); cân bằng nguyên tố (Mặt Trời, Mặt Trăng, Cung Mọc tính 2 điểm); mặc định nhà Placidus và nút «thật»;
   vùng cực tự chuyển Porphyry.
-- **Lời luận** (hành tinh trong 12 cung, trong 12 nhà, góc chiếu, nét thế hệ của 3 hành tinh ngoài) là cách hiểu hiện đại do Minh Giải biên soạn.
+- **Lời luận** (hành tinh trong 12 cung, trong 12 nhà, góc chiếu, nét thế hệ của 3 hành tinh ngoài) là cách hiểu hiện đại do ForTun biên soạn.
 
 ## 10. Hỏi AI — định tuyến câu hỏi
 `backend/tuvi/knowledge/hoi_dap.yaml` + `backend/tuvi/hoidap.py`.

@@ -96,12 +96,12 @@ export default function Reminder({ birth }: { birth: Birth }) {
         <ol className="text-muted list-decimal pl-5 grid gap-0.5">
           <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới Safari.</li>
           <li>Chọn <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li>
-          <li>Mở <b>Minh Giải</b> từ màn hình chính, vào lại tab Hôm nay để bật nhắc.</li>
+          <li>Mở <b>ForTun</b> từ màn hình chính, vào lại tab Hôm nay để bật nhắc.</li>
         </ol>
       )}
       {state === "unsupported" && <p className="text-muted">Trình duyệt này chưa hỗ trợ thông báo. Trên iPhone cần iOS 16.4 trở lên.</p>}
       {state === "denied" && (
-        <p className="text-muted">Bạn đã chặn thông báo. Mở <b>Cài đặt → Thông báo → Minh Giải</b> (iPhone) hoặc cài đặt trang (máy tính) để cho phép lại.</p>
+        <p className="text-muted">Bạn đã chặn thông báo. Mở <b>Cài đặt → Thông báo → ForTun</b> (iPhone) hoặc cài đặt trang (máy tính) để cho phép lại.</p>
       )}
       {(state === "off" || state === "on") && (
         <>

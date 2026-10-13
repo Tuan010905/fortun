@@ -15,9 +15,9 @@ const serif = Noto_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Minh Giải — Hiểu mình có căn cứ",
+  title: "ForTun — Sao chỉ đường, bạn quyết định",
   description:
-    "Minh Giải: Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — mỗi lời luận truy được nguồn sách và luật tính.",
+    "ForTun: Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — mỗi lời luận truy được nguồn sách và luật tính.",
 };
 
 export const viewport = { themeColor: "#9b2c2c", viewportFit: "cover" as const };

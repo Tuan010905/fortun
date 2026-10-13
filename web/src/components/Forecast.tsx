@@ -231,7 +231,7 @@ export default function Forecast({
         items={[
           "Đại vận, tiểu vận, lưu niên, lưu nguyệt, lưu nhật: Tử Vi Đẩu Số Nam phái.",
           "Sao hạn (Cửu Diệu), 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc: tín ngưỡng dân gian Việt Nam — hệ thống khác Tử Vi, đối chiếu nhiều nguồn lịch vạn niên.",
-          "Tỉ lệ 35/35/30 là quy ước của Minh Giải, chưa hiệu chỉnh bằng dữ liệu thật.",
+          "Tỉ lệ 35/35/30 là quy ước của ForTun, chưa hiệu chỉnh bằng dữ liệu thật.",
         ]} />
     </div>
   );

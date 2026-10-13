@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Chính sách bảo mật — Minh Giải" };
+export const metadata: Metadata = { title: "Chính sách bảo mật — ForTun" };
 
 export default function Privacy() {
   return (

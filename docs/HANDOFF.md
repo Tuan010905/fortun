@@ -1,4 +1,4 @@
-# BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
+# BÀN GIAO DỰ ÁN — ForTun (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
 > Cập nhật: 11/10/2026 · 93/93 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
@@ -13,7 +13,7 @@
 - Commit kết thúc bằng dòng: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 
 ## 2. Sản phẩm
-- Tên: **Minh Giải** — khẩu hiệu "Tử vi có căn cứ." Định vị: *tử vi kiểm chứng được, mỗi lời luận đều có căn cứ*.
+- Tên: **ForTun** — khẩu hiệu "Tử vi có căn cứ." Định vị: *tử vi kiểm chứng được, mỗi lời luận đều có căn cứ*.
 - Bộ nhận diện: `docs/BRAND.md`, trang trực quan https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
   (logo 12 ô cung + sao trung cung; màu Son #9B2C2C, Đồng #B7862B, Giấy dó #FAF6EF, Mực #1F1A17; chữ Noto Serif + Be Vietnam Pro).
 - Định hướng & nghiên cứu thị trường/đối thủ: `docs/PRODUCT.md`.
@@ -93,7 +93,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
   đều là **bản nháp** → danh sách đầy đủ trong `docs/KIEM_DUYET.md`, cần chuyên gia tử vi duyệt.
 - AI cục bộ qwen2.5:7b: ~1 phút/câu trả lời, đôi khi nói lệch điểm số của engine. Muốn tốt hơn: Gemini (miễn phí có hạn mức) / Claude (trả phí).
 - Chưa triển khai lên mạng: SQLite, chưa tên miền/HTTPS, chưa thông báo đẩy, chưa quên mật khẩu qua email.
-- Tên "Minh Giải" mới tra cứu nhanh, chưa tra cứu nhãn hiệu chính thức; điều khoản/bảo mật cần luật sư.
+- Tên "ForTun" mới tra cứu nhanh, chưa tra cứu nhãn hiệu chính thức; điều khoản/bảo mật cần luật sư.
 
 ## 7. Việc tiếp theo đã đề xuất (chưa làm)
 1. Chuẩn bị triển khai: Docker, PostgreSQL, chuyển AI sang Gemini/Claude, HTTPS, thông báo mỗi sáng (cần duyệt chi phí).

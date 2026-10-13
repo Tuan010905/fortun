@@ -1,15 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
-  <rect x="109.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="185.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="261.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="337.0" y="109.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="109.0" y="185.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="337.0" y="185.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="109.0" y="261.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="337.0" y="261.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="109.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="185.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="261.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
-    <rect x="337.0" y="337.0" width="66" height="66" rx="14" fill="currentColor"/>
-  <path d="M256 168 L276 236 L344 256 L276 276 L256 344 L236 276 L168 256 L236 236 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
+  <path d="M25 47 Q50 37 75 47" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M50 43 V79" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+  <path transform="translate(50 22) scale(.2) translate(-50 -50)" d="M50 6 Q54.5 45.5 94 50 Q54.5 54.5 50 94 Q45.5 54.5 6 50 Q45.5 45.5 50 6Z"/>
 </svg>

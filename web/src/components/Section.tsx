@@ -12,7 +12,7 @@ export function KeyFacts({ title = "Tóm tắt", facts }: { title?: string; fact
     <section className="card p-4 sm:p-5 grid gap-3" aria-label={title}>
       <div className="eyebrow">{title}</div>
       {/* tự chia cột theo bề ngang thật của khung (cột hẹp cạnh lá số → 2 cột, toàn trang → 3–4 cột) */}
-      <div className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))]">
+      <div className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(8.25rem,1fr))]">
         {facts.map((f) => (
           <div key={f.label} className="rounded-lg p-3 grid gap-0.5 content-start" style={{ background: "var(--surface-2)" }}>
             <div className="text-[11px] uppercase tracking-wider text-muted">{f.label}</div>

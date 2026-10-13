@@ -1,15 +1,15 @@
-/* Minh Giải — service worker: nhận thông báo nhắc «Hôm nay» và mở đúng trang khi bấm vào. */
+/* ForTun — service worker: nhận thông báo nhắc «Hôm nay» và mở đúng trang khi bấm vào. */
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener("push", (event) => {
   let d = {};
-  try { d = event.data ? event.data.json() : {}; } catch { d = { title: "Minh Giải", body: event.data ? event.data.text() : "" }; }
-  event.waitUntil(self.registration.showNotification(d.title || "Minh Giải", {
+  try { d = event.data ? event.data.json() : {}; } catch { d = { title: "ForTun", body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(self.registration.showNotification(d.title || "ForTun", {
     body: d.body || "",
     icon: "/icon-192.png",
     badge: "/icon-192.png",
-    tag: d.tag || "minh-giai",
+    tag: d.tag || "fortun",
     data: { url: d.url || "/?tab=hom_nay" },
   }));
 });

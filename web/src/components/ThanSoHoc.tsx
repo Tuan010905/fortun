@@ -247,7 +247,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
 
       <Sources method="Số chủ đạo = cộng mọi chữ số của ngày sinh dương lịch (giữ 10, 11, 22); số tên theo bảng Pythagoras (A=1 … I=9); biểu đồ ngày sinh xếp các chữ số vào lưới 3×3."
         items={[`Nguồn chính: ${d.nguon.chinh}.`, `Phần phụ: ${d.nguon.phu}.`,
-          "Lời luận do Minh Giải viết lại từ sách gốc, mang tính tham khảo để hiểu mình, không phải căn cứ khoa học."]} />
+          "Lời luận do ForTun viết lại từ sách gốc, mang tính tham khảo để hiểu mình, không phải căn cứ khoa học."]} />
     </div>
   );
 }

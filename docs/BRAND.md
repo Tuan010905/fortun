@@ -1,9 +1,15 @@
-# Bộ nhận diện Minh Giải
+# Bộ nhận diện ForTun
+
+> Đổi tên 13/10/2026: **ForTun** (tên cũ «Minh Giải»). «For» + «Tun» (biệt danh chủ dự án) đọc như *fortune* — vận mệnh.
+> Logo hướng B: chữ T của «Tun» có thanh ngang cong như chân trời, ngôi sao bốn cánh mọc phía trên (người nhìn sao định hướng).
+> Màu: nền son #9B2C2C, nét kem #F6E8C8, sao vàng #E9C46A. Chữ: «For» màu mực, «Tun» màu son, sao nhỏ màu đồng trên chữ T.
+> Khẩu hiệu: «Sao chỉ đường, bạn quyết định.» Thông điệp phụ: «có căn cứ».
+> Biểu tượng PNG/ICO: `backend/.venv/bin/python scripts/make_icons.py`. Bảng phương án: `web/public/brand/fortun.html`.
 
 Trang trực quan: https://claude.ai/artifact/DQCzDnwx3aeUYbCHwvDpBT
 
-- **Tên:** Minh Giải — "minh" (sáng, minh bạch) + "giải" (giải nghĩa). Dự phòng: Thấu, Sao Tỏ.
-  Cần tra cứu nhãn hiệu tại Cục Sở hữu trí tuệ và kiểm tra tên miền (minhgiai.vn, minhgiai.app) trước khi dùng chính thức.
+- **Tên:** ForTun — "minh" (sáng, minh bạch) + "giải" (giải nghĩa). Dự phòng: Thấu, Sao Tỏ.
+  Cần tra cứu nhãn hiệu tại Cục Sở hữu trí tuệ và kiểm tra tên miền (fortun.vn, fortun.app) trước khi dùng chính thức.
 - **Khẩu hiệu:** Tử vi có căn cứ. (phụ: "Hiểu mình, có căn cứ." · "Trước khi nói tương lai, nói đúng quá khứ.")
 - **Logo:** 12 ô cung quanh ngôi sao bốn cánh ở trung cung — cấu trúc địa bàn lá số. File: `web/public/brand/`
   (`mark.svg` chính, `mark-app.svg` biểu tượng app, `mark-mono.svg` đơn sắc), component `web/src/components/Logo.tsx`.

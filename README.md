@@ -1,4 +1,4 @@
-# Tử Vi Minh Giải
+# ForTun — Sao chỉ đường, bạn quyết định
 
 Hệ thống xem Tử Vi Đẩu Số: an sao chính xác, luận giải từng cung có căn cứ, vận hạn năm/tháng/ngày,
 kiểm chứng quá khứ, định giờ sinh, và luận giải/hỏi đáp bằng AI (Claude, tùy chọn).

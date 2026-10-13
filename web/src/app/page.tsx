@@ -356,7 +356,7 @@ export default function Home() {
                       "Đối chiếu tự động với thư viện mã nguồn mở lasotuvi trên 3.000 lá số ngẫu nhiên.",
                       "Lịch âm: thuật toán Hồ Ngọc Đức, khớp 73.000 ngày (1901–2099); giờ Việt Nam trước 1968 được xử lý riêng.",
                       "Ý nghĩa sao và cách cục: tổng hợp từ sách Tử Vi Nam phái; mỗi đoạn luận ghi rõ sao, cung làm căn cứ — bấm để tô sáng trên lá số.",
-                      "Trọng số điểm là quy ước của Minh Giải, chưa được hiệu chỉnh bằng dữ liệu người dùng thật.",
+                      "Trọng số điểm là quy ước của ForTun, chưa được hiệu chỉnh bằng dữ liệu người dùng thật.",
                     ]} />
                 </>
               )}
@@ -387,7 +387,7 @@ export default function Home() {
     {chart && <Report chart={chart} year={reportYear} num={reportNum} />}
     <footer className={`no-print mt-8 border-t ${appMode ? "mb-20 md:mb-0" : ""}`} style={{ borderColor: "var(--line)" }}>
       <div className="mx-auto w-full max-w-6xl px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-        <span className="font-serif">Minh Giải — Tử Vi · Thần số học · Bản đồ sao · Tarot. Nội dung để tham khảo, không thay lời khuyên chuyên môn.</span>
+        <span className="font-serif">ForTun — Tử Vi · Thần số học · Bản đồ sao · Tarot. Nội dung để tham khảo, không thay lời khuyên chuyên môn.</span>
         <span className="flex gap-4">
           <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
           <a href="/bao-mat" className="underline">Chính sách bảo mật</a>

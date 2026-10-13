@@ -20,7 +20,7 @@ log = logging.getLogger("tuvi.push")
 TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 VAPID_PATH = DB_PATH.parent / "vapid.json"
 # Apple yêu cầu «sub» là mailto: hoặc https:; chỉ dùng để dịch vụ đẩy liên hệ khi có sự cố
-CONTACT = os.environ.get("TUVI_PUSH_CONTACT", "mailto:lienhe@minhgiai.app")
+CONTACT = os.environ.get("TUVI_PUSH_CONTACT", "mailto:lienhe@fortun.app")
 LATE_HOURS = 3   # máy chủ tắt lúc đúng giờ hẹn thì vẫn gửi bù trong 3 giờ sau, quá nữa thì bỏ (không nhắc «buổi sáng» lúc tối)
 
 SCHEMA = """
