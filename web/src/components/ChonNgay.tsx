@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { api, Birth, PickedDay, PickResult, User } from "@/lib/api";
+import { api, Birth, PickedDay, PickResult, track, User } from "@/lib/api";
 import CatToc from "./CatToc";
 import PartnerPicker from "./PartnerPicker";
 import { KeyFacts, Sources } from "./Section";
@@ -41,6 +41,7 @@ export default function ChonNgay({ birth, user, purposes, hairModes, onHighlight
   const [busy, setBusy] = useState(false);
 
   const run = async () => {
+    track("chon_ngay", "chon_ngay", `${purposes[purpose] ?? hairModes[purpose] ?? purpose}`);
     setBusy(true);
     setErr("");
     setSel(null);

@@ -115,6 +115,9 @@ export function AccountMenu({ user, onLogin, onUser }: { user: User | null; onLo
       {open && (
         <div className="absolute right-0 mt-2 card p-2 grid gap-1 w-56 z-40 text-sm">
           <div className="px-2 py-1 text-muted truncate">{user.email}</div>
+          {user.is_admin && (
+            <a href="/admin" className="px-2 py-1.5 rounded hover:bg-surface-2 font-semibold text-accent">Trang quản trị</a>
+          )}
           <button type="button" className="text-left px-2 py-1.5 rounded hover:bg-surface-2"
             onClick={() => { setPw(true); setOpen(false); }}>Đổi mật khẩu</button>
           <button type="button" className="text-left px-2 py-1.5 rounded hover:bg-surface-2"

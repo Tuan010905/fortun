@@ -20,7 +20,8 @@ import BanDoSao from "@/components/BanDoSao";
 import Verify from "@/components/Verify";
 import { MainNav, SECTIONS, Section, SubNav, Tab, sectionOf } from "@/components/AppNav";
 import { KeyFacts, Sources } from "@/components/Section";
-import { api, auth, profiles, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
+import TrialNotice from "@/components/TrialNotice";
+import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
 const CHART_TABS: Tab[] = ["la_so", "van_han", "kiem_chung"];   // các mục cần nhìn lá số bên cạnh
@@ -61,6 +62,7 @@ export default function Home() {
 
   const printReport = async () => {
     if (!birth || !chart) return;
+    track("pdf", tab);
     setPrinting(true);
     try {
       const y = meta?.current_year ?? new Date().getFullYear();
@@ -76,6 +78,7 @@ export default function Home() {
 
   useEffect(() => {
     auth.me().then((d) => setUser(d.user)).catch(() => {});
+    track("open_app", "", document.referrer ? `từ ${new URL(document.referrer).hostname}` : "");
     api.meta().then(setMeta).catch(() => {});
     const q = new URLSearchParams(window.location.search);
     const want = q.get("tab") as Tab | null;
@@ -86,6 +89,10 @@ export default function Home() {
   }, []);
 
   // Ghi mục đang xem lên địa chỉ trang: tải lại / chia sẻ / nút Quay lại đều về đúng chỗ
+  useEffect(() => {
+    if (chart || soloTarot) track("view", tab);
+  }, [tab, chart, soloTarot]);
+
   useEffect(() => {
     if (!chart && !soloTarot) return;
     const url = `?tab=${tab}`;
@@ -136,6 +143,8 @@ export default function Home() {
         }).catch(() => {});
       }
       setStoredBirth(b);
+      setTrackProfile(b);
+      track("open_profile", openTab);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
     } catch (e) {
       setErr((e as Error).message);
@@ -146,6 +155,7 @@ export default function Home() {
 
   const runAI = async (title: string, body: Record<string, unknown>) => {
     if (!birth) return;
+    track("ai_reading", tab, title);
     setAi({ title, text: "", loading: true, error: "" });
     let acc = "";
     try {
@@ -208,6 +218,7 @@ export default function Home() {
 
     <main className={`no-print mx-auto w-full max-w-6xl px-4 py-5 sm:py-8 grid gap-5 ${appMode ? "has-bottom-nav" : ""}`}>
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
+      <TrialNotice />
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {/* ================= TRANG CHỦ ================= */}

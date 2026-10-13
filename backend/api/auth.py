@@ -160,6 +160,9 @@ def logout(resp: Response, tv_session: str | None = Cookie(default=None)):
 
 @router.get("/auth/me")
 def me(user: dict | None = Depends(current_user)):
+    from .feedback import ADMINS
+    if user:
+        user = {**user, "is_admin": user["email"].lower() in ADMINS}
     return {"user": user}
 
 

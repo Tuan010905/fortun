@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
-import { api, Birth, CompatResult, User } from "@/lib/api";
+import { api, Birth, CompatResult, track, User } from "@/lib/api";
 import { RichText } from "./Narrative";
 import PartnerPicker from "./PartnerPicker";
 import { KeyFacts, Sources } from "./Section";
@@ -18,6 +18,7 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
 
   const run = async (p: Birth | null = partner) => {
     if (!p) return;
+    track("hop_doi", "hop_doi", `${kinds[kind] ?? kind} với ${p.name || "(không tên)"} — ${p.day}/${p.month}/${p.year}`);
     setBusy(true);
     setErr("");
     try {

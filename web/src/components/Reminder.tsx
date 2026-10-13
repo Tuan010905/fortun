@@ -2,7 +2,7 @@
 
 /** Bật/tắt thông báo nhắc «Hôm nay của bạn» mỗi sáng (Web Push). iPhone: phải mở từ Màn hình chính (iOS 16.4+). */
 import { useEffect, useState } from "react";
-import { Birth } from "@/lib/api";
+import { Birth, track } from "@/lib/api";
 
 const KEY = "tuvi.nhac";
 type State = "loading" | "unsupported" | "ios_install" | "denied" | "off" | "on" | "insecure";
@@ -56,6 +56,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
       await postJson("/api/push/subscribe", { subscription: sub.toJSON(), birth, hour });
       try { localStorage.setItem(KEY, JSON.stringify({ name: birth.name, hour })); } catch {}
       setState("on");
+      track("nhac_bat", "hom_nay", `${hour}:00`);
       setMsg("Đã bật. Bấm «Gửi thử» để xem thông báo trông thế nào.");
     } catch (e) {
       setMsg((e as Error).message);
@@ -69,6 +70,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
       const sub = await reg?.pushManager.getSubscription();
       if (sub) { await postJson("/api/push/unsubscribe", { endpoint: sub.endpoint }); await sub.unsubscribe(); }
       try { localStorage.removeItem(KEY); } catch {}
+      track("nhac_tat", "hom_nay");
       setState("off");
     } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
   };

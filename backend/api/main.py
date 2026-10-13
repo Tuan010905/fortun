@@ -19,6 +19,7 @@ from tuvi import ai
 
 from .auth import router as auth_router
 from .feedback import router as feedback_router
+from . import activity
 from .ratelimit import limit
 from .db import connect, init_db
 from . import push
@@ -52,8 +53,10 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credenti
                    allow_methods=["*"], allow_headers=["*"])
 init_db()
 push.init()
+activity.init()
 app.include_router(auth_router)
 app.include_router(feedback_router)
+app.include_router(activity.router)
 
 
 class UserContext(BaseModel):

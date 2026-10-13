@@ -116,3 +116,11 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
   Chỉ nhận endpoint của dịch vụ đẩy thật (Apple/Google/Mozilla/Microsoft); không lưu họ tên.
 - iPhone: phải «Thêm vào MH chính» rồi mở từ đó mới bật được (iOS 16.4+). Thẻ «Nhắc» trong tab Hôm nay tự hướng dẫn.
 - launch.json có `phone-web` và `phone-tunnel` để chạy thử từng phần trong Claude (bộ chạy thử không đọc được tệp script mới).
+
+## Nhật ký dùng thử + trang quản trị (13/10/2026)
+- `/admin` (chỉ email trong `TUVI_ADMIN_EMAILS` ở `backend/.env`; menu Tài khoản có lối vào). Xem: số người hôm nay/7 ngày,
+  mục xem nhiều, từng thiết bị (tên hồ sơ đã nhập, thiết bị/trình duyệt, 3 phần đầu IP, lần đầu/cuối), nhật ký từng người
+  (mở hồ sơ kèm ngày sinh, xem mục, hỏi AI nguyên văn, rút Tarot, chọn ngày, hợp đôi, kiểm chứng, định giờ, PDF, bật/tắt nhắc).
+- Bảng `activity` (`backend/api/activity.py`), tự xóa sau 90 ngày; quản trị viên xóa được dữ liệu từng người.
+- Người dùng được báo: hộp «Bản dùng thử» lần đầu mở app + Chính sách bảo mật mục 1.
+- Ghi sự kiện ở frontend bằng `track()` (`web/src/lib/api.ts`); hồ sơ đang xem gắn qua `setTrackProfile()`.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { api, streamText, TarotCard, TarotHistoryItem, TarotPick, TarotReading, TarotSpread, User } from "@/lib/api";
+import { api, streamText, track, TarotCard, TarotHistoryItem, TarotPick, TarotReading, TarotSpread, User } from "@/lib/api";
 import { AIReading } from "./AIPanel";
 import { KeyFacts, Sources } from "./Section";
 
@@ -161,6 +161,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
   const need = sp?.so_la ?? 3;
 
   const run = async (chosen: number[] | null) => {
+    track("tarot_draw", "tarot", `${deck?.spreads[spread]?.ten ?? spread}${chosen ? " · tự chọn" : " · ngẫu nhiên"}${question.trim() ? ` — ${question.trim()}` : ""}`);
     setErr("");
     setAi({ text: "", loading: false, error: "" });
     try {

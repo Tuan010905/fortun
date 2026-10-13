@@ -16,6 +16,10 @@ export default function Privacy() {
         <li>Phản hồi 👍/👎 về các đoạn luận giải (kèm mã ngẫu nhiên của trình duyệt, không gắn với danh tính nếu bạn chưa đăng nhập).</li>
         <li>Nếu bật «Nhắc mỗi sáng»: ngày giờ sinh của lá số được nhắc, giờ nhắc và địa chỉ nhận thông báo do trình duyệt cấp
           (không chứa tên hay số điện thoại). Bấm «Tắt nhắc» là xóa ngay khỏi máy chủ.</li>
+        <li>Nhật ký dùng thử: các mục bạn mở, thao tác (rút Tarot, chọn ngày, hợp đôi…), câu hỏi gửi AI, tên và ngày giờ sinh của
+          hồ sơ đang xem, loại thiết bị/trình duyệt và 3 phần đầu địa chỉ mạng (không lưu đầy đủ). Gắn với một mã ngẫu nhiên của
+          trình duyệt, không cần tài khoản. Chỉ quản trị viên xem được, dùng để cải thiện app; tự xóa sau 90 ngày. Bạn có thể yêu cầu
+          xóa sớm hơn.</li>
       </ul>
       <h2 className="font-serif text-lg font-bold">2. Mục đích sử dụng</h2>
       <p>Chỉ để tính lá số, hiển thị luận giải, lưu lại cho bạn xem lần sau và cải thiện chất lượng luận giải. Chúng tôi

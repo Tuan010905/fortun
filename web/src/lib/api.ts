@@ -152,7 +152,7 @@ export type DaiVanStory = {
   score: number; current: boolean; text: string; basis: { positions: number[]; stars: string[] };
 };
 
-export type User = { id: number; email: string; name: string };
+export type User = { id: number; email: string; name: string; is_admin?: boolean };
 export type SavedProfile = {
   id: number; label: string; relation: string; relation_label: string; birth: Birth; created_at: string; updated_at: string;
 };
@@ -454,3 +454,41 @@ export async function streamText(path: string, body: unknown, onChunk: (t: strin
 
 export const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tị", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 export const tamPhuong = (pos: number) => [pos, (pos + 4) % 12, (pos + 8) % 12, (pos + 6) % 12];
+
+// ---------------- Nhật ký dùng thử (chỉ quản trị viên xem) ----------------
+export type TrackEvent = "open_app" | "open_profile" | "view" | "ai_question" | "ai_reading" | "tarot_draw" | "chon_ngay"
+  | "hop_doi" | "kiem_chung" | "dinh_gio" | "pdf" | "nhac_bat" | "nhac_tat";
+let trackProfile: { name: string; birth: string } | null = null;
+
+/** Hồ sơ đang xem — gắn vào mọi sự kiện sau đó để quản trị viên biết ai đang dùng. */
+export function setTrackProfile(b: Birth | null) {
+  trackProfile = b ? {
+    name: b.name || "",
+    birth: `${String(b.day).padStart(2, "0")}/${String(b.month).padStart(2, "0")}/${b.year}${b.calendar === "am" ? " ÂL" : ""} · ${String(b.hour).padStart(2, "0")}:${String(b.minute ?? 0).padStart(2, "0")} · ${b.gender === "nu" ? "Nữ" : "Nam"}`,
+  } : null;
+}
+
+/** Ghi một sự kiện; không bao giờ làm hỏng thao tác của người dùng (lỗi mạng thì bỏ qua). */
+export function track(event: TrackEvent, section = "", detail = "") {
+  try {
+    const standalone = window.matchMedia?.("(display-mode: standalone)").matches
+      || (navigator as unknown as { standalone?: boolean }).standalone === true;
+    fetch("/api/track", {
+      method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ client_id: clientId(), event, section, detail: detail.slice(0, 500), profile: trackProfile, standalone }),
+    }).catch(() => {});
+  } catch { /* bỏ qua */ }
+}
+
+export const admin = {
+  summary: () => send<{ nguoi_7_ngay: number; nguoi_hom_nay: number; luot_7_ngay: number; hoi_ai_7_ngay: number;
+    muc_xem_nhieu: { section: string; n: number }[]; luu_giu_ngay: number }>("GET", "/api/admin/summary"),
+  visitors: () => send<{ visitors: AdminVisitor[] }>("GET", "/api/admin/visitors"),
+  activity: (clientId?: string) =>
+    send<{ activity: AdminEvent[] }>("GET", `/api/admin/activity${clientId ? `?client_id=${encodeURIComponent(clientId)}` : ""}`),
+  remove: (clientId: string) => send<{ ok: boolean; deleted: number }>("DELETE", `/api/admin/activity?client_id=${encodeURIComponent(clientId)}`),
+};
+export type AdminVisitor = { client_id: string; first_seen: string; last_seen: string; events: number; ai_questions: number;
+  names: string | null; device: string; net: string; email: string | null };
+export type AdminEvent = { id: number; ts: string; client_id: string; profile_name: string; profile_birth: string; event: string;
+  event_label: string; section: string; detail: string; device: string; net: string };

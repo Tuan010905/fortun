@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, Birth, Question } from "@/lib/api";
+import { api, Birth, Question, track } from "@/lib/api";
 import { KeyFacts, Sources } from "./Section";
 
 const ANSWERS: [string, string][] = [
@@ -38,6 +38,7 @@ export default function Verify({
 
   const answer = (id: string, v: string) => {
     const next = { ...ans, [id]: v };
+    track("kiem_chung", "kiem_chung", `${qs.find((q) => q.id === id)?.question ?? id} → ${v}`);
     setAns(next);
     api.score(next).then(setResult).catch(() => {});
   };
@@ -108,7 +109,10 @@ export default function Verify({
             <button type="button" className="btn-ghost" disabled={events.length >= 15}
               onClick={() => setEvents([...events, { year: new Date().getFullYear() - 1, kind: "cuoi_hoi" }])}>+ Thêm sự kiện</button>
             <button type="button" className="btn" disabled={events.length < 2}
-              onClick={() => api.rectify(birth, events).then((d) => setRect(d.results)).catch((e) => setErr(e.message))}>
+              onClick={() => {
+                track("dinh_gio", "kiem_chung", events.map((e) => `${e.year}: ${eventKinds[e.kind] ?? e.kind}`).join("; "));
+                api.rectify(birth, events).then((d) => setRect(d.results)).catch((e) => setErr(e.message));
+              }}>
               Tìm giờ sinh khớp nhất
             </button>
           </div>

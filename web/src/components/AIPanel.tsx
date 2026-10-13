@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Birth, streamText, TarotPick } from "@/lib/api";
+import { Birth, streamText, TarotPick, track } from "@/lib/api";
 import { Sources } from "./Section";
 
 // Markdown tối giản: tiêu đề, gạch đầu dòng, in đậm
@@ -39,6 +39,7 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
     setErr("");
     const prev = history;
     setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: "" }]);
+    track("ai_question", "hoi_ai", m);
     setBusy(true);
     try {
       let acc = "";
