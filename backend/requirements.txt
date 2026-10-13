@@ -8,3 +8,4 @@ skyfield==1.55        # bản đồ sao — giấy phép MIT; kéo theo numpy, j
 anthropic==1.11.0     # tùy chọn: AI Claude (trả phí)
 google-genai==2.28.0  # tùy chọn: AI Gemini
 pytest==9.1.1
+pywebpush==2.5.0  # thông báo đẩy nhắc mỗi sáng (miễn phí, chuẩn Web Push)

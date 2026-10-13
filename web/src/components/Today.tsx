@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
+import Reminder from "./Reminder";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
 
@@ -194,6 +195,7 @@ export default function Today({
           Ngày khá nhất trong tuần tới: <b>{r.best_next.weekday} {fmt(r.best_next.date)}</b> (ÂL {r.best_next.lunar}, điểm {r.best_next.score}).
         </p>
         <InstallHint />
+        {isToday && <Reminder birth={birth} />}
       </div>
     </div>
   );

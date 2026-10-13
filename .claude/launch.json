@@ -36,6 +36,24 @@
         "cd web && API_URL=http://127.0.0.1:8001 NEXT_DIST_DIR=.next-2 npm run dev -- --port 3001"
       ],
       "port": 3001
+    },
+    {
+      "name": "phone-web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd web && NEXT_DIST_DIR=.next-phone npx next build && NEXT_DIST_DIR=.next-phone exec npx next start --port 3002"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "phone-tunnel",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "mkdir -p backend/data/dien-thoai && exec \"$HOME/.local/bin/cloudflared\" tunnel --no-autoupdate --metrics 127.0.0.1:20241 --url http://localhost:3002 2>&1 | tee backend/data/dien-thoai/tunnel.log"
+      ],
+      "port": 20241
     }
   ]
 }

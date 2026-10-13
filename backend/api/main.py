@@ -1,8 +1,12 @@
 """API Tử Vi. Chạy: uvicorn api.main:app --reload --port 8000"""
 from __future__ import annotations
 
+import asyncio
 import json
+import logging
 import os
+from contextlib import asynccontextmanager
+from urllib.parse import urlparse
 from datetime import date
 from typing import Literal
 
@@ -17,6 +21,7 @@ from .auth import router as auth_router
 from .feedback import router as feedback_router
 from .ratelimit import limit
 from .db import connect, init_db
+from . import push
 from .auth import current_user, require_user
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
@@ -33,11 +38,20 @@ from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
-app = FastAPI(title="AI Tử Vi", version="0.2.0")
+@asynccontextmanager
+async def lifespan(_app):
+    task = asyncio.create_task(_push_loop()) if os.environ.get("TUVI_PUSH", "1") == "1" else None
+    yield
+    if task:
+        task.cancel()
+
+
+app = FastAPI(title="AI Tử Vi", version="0.2.0", lifespan=lifespan)
 ALLOWED_ORIGINS = os.environ.get("TUVI_ORIGINS", "http://localhost:3000").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
 init_db()
+push.init()
 app.include_router(auth_router)
 app.include_router(feedback_router)
 
@@ -570,3 +584,91 @@ async def ai_chat(req: ChatReq):
         if warn:
             yield warn
     return StreamingResponse(gen(), media_type="text/plain; charset=utf-8")
+
+
+# ---------------- Thông báo đẩy: nhắc «Hôm nay của bạn» mỗi sáng ----------------
+# Chỉ nhận địa chỉ của dịch vụ đẩy thật (Apple/Google/Mozilla/Microsoft) — máy chủ sẽ gửi dữ liệu tới địa chỉ này,
+# nên không cho đăng ký URL tùy ý (tránh bị lợi dụng gọi vào mạng nội bộ).
+PUSH_HOSTS = ("push.apple.com", "fcm.googleapis.com", "push.services.mozilla.com", "notify.windows.com")
+
+
+class PushKeys(BaseModel):
+    p256dh: str = Field(max_length=200)
+    auth: str = Field(max_length=100)
+
+
+class PushSub(BaseModel):
+    endpoint: str = Field(max_length=1000)
+    keys: PushKeys
+
+
+class PushSubscribeReq(BaseModel):
+    subscription: PushSub
+    birth: BirthInput
+    hour: int = Field(7, ge=5, le=11)
+
+
+class PushEndpointReq(BaseModel):
+    endpoint: str = Field(max_length=1000)
+
+
+def _check_endpoint(url: str) -> None:
+    u = urlparse(url)
+    host = u.hostname or ""
+    if u.scheme != "https" or not any(host == h or host.endswith("." + h) for h in PUSH_HOSTS):
+        raise HTTPException(400, "Địa chỉ nhận thông báo không hợp lệ")
+
+
+def _morning_for(birth_json: str) -> dict:
+    c = BirthInput(**json.loads(birth_json)).chart()
+    return push.morning_message(today_report(c, push.today_vn()))
+
+
+@app.get("/api/push/key")
+def push_key():
+    return {"key": push.vapid()["public"]}
+
+
+@app.post("/api/push/subscribe", dependencies=[Depends(limit("push", 20))])
+def push_subscribe(req: PushSubscribeReq):
+    _check_endpoint(req.subscription.endpoint)
+    req.birth.chart()                       # lá số không hợp lệ thì báo lỗi ngay, không để tới sáng mai mới lỗi
+    birth = {**req.birth.model_dump(), "name": ""}   # nhắc không cần họ tên → không lưu
+    push.save(req.subscription.model_dump(), birth, req.hour)
+    return {"ok": True, "hour": req.hour}
+
+
+@app.post("/api/push/unsubscribe")
+def push_unsubscribe(req: PushEndpointReq):
+    push.remove(req.endpoint)
+    return {"ok": True}
+
+
+@app.post("/api/push/status")
+def push_status(req: PushEndpointReq):
+    row = push.get(req.endpoint)
+    return {"on": bool(row), "hour": row["hour"] if row else None}
+
+
+@app.post("/api/push/test", dependencies=[Depends(limit("push_test", 5))])
+async def push_test(req: PushEndpointReq):
+    row = push.get(req.endpoint)
+    if not row:
+        raise HTTPException(404, "Chưa bật nhắc trên thiết bị này")
+    ok = await asyncio.to_thread(push.send, row, _morning_for(row["birth_json"]))
+    if not ok:
+        raise HTTPException(502, "Không gửi được thông báo — hãy tắt rồi bật lại nhắc")
+    return {"ok": True}
+
+
+async def _push_loop():
+    log = logging.getLogger("tuvi.push")
+    while True:
+        try:
+            for row in await asyncio.to_thread(push.due):
+                msg = await asyncio.to_thread(_morning_for, row["birth_json"])
+                if await asyncio.to_thread(push.send, row, msg):
+                    push.mark_sent(row["endpoint"], push.today_vn())
+        except Exception:  # noqa: BLE001 — vòng nhắc không được chết vì một lỗi lẻ
+            log.exception("vòng nhắc buổi sáng lỗi")
+        await asyncio.sleep(60)

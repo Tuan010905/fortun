@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — Minh Giải (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 11/10/2026 · 88/88 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
+> Cập nhật: 11/10/2026 · 93/93 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -103,3 +103,16 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 4. Trang quản trị cho chuyên gia sửa luật & xem phản hồi 👎.
 5. Trang SEO tự động theo tuổi/năm; thẻ chia sẻ mạng xã hội; "Năm của bạn" dịp Tết; bảng gia đình; nhật ký đời.
 6. Đặt tên con hợp mệnh; ý kiến thứ hai (đọc ảnh lá số — Gemini miễn phí có đọc ảnh).
+
+## Dùng trên điện thoại + nhắc mỗi sáng (13/10/2026)
+- Chạy: `bash scripts/chay-dien-thoai.sh` trong Terminal (để cửa sổ mở). Script bật máy chủ, dựng bản web (`web/.next-phone`,
+  cổng 3002), mở Cloudflare quick tunnel (`~/.local/bin/cloudflared`, tải từ GitHub chính thức, đã kiểm SHA-256 và chữ ký
+  Cloudflare Inc.), in đường dẫn https; `caffeinate` giữ máy không ngủ. Đường dẫn ghi ở `backend/data/dien-thoai/url.txt`.
+- Hạn chế: quick tunnel đổi đường dẫn mỗi lần chạy lại → app trên Màn hình chính iPhone và đăng ký nhắc phải làm lại.
+  Muốn đường dẫn cố định miễn phí: ngrok (1 tên miền tĩnh miễn phí) hoặc Tailscale Funnel — cần tài khoản.
+- Nhắc mỗi sáng: Web Push chuẩn (pywebpush, khóa VAPID tự tạo ở `backend/data/vapid.json`). Bảng `push_subs`;
+  vòng lặp trong máy chủ mỗi 60 giây gửi tóm tắt «Hôm nay» (vận riêng, nên/tránh, giờ tốt, Tam Nương/Nguyệt Kỵ/xung tuổi)
+  đúng giờ đã chọn (5–11h, giờ VN), gửi bù tối đa 3 giờ nếu máy chủ tắt đúng lúc đó, mỗi ngày một lần.
+  Chỉ nhận endpoint của dịch vụ đẩy thật (Apple/Google/Mozilla/Microsoft); không lưu họ tên.
+- iPhone: phải «Thêm vào MH chính» rồi mở từ đó mới bật được (iOS 16.4+). Thẻ «Nhắc» trong tab Hôm nay tự hướng dẫn.
+- launch.json có `phone-web` và `phone-tunnel` để chạy thử từng phần trong Claude (bộ chạy thử không đọc được tệp script mới).

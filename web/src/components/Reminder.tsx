@@ -1,0 +1,134 @@
+"use client";
+
+/** Bật/tắt thông báo nhắc «Hôm nay của bạn» mỗi sáng (Web Push). iPhone: phải mở từ Màn hình chính (iOS 16.4+). */
+import { useEffect, useState } from "react";
+import { Birth } from "@/lib/api";
+
+const KEY = "tuvi.nhac";
+type State = "loading" | "unsupported" | "ios_install" | "denied" | "off" | "on" | "insecure";
+
+function b64ToBytes(b64: string) {
+  const s = atob((b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(s, (c) => c.charCodeAt(0));
+}
+
+async function postJson(path: string, body: unknown) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : `Lỗi máy chủ (${r.status})`);
+  return j;
+}
+
+export default function Reminder({ birth }: { birth: Birth }) {
+  const [state, setState] = useState<State>("loading");
+  const [hour, setHour] = useState(7);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const standalone = window.matchMedia("(display-mode: standalone)").matches
+        || (navigator as unknown as { standalone?: boolean }).standalone === true;
+      if (!window.isSecureContext) return setState("insecure");
+      if (ios && !standalone) return setState("ios_install");
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return setState("unsupported");
+      if (Notification.permission === "denied") return setState("denied");
+      const reg = await navigator.serviceWorker.register("/sw.js");
+      const sub = await reg.pushManager.getSubscription();
+      if (!sub) return setState("off");
+      const st = await postJson("/api/push/status", { endpoint: sub.endpoint }).catch(() => ({ on: false }));
+      if (st.on) { setHour(st.hour); setState("on"); } else setState("off");
+    })().catch(() => setState("unsupported"));
+  }, []);
+
+  const enable = async () => {
+    setBusy(true); setMsg("");
+    try {
+      // Phải gọi ngay trong lúc bấm nút — iPhone chỉ cho xin quyền khi người dùng chủ động bấm
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { setState(perm === "denied" ? "denied" : "off"); return; }
+      const reg = await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.ready;
+      const { key } = await fetch("/api/push/key").then((r) => r.json());
+      const sub = (await reg.pushManager.getSubscription())
+        || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) });
+      await postJson("/api/push/subscribe", { subscription: sub.toJSON(), birth, hour });
+      try { localStorage.setItem(KEY, JSON.stringify({ name: birth.name, hour })); } catch {}
+      setState("on");
+      setMsg("Đã bật. Bấm «Gửi thử» để xem thông báo trông thế nào.");
+    } catch (e) {
+      setMsg((e as Error).message);
+    } finally { setBusy(false); }
+  };
+
+  const disable = async () => {
+    setBusy(true); setMsg("");
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const sub = await reg?.pushManager.getSubscription();
+      if (sub) { await postJson("/api/push/unsubscribe", { endpoint: sub.endpoint }); await sub.unsubscribe(); }
+      try { localStorage.removeItem(KEY); } catch {}
+      setState("off");
+    } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
+  };
+
+  const test = async () => {
+    setBusy(true); setMsg("");
+    try {
+      const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+      if (!sub) throw new Error("Chưa bật nhắc trên thiết bị này");
+      await postJson("/api/push/test", { endpoint: sub.endpoint });
+      setMsg("Đã gửi — thông báo sẽ hiện sau vài giây.");
+    } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
+  };
+
+  if (state === "loading") return null;
+  const hours = [5, 6, 7, 8, 9, 10, 11];
+
+  return (
+    <div className="rounded-lg border border-line p-3 grid gap-2 text-sm">
+      <div className="font-semibold">🔔 Nhắc «Hôm nay» mỗi sáng</div>
+      {state === "insecure" && (
+        <p className="text-muted">Thông báo chỉ hoạt động khi mở app qua đường dẫn <b>https://</b>. Hãy mở bằng đường dẫn chia sẻ cho điện thoại.</p>
+      )}
+      {state === "ios_install" && (
+        <ol className="text-muted list-decimal pl-5 grid gap-0.5">
+          <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới Safari.</li>
+          <li>Chọn <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li>
+          <li>Mở <b>Minh Giải</b> từ màn hình chính, vào lại tab Hôm nay để bật nhắc.</li>
+        </ol>
+      )}
+      {state === "unsupported" && <p className="text-muted">Trình duyệt này chưa hỗ trợ thông báo. Trên iPhone cần iOS 16.4 trở lên.</p>}
+      {state === "denied" && (
+        <p className="text-muted">Bạn đã chặn thông báo. Mở <b>Cài đặt → Thông báo → Minh Giải</b> (iPhone) hoặc cài đặt trang (máy tính) để cho phép lại.</p>
+      )}
+      {(state === "off" || state === "on") && (
+        <>
+          <p className="text-muted">
+            Mỗi sáng gửi tóm tắt: điểm vận riêng, nên làm, nên tránh, giờ tốt — của <b>{birth.name || "lá số này"}</b>.
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="flex items-center gap-1.5">Giờ nhắc
+              <select className="input w-auto" value={hour} disabled={busy} onChange={(e) => setHour(Number(e.target.value))}>
+                {hours.map((h) => <option key={h} value={h}>{h}:00</option>)}
+              </select>
+            </label>
+            {state === "off" ? (
+              <button type="button" className="btn" disabled={busy} onClick={enable}>{busy ? "Đang bật…" : "Bật nhắc"}</button>
+            ) : (
+              <>
+                <button type="button" className="btn-ghost" disabled={busy} onClick={enable}>Lưu giờ / đổi lá số</button>
+                <button type="button" className="btn-ghost" disabled={busy} onClick={test}>Gửi thử</button>
+                <button type="button" className="btn-ghost" disabled={busy} onClick={disable}>Tắt nhắc</button>
+              </>
+            )}
+          </div>
+          {state === "on" && <p className="text-xs text-good">Đang bật — nhắc lúc {hour}:00 (giờ Việt Nam).</p>}
+          <p className="text-xs text-muted">Máy chủ phải đang chạy vào giờ nhắc thì mới gửi được.</p>
+        </>
+      )}
+      {msg && <p className="text-xs">{msg}</p>}
+    </div>
+  );
+}
