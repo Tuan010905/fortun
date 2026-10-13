@@ -6,7 +6,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd backend && TUVI_AI_PROVIDER=${TUVI_AI_PROVIDER:-ollama} .venv/bin/python -m uvicorn api.main:app --port 8000"
+        "cd backend && .venv/bin/python -m uvicorn api.main:app --port 8000"
       ],
       "port": 8000
     },
@@ -24,7 +24,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd backend && TUVI_AI_PROVIDER=${TUVI_AI_PROVIDER:-ollama} .venv/bin/python -m uvicorn api.main:app --reload --port 8001"
+        "cd backend && .venv/bin/python -m uvicorn api.main:app --reload --port 8001"
       ],
       "port": 8001
     },

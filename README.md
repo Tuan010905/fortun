@@ -29,6 +29,16 @@ Mở http://localhost:3000
 Toàn bộ lá số, luận giải chi tiết "vì… nên…", vận hạn và kiểm chứng **chạy không cần AI**. AI chỉ giúp viết
 lại thành văn mượt hơn và trả lời hỏi đáp. Có 3 lựa chọn:
 
+Cách tiện nhất: ghi cấu hình vào tệp `backend/.env` (tệp ẩn trên Mac — bấm Cmd + Shift + . trong Finder để thấy;
+tệp không lên git). Máy chủ tự đọc tệp này khi khởi động, ví dụ:
+
+```
+TUVI_AI_PROVIDER=gemini
+GEMINI_API_KEY=key-lấy-ở-aistudio.google.com
+```
+
+Hoặc đặt biến môi trường trực tiếp như các lệnh dưới đây (biến môi trường được ưu tiên hơn `.env`).
+
 **1. Ollama — miễn phí hoàn toàn, chạy ngay trên máy** (cần ~5 GB ổ đĩa, máy 16 GB RAM chạy tốt).
 Cài ứng dụng từ https://ollama.com, rồi tải model hỗ trợ tiếng Việt tốt:
 
