@@ -36,7 +36,9 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-2/types/**/*.ts",
-    ".next-2/dev/types/**/*.ts"
+    ".next-2/dev/types/**/*.ts",
+    ".next-phone/types/**/*.ts",
+    ".next-phone/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
