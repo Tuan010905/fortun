@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForTun — Bảng logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6efe2; --surface:#fffbf3; --ink:#241a14; --muted:#6f6254; --line:#e3d4b9; --accent:#9b2c2c; --gold:#b7862b; --gold-soft:#f6e8c8; --night:#0b1026; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Be Vietnam Pro",system-ui,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 16px 64px; display:grid; gap:28px; }
+  h1,h2,.serif { font-family:"Noto Serif",Georgia,serif; }
+  h1 { margin:0; font-size:2rem; } h2 { margin:0 0 4px; font-size:1.35rem; }
+  .lead { color:var(--muted); margin:6px 0 0; line-height:1.6; }
+  .concept { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px; display:grid; gap:18px; }
+  .tag { display:inline-block; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .row { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap:14px; }
+  .tile { border-radius:12px; padding:22px; display:grid; place-items:center; gap:10px; min-height:190px; border:1px solid var(--line); }
+  .tile.light { background:var(--bg); } .tile.dark { background:var(--night); border-color:#1d2547; } .tile.white { background:#fff; }
+  .cap { font-size:.75rem; color:var(--muted); } .dark .cap { color:#a9a5c6; }
+  .lockup { display:flex; align-items:center; gap:12px; }
+  .word { font-family:"Noto Serif",Georgia,serif; font-weight:700; font-size:2.3rem; letter-spacing:-.01em; line-height:1; position:relative; }
+  .word .for { color:var(--ink); } .dark .word .for { color:#ece8f8; }
+  .word .tun { color:var(--accent); position:relative; } .dark .word .tun { color:#f3d58a; }
+  .word .spark { position:absolute; width:.42em; height:.42em; left:-.16em; top:-.3em; }
+  .slogan { font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+  .dark .slogan { color:#a9a5c6; }
+  .sizes { display:flex; align-items:end; gap:18px; }
+  .why { margin:0; padding-left:18px; color:var(--muted); line-height:1.6; font-size:.92rem; }
+  .slogans { display:grid; gap:10px; }
+  .sl { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:grid; gap:4px; }
+  .sl b { font-family:"Noto Serif",Georgia,serif; font-size:1.15rem; }
+  .sl span { color:var(--muted); font-size:.9rem; }
+  .star { color:var(--gold); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- ngôi sao 4 cánh (cạnh cong) — dùng chung -->
+    <path id="sparkle" d="M50 6 Q54.5 45.5 94 50 Q54.5 54.5 50 94 Q45.5 54.5 6 50 Q45.5 45.5 50 6Z"/>
+
+    <!-- A · Sao Bốn Hướng -->
+    <symbol id="markA" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="#9b2c2c"/>
+      <circle cx="50" cy="50" r="31" fill="none" stroke="#b7862b" stroke-width="1.6" opacity=".55"/>
+      <g fill="#b7862b" opacity=".85">
+        <circle cx="71.9" cy="28.1" r="2.6"/><circle cx="28.1" cy="28.1" r="2.6"/><circle cx="71.9" cy="71.9" r="2.6"/><circle cx="28.1" cy="71.9" r="2.6"/>
+      </g>
+      <use href="#sparkle" fill="#e9c46a" transform="translate(50 50) scale(.78) translate(-50 -50)"/>
+      <circle cx="50" cy="50" r="4.2" fill="#9b2c2c"/>
+    </symbol>
+
+    <!-- B · Chữ T dưới ngôi sao -->
+    <symbol id="markB" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#9b2c2c"/>
+      <path d="M25 47 Q50 37 75 47" fill="none" stroke="#f6e8c8" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M50 43 V79" stroke="#f6e8c8" stroke-width="7.5" stroke-linecap="round"/>
+      <use href="#sparkle" fill="#e9c46a" transform="translate(50 22) scale(.2) translate(-50 -50)"/>
+    </symbol>
+
+    <!-- C · Quỹ đạo -->
+    <symbol id="markC" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="24" fill="#2a1f17"/>
+      <ellipse cx="50" cy="52" rx="34" ry="14" fill="none" stroke="#b7862b" stroke-width="2.2" transform="rotate(-22 50 52)"/>
+      <text x="50" y="66" text-anchor="middle" font-family="Noto Serif, Georgia, serif" font-weight="700" font-size="44" fill="#fffbf3">F</text>
+      <use href="#sparkle" fill="#e9c46a" transform="translate(79 35) scale(.17) translate(-50 -50)"/>
+      <circle cx="21" cy="66" r="3.4" fill="#c0504d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <header>
+    <span class="tag">Bảng logo · ForTun</span>
+    <h1>Ba hướng logo cho ForTun</h1>
+    <p class="lead">Cả ba giữ màu son – đồng của app. Chữ <b>For</b> màu mực, <b>Tun</b> màu son để người xem nhận ra hai lớp nghĩa:
+      <i>fortune</i> (vận mệnh) và <i>Tun</i>. Một ngôi sao bốn cánh nhỏ đậu trên chữ T.</p>
+  </header>
+
+  <!-- ========== A ========== -->
+  <section class="concept">
+    <div><span class="tag">Hướng A</span><h2>Sao Bốn Hướng</h2></div>
+    <div class="row">
+      <div class="tile light"><div class="lockup"><svg width="64" height="64"><use href="#markA"/></svg>
+        <div><div class="word"><span class="for">For</span><span class="tun"><svg class="spark" viewBox="0 0 100 100"><use href="#sparkle" fill="#b7862b"/></svg>Tun</span></div>
+        <div class="slogan">Vận mệnh, có căn cứ</div></div></div><div class="cap">Nền sáng</div></div>
+      <div class="tile dark"><div class="lockup"><svg width="64" height="64"><use href="#markA"/></svg>
+        <div><div class="word"><span class="for">For</span><span class="tun"><svg class="spark" viewBox="0 0 100 100"><use href="#sparkle" fill="#e9c46a"/></svg>Tun</span></div>
+        <div class="slogan">Vận mệnh, có căn cứ</div></div></div><div class="cap">Nền tối</div></div>
+      <div class="tile white"><div class="sizes"><svg width="120" height="120"><use href="#markA"/></svg><svg width="60" height="60"><use href="#markA"/></svg><svg width="32" height="32"><use href="#markA"/></svg><svg width="16" height="16"><use href="#markA"/></svg></div><div class="cap">Biểu tượng app · 120 / 60 / 32 / 16 px</div></div>
+    </div>
+    <ul class="why">
+      <li>Ngôi sao bốn cánh = <b>bốn hệ thống ngang hàng</b> (Tử Vi, Thần số học, Bản đồ sao, Tarot), đồng thời là <b>hoa la bàn</b> — «đi đường có hướng».</li>
+      <li>Vòng tròn mảnh và 4 chấm nhỏ = quỹ đạo, lá số, sự đầy đủ. Kế thừa ngôi sao trong logo cũ nên chuyển đổi nhẹ nhàng.</li>
+      <li>Dễ đọc ở cỡ 16 px, hợp làm biểu tượng app iPhone.</li>
+    </ul>
+  </section>
+
+  <!-- ========== B ========== -->
+  <section class="concept">
+    <div><span class="tag">Hướng B</span><h2>Chữ T dưới ngôi sao</h2></div>
+    <div class="row">
+      <div class="tile light"><div class="lockup"><svg width="64" height="64"><use href="#markB"/></svg>
+        <div><div class="word"><span class="for">For</span><span class="tun"><svg class="spark" viewBox="0 0 100 100"><use href="#sparkle" fill="#b7862b"/></svg>Tun</span></div>
+        <div class="slogan">Sao chỉ đường, bạn quyết định</div></div></div><div class="cap">Nền sáng</div></div>
+      <div class="tile dark"><div class="lockup"><svg width="64" height="64"><use href="#markB"/></svg>
+        <div><div class="word"><span class="for">For</span><span class="tun"><svg class="spark" viewBox="0 0 100 100"><use href="#sparkle" fill="#e9c46a"/></svg>Tun</span></div>
+        <div class="slogan">Sao chỉ đường, bạn quyết định</div></div></div><div class="cap">Nền tối</div></div>
+      <div class="tile white"><div class="sizes"><svg width="120" height="120"><use href="#markB"/></svg><svg width="60" height="60"><use href="#markB"/></svg><svg width="32" height="32"><use href="#markB"/></svg><svg width="16" height="16"><use href="#markB"/></svg></div><div class="cap">Biểu tượng app · 120 / 60 / 32 / 16 px</div></div>
+    </div>
+    <ul class="why">
+      <li>Chữ <b>T của Tun</b> có thanh ngang cong như đường chân trời, ngôi sao mọc phía trên — một người đứng dưới bầu trời, nhìn sao để định hướng.</li>
+      <li>Nhìn cũng giống người dang tay đón — thân thiện, mang dấu ấn cá nhân «Tun» rõ nhất.</li>
+      <li>Hình tròn, tối giản, hợp làm ảnh đại diện mạng xã hội.</li>
+    </ul>
+  </section>
+
+  <!-- ========== C ========== -->
+  <section class="concept">
+    <div><span class="tag">Hướng C</span><h2>Quỹ đạo</h2></div>
+    <div class="row">
+      <div class="tile light"><div class="lockup"><svg width="64" height="64"><use href="#markC"/></svg>
+        <div><div class="word"><span class="for">For</span><span class="tun"><svg class="spark" viewBox="0 0 100 100"><use href="#sparkle" fill="#b7862b"/></svg>Tun</span></div>
+        <div class="slogan">Xem để hiểu, không để sợ</div></div></div><div class="cap">Nền sáng</div></div>
+      <div class="tile dark"><div class="lockup"><svg width="64" height="64"><use href="#markC"/></svg>
+        <div><div class="word"><span class="for">For</span><span class="tun"><svg class="spark" viewBox="0 0 100 100"><use href="#sparkle" fill="#e9c46a"/></svg>Tun</span></div>
+        <div class="slogan">Xem để hiểu, không để sợ</div></div></div><div class="cap">Nền tối</div></div>
+      <div class="tile white"><div class="sizes"><svg width="120" height="120"><use href="#markC"/></svg><svg width="60" height="60"><use href="#markC"/></svg><svg width="32" height="32"><use href="#markC"/></svg><svg width="16" height="16"><use href="#markC"/></svg></div><div class="cap">Biểu tượng app · 120 / 60 / 32 / 16 px</div></div>
+    </div>
+    <ul class="why">
+      <li>Chữ <b>F</b> nằm giữa một quỹ đạo nghiêng, có ngôi sao và một hành tinh nhỏ màu son — gợi bản đồ sao và vòng vận.</li>
+      <li>Nền mực đậm, sang trọng, khác hẳn đối thủ dùng tím – vàng kim.</li>
+      <li>Nhược: chi tiết quỹ đạo mờ đi ở cỡ 16 px.</li>
+    </ul>
+  </section>
+
+  <!-- ========== KHẨU HIỆU ========== -->
+  <section class="concept">
+    <div><span class="tag">Khẩu hiệu</span><h2>Lựa chọn khẩu hiệu</h2></div>
+    <div class="slogans">
+      <div class="sl"><b><span class="star">✦</span> Vận mệnh, có căn cứ.</b><span>«ForTun» = fortune = vận mệnh; «có căn cứ» là điểm khác biệt cốt lõi. Ngắn, nói đúng app làm gì.</span></div>
+      <div class="sl"><b><span class="star">✦</span> Sao chỉ đường, bạn quyết định.</b><span>Đặt người dùng làm chủ — đúng tinh thần «để tham khảo», tránh cảm giác số phận an bài. Hợp với hướng B.</span></div>
+      <div class="sl"><b><span class="star">✦</span> Xem để hiểu, không để sợ.</b><span>Khác biệt rõ với lối «phán hạn – bán giải hạn». Gây chú ý, dễ nhớ.</span></div>
+      <div class="sl"><b>Hiểu mình có căn cứ.</b><span>Khẩu hiệu đang dùng — vẫn tốt, nhưng không gắn với chữ «fortune».</span></div>
+      <div class="sl"><b>Bốn góc nhìn, một con đường.</b><span>Nhấn mạnh 4 hệ thống ngang hàng.</span></div>
+      <div class="sl"><b>Fortune, with reasons.</b><span>Bản tiếng Anh cho «Vận mệnh, có căn cứ» — dùng khi ra quốc tế.</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
