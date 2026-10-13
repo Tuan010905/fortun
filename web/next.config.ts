@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   // AI chạy cục bộ (Ollama) có thể mất >30s trước khi trả chữ đầu tiên; mặc định Next cắt proxy sau 30s.
   experimental: { proxyTimeout: 10 * 60 * 1000 },
+  // Không tự nén (gzip) ở Next: nén làm câu trả lời AI bị gom lại rồi mới gửi, người dùng không thấy chữ chạy dần.
+  // Cloudflare Tunnel / máy chủ phía trước đã tự nén khi gửi ra Internet.
+  compress: false,
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
   },

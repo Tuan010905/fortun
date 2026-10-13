@@ -18,7 +18,7 @@ function CardBack({ onClick, picked, label }: { onClick?: () => void; picked?: b
 }
 
 function CardFace({ c, size = "md", onClick, cross }: { c: TarotCard; size?: "sm" | "md" | "lg"; onClick?: () => void; cross?: boolean }) {
-  const w = { sm: "w-16", md: "w-24 sm:w-28", lg: "w-36" }[size];
+  const w = { sm: "w-16", md: "w-[5.25rem] sm:w-28", lg: "w-36" }[size];
   return (
     <button type="button" onClick={onClick} className={`${w} shrink-0`} title={`${c.ten_vi}${c.nguoc_la ? " (ngược)" : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -258,12 +258,12 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
           {res.spread === "celtic"
             ? <CelticLayout r={res} onPick={setFocus} />
             : (
-              <div className="flex flex-wrap justify-center gap-4">
+              <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
                 {res.positions.map((p, i) => (
-                  <div key={i} className={`flex flex-col items-center gap-1 rounded-lg p-1 ${focus === i ? "bg-gold-soft" : ""}`}>
+                  <div key={i} className={`flex flex-col items-center gap-1 rounded-lg p-1 max-w-[6rem] sm:max-w-none ${focus === i ? "bg-gold-soft" : ""}`}>
                     <CardFace c={p.card} onClick={() => setFocus(i)} />
                     <span className="text-xs font-semibold text-center">{p.vi_tri}</span>
-                    <span className="text-[11px] text-muted">{p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</span>
+                    <span className="text-[11px] text-muted text-center leading-tight">{p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</span>
                   </div>
                 ))}
               </div>

@@ -204,7 +204,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
                   {d.bodies.map((b) => (
                     <tr key={b.key} className="border-b border-line">
                       <td className="py-1 pr-2 w-6 text-lg">{b.ky_hieu + T}</td>
-                      <td className="pr-2">{b.ten}</td>
+                      <td className="pr-2 whitespace-nowrap">{b.ten}</td>
                       <td className="pr-2 whitespace-nowrap">{SIGN_GLYPH[b.cung] + T} {b.cung_ten} {b.do}</td>
                       <td className="pr-2 text-muted whitespace-nowrap">nhà {b.nha}</td>
                       <td className="text-bad text-xs">{b.nghich_hanh && !["sun", "moon", "node", "south_node"].includes(b.key) ? "R" : ""}</td>

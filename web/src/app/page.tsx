@@ -48,6 +48,7 @@ export default function Home() {
   const [highlight, setHighlight] = useState<{ positions: number[]; stars: string[] } | null>(null);
   const [yearStars, setYearStars] = useState<YearForecast | null>(null);
   const [showLuu, setShowLuu] = useState(true);
+  const [gridOpen, setGridOpen] = useState(false);   // điện thoại: lá số thu gọn ở các mục không phải «Lá số»
   const [ai, setAi] = useState<{ title: string; text: string; loading: boolean; error: string } | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [storedBirth, setStoredBirth] = useState<Birth | null>(null);
@@ -218,7 +219,7 @@ export default function Home() {
 
     <main className={`no-print mx-auto w-full max-w-6xl px-4 py-5 sm:py-8 grid gap-5 ${appMode ? "has-bottom-nav" : ""}`}>
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
-      <TrialNotice />
+      <TrialNotice raised={appMode} />
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {/* ================= TRANG CHỦ ================= */}
@@ -293,8 +294,12 @@ export default function Home() {
           )}
 
           <div className={`grid gap-6 items-start ${showGrid ? "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]" : "max-w-5xl w-full mx-auto"}`}>
+            {showGrid && chart && tab !== "la_so" && (
+              <button type="button" className="btn-ghost justify-self-start lg:hidden" aria-expanded={gridOpen}
+                onClick={() => setGridOpen((v) => !v)}>{gridOpen ? "▴ Ẩn lá số" : "▾ Xem lá số"}</button>
+            )}
             {showGrid && chart && (
-              <div className="grid gap-3 lg:sticky lg:top-24">
+              <div className={`${tab !== "la_so" && !gridOpen ? "hidden lg:grid" : "grid"} gap-3 lg:sticky lg:top-24`}>
                 <ChartGrid
                   palaces={chart.palaces}
                   info={chart.info}

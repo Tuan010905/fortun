@@ -10,6 +10,7 @@ Nguyên tắc: AI chỉ diễn đạt dữ liệu có cấu trúc + luận giả
 from __future__ import annotations
 
 import json
+import logging
 import os
 from collections.abc import AsyncIterator
 
@@ -27,6 +28,8 @@ EFFORT = os.environ.get("TUVI_AI_EFFORT", "medium")
 # rồi tới Ollama trên máy (nếu đang chạy). Tất cả đều miễn phí.
 GEMINI_FALLBACK = [m.strip() for m in os.environ.get("TUVI_AI_FALLBACK", "gemini-3.1-flash-lite").split(",") if m.strip()]
 LOCAL_FALLBACK = os.environ.get("TUVI_AI_LOCAL_FALLBACK", "1") == "1"
+GEMINI_TIMEOUT_MS = int(os.environ.get("TUVI_GEMINI_TIMEOUT_MS", "15000"))
+log = logging.getLogger("tuvi.ai")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 
 SYSTEM_RULES = """Bạn là chuyên gia Tử Vi Đẩu Số (Nam phái) viết luận giải bằng tiếng Việt cho người dùng phổ thông.
@@ -108,7 +111,10 @@ async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYS
     from google import genai
     from google.genai import types
     if _gemini is None:
-        _gemini = genai.Client()  # đọc GEMINI_API_KEY / GOOGLE_API_KEY từ môi trường
+        # Không để thư viện tự thử lại khi Gemini quá tải (503) — mặc định nó thử lại cả phút, người dùng phải chờ;
+        # ta tự chuyển sang model dự phòng / Ollama ngay. timeout tính bằng mili giây cho lúc kết nối và chờ chữ đầu tiên.
+        _gemini = genai.Client(http_options=types.HttpOptions(  # đọc GEMINI_API_KEY / GOOGLE_API_KEY từ môi trường
+            timeout=GEMINI_TIMEOUT_MS, retry_options=types.HttpRetryOptions(attempts=1)))
     contents = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
                 for m in messages]
     model = model or MODELS["gemini"]
@@ -125,7 +131,8 @@ async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYS
 async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
                          temperature: float = 0.6) -> AsyncIterator[str]:
     import httpx
-    body = {"model": MODELS["ollama"], "stream": True,
+    # keep_alive: giữ model trong bộ nhớ 1 giờ — khi Gemini quá tải phải dùng Ollama thì không mất ~30 giây nạp lại model
+    body = {"model": MODELS["ollama"], "stream": True, "keep_alive": "1h",
             "messages": [{"role": "system", "content": rules}] + messages,
             "options": {"num_predict": max_tokens, "num_ctx": 16384, "temperature": temperature}}
     async with httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5)) as client:
@@ -171,6 +178,8 @@ async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RUL
         started = False
         try:
             async for t in _stream_gemini(messages, max_tokens, rules, temperature, model):
+                if not started:
+                    log.warning("AI trả lời bằng %s", model)
                 started = True
                 yield t
             return
@@ -179,7 +188,9 @@ async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RUL
                 yield "\n\n_(Kết nối AI bị ngắt giữa chừng, bạn hãy hỏi lại.)_"
                 return
             last_err = str(e)[:120]
+            log.warning("Gemini %s lỗi, chuyển phương án sau: %s", model, last_err)
     if LOCAL_FALLBACK and await _ollama_up():
+        log.warning("AI trả lời bằng Ollama trên máy (Gemini không dùng được)")
         async for t in _stream_ollama(messages, max_tokens, rules, temperature):
             yield t
         return

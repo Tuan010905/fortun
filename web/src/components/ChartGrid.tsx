@@ -115,13 +115,14 @@ export default function ChartGrid({
                 ))}
               </div>
             )}
-            <div className="mt-auto flex items-end justify-between text-[10px] text-muted">
-              <span>{ring?.name}</span>
-              <span>
+            {/* chân ô: điện thoại hẹp thì tự xuống dòng thay vì đè chữ lên nhau */}
+            <div className="mt-auto flex flex-wrap items-end justify-between gap-x-1 gap-y-0.5 text-[10px] text-muted leading-tight">
+              <span className="whitespace-nowrap">{ring?.name}</span>
+              <span className="flex flex-wrap justify-end gap-1">
                 {tt.map((t) => (
-                  <span key={t.name} className="ml-1 rounded bg-ink text-bg px-1">{t.name}</span>
+                  <span key={t.name} className="rounded bg-ink text-bg px-1 whitespace-nowrap">{t.name}</span>
                 ))}
-                <span className="ml-1">{p.can} {p.chi}</span>
+                <span className="whitespace-nowrap">{p.can} {p.chi}</span>
               </span>
             </div>
           </button>

@@ -32,16 +32,16 @@ export default function Hero({ onStart, onPick }: { onStart: () => void; onPick:
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {SYSTEMS.map((s) => (
           <button key={s.key} type="button" onClick={() => onPick(s.key)}
-            className="card card-accent lift text-left p-5 grid gap-2 content-start">
+            className="card card-accent lift text-left p-4 sm:p-5 grid gap-1.5 sm:gap-2 content-start">
             <span className="w-11 h-11 rounded-full grid place-items-center font-serif text-xl font-bold"
               style={{ background: "var(--gold-soft)", color: "var(--accent)" }}>{s.glyph}</span>
             <span className="font-serif font-bold text-lg mt-1">{s.ten}</span>
-            <span className="text-sm text-muted leading-relaxed">{s.y}</span>
+            <span className="hidden sm:block text-sm text-muted leading-relaxed">{s.y}</span>
             <span className="text-xs mt-1"><b>Cần:</b> {s.can}</span>
-            <span className="text-[11px]" style={{ color: "var(--gold)" }}>{s.nguon}</span>
+            <span className="hidden sm:block text-[11px]" style={{ color: "var(--gold)" }}>{s.nguon}</span>
           </button>
         ))}
       </div>

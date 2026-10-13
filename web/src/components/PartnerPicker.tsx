@@ -38,7 +38,7 @@ export default function PartnerPicker({
         <span className="font-semibold text-sm">{title}</span>
         {saved.length > 0 && (
           <>
-            <button type="button" className="btn-ghost" aria-pressed={mode === "saved"} onClick={() => setMode("saved")}>Lá số đã lưu</button>
+            <button type="button" className="btn-ghost" aria-pressed={mode === "saved"} onClick={() => setMode("saved")}>Hồ sơ đã lưu</button>
             <button type="button" className="btn-ghost" aria-pressed={mode === "new"} onClick={() => setMode("new")}>Nhập mới</button>
           </>
         )}
