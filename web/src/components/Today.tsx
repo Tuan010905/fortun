@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
-import Reminder from "./Reminder";
+import Reminder, { IN_APP_BROWSER } from "./Reminder";
 import { KeyFacts, Sources } from "./Section";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
@@ -16,16 +16,21 @@ type InstallEvent = Event & { prompt: () => Promise<void> };
 function InstallHint() {
   const [evt, setEvt] = useState<InstallEvent | null>(null);
   const [ios, setIos] = useState(false);
+  const [inApp, setInApp] = useState(false);
   const [installed, setInstalled] = useState(false);
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
     setInstalled(standalone);
+    setInApp(IN_APP_BROWSER.test(navigator.userAgent));
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone);
     const h = (e: Event) => { e.preventDefault(); setEvt(e as InstallEvent); };
     window.addEventListener("beforeinstallprompt", h);
     return () => window.removeEventListener("beforeinstallprompt", h);
   }, []);
   if (installed) return null;
+  if (inApp) {
+    return <p className="text-xs text-muted">📲 Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính và nhận nhắc mỗi sáng.</p>;
+  }
   if (evt) {
     return <button type="button" className="btn-ghost" onClick={() => evt.prompt()}>📲 Cài lên màn hình chính để xem mỗi ngày</button>;
   }

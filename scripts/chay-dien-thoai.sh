@@ -15,6 +15,21 @@ pids=()
 cleanup() { echo; echo "Đang tắt…"; for p in "${pids[@]:-}"; do kill "$p" 2>/dev/null || true; done; }
 trap cleanup EXIT INT TERM
 
+# Sao lưu dữ liệu (tài khoản, hồ sơ, nhật ký, đăng ký nhắc) mỗi lần chạy — giữ 14 bản gần nhất
+if [ -f "$ROOT/backend/data/app.db" ]; then
+  "$ROOT/backend/.venv/bin/python" - "$ROOT/backend/data" <<'PY' || echo "  (Sao lưu không thành công — app vẫn chạy bình thường)"
+import sqlite3, sys, time
+from pathlib import Path
+d = Path(sys.argv[1]); b = d / "backup"; b.mkdir(exist_ok=True)
+dst = b / f"app-{time.strftime('%Y-%m-%d_%H%M')}.db"
+with sqlite3.connect(d / "app.db") as src, sqlite3.connect(dst) as out:
+    src.backup(out)                     # sao chép an toàn kể cả khi máy chủ đang ghi
+for old in sorted(b.glob("app-*.db"))[:-14]:
+    old.unlink()
+print(f"• Đã sao lưu dữ liệu: backend/data/backup/{dst.name}")
+PY
+fi
+
 # Giữ máy không tự ngủ khi đang chạy (gập nắp khi dùng pin thì máy vẫn ngủ — hãy cắm sạc)
 caffeinate -i -w $$ & pids+=($!)
 

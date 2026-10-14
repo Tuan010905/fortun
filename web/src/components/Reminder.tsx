@@ -5,7 +5,9 @@ import { useEffect, useState } from "react";
 import { Birth, track } from "@/lib/api";
 
 const KEY = "tuvi.nhac";
-type State = "loading" | "unsupported" | "ios_install" | "denied" | "off" | "on" | "insecure";
+type State = "loading" | "unsupported" | "ios_install" | "in_app" | "denied" | "off" | "on" | "insecure";
+// Trình duyệt nhúng trong Facebook, Messenger, Instagram, Zalo, TikTok… không cài app và không nhận thông báo được
+export const IN_APP_BROWSER = /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|TikTok|musical_ly|Messenger/i;
 
 function b64ToBytes(b64: string) {
   const s = atob((b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
@@ -31,6 +33,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
       const standalone = window.matchMedia("(display-mode: standalone)").matches
         || (navigator as unknown as { standalone?: boolean }).standalone === true;
       if (!window.isSecureContext) return setState("insecure");
+      if (IN_APP_BROWSER.test(navigator.userAgent)) return setState("in_app");
       if (ios && !standalone) return setState("ios_install");
       if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return setState("unsupported");
       if (Notification.permission === "denied") return setState("denied");
@@ -93,6 +96,10 @@ export default function Reminder({ birth }: { birth: Birth }) {
       <div className="font-semibold">🔔 Nhắc «Hôm nay» mỗi sáng</div>
       {state === "insecure" && (
         <p className="text-muted">Thông báo chỉ hoạt động khi mở app qua đường dẫn <b>https://</b>. Hãy mở bằng đường dẫn chia sẻ cho điện thoại.</p>
+      )}
+      {state === "in_app" && (
+        <p className="text-muted">Bạn đang mở ForTun <b>bên trong Facebook/Zalo</b> nên không bật nhắc được. Bấm nút <b>⋯</b> (hoặc biểu tượng
+          la bàn) ở góc màn hình → <b>Mở bằng trình duyệt / Mở trong Safari</b>, rồi làm theo hướng dẫn ở đó.</p>
       )}
       {state === "ios_install" && (
         <ol className="text-muted list-decimal pl-5 grid gap-0.5">

@@ -63,3 +63,15 @@ def test_login_response_has_admin_flag():
     c.post("/api/auth/logout", json={})
     assert c.post("/api/auth/login", json={"email": "quan-tri-2@example.com", "password": "matkhau123"}).json()["is_admin"] is True
     ADMINS.discard("quan-tri-2@example.com")
+
+
+def test_client_ip_ignores_spoofed_first_hop():
+    from starlette.requests import Request as R
+    from api.ratelimit import client_ip
+
+    def req(xff):
+        return R({"type": "http", "headers": [(b"x-forwarded-for", xff.encode())], "client": ("127.0.0.1", 1)})
+    # kẻ gian tự ghi «1.2.3.4» ở đầu; Funnel nối IP thật 117.0.198.213; Next nối 127.0.0.1
+    assert client_ip(req("1.2.3.4, 117.0.198.213, 127.0.0.1")) == "117.0.198.213"
+    assert client_ip(req("117.0.198.213")) == "117.0.198.213"
+    assert client_ip(req("100.65.62.111, 127.0.0.1")) == "127.0.0.1"     # máy trong mạng Tailscale → coi là nội bộ

@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from .auth import current_user
 from .db import connect
 from .feedback import ADMINS
-from .ratelimit import limit
+from .ratelimit import client_ip, limit
 
 router = APIRouter(prefix="/api")
 RETENTION_DAYS = 90
@@ -64,8 +64,7 @@ def _device(ua: str) -> str:
 
 
 def _net(request: Request) -> str:
-    ip = request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for", "").split(",")[0].strip() \
-        or (request.client.host if request.client else "")
+    ip = client_ip(request)
     m = re.match(r"(\d+\.\d+\.\d+)\.\d+$", ip)
     return f"{m.group(1)}.x" if m else ("máy nội bộ" if ip in ("127.0.0.1", "::1") else ip[:12] + "…")
 
