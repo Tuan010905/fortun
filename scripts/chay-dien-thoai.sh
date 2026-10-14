@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Chạy ForTun để dùng trên điện thoại: máy chủ + bản web + đường dẫn https (Cloudflare Tunnel, miễn phí).
+# Chạy ForTun để dùng trên điện thoại: máy chủ + bản web + đường dẫn https.
 # Dùng: bash scripts/chay-dien-thoai.sh      — để cửa sổ Terminal mở; bấm Ctrl+C để tắt hết.
-# Lưu ý: đường dẫn https đổi mỗi lần chạy lại script (bản Cloudflare miễn phí không cần tài khoản).
+# Đường dẫn: có Tailscale (đã đăng nhập) → Tailscale Funnel, đường dẫn CỐ ĐỊNH https://<máy>.<tailnet>.ts.net
+#            không có → Cloudflare quick tunnel (miễn phí, không cần tài khoản, nhưng đường dẫn đổi mỗi lần chạy).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WEB_PORT="${WEB_PORT:-3002}"
 CLOUDFLARED="${CLOUDFLARED:-$HOME/.local/bin/cloudflared}"
+TS="${TAILSCALE:-/Applications/Tailscale.app/Contents/MacOS/Tailscale}"
+command -v tailscale >/dev/null 2>&1 && TS="$(command -v tailscale)"
 LOG="$ROOT/backend/data/dien-thoai"
 mkdir -p "$LOG"
 pids=()
@@ -26,14 +29,25 @@ echo "• Dựng bản web cho điện thoại (lần đầu mất ~1 phút)…"
 (cd "$ROOT/web" && NEXT_DIST_DIR=.next-phone npx next build >"$LOG/build.log" 2>&1) || { echo "Dựng web lỗi — xem $LOG/build.log"; exit 1; }
 (cd "$ROOT/web" && NEXT_DIST_DIR=.next-phone exec npx next start --port "$WEB_PORT") >"$LOG/web.log" 2>&1 & pids+=($!)
 
-echo "• Mở đường dẫn https…"
-"$CLOUDFLARED" tunnel --no-autoupdate --url "http://localhost:$WEB_PORT" >"$LOG/tunnel.log" 2>&1 & pids+=($!)
 URL=""
-for _ in $(seq 1 60); do
-  URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG/tunnel.log" | head -1 || true)"
-  [ -n "$URL" ] && break
-  sleep 1
-done
+if [ -x "$TS" ] && "$TS" status >/dev/null 2>&1; then
+  echo "• Mở đường dẫn cố định (Tailscale Funnel)…"
+  "$TS" funnel --bg "$WEB_PORT" >"$LOG/tunnel.log" 2>&1 || true
+  URL="$("$TS" status --json 2>/dev/null | python3 -c 'import json,sys; print("https://" + json.load(sys.stdin)["Self"]["DNSName"].rstrip("."))' 2>/dev/null || true)"
+  if ! "$TS" funnel status 2>/dev/null | grep -q "$WEB_PORT"; then
+    echo "  Funnel chưa bật được. Nếu trong $LOG/tunnel.log có đường dẫn login.tailscale.com, hãy mở nó để cho phép rồi chạy lại."
+    sed -n '1,6p' "$LOG/tunnel.log"; URL=""
+  fi
+fi
+if [ -z "$URL" ]; then
+  echo "• Mở đường dẫn https tạm thời (Cloudflare)…"
+  "$CLOUDFLARED" tunnel --no-autoupdate --url "http://localhost:$WEB_PORT" >"$LOG/tunnel.log" 2>&1 & pids+=($!)
+  for _ in $(seq 1 60); do
+    URL="$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG/tunnel.log" | head -1 || true)"
+    [ -n "$URL" ] && break
+    sleep 1
+  done
+fi
 [ -z "$URL" ] && { echo "Không mở được đường dẫn — xem $LOG/tunnel.log"; exit 1; }
 echo "$URL" > "$LOG/url.txt"
 
