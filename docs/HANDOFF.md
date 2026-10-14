@@ -124,3 +124,13 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Bảng `activity` (`backend/api/activity.py`), tự xóa sau 90 ngày; quản trị viên xóa được dữ liệu từng người.
 - Người dùng được báo: hộp «Bản dùng thử» lần đầu mở app + Chính sách bảo mật mục 1.
 - Ghi sự kiện ở frontend bằng `track()` (`web/src/lib/api.ts`); hồ sơ đang xem gắn qua `setTrackProfile()`.
+
+## Đường dẫn cố định — Tailscale Funnel (14/10/2026)
+- **https://macbook-ca-tun.tail4f0487.ts.net** (tài khoản Tailscale của chủ dự án; máy «macbook-ca-tun»).
+- Funnel đã bật nền (`tailscale funnel --bg 3002`), cấu hình lưu trong Tailscale nên tự chạy lại khi bật máy, miễn là app
+  Tailscale đang chạy. Funnel chỉ chuyển tiếp — vẫn cần bản web ở cổng 3002 và máy chủ ở 8000: chạy `bash scripts/chay-dien-thoai.sh`
+  (script tự nhận Tailscale và in đường dẫn cố định; không có Tailscale thì dùng Cloudflare tạm).
+- Tắt Funnel: `/Applications/Tailscale.app/Contents/MacOS/Tailscale funnel --https=443 off`.
+- Lệnh Tailscale phải chạy trong Terminal thật (shell hạn chế của Claude báo «Tailscale GUI failed to start»).
+- Máy Mac này nằm trong mạng Tailscale nên mở đường dẫn trên chính máy này đi đường nội bộ; muốn thử đường công cộng dùng
+  `curl --resolve <tên>:443:<IP từ cloudflare-dns.com>`.
