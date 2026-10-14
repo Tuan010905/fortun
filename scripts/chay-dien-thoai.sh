@@ -25,9 +25,14 @@ else
   (cd "$ROOT/backend" && exec .venv/bin/python -m uvicorn api.main:app --port 8000) >"$LOG/api.log" 2>&1 & pids+=($!)
 fi
 
-echo "• Dựng bản web cho điện thoại (lần đầu mất ~1 phút)…"
-(cd "$ROOT/web" && NEXT_DIST_DIR=.next-phone npx next build >"$LOG/build.log" 2>&1) || { echo "Dựng web lỗi — xem $LOG/build.log"; exit 1; }
-(cd "$ROOT/web" && NEXT_DIST_DIR=.next-phone exec npx next start --port "$WEB_PORT") >"$LOG/web.log" 2>&1 & pids+=($!)
+if lsof -iTCP:"$WEB_PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "• Bản web (cổng $WEB_PORT) ĐANG CHẠY ở một cửa sổ khác — dùng luôn bản đó, không dựng lại."
+  echo "  Muốn chạy bản mới nhất: tắt cửa sổ kia (Ctrl+C) rồi chạy lại lệnh này."
+else
+  echo "• Dựng bản web cho điện thoại (lần đầu mất ~1 phút)…"
+  (cd "$ROOT/web" && NEXT_DIST_DIR=.next-phone npx next build >"$LOG/build.log" 2>&1) || { echo "Dựng web lỗi — xem $LOG/build.log"; exit 1; }
+  (cd "$ROOT/web" && NEXT_DIST_DIR=.next-phone exec npx next start --port "$WEB_PORT") >"$LOG/web.log" 2>&1 & pids+=($!)
+fi
 
 URL=""
 if [ -x "$TS" ] && "$TS" status >/dev/null 2>&1; then
