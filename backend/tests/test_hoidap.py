@@ -253,8 +253,10 @@ def test_chain_goes_gemini_then_groq_then_ollama(monkeypatch):
         raise RuntimeError("503 UNAVAILABLE")
         yield ""
 
-    async def groq(messages, max_tokens, rules, temperature):
-        tried.append("groq")
+    async def groq(messages, max_tokens, rules, temperature, model=None):
+        tried.append(model)
+        if model == "g1":
+            raise RuntimeError("Groq 429")
         yield "từ groq"
 
     monkeypatch.setattr(ai, "PROVIDER", "gemini")
@@ -263,12 +265,13 @@ def test_chain_goes_gemini_then_groq_then_ollama(monkeypatch):
     monkeypatch.setattr(ai, "_stream_gemini", bad_gemini)
     monkeypatch.setattr(ai, "_stream_groq", groq)
     monkeypatch.setattr(ai, "GROQ_KEY", "khoa-thu")
+    monkeypatch.setattr(ai, "GROQ_MODELS", ["g1", "g2"])
 
     async def run():
         return "".join([t async for t in ai._stream([{"role": "user", "content": "x"}], 10)])
-    assert asyncio.run(run()) == "từ groq" and tried == ["a", "b", "groq"]
+    assert asyncio.run(run()) == "từ groq" and tried == ["a", "b", "g1", "g2"]   # Groq model 1 hết lượt → model 2
 
-    async def bad_groq(messages, max_tokens, rules, temperature):
+    async def bad_groq(messages, max_tokens, rules, temperature, model=None):
         raise RuntimeError("Groq 429")
         yield ""
 

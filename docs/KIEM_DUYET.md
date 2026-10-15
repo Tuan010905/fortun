@@ -193,3 +193,11 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - Họ tên người dùng được thay bằng «bạn» trong mọi dữ liệu gửi cho AI (`hoidap.scrub`), vì gói miễn phí của Google
   dùng nội dung để cải thiện sản phẩm. Bảng ngày do hệ thống in ở máy mình vẫn giữ tên.
 - Cấu hình ở `backend/.env` (không lên git): TUVI_AI_PROVIDER, GEMINI_API_KEY, tùy chọn TUVI_AI_MODEL, TUVI_AI_FALLBACK.
+
+### 10.5. Groq — nguồn AI miễn phí thứ hai (15/10/2026)
+- Chuỗi: Gemini 3.5 Flash-Lite → Gemini 3.1 Flash-Lite → Groq qwen/qwen3.8-27b → Groq openai/gpt-oss-120b → Ollama trên máy.
+- Tài khoản Groq của chủ dự án: mỗi model 8.000 token/phút, 1.000 lượt/ngày; Llama đã bị Groq ngừng (404).
+- Thử cùng câu hỏi thật: qwen3.8-27b viết tự nhiên nhất, chép đúng kết luận và điểm của hệ thống; gpt-oss-120b khá nhưng
+  có lúc diễn đạt xuôi hơn kết luận; gpt-oss-20b sơ sài. Chữ đầu tiên ~1 giây, xong ~3 giây.
+- qwen là model «preview» của Groq (có thể bị thay) — nếu lỗi 404 thì đổi TUVI_GROQ_MODELS trong backend/.env.
+- Câu hỏi có gói dữ liệu rất lớn (vd «ngày nào trong tháng») có thể vượt 8.000 token/phút → Groq từ chối, app tự chuyển Ollama.
