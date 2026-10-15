@@ -29,6 +29,11 @@ EFFORT = os.environ.get("TUVI_AI_EFFORT", "medium")
 GEMINI_FALLBACK = [m.strip() for m in os.environ.get("TUVI_AI_FALLBACK", "gemini-3.1-flash-lite").split(",") if m.strip()]
 LOCAL_FALLBACK = os.environ.get("TUVI_AI_LOCAL_FALLBACK", "1") == "1"
 GEMINI_TIMEOUT_MS = int(os.environ.get("TUVI_GEMINI_TIMEOUT_MS", "15000"))
+# Groq (groq.com) — nguồn miễn phí thứ hai khi Gemini quá tải. Gói miễn phí giới hạn token/phút theo từng model:
+# llama-3.3-70b-versatile ~12.000 token/phút (đủ cho 1 câu hỏi ~7.000 token + trả lời); gpt-oss-120b chỉ ~8.000 → hay bị từ chối.
+GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
+GROQ_MODEL = os.environ.get("TUVI_GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MAX_TOKENS = int(os.environ.get("TUVI_GROQ_MAX_TOKENS", "2500"))
 log = logging.getLogger("tuvi.ai")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 
@@ -127,6 +132,30 @@ async def _stream_gemini(messages: list[dict], max_tokens: int, rules: str = SYS
             yield chunk.text
 
 
+# ---------------- Groq (miễn phí, chuẩn OpenAI) ----------------
+async def _stream_groq(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
+                       temperature: float = 0.6) -> AsyncIterator[str]:
+    """Đọc luồng SSE «data: {...}» của Groq. Lỗi (429 hết lượt, 413 quá dài…) ném ra để chuyển phương án sau."""
+    import httpx
+    body = {"model": GROQ_MODEL, "stream": True, "temperature": temperature,
+            "max_tokens": min(max_tokens, GROQ_MAX_TOKENS),
+            "messages": [{"role": "system", "content": rules}] + messages}
+    headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
+    async with httpx.AsyncClient(timeout=httpx.Timeout(90, connect=10)) as client:
+        async with client.stream("POST", "https://api.groq.com/openai/v1/chat/completions", json=body, headers=headers) as r:
+            if r.status_code != 200:
+                raise RuntimeError(f"Groq {r.status_code}: {(await r.aread()).decode(errors='ignore')[:200]}")
+            async for line in r.aiter_lines():
+                if not line.startswith("data:"):
+                    continue
+                data = line[5:].strip()
+                if data == "[DONE]":
+                    break
+                piece = (json.loads(data).get("choices") or [{}])[0].get("delta", {}).get("content")
+                if piece:
+                    yield piece
+
+
 # ---------------- Ollama (cục bộ, miễn phí) ----------------
 async def _stream_ollama(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RULES,
                          temperature: float = 0.6) -> AsyncIterator[str]:
@@ -189,8 +218,23 @@ async def _stream(messages: list[dict], max_tokens: int, rules: str = SYSTEM_RUL
                 return
             last_err = str(e)[:120]
             log.warning("Gemini %s lỗi, chuyển phương án sau: %s", model, last_err)
+    if GROQ_KEY:
+        started = False
+        try:
+            async for t in _stream_groq(messages, max_tokens, rules, temperature):
+                if not started:
+                    log.warning("AI trả lời bằng Groq %s (Gemini không dùng được)", GROQ_MODEL)
+                started = True
+                yield t
+            return
+        except Exception as e:  # noqa: BLE001
+            if started:
+                yield "\n\n_(Kết nối AI bị ngắt giữa chừng, bạn hãy hỏi lại.)_"
+                return
+            last_err = str(e)[:120]
+            log.warning("Groq lỗi, chuyển phương án sau: %s", last_err)
     if LOCAL_FALLBACK and await _ollama_up():
-        log.warning("AI trả lời bằng Ollama trên máy (Gemini không dùng được)")
+        log.warning("AI trả lời bằng Ollama trên máy (Gemini, Groq không dùng được)")
         async for t in _stream_ollama(messages, max_tokens, rules, temperature):
             yield t
         return

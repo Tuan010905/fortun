@@ -27,6 +27,7 @@ export default function Privacy() {
       <h2 className="font-serif text-lg font-bold">3. AI</h2>
       <p>Khi bạn dùng tính năng AI, dữ liệu lá số (sao, cung, điểm số, câu hỏi) được gửi tới mô hình AI để tạo câu trả lời.
         Hiện tại chúng tôi dùng Google Gemini (gói miễn phí — Google có thể dùng nội dung này để cải thiện dịch vụ của họ);
+        khi Gemini quá tải, câu hỏi được chuyển sang Groq (groq.com, gói miễn phí);
         họ tên của bạn được thay bằng «bạn» trước khi gửi. Khi Gemini quá tải, AI chạy ngay trên máy chủ của chúng tôi và
         dữ liệu không rời khỏi máy chủ.</p>
       <h2 className="font-serif text-lg font-bold">4. Quyền của bạn</h2>

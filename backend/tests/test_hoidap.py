@@ -241,3 +241,43 @@ def test_gemini_falls_back_when_busy(monkeypatch):
     async def run():
         return "".join([t async for t in ai._stream([{"role": "user", "content": "x"}], 10)])
     assert asyncio.run(run()) == "ok từ b" and tried == ["a", "b"]
+
+
+def test_chain_goes_gemini_then_groq_then_ollama(monkeypatch):
+    import asyncio
+    from tuvi import ai
+    tried = []
+
+    async def bad_gemini(messages, max_tokens, rules, temperature, model):
+        tried.append(model)
+        raise RuntimeError("503 UNAVAILABLE")
+        yield ""
+
+    async def groq(messages, max_tokens, rules, temperature):
+        tried.append("groq")
+        yield "từ groq"
+
+    monkeypatch.setattr(ai, "PROVIDER", "gemini")
+    monkeypatch.setitem(ai.MODELS, "gemini", "a")
+    monkeypatch.setattr(ai, "GEMINI_FALLBACK", ["b"])
+    monkeypatch.setattr(ai, "_stream_gemini", bad_gemini)
+    monkeypatch.setattr(ai, "_stream_groq", groq)
+    monkeypatch.setattr(ai, "GROQ_KEY", "khoa-thu")
+
+    async def run():
+        return "".join([t async for t in ai._stream([{"role": "user", "content": "x"}], 10)])
+    assert asyncio.run(run()) == "từ groq" and tried == ["a", "b", "groq"]
+
+    async def bad_groq(messages, max_tokens, rules, temperature):
+        raise RuntimeError("Groq 429")
+        yield ""
+
+    async def ollama(messages, max_tokens, rules, temperature):
+        yield "từ ollama"
+
+    async def up():
+        return True
+    monkeypatch.setattr(ai, "_stream_groq", bad_groq)
+    monkeypatch.setattr(ai, "_stream_ollama", ollama)
+    monkeypatch.setattr(ai, "_ollama_up", up)
+    assert asyncio.run(run()) == "từ ollama"

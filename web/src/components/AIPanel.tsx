@@ -97,7 +97,7 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
       </form>
     </div>
     <Sources method="Hệ thống chọn đúng dữ liệu theo chủ đề câu hỏi (cung chủ việc, vận năm/tháng, ngày được hỏi, các hệ thống khác), tự tính nhận định sơ bộ, rồi AI chỉ diễn đạt lại; ngày và điểm số do hệ thống in nguyên văn."
-      items={["AI: Google Gemini (gói miễn phí) — họ tên được thay bằng «bạn» trước khi gửi; khi Gemini quá tải dùng AI chạy trên máy chủ.",
+      items={["AI: Google Gemini (gói miễn phí); khi quá tải chuyển sang Groq (miễn phí), cuối cùng là AI chạy trên máy chủ. Họ tên được thay bằng «bạn» trước khi gửi.",
         "AI có thể diễn đạt sai — hệ thống tự kiểm tên sao/cung trong câu trả lời và cảnh báo nếu không khớp lá số.",
         "Câu hỏi về tiền, sức khỏe, kiện tụng luôn kèm lời lưu ý; không thay cho ý kiến chuyên môn."]} />
     </div>
