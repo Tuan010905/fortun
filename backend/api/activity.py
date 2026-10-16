@@ -36,15 +36,30 @@ CREATE TABLE IF NOT EXISTS activity (
 );
 CREATE INDEX IF NOT EXISTS idx_activity_client ON activity(client_id, id);
 CREATE INDEX IF NOT EXISTS idx_activity_ts ON activity(ts);
+CREATE TABLE IF NOT EXISTS gop_y (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts TEXT NOT NULL DEFAULT (datetime('now')),
+    client_id TEXT NOT NULL,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    profile_name TEXT NOT NULL DEFAULT '',
+    loai TEXT NOT NULL,
+    section TEXT NOT NULL DEFAULT '',
+    noi_dung TEXT NOT NULL,
+    lien_he TEXT NOT NULL DEFAULT '',
+    device TEXT NOT NULL DEFAULT '',
+    trang_thai TEXT NOT NULL DEFAULT 'moi'
+);
+CREATE INDEX IF NOT EXISTS idx_gop_y_status ON gop_y(trang_thai, id);
 """
 
 EVENTS = Literal["open_app", "open_profile", "view", "ai_question", "ai_reading", "tarot_draw", "chon_ngay", "hop_doi",
-                 "kiem_chung", "dinh_gio", "pdf", "nhac_bat", "nhac_tat"]
+                 "kiem_chung", "dinh_gio", "pdf", "nhac_bat", "nhac_tat", "gop_y"]
 EVENT_LABEL = {
     "open_app": "Mở app", "open_profile": "Mở hồ sơ", "view": "Xem mục", "ai_question": "Hỏi AI", "ai_reading": "Luận bằng AI",
     "tarot_draw": "Rút Tarot", "chon_ngay": "Chọn ngày", "hop_doi": "Xem hợp đôi", "kiem_chung": "Kiểm chứng",
-    "dinh_gio": "Định giờ sinh", "pdf": "Tải PDF", "nhac_bat": "Bật nhắc", "nhac_tat": "Tắt nhắc",
+    "dinh_gio": "Định giờ sinh", "pdf": "Tải PDF", "nhac_bat": "Bật nhắc", "nhac_tat": "Tắt nhắc", "gop_y": "Gửi góp ý",
 }
+GOP_Y_LOAI = {"loi": "Báo lỗi", "kho_hieu": "Khó hiểu", "y_tuong": "Ý tưởng", "khen": "Khen", "khac": "Khác"}
 
 
 def init() -> None:
@@ -156,4 +171,56 @@ def admin_delete(client_id: str, _: dict = Depends(require_admin)):
     """Xóa toàn bộ nhật ký của một người (khi họ yêu cầu xóa dữ liệu)."""
     with connect() as c:
         n = c.execute("DELETE FROM activity WHERE client_id = ?", (client_id,)).rowcount
+        c.execute("DELETE FROM gop_y WHERE client_id = ?", (client_id,))
     return {"ok": True, "deleted": n}
+
+
+# ---------------- Góp ý của người dùng thử ----------------
+class GopYReq(BaseModel):
+    client_id: str = Field(min_length=8, max_length=64)
+    loai: Literal["loi", "kho_hieu", "y_tuong", "khen", "khac"]
+    noi_dung: str = Field(min_length=3, max_length=2000)
+    section: str = Field("", max_length=40)
+    lien_he: str = Field("", max_length=120)
+    profile: TrackProfile | None = None
+    standalone: bool = False
+
+
+@router.post("/gop-y", dependencies=[Depends(limit("gop_y", 6))])
+def gop_y(req: GopYReq, request: Request, user: dict | None = Depends(current_user)):
+    ua = request.headers.get("user-agent", "") + (" standalone" if req.standalone else "")
+    name = (req.profile.name if req.profile else "").strip()
+    with connect() as c:
+        c.execute("INSERT INTO gop_y (client_id, user_id, profile_name, loai, section, noi_dung, lien_he, device) "
+                  "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                  (req.client_id, user["id"] if user else None, name, req.loai, req.section, req.noi_dung.strip(),
+                   req.lien_he.strip(), _device(ua)))
+        c.execute("INSERT INTO activity (client_id, user_id, profile_name, event, section, detail, device, net) "
+                  "VALUES (?, ?, ?, 'gop_y', ?, ?, ?, ?)",
+                  (req.client_id, user["id"] if user else None, name, req.section,
+                   f"[{GOP_Y_LOAI[req.loai]}] {req.noi_dung.strip()}"[:500], _device(ua), _net(request)))
+    return {"ok": True}
+
+
+@router.get("/admin/gop-y")
+def admin_gop_y(_: dict = Depends(require_admin)):
+    with connect() as c:
+        rows = [dict(r) for r in c.execute("""
+            SELECT g.*, u.email FROM gop_y g LEFT JOIN users u ON u.id = g.user_id
+            ORDER BY g.trang_thai = 'moi' DESC, g.id DESC LIMIT 500""")]
+        moi = c.execute("SELECT count(*) FROM gop_y WHERE trang_thai = 'moi'").fetchone()[0]
+    for r in rows:
+        r["loai_label"] = GOP_Y_LOAI.get(r["loai"], r["loai"])
+    return {"gop_y": rows, "moi": moi}
+
+
+class GopYStatusReq(BaseModel):
+    trang_thai: Literal["moi", "da_xem", "da_sua"]
+
+
+@router.patch("/admin/gop-y/{gid}")
+def admin_gop_y_status(gid: int, req: GopYStatusReq, _: dict = Depends(require_admin)):
+    with connect() as c:
+        if not c.execute("UPDATE gop_y SET trang_thai = ? WHERE id = ?", (req.trang_thai, gid)).rowcount:
+            raise HTTPException(404, "Không tìm thấy góp ý")
+    return {"ok": True}

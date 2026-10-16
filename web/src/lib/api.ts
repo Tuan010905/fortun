@@ -480,15 +480,27 @@ export function track(event: TrackEvent, section = "", detail = "") {
   } catch { /* bỏ qua */ }
 }
 
+export type GopYLoai = "loi" | "kho_hieu" | "y_tuong" | "khen" | "khac";
+/** Gửi góp ý của người dùng thử — kèm mục đang xem và tên hồ sơ để quản trị viên hiểu bối cảnh. */
+export function sendGopY(loai: GopYLoai, noi_dung: string, section: string, lien_he: string) {
+  const standalone = typeof window !== "undefined" && (window.matchMedia?.("(display-mode: standalone)").matches
+    || (navigator as unknown as { standalone?: boolean }).standalone === true);
+  return post<{ ok: boolean }>("/api/gop-y", { client_id: clientId(), loai, noi_dung, section, lien_he, profile: trackProfile, standalone });
+}
+
 export const admin = {
   summary: () => send<{ nguoi_7_ngay: number; nguoi_hom_nay: number; luot_7_ngay: number; hoi_ai_7_ngay: number;
     muc_xem_nhieu: { section: string; n: number }[]; luu_giu_ngay: number }>("GET", "/api/admin/summary"),
   visitors: () => send<{ visitors: AdminVisitor[] }>("GET", "/api/admin/visitors"),
   activity: (clientId?: string) =>
     send<{ activity: AdminEvent[] }>("GET", `/api/admin/activity${clientId ? `?client_id=${encodeURIComponent(clientId)}` : ""}`),
+  gopY: () => send<{ gop_y: AdminGopY[]; moi: number }>("GET", "/api/admin/gop-y"),
+  setGopY: (id: number, trang_thai: "moi" | "da_xem" | "da_sua") => send<{ ok: boolean }>("PATCH", `/api/admin/gop-y/${id}`, { trang_thai }),
   remove: (clientId: string) => send<{ ok: boolean; deleted: number }>("DELETE", `/api/admin/activity?client_id=${encodeURIComponent(clientId)}`),
 };
 export type AdminVisitor = { client_id: string; first_seen: string; last_seen: string; events: number; ai_questions: number;
   names: string | null; device: string; net: string; email: string | null };
 export type AdminEvent = { id: number; ts: string; client_id: string; profile_name: string; profile_birth: string; event: string;
   event_label: string; section: string; detail: string; device: string; net: string };
+export type AdminGopY = { id: number; ts: string; client_id: string; profile_name: string; loai: string; loai_label: string;
+  section: string; noi_dung: string; lien_he: string; device: string; trang_thai: "moi" | "da_xem" | "da_sua"; email: string | null };

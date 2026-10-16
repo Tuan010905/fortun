@@ -21,6 +21,7 @@ import Verify from "@/components/Verify";
 import { MainNav, SECTIONS, Section, SubNav, Tab, sectionOf } from "@/components/AppNav";
 import { KeyFacts, Sources } from "@/components/Section";
 import TrialNotice from "@/components/TrialNotice";
+import GopY from "@/components/GopY";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
@@ -220,6 +221,7 @@ export default function Home() {
     <main className={`no-print mx-auto w-full max-w-6xl px-4 py-5 sm:py-8 grid gap-5 ${appMode ? "has-bottom-nav" : ""}`}>
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
       <TrialNotice raised={appMode} />
+      <GopY section={appMode ? tab : "trang_chu"} raised={appMode} />
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {/* ================= TRANG CHỦ ================= */}

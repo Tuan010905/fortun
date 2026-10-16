@@ -4,10 +4,10 @@
 import { useEffect, useMemo, useState } from "react";
 import Logo from "@/components/Logo";
 import { SECTIONS } from "@/components/AppNav";
-import { admin, AdminEvent, AdminVisitor, auth, User } from "@/lib/api";
+import { admin, AdminEvent, AdminGopY, AdminVisitor, auth, User } from "@/lib/api";
 
 const TAB_LABEL: Record<string, string> = Object.fromEntries(SECTIONS.flatMap((s) =>
-  s.tabs.map(([k, l]) => [k, s.tabs.length > 1 ? `${s.label} › ${l}` : s.label])));
+  s.tabs.map(([k, l]) => [k, s.tabs.length > 1 ? `${s.label} › ${l}` : s.label])).concat([["trang_chu", "Trang chủ"]]));
 
 // Thời gian lưu ở máy chủ là giờ UTC → hiển thị theo giờ Việt Nam
 const vn = (ts: string, withDate = true) => new Date(ts.replace(" ", "T") + "Z").toLocaleString("vi-VN", {
@@ -19,7 +19,7 @@ const ago = (ts: string) => {
 };
 const EVENT_ICON: Record<string, string> = {
   open_app: "↗", open_profile: "👤", view: "👁", ai_question: "💬", ai_reading: "✦", tarot_draw: "🃏", chon_ngay: "📅",
-  hop_doi: "💞", kiem_chung: "✓", dinh_gio: "⏱", pdf: "⎙", nhac_bat: "🔔", nhac_tat: "🔕",
+  hop_doi: "💞", kiem_chung: "✓", dinh_gio: "⏱", pdf: "⎙", nhac_bat: "🔔", nhac_tat: "🔕", gop_y: "📝",
 };
 
 type Summary = Awaited<ReturnType<typeof admin.summary>>;
@@ -33,11 +33,15 @@ export default function AdminPage() {
   const [onlyAI, setOnlyAI] = useState(false);
   const [q, setQ] = useState("");
   const [err, setErr] = useState("");
+  const [gop, setGop] = useState<{ gop_y: AdminGopY[]; moi: number } | null>(null);
+  const [gopAll, setGopAll] = useState(false);
 
   const load = () => {
     admin.summary().then(setSum).catch((e) => setErr(e.message));
     admin.visitors().then((d) => setVisitors(d.visitors)).catch((e) => setErr(e.message));
+    admin.gopY().then(setGop).catch((e) => setErr(e.message));
   };
+  const mark = async (id: number, st: "moi" | "da_xem" | "da_sua") => { await admin.setGopY(id, st); admin.gopY().then(setGop); };
   useEffect(() => { auth.me().then((d) => { setUser(d.user); if (d.user?.is_admin) load(); }).catch(() => setUser(null)); }, []);
   useEffect(() => {
     if (!user?.is_admin) return;
@@ -97,6 +101,38 @@ export default function AdminPage() {
               <div className="text-sm"><span className="text-muted">Mục xem nhiều (7 ngày): </span>
                 {sum.muc_xem_nhieu.map((m) => `${TAB_LABEL[m.section] ?? m.section} (${m.n})`).join(" · ")}</div>
             )}
+          </section>
+        )}
+
+        {gop && (
+          <section className="card p-4 grid gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif font-bold text-lg">Góp ý {gop.moi > 0 && <span className="ml-1 rounded-full px-2 py-0.5 text-xs align-middle" style={{ background: "var(--accent)", color: "#fff8ee" }}>{gop.moi} mới</span>}</h2>
+              <button type="button" className="btn-ghost text-xs" aria-pressed={gopAll} onClick={() => setGopAll((x) => !x)}>
+                {gopAll ? "Chỉ xem chưa xử lý" : `Xem tất cả (${gop.gop_y.length})`}</button>
+            </div>
+            {gop.gop_y.filter((g) => gopAll || g.trang_thai === "moi").length === 0 && <p className="text-sm text-muted">Không có góp ý mới.</p>}
+            <div className="grid gap-2 max-h-[60vh] overflow-auto">
+              {gop.gop_y.filter((g) => gopAll || g.trang_thai === "moi").map((g) => (
+                <div key={g.id} className={`rounded-lg border p-3 grid gap-1.5 text-sm ${g.trang_thai === "moi" ? "border-gold bg-gold-soft" : "border-line"}`}>
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <span><b>{g.loai_label}</b> · <span className="text-muted">{TAB_LABEL[g.section] ?? (g.section || "—")}</span></span>
+                    <span className="text-xs text-muted">{vn(g.ts)}</span>
+                  </div>
+                  <p className="whitespace-pre-wrap leading-relaxed">{g.noi_dung}</p>
+                  <div className="text-xs text-muted">
+                    {g.profile_name || "(chưa nhập hồ sơ)"} · {g.device}{g.email ? ` · ${g.email}` : ""}
+                    {g.lien_he && <> · liên hệ: <b className="text-ink">{g.lien_he}</b></>}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {([["da_xem", "Đã xem"], ["da_sua", "Đã sửa"], ["moi", "Đánh dấu mới"]] as const).map(([st, l]) => (
+                      <button key={st} type="button" className="btn-ghost text-xs" aria-pressed={g.trang_thai === st} onClick={() => mark(g.id, st)}>{l}</button>
+                    ))}
+                    <button type="button" className="btn-ghost text-xs" onClick={() => setSel(g.client_id)}>Xem nhật ký người này</button>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 

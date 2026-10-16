@@ -75,3 +75,24 @@ def test_client_ip_ignores_spoofed_first_hop():
     assert client_ip(req("1.2.3.4, 117.0.198.213, 127.0.0.1")) == "117.0.198.213"
     assert client_ip(req("117.0.198.213")) == "117.0.198.213"
     assert client_ip(req("100.65.62.111, 127.0.0.1")) == "127.0.0.1"     # máy trong mạng Tailscale → coi là nội bộ
+
+
+def test_gop_y_flow():
+    guest = TestClient(app)
+    body = {"client_id": "khach-gopy-0001", "loai": "loi", "noi_dung": "Nút Gửi trên iPhone bị che",
+            "section": "hoi_ai", "lien_he": "zalo 09xx", "profile": {"name": "Lan", "birth": ""}}
+    assert guest.post("/api/gop-y", json=body, headers={"user-agent": IPHONE}).json()["ok"]
+    assert guest.post("/api/gop-y", json={**body, "loai": "xau"}).status_code == 422
+    assert guest.get("/api/admin/gop-y").status_code == 401
+    ADMINS.add("quan-tri-3@example.com")
+    admin = TestClient(app)
+    _login(admin, "quan-tri-3@example.com")
+    d = admin.get("/api/admin/gop-y").json()
+    g = next(x for x in d["gop_y"] if x["client_id"] == "khach-gopy-0001")
+    assert d["moi"] >= 1 and g["loai_label"] == "Báo lỗi" and g["profile_name"] == "Lan" and g["device"] == "iPhone · Safari"
+    assert admin.patch(f"/api/admin/gop-y/{g['id']}", json={"trang_thai": "da_sua"}).json()["ok"]
+    acts = admin.get("/api/admin/activity", params={"client_id": "khach-gopy-0001"}).json()["activity"]
+    assert acts[0]["event_label"] == "Gửi góp ý" and "Nút Gửi" in acts[0]["detail"]
+    admin.delete("/api/admin/activity", params={"client_id": "khach-gopy-0001"})
+    assert not any(x["client_id"] == "khach-gopy-0001" for x in admin.get("/api/admin/gop-y").json()["gop_y"])
+    ADMINS.discard("quan-tri-3@example.com")
