@@ -199,7 +199,20 @@ export type ChartResponse = {
   detailed: { palaces: PalaceNarrative[]; dai_van: DaiVanStory[]; personal: NarrParagraph[] };
   lifetime: { pos: number; cung: string; from: number; to: number; year_from: number; score: number }[];
   year: YearForecast;
+  can_luong: CanLuong;
 };
+
+export type CanLuong = {
+  parts: { muc: string; ten: string; luong: number; chu: string }[];
+  tong: number; tong_chu: string; giai: string; thang_do: { min: number; max: number }; nguon: string; ghi_chu: string;
+};
+export type Glossary = { cung: Record<string, { y: string; hoi: string }>; thuat_ngu: { k: string; y: string }[] };
+let glossaryCache: Promise<Glossary> | null = null;
+/** Từ điển thuật ngữ — tải một lần, dùng chung cho mọi chỗ. */
+export function glossary(): Promise<Glossary> {
+  glossaryCache ??= fetch("/api/thuat-ngu").then((r) => r.json() as Promise<Glossary>).catch((e) => { glossaryCache = null; throw e; });
+  return glossaryCache;
+}
 
 export type Question = {
   id: string;

@@ -1,0 +1,134 @@
+# Cân lượng (cân xương tính số) — phép «xưng cốt» tương truyền của Viên Thiên Cương (袁天罡称骨歌, đời Đường).
+# Cộng «trọng lượng» của năm (can chi), tháng âm, ngày âm, giờ sinh → tổng từ 2 lượng 1 chỉ đến 7 lượng 1 chỉ.
+# Đơn vị: lượng (两); 1 lượng = 10 chỉ (钱). Số trong bảng ghi theo lượng (0.5 = 5 chỉ).
+#
+# ĐỐI CHIẾU (19/10/2026): bảng theo các nguồn tiếng Trung — suanzhun.net, astrologybazi.com, deeporacle.ai, Bách khoa Baidu.
+# Một số trang tiếng Việt (lyso.vn, hocvienlyso.org — chép lại của nhau) khác ở 5 ô: Giáp Tuất 0.5, Kỷ Sửu 0.8, Quý Sửu 0.5,
+# Quý Hợi 0.7, tháng Mười 1.8. Ba nguồn tiếng Trung độc lập cùng ghi Giáp Tuất 1.5, Kỷ Sửu 0.7, Quý Sửu 0.7, Quý Hợi 0.6,
+# tháng Mười 0.8 → dùng bản tiếng Trung.
+# Ngày 20 có 2 dị bản lưu truyền: 1.5 (Baidu, nongli.com, deeporacle, lyso.vn) và 1.0 (zhouyi.cc, 64gua.com, suanzhun,
+# astrologybazi) → theo Bách khoa Baidu: 1.5.
+# Năm tính theo năm âm lịch (Tết), như cách phổ biến ở Việt Nam; một số sách Trung Quốc lấy mốc Lập Xuân.
+# Lời giải: ForTun tóm ý từng bài ca gốc (bản chung cho nam, phổ biến nhất) bằng lời mới — cần chuyên gia duyệt.
+
+nguon: "Cân xương tính số (称骨歌) tương truyền của Viên Thiên Cương đời Đường; bảng số đối chiếu nhiều bản tiếng Trung"
+nam:   # 60 can chi
+  Giáp Tý: 1.2
+  Ất Sửu: 0.9
+  Bính Dần: 0.6
+  Đinh Mão: 0.7
+  Mậu Thìn: 1.2
+  Kỷ Tỵ: 0.5
+  Canh Ngọ: 0.9
+  Tân Mùi: 0.8
+  Nhâm Thân: 0.7
+  Quý Dậu: 0.8
+  Giáp Tuất: 1.5
+  Ất Hợi: 0.9
+  Bính Tý: 1.6
+  Đinh Sửu: 0.8
+  Mậu Dần: 0.8
+  Kỷ Mão: 1.9
+  Canh Thìn: 1.2
+  Tân Tỵ: 0.6
+  Nhâm Ngọ: 0.8
+  Quý Mùi: 0.7
+  Giáp Thân: 0.5
+  Ất Dậu: 1.5
+  Bính Tuất: 0.6
+  Đinh Hợi: 1.6
+  Mậu Tý: 1.5
+  Kỷ Sửu: 0.7
+  Canh Dần: 0.9
+  Tân Mão: 1.2
+  Nhâm Thìn: 1.0
+  Quý Tỵ: 0.7
+  Giáp Ngọ: 1.5
+  Ất Mùi: 0.6
+  Bính Thân: 0.5
+  Đinh Dậu: 1.4
+  Mậu Tuất: 1.4
+  Kỷ Hợi: 0.9
+  Canh Tý: 0.7
+  Tân Sửu: 0.7
+  Nhâm Dần: 0.9
+  Quý Mão: 1.2
+  Giáp Thìn: 0.8
+  Ất Tỵ: 0.7
+  Bính Ngọ: 1.3
+  Đinh Mùi: 0.5
+  Mậu Thân: 1.4
+  Kỷ Dậu: 0.5
+  Canh Tuất: 0.9
+  Tân Hợi: 1.7
+  Nhâm Tý: 0.5
+  Quý Sửu: 0.7
+  Giáp Dần: 1.2
+  Ất Mão: 0.8
+  Bính Thìn: 0.8
+  Đinh Tỵ: 0.6
+  Mậu Ngọ: 1.9
+  Kỷ Mùi: 0.6
+  Canh Thân: 0.8
+  Tân Dậu: 1.6
+  Nhâm Tuất: 1.0
+  Quý Hợi: 0.6
+thang: [0.6, 0.7, 1.8, 0.9, 0.5, 1.6, 0.9, 1.5, 1.8, 0.8, 0.9, 0.5]          # tháng 1 → 12 âm lịch
+ngay: [0.5, 1.0, 0.8, 1.5, 1.6, 1.5, 0.8, 1.6, 0.8, 1.6,                       # mùng 1 → 10
+       0.9, 1.7, 0.8, 1.7, 1.0, 0.8, 0.9, 1.8, 0.5, 1.5,                       # 11 → 20
+       1.0, 0.9, 0.8, 0.9, 1.5, 1.8, 0.7, 0.8, 1.6, 0.6]                       # 21 → 30
+gio: [1.6, 0.6, 0.7, 1.0, 0.9, 1.6, 1.0, 0.8, 0.8, 0.9, 0.6, 0.6]               # Tý → Hợi
+
+# Ý chính từng mức (viết lại bằng lời mới, giọng nhẹ nhàng; bài ca gốc nhiều câu nặng nề về nghèo khó)
+giai:
+  "2.1": "Đời nhiều trắc trở, việc gì cũng phải gắng gấp đôi người khác; cần giữ gìn sức khỏe và tránh mạo hiểm."
+  "2.2": "Khởi đầu thiếu thốn, phải tự lực từ tay trắng; sự bền bỉ là vốn quý nhất."
+  "2.3": "Ít được người thân nâng đỡ, kế hoạch hay dang dở; đi xa lập nghiệp lại dễ có đường."
+  "2.4": "Phúc lộc mỏng, phải lăn lộn nhiều nơi; về già cần tích lũy sớm để an ổn."
+  "2.5": "Gia nghiệp tổ tiên ít, tình thân nhạt; sống bằng sự chăm chỉ đều đặn thì vẫn đủ đầy."
+  "2.6": "Kiếm sống bằng sức lao động; nên rời quê lập nghiệp sớm sẽ thuận hơn."
+  "2.7": "Hay tự làm một mình, ít người bàn bạc; tiến chậm nếu không biết nhờ người giỏi."
+  "2.8": "Đời nhiều xáo động, khó yên một chỗ; đổi nơi ở hoặc đổi hướng đi thường giúp ổn định hơn."
+  "2.9": "Vận sớm chậm; sau 40 tuổi, nhất là khi đổi nơi ở hoặc đổi nghề, mới khá dần."
+  "3.0": "Bôn ba vất vả, nhưng cần kiệm thì tuổi già được an nhàn."
+  "3.1": "Tuổi trẻ bận rộn, chạy vạy; trung niên trở đi yên ổn, có nền nếp."
+  "3.2": "Lúc đầu vận kém; đến trung niên tiền bạc và danh tiếng mới tìm đến."
+  "3.3": "Những nỗ lực ban đầu hay hỏng; càng về sau càng tốt lên."
+  "3.4": "Hợp đời sống tinh thần, tu dưỡng; làm việc thiện, theo đường đạo thì được yên vui."
+  "3.5": "Phúc vừa phải; làm ăn chắc chắn, giữ gìn thì về sau khá hơn."
+  "3.6": "Không phải quá cực nhọc vẫn dựng được cơ nghiệp, gia đình có phúc."
+  "3.7": "Hay gặp trắc trở, anh em ít giúp được; của cải thừa hưởng dễ hao — cần tự lập."
+  "3.8": "Người ngay thẳng, có tiếng sớm nhờ học hành; khoảng ngoài 35 tuổi có chức phận."
+  "3.9": "Vận hay bị chặn, công sức bỏ ra dễ thành công cốc; nên đặt mục tiêu vừa sức."
+  "4.0": "Sinh kế ổn định; trước khó sau dễ, về sau yên ổn."
+  "4.1": "Có năng lực hơn người; tuổi trẻ còn vướng, trung niên thì thong thả."
+  "4.2": "Tâm an, biết đủ; trung niên thành đạt, có danh có lợi."
+  "4.3": "Thông minh, hay gặp quý nhân; sinh kế đến tự nhiên, không phải quá vất vả."
+  "4.4": "Việc lớn nên thuận theo thời; tuổi trẻ còn chông chênh, về già an lòng."
+  "4.5": "Trước vất vả rồi phải đi xa; nuôi con cái nhiều lo toan, ít được họ hàng đỡ đần."
+  "4.6": "Tự do đi lại khắp nơi; đổi chỗ ở hoặc đổi hướng nghề thì phát đạt."
+  "4.7": "Hậu vận thịnh vượng, gia đình được trọng vọng, tiền bạc dồi dào."
+  "4.8": "Tuổi trẻ chững lại, ít người thân để nương tựa; sự nghiệp thành muộn."
+  "4.9": "Tiền của khá giả, tự tay gây dựng gia đình, được người kính nể."
+  "5.0": "Bôn ba vì danh lợi; trung niên có phúc, về già của cải ít hơn trước — nên tích lũy."
+  "5.1": "Đời êm ả, làm ăn thuận; gia đình vui vẻ, nhà cửa sung túc."
+  "5.2": "Giỏi giang, sống thoải mái; họ hàng hòa thuận, giàu có mà không phải gồng gánh."
+  "5.3": "Tính rộng rãi; gia đình đi lên, giàu có như được định sẵn."
+  "5.4": "Học rộng, ngay thẳng; nhờ chữ nghĩa mà thành công, đời sống ổn định."
+  "5.5": "Chí lớn từ trẻ; vận đến như nước lũ, có của chia cho người thân."
+  "5.6": "Sống có nguyên tắc; tiền bạc dồi dào, tuổi già vững vàng, đủ đầy."
+  "5.7": "Phúc dày; được trọng vọng, sống thọ, an nhàn ít lo."
+  "5.8": "Phúc lộc đến tự nhiên; danh, lợi và tuổi thọ cùng có."
+  "5.9": "Có tài, có nguyên tắc; thi cử đỗ đạt, được xã hội tôn vinh."
+  "6.0": "Thành công bất ngờ trong học hành, thi cử; làm rạng danh gia đình, cơ nghiệp đầy đủ."
+  "6.1": "Không cần quan chức vẫn rất giàu; thông minh, nổi tiếng."
+  "6.2": "Phúc lộc dồi dào; nhờ học hành làm vẻ vang gia đình, lên địa vị cao."
+  "6.3": "Đường công danh hanh thông, tiền tài bền lâu, tiếng tăm rộng."
+  "6.4": "Có uy quyền, địa vị cao, để lại tiếng thơm lâu dài."
+  "6.5": "Phúc lớn, có tài lãnh đạo, danh tiếng vang xa."
+  "6.6": "Nhiều phúc, của cải đầy nhà, giữ vị trí đáng kính."
+  "6.7": "Phúc dày, cơ nghiệp thịnh vượng, đời sống an toàn, thoải mái."
+  "6.8": "Giàu có như định sẵn, không phải bon chen; nền tảng tổ tiên vững bền."
+  "6.9": "Như có sao tài lộc chiếu; được kính trọng, hưởng phú quý cả đời."
+  "7.0": "Phúc lớn, không phải lo nghĩ; giàu sang như đã định."
+  "7.1": "Mệnh rất quý (theo bài ca là bậc đại phú quý); an nhàn, phúc lộc bậc nhất."

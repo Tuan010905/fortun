@@ -2,6 +2,7 @@
 
 import { Evidence, PalaceNarrative, PalaceReading, Pattern } from "@/lib/api";
 import NarrativeSections from "./Narrative";
+import { CungExplain } from "./Glossary";
 
 export function ScoreBar({ score, label }: { score: number; label?: string }) {
   const color = score >= 58 ? "var(--good)" : score >= 45 ? "var(--gold)" : "var(--bad)";
@@ -62,6 +63,7 @@ export default function PalacePanel({
         <h2 className="font-serif text-2xl font-bold text-accent">Cung {reading.cung}</h2>
         <p className="text-sm text-muted">Chủ về: {reading.about}</p>
       </div>
+      <CungExplain cung={reading.cung} />
       <ScoreBar score={reading.score} label="Độ vượng của cung" />
       <p className="text-sm">
         {reading.summary} <span className="text-muted">Độ chắc chắn: {reading.confidence}.</span>

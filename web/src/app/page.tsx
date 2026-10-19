@@ -22,6 +22,8 @@ import { MainNav, SECTIONS, Section, SubNav, Tab, sectionOf } from "@/components
 import { KeyFacts, Sources } from "@/components/Section";
 import TrialNotice from "@/components/TrialNotice";
 import GopY from "@/components/GopY";
+import GlossaryPanel from "@/components/Glossary";
+import CanLuong from "@/components/CanLuong";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
@@ -369,6 +371,7 @@ export default function Home() {
                     <PalacePanel reading={reading} narrative={narrative} onHighlight={setHighlight} aiEnabled={aiEnabled}
                       onAskAI={() => runAI(`Luận cung ${reading.cung}`, { task: "cung", cung: reading.cung })} />
                   )}
+                  {chart.can_luong && <CanLuong d={chart.can_luong} />}
                   <Sources method={`An sao theo ${chart.info.school_name}; điểm từng cung cộng trọng số sao (miếu/vượng/đắc/hãm, cát/hung tinh, Tứ Hóa, Tuần/Triệt) cùng tam phương tứ chính.`}
                     items={[
                       "Đối chiếu tự động với thư viện mã nguồn mở lasotuvi trên 3.000 lá số ngẫu nhiên.",
@@ -391,6 +394,7 @@ export default function Home() {
               {chart && birth && tab === "kiem_chung" && (
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />
               )}
+              {chart && birth && tab === "thuat_ngu" && <GlossaryPanel />}
               {chart && birth && tab === "than_so" && <ThanSoHoc birth={birth} currentYear={currentYear} />}
               {chart && birth && tab === "ban_do_sao" && <BanDoSao birth={birth} />}
               {tab === "tarot" && <Tarot aiEnabled={aiEnabled} user={user} onLogin={() => setShowAuth(true)} onReading={setLastTarot} />}

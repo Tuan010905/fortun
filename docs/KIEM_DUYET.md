@@ -201,3 +201,14 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
   có lúc diễn đạt xuôi hơn kết luận; gpt-oss-20b sơ sài. Chữ đầu tiên ~1 giây, xong ~3 giây.
 - qwen là model «preview» của Groq (có thể bị thay) — nếu lỗi 404 thì đổi TUVI_GROQ_MODELS trong backend/.env.
 - Câu hỏi có gói dữ liệu rất lớn (vd «ngày nào trong tháng») có thể vượt 8.000 token/phút → Groq từ chối, app tự chuyển Ollama.
+
+## 11. Cân lượng (cân xương tính số) và từ điển thuật ngữ (19/10/2026)
+- Theo góp ý người dùng thử. Bảng số: `backend/tuvi/knowledge/can_luong.yaml` (60 can chi năm, 12 tháng, 30 ngày, 12 giờ).
+- Đối chiếu: suanzhun.net, astrologybazi.com, deeporacle.ai, Bách khoa Baidu (tiếng Trung) và lyso.vn, hocvienlyso.org (tiếng Việt).
+  Hai trang tiếng Việt khác ở 5 ô (Giáp Tuất, Kỷ Sửu, Quý Sửu, Quý Hợi, tháng Mười) — các nguồn tiếng Trung độc lập
+  thống nhất với nhau → dùng bản tiếng Trung. Ngày 20 có 2 dị bản (1.5 / 1.0) → theo Baidu: 1.5.
+- Kiểm tra: ví dụ kinh điển Giáp Tý · tháng Giêng · mùng 1 · giờ Tý = 3 lượng 9 chỉ (test). Tổng luôn trong 2.1–7.1 và có lời giải.
+- Năm tính theo năm âm lịch (Tết); sách Trung Quốc có bản lấy mốc Lập Xuân. Tháng nhuận tính như tháng cùng số.
+- Lời giải 51 mức: ForTun tóm ý bài ca gốc (bản chung) bằng lời mới, giọng nhẹ hơn — cần chuyên gia duyệt.
+- Từ điển: `thuat_ngu.yaml` — 12 cung (ý nghĩa + câu hỏi đời thường) và ~25 khái niệm; hiện ở Tử Vi › Thuật ngữ
+  và hộp «Cung … là gì?» đầu mỗi cung.

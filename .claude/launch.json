@@ -54,6 +54,15 @@
         "mkdir -p backend/data/dien-thoai && exec \"$HOME/.local/bin/cloudflared\" tunnel --no-autoupdate --metrics 127.0.0.1:20241 --url http://localhost:3002 2>&1 | tee backend/data/dien-thoai/tunnel.log"
       ],
       "port": 20241
+    },
+    {
+      "name": "web-3",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd web && API_URL=http://127.0.0.1:8001 NEXT_DIST_DIR=.next-3 npm run dev -- --port 3003"
+      ],
+      "port": 3003
     }
   ]
 }

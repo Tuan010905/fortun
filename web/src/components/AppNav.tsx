@@ -6,7 +6,7 @@
  * Máy tính: thanh ngang dưới đầu trang. Điện thoại: thanh dưới đáy như app.
  */
 
-export type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung"
+export type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "thuat_ngu"
   | "than_so" | "ban_do_sao" | "tarot" | "hoi_ai";
 export type Section = "hom_nay" | "tu_vi" | "than_so" | "ban_do_sao" | "tarot" | "hoi_ai";
 
@@ -15,7 +15,8 @@ export const SECTIONS: { key: Section; label: string; short: string; desc: strin
     desc: "Tổng hợp trong ngày từ lá số, lịch truyền thống và thần số học.", tabs: [["hom_nay", "Hôm nay"]] },
   { key: "tu_vi", label: "Tử Vi", short: "Tử Vi", needsBirth: true,
     desc: "Tử Vi Đẩu Số (Nam phái): 12 cung, vận hạn theo năm – tháng – ngày.",
-    tabs: [["la_so", "Lá số"], ["van_han", "Vận hạn"], ["hop_doi", "Hợp đôi"], ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"]] },
+    tabs: [["la_so", "Lá số"], ["van_han", "Vận hạn"], ["hop_doi", "Hợp đôi"], ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"],
+      ["thuat_ngu", "Thuật ngữ"]] },
   { key: "than_so", label: "Thần số học", short: "Thần số", needsBirth: true,
     desc: "Thần số học Pythagoras theo sách gốc của David A. Phillips.", tabs: [["than_so", "Thần số học"]] },
   { key: "ban_do_sao", label: "Bản đồ sao", short: "Bản đồ sao", needsBirth: true,
@@ -68,7 +69,7 @@ export function SubNav({ section, tab, onPick }: { section: Section; tab: Tab; o
   const s = SECTIONS.find((x) => x.key === section)!;
   if (s.tabs.length < 2) return null;
   return (
-    <nav className="tabnav" role="tablist" aria-label={`Các mục của ${s.label}`}>
+    <nav className="tabnav tabnav-sub" role="tablist" aria-label={`Các mục của ${s.label}`}>
       <div className="grp">
         {s.tabs.map(([k, l]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => onPick(k)}>{l}</button>

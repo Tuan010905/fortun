@@ -1,0 +1,90 @@
+# Từ điển thuật ngữ Tử Vi — viết cho người mới, giọng đời thường. Theo cách hiểu phổ biến của Tử Vi Đẩu Số Nam phái
+# (Thái Thứ Lang, Nguyễn Phát Lộc). «hoi» = câu hỏi đời thường mà cung đó trả lời. Cần chuyên gia duyệt câu chữ.
+
+cung:
+  Mệnh:
+    y: "Con người bạn: tính cách, khí chất, cách nghĩ và cách hành xử. Là cung quan trọng nhất, đọc trước mọi cung khác."
+    hoi: "Tôi là người thế nào?"
+  Phụ Mẫu:
+    y: "Cha mẹ và người bề trên (thầy cô, sếp); mức độ được che chở, nâng đỡ; cũng nói về giấy tờ, học hành, hồ sơ."
+    hoi: "Cha mẹ, cấp trên đối với tôi ra sao?"
+  Phúc Đức:
+    y: "Phúc phần — phần «được hưởng» từ dòng họ, tổ tiên; đời sống tinh thần, sự an vui trong lòng, sở thích và tuổi thọ. Người xưa coi đây là cung «nền», phúc tốt thì cái xấu nơi khác được giảm nhẹ."
+    hoi: "Tôi có được hưởng phúc, có thấy an lòng không?"
+  Điền Trạch:
+    y: "Nhà cửa, đất đai, bất động sản; nơi ở và không khí trong nhà; khả năng giữ và tích lũy tài sản lâu dài."
+    hoi: "Nhà đất, tài sản của tôi thế nào?"
+  Quan Lộc:
+    y: "Sự nghiệp, công việc, chức vụ, cách làm việc và con đường công danh."
+    hoi: "Tôi hợp làm gì, sự nghiệp ra sao?"
+  Nô Bộc:
+    y: "Bạn bè, đồng nghiệp, cấp dưới, khách hàng — những người ngang hàng hoặc làm cùng; có được giúp hay bị phiền."
+    hoi: "Bạn bè, đồng nghiệp đối với tôi thế nào?"
+  Thiên Di:
+    y: "Ra ngoài xã hội: đi xa, xuất ngoại, môi trường bên ngoài, cách người ngoài nhìn bạn; may rủi khi đi lại."
+    hoi: "Ra ngoài, đi xa tôi có thuận không?"
+  Tật Ách:
+    y: "Sức khỏe, bệnh tật, những điểm yếu của cơ thể và tai nạn cần đề phòng. Chỉ để lưu ý giữ gìn — không thay cho khám bệnh."
+    hoi: "Tôi cần giữ gìn sức khỏe ở đâu?"
+  Tài Bạch:
+    y: "Tiền bạc: cách kiếm tiền, giữ tiền, tiêu tiền và vận tài chính."
+    hoi: "Tiền bạc của tôi ra sao?"
+  Tử Tức:
+    y: "Con cái và quan hệ với con; cũng nói về học trò, người mình dìu dắt, và đời sống tình dục."
+    hoi: "Con cái, người tôi dìu dắt thế nào?"
+  Phu Thê:
+    y: "Hôn nhân, người bạn đời (hoặc người yêu): tính cách người ấy, sự hòa hợp, thời điểm duyên đến."
+    hoi: "Tình duyên, hôn nhân của tôi thế nào?"
+  Huynh Đệ:
+    y: "Anh chị em ruột, người cùng thế hệ thân thiết; sự gắn bó và giúp đỡ lẫn nhau."
+    hoi: "Anh chị em đối với tôi thế nào?"
+
+thuat_ngu:
+  - k: Lá số
+    y: "Bản đồ 12 ô (12 cung) vẽ theo năm, tháng, ngày, giờ sinh âm lịch. Mỗi cung có các «sao» nằm trong đó; đọc sao trong cung để luận về mặt đời sống tương ứng."
+  - k: Cung
+    y: "Một trong 12 ô của lá số, mỗi ô nói về một mặt đời sống (Mệnh, Tài Bạch, Phu Thê…). Bấm vào ô để xem luận giải ô đó."
+  - k: Thân
+    y: "Cung «Thân» (ghi chữ Thân cạnh tên cung) cho biết nửa đời sau (khoảng từ 30–35 tuổi) bạn đặt tâm sức vào đâu nhiều nhất. Mệnh là «gốc», Thân là «hướng phát triển»."
+  - k: Bản mệnh
+    y: "Hành của năm sinh theo Lục thập hoa giáp (nạp âm), ví dụ «Lộ Bàng Thổ» (đất ven đường). Dùng để xét hợp – khắc với Cục, với tuổi người khác."
+  - k: Cục
+    y: "Ngũ hành của cung Mệnh (Thủy Nhị, Mộc Tam, Kim Tứ, Thổ Ngũ, Hỏa Lục Cục). Con số trong tên Cục cũng là tuổi bắt đầu đại vận đầu tiên."
+  - k: Cục sinh Mệnh / Mệnh khắc Cục
+    y: "So hành của Cục với hành Bản mệnh. Cục sinh Mệnh là tốt (hoàn cảnh nâng đỡ bạn); Cục khắc Mệnh là vất vả hơn (phải tự gồng)."
+  - k: Âm Dương thuận lý / nghịch lý
+    y: "Tuổi Dương mà Mệnh ở cung Dương (hoặc Âm–Âm) là «thuận lý»: làm việc dễ trôi chảy. Ngược lại là «nghịch lý»: hay phải đi đường vòng, cố gắng hơn."
+  - k: Mệnh chủ / Thân chủ
+    y: "Hai sao «đại diện» cho bạn: Mệnh chủ tính theo vị trí (chi) của cung Mệnh, Thân chủ theo chi năm sinh. Dùng để tham khảo thêm về khí chất."
+  - k: Chính tinh
+    y: "14 sao chính (Tử Vi, Thiên Phủ, Thái Dương, Thái Âm, Vũ Khúc, Thiên Đồng, Thiên Cơ, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Liêm Trinh, Tham Lang). Quyết định «màu sắc» chính của một cung."
+  - k: Phụ tinh
+    y: "Các sao phụ (hàng trăm sao) bổ sung chi tiết: làm tốt thêm (cát tinh) hoặc gây trở ngại (sát tinh, hung tinh)."
+  - k: Vô chính diệu
+    y: "Cung không có chính tinh nào. Khi đó mượn chính tinh ở cung đối diện để luận; người xưa cho là cuộc đời thay đổi nhiều, dễ thích nghi."
+  - k: Cát tinh / Sát tinh
+    y: "Cát tinh là sao tốt (Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Lộc Tồn…). Sát tinh là sao gây trở ngại (Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp)."
+  - k: Miếu / Vượng / Đắc / Bình / Hãm
+    y: "Độ «sáng» của sao ở vị trí đó. Miếu, Vượng: rất sáng — phát huy tốt mặt hay. Đắc: khá. Bình: trung bình. Hãm: tối — mặt hay yếu đi, mặt dở lộ ra. Trên lá số ghi tắt (M), (V), (Đ), (B), (H)."
+  - k: Tứ Hóa
+    y: "Bốn biến hóa theo can năm sinh gắn vào 4 sao: Hóa Lộc (tiền bạc, thuận lợi), Hóa Quyền (quyền lực, chủ động), Hóa Khoa (học hành, danh tiếng), Hóa Kỵ (vướng mắc, trở ngại, lo nghĩ)."
+  - k: Tuần / Triệt
+    y: "Hai «vùng chặn» trên lá số. Sao rơi vào Tuần, Triệt bị giảm sức: sao tốt bớt tốt, sao xấu bớt xấu. Triệt mạnh ở nửa đời đầu, Tuần ảnh hưởng nhẹ và kéo dài hơn."
+  - k: Tam phương tứ chính
+    y: "Khi xem một cung, phải xem cùng 3 cung liên quan: 2 cung «tam hợp» và cung đối diện. Ví dụ xem Mệnh thì xem cả Tài Bạch, Quan Lộc, Thiên Di. Không cung nào đứng một mình."
+  - k: Đại vận
+    y: "Chặng 10 năm của đời người, mỗi chặng đi qua một cung (số nhỏ ở góc ô là tuổi bắt đầu chặng đó). Đại vận tốt thì 10 năm đó thuận hơn."
+  - k: Tiểu vận
+    y: "Vận từng năm theo tuổi, đi qua lần lượt các cung. Kết hợp với đại vận và lưu niên để xem một năm cụ thể."
+  - k: Lưu niên / Thái Tuế
+    y: "Vận của năm đang xét: các «sao lưu» của năm đó (ghi chữ L. trước tên sao, màu vàng) chồng lên lá số gốc. Thái Tuế là cung của năm đó — chủ đề nổi bật trong năm."
+  - k: Sao lưu
+    y: "Sao chỉ có mặt trong một năm (hoặc tháng, ngày) nhất định, ví dụ L.Lộc Tồn, L.Hóa Kỵ. Cho biết năm đó điều gì được «kích hoạt»."
+  - k: Vòng Tràng Sinh
+    y: "12 giai đoạn như một đời người (Tràng Sinh, Mộc Dục, Quan Đới, Lâm Quan, Đế Vượng, Suy, Bệnh, Tử, Mộ, Tuyệt, Thai, Dưỡng) ghi ở chân mỗi ô — sức mạnh lên hay xuống của cung đó."
+  - k: Can Chi
+    y: "Cách gọi năm, tháng, ngày, giờ theo lịch cổ: 10 Can (Giáp, Ất…) ghép 12 Chi (Tý, Sửu…), ví dụ năm Canh Ngọ. Mỗi ô lá số cũng có một can chi riêng."
+  - k: Nam phái
+    y: "Trường phái Tử Vi phổ biến ở Việt Nam (theo cụ Thái Thứ Lang). ForTun an sao theo Nam phái; bạn có thể đổi trường phái ở Tùy chọn nâng cao."
+  - k: Cân lượng
+    y: "Phép «cân xương tính số» tương truyền của Viên Thiên Cương: cộng trọng lượng của năm, tháng, ngày, giờ sinh (tính bằng lượng, chỉ; 1 lượng = 10 chỉ). Tổng từ 2 lượng 1 chỉ đến 7 lượng 1 chỉ, càng nặng càng được coi là phúc lộc dày. Là phép dân gian, độc lập với lá số Tử Vi."

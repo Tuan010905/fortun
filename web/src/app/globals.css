@@ -213,6 +213,11 @@ body {
   .tabnav { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 }
 .tabnav::-webkit-scrollbar { display: none; }
+/* menu con (vd 6 mục của Tử Vi): điện thoại xuống hàng thay vì cuộn ngang — để không mục nào bị khuất */
+@media (max-width: 900px) {
+  .tabnav-sub { -webkit-mask-image: none; mask-image: none; }
+  .tabnav-sub .grp { flex-wrap: wrap; row-gap: .15rem; padding: 0; }
+}
 .tabnav .grp { display: flex; align-items: center; gap: .15rem; padding: 0 .35rem; }
 .tabnav .grp + .grp { border-left: 1px solid var(--line); }
 .tabnav .grp-label { font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: .35rem; white-space: nowrap; }

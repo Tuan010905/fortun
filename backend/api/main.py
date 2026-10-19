@@ -34,7 +34,7 @@ from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
-from tuvi import tarot, thansohoc
+from tuvi import canluong, tarot, thansohoc
 from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
@@ -228,7 +228,7 @@ def chart(birth: BirthInput):
     c = birth.chart()
     y = _this_year()
     return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y, birth.user_context()),
-            "lifetime": lifetime_curve(c), "year": year_forecast(c, y)}
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, y), "can_luong": canluong.compute(c)}
 
 
 @app.post("/api/year")
@@ -276,6 +276,13 @@ def than_so_hoc(req: NumerologyReq):
     """Thần số học dùng ngày sinh dương lịch (lá số tự đổi nếu người dùng nhập âm lịch) và họ tên đầy đủ."""
     c = req.birth.chart()
     return thansohoc.report(req.birth.name, c.solar, req.year or _this_year(), date.today())
+
+
+@app.get("/api/thuat-ngu")
+def thuat_ngu():
+    """Từ điển thuật ngữ Tử Vi cho người mới: 12 cung và các khái niệm hay gặp."""
+    from tuvi.interpret import kb
+    return kb()["thuat_ngu"]
 
 
 @app.get("/api/tarot/cards")
