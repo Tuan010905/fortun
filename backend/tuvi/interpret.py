@@ -13,11 +13,14 @@ from .constants import CHI
 KB_DIR = Path(__file__).parent / "knowledge"
 
 
+_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)   # bản C nhanh hơn khoảng 10 lần, cùng mức an toàn
+
+
 @lru_cache
 def kb() -> dict:
     data = {}
     for f in KB_DIR.glob("*.yaml"):
-        data[f.stem] = yaml.safe_load(f.read_text(encoding="utf-8"))
+        data[f.stem] = yaml.load(f.read_text(encoding="utf-8"), Loader=_LOADER)
     return data
 
 

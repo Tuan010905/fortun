@@ -34,7 +34,7 @@ from tuvi.chonngay import PURPOSES, pick_days
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
-from tuvi import canluong, tarot, thansohoc
+from tuvi import canluong, halac, tarot, thansohoc
 from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
@@ -228,7 +228,8 @@ def chart(birth: BirthInput):
     c = birth.chart()
     y = _this_year()
     return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y, birth.user_context()),
-            "lifetime": lifetime_curve(c), "year": year_forecast(c, y), "can_luong": canluong.compute(c)}
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, y), "can_luong": canluong.compute(c),
+            "ha_lac": halac.compute(c, y)}
 
 
 @app.post("/api/year")
@@ -497,14 +498,14 @@ def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
     return ctx
 
 
-def _extra_ai_context(c: Chart, name: str) -> dict:
+def _extra_ai_context(c: Chart, name: str, y: int | None = None) -> dict:
     """Sao hạn dân gian và thần số học năm nay — để «Hỏi AI» trả lời được cả những câu này."""
-    y = _this_year()
+    y = y or _this_year()
     sh = sao_han_year(c, y)
     if sh.get("chua_sinh"):
         sao_han = "chưa sinh"
     else:
-        sao_han = {"tuoi_mu": sh["tuoi"], "sao": sh["sao"]["ten"], "tinh_chat_sao": sh["sao"]["y"],
+        sao_han = {"nam": y, "tuoi_mu": sh["tuoi"], "sao": sh["sao"]["ten"], "tinh_chat_sao": sh["sao"]["y"],
                    "thang_ky": sh["sao"]["thang_ky_text"], "han": sh["han"]["ten"] if sh["han"] else None,
                    "y_han": sh["han"]["y"] if sh["han"] else None,
                    "tam_tai": sh["tam_tai"]["nam_thu"] if sh["tam_tai"]["pham"] else "không phạm",
@@ -545,8 +546,8 @@ async def ai_chat(req: ChatReq):
     """Hỏi đáp: chọn căn cứ đúng chủ đề câu hỏi (hoidap), AI diễn đạt, rồi tự kiểm tên sao."""
     _require_ai()
     c = req.birth.chart()
-    y = _this_year()
-    extra = _extra_ai_context(c, req.birth.name)
+    y = hoidap.asked_year(req.message, date.today()) or _this_year()
+    extra = _extra_ai_context(c, req.birth.name, y)
     if req.natal_place:
         try:
             nr = _natal_for(req.birth, req.natal_place, "placidus")

@@ -24,6 +24,7 @@ import TrialNotice from "@/components/TrialNotice";
 import GopY from "@/components/GopY";
 import GlossaryPanel from "@/components/Glossary";
 import CanLuong from "@/components/CanLuong";
+import KinhDich from "@/components/KinhDich";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
@@ -394,6 +395,7 @@ export default function Home() {
               {chart && birth && tab === "kiem_chung" && (
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />
               )}
+              {chart && birth && tab === "kinh_dich" && <KinhDich d={chart.ha_lac} />}
               {chart && birth && tab === "thuat_ngu" && <GlossaryPanel />}
               {chart && birth && tab === "than_so" && <ThanSoHoc birth={birth} currentYear={currentYear} />}
               {chart && birth && tab === "ban_do_sao" && <BanDoSao birth={birth} />}

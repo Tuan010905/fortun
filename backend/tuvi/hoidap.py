@@ -9,6 +9,7 @@ import re
 import unicodedata
 from datetime import date, timedelta
 
+from . import halac
 from .analysis import Analyzer, tam_phuong
 from .chart import Chart
 from .combos import Context, key_years
@@ -70,6 +71,19 @@ def _lunar_month_range(month: int, today: date) -> tuple[date, date] | None:
             continue
         if b >= today:
             return max(a, today), b
+    return None
+
+
+def asked_year(message: str, today: date) -> int | None:
+    """Năm người hỏi nhắc tới («năm tới», «sang năm», «năm 2028»). «5 năm tới» là một khoảng, không phải một năm."""
+    t = " ".join(message.lower().split())
+    if m := re.search(r"(?<!sinh )năm\s+(20\d{2})(?!\d)", t):
+        y = int(m[1])
+        return y if today.year - 5 <= y <= today.year + 30 else None
+    if re.search(r"(?<!\w)năm sau nữa|năm tới nữa", t):
+        return today.year + 2
+    if re.search(r"(?<!\w)sang năm(?!\w)|(?<!\d )(?<!mấy )(?<!vài )(?<!những )(?<!các )(?<!nhiều )(?<!\w)năm (tới|sau)(?!\w)", t):
+        return today.year + 1
     return None
 
 
@@ -201,7 +215,7 @@ def _palace_texts(det: dict, cung: str, full: bool) -> list[str]:
         return []
     out = []
     for sec in pal["sections"]:
-        if not full and sec["key"] != "tong_quan":
+        if not full and sec["key"] not in ("chot_lai", "tong_quan"):
             continue
         out += [p["text"] for p in sec["paragraphs"]]
     return out
@@ -394,7 +408,7 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
                                "luan_giai": _palace_texts(det, c, full=True)} for c in cung_chinh]
         pack["tam_phuong_tu_chinh"] = [{"cung": c, "diem_goc": an.score(chart.pos_of_cung(c)),
                                         "sao": _stars_of(chart, chart.pos_of_cung(c)),
-                                        "tong_quan": _palace_texts(det, c, full=False)[:2]} for c in cung_tp]
+                                        "tong_quan": _palace_texts(det, c, full=False)[:1]} for c in cung_tp]
         pack["luu_y_chu_de"] = [cfg["chu_de"][t]["luu_y"] for t in topics if cfg["chu_de"][t].get("luu_y")]
 
     # vận năm, chỉ phần liên quan
@@ -481,6 +495,7 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
         pack["nhan_dinh_so_bo_cua_he_thong"] = verdict
 
     # hệ khác — chỉ thêm khi liên quan
+    pack["kinh_dich_ha_lac"] = halac.tom_tat_ai(halac.compute(chart, year))
     extra = extra or {}
     want_sao_han = "sao_han" in d["he_khac"] or any(cfg["chu_de"][t].get("sao_han") for t in topics)
     if want_sao_han and "sao_han_nam_nay" in extra:

@@ -65,16 +65,9 @@ export default function PalacePanel({
       </div>
       <CungExplain cung={reading.cung} />
       <ScoreBar score={reading.score} label="Độ vượng của cung" />
-      <p className="text-sm">
+      {!narrative && <p className="text-sm">
         {reading.summary} <span className="text-muted">Độ chắc chắn: {reading.confidence}.</span>
-      </p>
-
-      {reading.patterns.length > 0 && (
-        <div className="grid gap-2">
-          <h3 className="font-serif font-bold">Cách cục</h3>
-          <PatternList patterns={reading.patterns} onHighlight={onHighlight} />
-        </div>
-      )}
+      </p>}
 
       {narrative ? (
         <NarrativeSections sections={narrative.sections} onHighlight={onHighlight} cung={narrative.cung} />
@@ -91,6 +84,13 @@ export default function PalacePanel({
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {reading.patterns.length > 0 && (
+        <div className="grid gap-2">
+          <h3 className="font-serif font-bold">Cách cục</h3>
+          <PatternList patterns={reading.patterns} onHighlight={onHighlight} />
         </div>
       )}
 

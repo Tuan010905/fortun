@@ -1,0 +1,899 @@
+# 64 quẻ Kinh Dịch — ForTun tự viết lại bằng tiếng Việt đời thường từ nguyên văn Chu Dịch (kinh_dich_han.yaml).
+# hao: 6 hào từ dưới lên. Số đầu là sắc thái: 2 rất tốt, 1 tốt, 0 trung tính/có điều kiện, -1 cần dè dặt, -2 xấu rõ.
+# Chưa được chuyên gia duyệt câu chữ (xem docs/KIEM_DUYET.md).
+1:
+  ten: Thuần Càn
+  y: Sức mạnh của trời, đi không nghỉ. Người mang quẻ này có chí lớn, tự lực, khó chịu ngồi yên hay làm dưới tay người khác quá lâu.
+  viec: Hợp việc phải tự quyết và chịu trách nhiệm đến cùng, càng được giao khó càng bật lên
+  tien: Tiền đến từ năng lực và vị thế, không đến từ may rủi
+  tinh: Dễ lấn át người bên cạnh, cần học cách nhường
+  khuyen: Biết mình đang ở nấc nào rồi mới tiến, mạnh mà không biết dừng thì hối tiếc
+  hao:
+  - 0| Rồng còn ẩn dưới nước. Tài có thật nhưng chưa tới lúc, lo học và chuẩn bị, ra mặt sớm là hỏng
+  - 1| Rồng đã hiện trên đồng. Bắt đầu được nhìn thấy, nên tìm người giỏi hơn để nương theo
+  - 0| Cả ngày gắng sức, tối còn lo xét lại mình. Vị trí nguy hiểm nhưng cẩn trọng thì không lỗi
+  - 0| Có thể nhảy lên, có thể ở lại vực. Lúc chọn lựa, thử sức trước rồi hãy quyết, không ai trách
+  - 2| Rồng bay trên trời. Thời đỉnh cao, dùng nó để làm việc lớn và mời người tài về cùng
+  - -1| Rồng bay quá cao. Đã tới đỉnh mà còn cố lên thì hối hận, đây là lúc nhường và giữ
+2:
+  ten: Thuần Khôn
+  y: Sức chở của đất, bền và nhu. Người mang quẻ này thắng nhờ kiên nhẫn, biết đi sau đúng người và làm việc đến nơi.
+  viec: Hợp vai trò xây nền, vận hành, hỗ trợ người dẫn đầu hơn là một mình mở đường
+  tien: Tích dần thành lớn, hợp tài sản bền như đất đai, tiết kiệm
+  tinh: Bao dung và chịu đựng giỏi, nhưng đừng để thành cam chịu
+  khuyen: Đi trước thì lạc, đi sau thì có chủ. Chọn đúng người để theo quan trọng hơn tự mình dẫn
+  hao:
+  - -1| Đạp lên sương thì biết băng dày sắp tới. Dấu hiệu nhỏ hôm nay là chuyện lớn ngày mai, xử lý ngay
+  - 2| Thẳng, vuông, rộng. Cứ sống đúng tính mình, không cần mưu mẹo mà việc vẫn thuận
+  - 0| Giấu cái đẹp bên trong. Làm việc cho người khác, đừng nhận công, về sau có kết quả
+  - 0| Buộc kín miệng túi. Giữ lời, giữ mình, không được khen nhưng cũng không mắc lỗi
+  - 2| Áo vàng mặc trong. Ở vị trí cao mà vẫn khiêm nhường, đây là điều rất lành
+  - -2| Rồng đánh nhau ngoài đồng. Nhịn quá lâu rồi thành xung đột, hai bên cùng tổn thương
+3:
+  ten: Thủy Lôi Truân
+  y: Mầm cây chật vật chui lên khỏi đất. Khởi đầu nào cũng gian nan, nhưng khó là vì đang sinh ra cái mới.
+  viec: Hợp người lập nghiệp từ số không, chặng đầu rối nên cần cộng sự chứ đừng ôm một mình
+  tien: Giai đoạn đầu tốn nhiều hơn thu, đừng vay để chạy nhanh
+  tinh: Duyên đến chậm và vòng vèo, nhưng người thật lòng sẽ chờ được
+  khuyen: Chưa vội đi xa, trước hết dựng nền và tìm người giúp
+  hao:
+  - 1| Còn quanh quẩn, chưa đi được. Giữ đúng chỗ, chịu gần người dưới mình thì được lòng người
+  - 0| Lên ngựa rồi lại dừng. Có người ngỏ ý nhưng chưa hợp, chờ lâu mới thành, đừng nhận đại
+  - -1| Đuổi hươu mà không có người dẫn, chỉ lạc trong rừng. Thấy không ổn thì bỏ, đi tiếp là khổ
+  - 1| Còn do dự, nhưng nếu chủ động ngỏ lời với đúng người thì đi là lành
+  - 0| Có của mà chưa ban ra được. Việc nhỏ thì tốt, làm lớn thì hỏng
+  - -2| Quay ngựa, nước mắt thành dòng. Bế tắc cùng cực, không kéo dài được, phải đổi cách
+4:
+  ten: Sơn Thủy Mông
+  y: Suối mới chảy ra dưới chân núi, chưa biết đường. Quẻ của người đang học, hoặc của người dạy học.
+  viec: Hợp giáo dục, đào tạo, nghề cần học dài. Vào nghề mới phải chịu làm học trò
+  tien: Chưa hiểu thì đừng bỏ tiền, học phí rẻ hơn tiền mất
+  tinh: Dễ yêu theo cảm tính lúc còn non, cần thời gian để hiểu người
+  khuyen: Hỏi thật lòng một lần thì được chỉ, hỏi cho có thì không ai dạy
+  hao:
+  - 0| Mới mở mang. Cần kỷ luật để thoát thói cũ, nhưng ép quá thì hỏng
+  - 1| Bao dung người chưa biết. Gánh được việc nhà, dẫn dắt được người khác
+  - -2| Thấy tiền là quên mình. Người hoặc mối lợi trước mắt không đáng theo, tránh
+  - -1| Kẹt trong sự thiếu hiểu biết vì xa người giỏi. Phải tự đi tìm thầy, tìm bạn
+  - 1| Hồn nhiên và chịu nghe như trẻ nhỏ. Chính sự khiêm tốn đem lại điều lành
+  - 0| Đánh vào cái dốt. Cứng rắn để ngăn điều xấu thì được, cứng rắn để hại người thì không
+5:
+  ten: Thủy Thiên Nhu
+  y: Mây đã tụ trên trời nhưng chưa mưa. Có sức, có đường, chỉ thiếu thời điểm, nên biết chờ là tài năng chính.
+  viec: Việc lớn rồi sẽ thành nếu chịu đợi đúng lúc, nóng vội là sai lầm hay lặp lại
+  tien: Giữ vốn chờ dịp, đừng để tiền rảnh thúc mình làm liều
+  tinh: Tình cảm bền là thứ nuôi lâu, đừng ép người ta trả lời
+  khuyen: Trong lúc chờ hãy ăn ngủ cho tốt và chuẩn bị, chờ không phải là bỏ cuộc
+  hao:
+  - 0| Chờ ở ngoài đồng, còn xa chỗ hiểm. Giữ nếp thường ngày thì không lỗi
+  - 1| Chờ trên cát. Có lời ra tiếng vào chút ít, nhưng cuối cùng vẫn lành
+  - -1| Chờ trong bùn, tự mình mời giặc tới. Đã đứng quá gần rủi ro, phải hết sức cẩn thận
+  - -1| Chờ trong máu, rồi thoát được khỏi hang. Nguy nhưng biết nghe theo thì ra được
+  - 1| Chờ bên mâm rượu. Yên ổn hưởng thành quả vừa phải, giữ được thì lành
+  - 1| Vào hang, có ba người khách không mời mà tới. Kính trọng họ thì cuối cùng tốt
+6:
+  ten: Thiên Thủy Tụng
+  y: Trời đi lên, nước chảy xuống, hai bên ngược chiều. Đời hay gặp tranh chấp, lý lẽ sắc bén vừa là vốn vừa là họa.
+  viec: Hợp luật, đàm phán, kiểm tra, phản biện. Kiêng hợp tác mà không có giấy tờ
+  tien: Dễ mất vì kiện cáo, tranh chấp, nên rõ ràng ngay từ đầu
+  tinh: Thắng lý mà thua tình, cãi thắng người nhà không được gì
+  khuyen: Dừng giữa chừng thì lành, theo tới cùng thì dữ. Tìm người phân xử công tâm
+  hao:
+  - 1| Không kéo dài chuyện cãi vã. Có chút lời qua tiếng lại rồi êm
+  - 0| Kiện không thắng, rút về. Biết lui đúng lúc thì tránh được họa cho cả nhà
+  - 0| Sống bằng nền cũ. Giữ phần đã có, làm việc cho người trên thì đừng nhận công
+  - 1| Không thắng nên quay về lẽ phải. Đổi ý, giữ yên thì lành
+  - 2| Được phân xử công bằng. Điều đúng được công nhận, rất lành
+  - -1| Thắng kiện được thưởng đai, một buổi sáng bị tước ba lần. Cái giành được bằng tranh cãi không bền
+7:
+  ten: Địa Thủy Sư
+  y: Nước ngầm trong lòng đất, một người chỉ huy nhiều người. Có khả năng tập hợp, nhưng cần kỷ luật và chính nghĩa.
+  viec: Hợp quản lý đội ngũ, tổ chức, quân đội, dự án đông người
+  tien: Tiền đi cùng quy mô, thắng nhờ tổ chức chứ không nhờ đánh nhanh
+  tinh: Đừng đem kiểu chỉ huy về nhà
+  khuyen: Chọn người từng trải cầm quân, luật lệ rõ ràng rồi mới ra trận
+  hao:
+  - -1| Ra quân phải có kỷ luật. Khởi đầu lộn xộn thì có giỏi mấy cũng thua
+  - 2| Ở giữa ba quân, được tin và thưởng ba lần. Đúng người đúng việc, có cấp trên chống lưng
+  - -2| Xe chở xác về. Quá sức hoặc giao nhầm người, dừng lại trước khi mất nhiều hơn
+  - 0| Lui quân về đóng trại. Rút đúng lúc không phải là thua
+  - -1| Có lý do chính đáng để ra tay, nhưng giao việc cho người non thì hỏng
+  - 1| Xong việc, chia công. Thưởng đúng người, đừng trao quyền cho kẻ cơ hội
+8:
+  ten: Thủy Địa Tỷ
+  y: Nước nằm trên đất, gần gũi không kẽ hở. Vận nằm ở các mối quan hệ, chọn đúng người gắn bó thì cả đời thuận.
+  viec: Hợp nghề dựa vào mạng lưới, cộng đồng, chăm sóc khách hàng, đối tác lâu năm
+  tien: Lộc từ người quen giới thiệu, hợp tác tốt hơn làm một mình
+  tinh: Gắn bó sâu, hợp lập gia đình. Chần chừ mãi thì lỡ
+  khuyen: Đến sớm và thật lòng. Người tới sau cùng thường gặp điều không hay
+  hao:
+  - 1| Đến với người bằng lòng thật như chum đầy nước. Còn có điều tốt bất ngờ
+  - 1| Gắn bó xuất phát từ trong lòng, không phải vì cầu cạnh, nên lành
+  - -2| Gần nhầm người. Xem lại những ai đang ở quanh mình
+  - 1| Ra ngoài theo người đáng theo. Giữ ngay thẳng thì lành
+  - 2| Gắn bó công khai, ai đi không giữ, ai đến không ép. Được lòng người vì rộng lượng
+  - -2| Muốn thân mà không có khởi đầu. Tới quá muộn, không còn chỗ
+9:
+  ten: Phong Thiên Tiểu Súc
+  y: Mây dày mà chưa mưa. Sức mạnh bị một điều nhỏ giữ lại, thành quả có đó nhưng đến chậm và từng chút.
+  viec: Hợp việc tinh tế, tích lũy dần. Muốn làm lớn ngay thường bị ghìm lại
+  tien: Dành dụm được, nhưng chưa tới lúc bung lớn
+  tinh: Chuyện nhỏ trong nhà dễ thành cớ giận nhau, nhất là khi một bên mạnh quá
+  khuyen: Trau dồi cái tinh, sửa điều nhỏ, mưa rồi sẽ tới
+  hao:
+  - 1| Quay về con đường của mình. Không có lỗi gì, lành
+  - 1| Được bạn kéo cùng quay về. Có người đồng chí hướng thì lành
+  - -2| Xe rơi trục, vợ chồng lườm nhau. Cố tiến bằng sức thì đổ vỡ từ trong nhà
+  - 0| Có lòng thành thì lo âu và nguy hiểm tan đi. Người trên hiểu cho
+  - 1| Tin nhau, nắm tay nhau, giàu cùng hàng xóm. Chia lợi thì lợi lớn hơn
+  - -1| Mưa đã xuống, nên dừng. Trăng sắp tròn, đi tiếp là quá đà
+10:
+  ten: Thiên Trạch Lý
+  y: Dẫm lên đuôi cọp mà cọp không cắn. Hay ở gần người mạnh hoặc chỗ hiểm, thoát được nhờ lễ độ và biết phận.
+  viec: Hợp làm cạnh người quyền lực, nghề có nguyên tắc chặt. Giao tiếp khéo là vốn lớn
+  tien: Có lợi ở chỗ khó, miễn là không coi thường rủi ro
+  tinh: Tôn trọng ranh giới thì bền, suồng sã thì mất
+  khuyen: Từng bước cẩn thận, biết trên biết dưới
+  hao:
+  - 0| Đi giày trơn, sống giản dị. Cứ theo ý mình mà đi, không lỗi
+  - 1| Đường bằng phẳng. Người lặng lẽ, không bon chen thì lành
+  - -2| Chột mà tưởng thấy rõ, què mà tưởng đi giỏi, bị cọp cắn. Quá tự tin vào sức mình
+  - 1| Dẫm đuôi cọp mà biết sợ. Dè dặt nên cuối cùng lành
+  - -1| Quyết đoán mà đi. Dù đúng vẫn nguy, nên nghe thêm ý người khác
+  - 2| Nhìn lại quãng đường đã đi. Trọn vẹn trước sau thì rất lành
+11:
+  ten: Địa Thiên Thái
+  y: Trời đất giao nhau, trên dưới thông suốt. Quẻ của thời thuận, cái nhỏ đi cái lớn đến.
+  viec: Được cả người trên lẫn người dưới, làm việc lớn lúc này dễ thành
+  tien: Dòng tiền thông, nên dùng lúc thuận để xây nền chứ đừng tiêu cho hết
+  tinh: Hai bên hiểu nhau, hợp cưới hỏi, hàn gắn
+  khuyen: Thuận mấy rồi cũng nghiêng. Chuẩn bị cho lúc khó ngay khi đang tốt
+  hao:
+  - 1| Nhổ một cây cỏ, cả cụm rễ lên theo. Tiến cùng bạn bè chung chí hướng thì lành
+  - 1| Bao dung người thô, dám vượt sông, không bè phái. Đi con đường giữa thì được trọng
+  - 0| Không có chỗ bằng nào mà không dốc. Khó nhưng giữ ngay thẳng thì không lỗi, vẫn có phúc ăn
+  - 0| Hạ mình xuống với hàng xóm, không khoe giàu. Tin nhau không cần nhắc
+  - 2| Vua gả em gái. Người ở trên biết hạ mình, nhờ vậy có phúc rất lớn
+  - -2| Thành đổ xuống hào. Thời thuận đã hết, đừng dùng sức chống lại, lo việc gần trước
+12:
+  ten: Thiên Địa Bĩ
+  y: Trời đất không giao nhau, trên dưới tắc nghẽn. Có tài mà gặp thời không dùng, phải giữ mình chờ đổi.
+  viec: Môi trường không hợp thì đừng cố chứng minh, giữ sức và giữ tiếng
+  tien: Co lại, tránh khoe, tránh nhận bổng lộc không rõ nguồn
+  tinh: Hai người ít nói với nhau, cần mở lời trước khi thành xa lạ
+  khuyen: Bế tắc nào cũng có hạn. Giữ phẩm chất, đừng chạy theo kẻ đắc thời
+  hao:
+  - 1| Nhổ cỏ cả cụm rễ. Cùng bạn bè lui về giữ mình thì lành
+  - 0| Kẻ nhỏ nịnh thì được, người lớn chịu bế tắc mà giữ mình thì thông
+  - -1| Mang điều xấu hổ trong lòng. Đang ở chỗ không xứng với mình, nên tính lại
+  - 1| Có thời cơ mới, bạn bè cùng được phúc. Bế tắc bắt đầu chuyển
+  - 1| Bế tắc tạm ngưng. Luôn nhớ câu «có thể mất đấy» thì vững như buộc vào gốc dâu
+  - 1| Bế tắc bị lật đổ. Trước nghẹn sau vui
+13:
+  ten: Thiên Hỏa Đồng Nhân
+  y: Lửa bốc lên cùng trời, người với người chung một chí. Thành công đến từ việc tập hợp người khác nhau vì mục tiêu chung.
+  viec: Hợp làm chung, cộng đồng, đối ngoại, tổ chức mở
+  tien: Lợi từ hợp tác công khai, tránh ăn chia riêng trong nhóm nhỏ
+  tinh: Tình bạn là nền của tình yêu, công khai thì bền
+  khuyen: Mở rộng vòng tròn ra ngoài người nhà, người cùng phe
+  hao:
+  - 0| Kết bạn ngay ngoài cửa, không giấu giếm. Không lỗi
+  - -1| Chỉ chơi trong họ, trong phe. Hẹp hòi thì sẽ tiếc
+  - -1| Phục quân trong bụi, ba năm không dám ra. Nghi ngờ nhau làm mọi thứ đứng yên
+  - 1| Leo lên tường rồi thôi không đánh. Biết dừng khi thấy mình không đúng, lành
+  - 1| Trước khóc sau cười. Người đồng lòng cuối cùng cũng gặp được nhau sau nhiều trở ngại
+  - 0| Kết bạn ở nơi xa. Chưa được như chí lớn nhưng không có gì hối
+14:
+  ten: Hỏa Thiên Đại Hữu
+  y: Mặt trời trên cao soi khắp. Quẻ của sự có nhiều, người giữ được là người biết dùng của cho việc đúng.
+  viec: Dễ được giao trọng trách, hợp dẫn dắt bằng sự sáng suốt hơn là bằng quyền
+  tien: Số có của, thử thách là giữ và dùng, không phải là kiếm
+  tinh: Được nhiều người quý, cần chân thành để biết ai thật
+  khuyen: Ngăn điều xấu, nêu điều hay. Giàu mà khiêm tốn thì trời giúp
+  hao:
+  - 0| Chưa dính vào điều hại. Nhớ lúc khó thì giữ được không lỗi
+  - 1| Xe lớn chở nặng. Đủ sức gánh việc lớn, cứ đi
+  - 0| Đem của mình góp cho việc chung. Người rộng làm được, người hẹp thì không
+  - 0| Không phô trương sự giàu có. Biết phân biệt nên không lỗi
+  - 1| Lấy lòng tin đãi người, vẫn giữ uy. Lành
+  - 2| Trời giúp cho. Lành, không gì không lợi
+15:
+  ten: Địa Sơn Khiêm
+  y: Núi cao mà nằm dưới đất. Giỏi mà không khoe, nên đi đâu cũng được nể. Quẻ hiếm hoi cả sáu hào đều không xấu.
+  viec: Thăng tiến nhờ uy tín và công lao thật, không cần tự quảng cáo
+  tien: Bớt chỗ thừa bù chỗ thiếu, của đến đều và bền
+  tinh: Dễ sống chung, nhưng điều mình cần cũng phải nói ra
+  khuyen: Giữ khiêm nhường tới cùng, đó là phúc lớn nhất
+  hao:
+  - 1| Khiêm rồi lại khiêm. Dùng thái độ này vượt việc lớn thì lành
+  - 1| Tiếng khiêm nhường vang xa. Danh thơm xứng với lòng thật
+  - 2| Có công lớn mà vẫn khiêm. Giữ được tới cùng, ai cũng phục
+  - 1| Không gì không lợi, miễn là vẫn nhún nhường trong mọi việc
+  - 1| Không cần giàu mà có người theo. Gặp kẻ không phục thì được phép cứng rắn
+  - 0| Tiếng tốt đã có, nhưng chí chưa thỏa. Chỉnh đốn trong nhà mình trước
+16:
+  ten: Lôi Địa Dự
+  y: Sấm nổ trên đất, muôn vật vui dậy. Có tài khơi hứng khởi, nhưng vui quá thì lười.
+  viec: Hợp nghệ thuật, truyền thông, khởi xướng phong trào, dựng đội nhóm
+  tien: Có dịp thu lớn khi lòng người hưởng ứng, chuẩn bị trước mới bắt được
+  tinh: Vui vẻ dễ gần, đừng để tình chỉ là cuộc vui
+  khuyen: Chuẩn bị trước khi vui, tỉnh khi mọi người say
+  hao:
+  - -2| Khoe niềm vui ầm ĩ. Đắc ý sớm thì gặp dữ
+  - 1| Vững như đá, thấy dấu hiệu là đổi ngay không đợi hết ngày. Lành
+  - -1| Ngước nhìn người trên mà vui theo. Chậm tỉnh thì hối
+  - 2| Niềm vui từ mình mà ra. Được việc lớn, đừng nghi ngờ, bạn bè tụ về
+  - -1| Mang bệnh dai nhưng không chết. Bị sức ép kìm lại nên không buông thả được
+  - 0| Mê trong cuộc vui, nhưng nếu chịu đổi thì không lỗi
+17:
+  ten: Trạch Lôi Tùy
+  y: Sấm nằm trong đầm, theo thời mà nghỉ. Giỏi thích nghi, vận tốt khi chọn đúng cái đáng theo.
+  viec: Hợp chuyển ngành, theo xu hướng, làm cùng người dẫn đầu giỏi
+  tien: Theo dòng thì có lợi, theo đám đông mù quáng thì mất
+  tinh: Dễ chiều người, coi chừng được người này mất người kia
+  khuyen: Theo điều đúng chứ không theo người vui
+  hao:
+  - 1| Vai trò thay đổi. Giữ đúng thì lành, ra khỏi cửa gặp người thì có công
+  - -1| Theo kẻ nhỏ, mất người đáng giá. Không thể giữ cả hai
+  - 1| Theo người đáng giá, bỏ kẻ nhỏ. Điều cầu sẽ được, hãy ở yên với lựa chọn đó
+  - -1| Theo mà thu được nhiều, dễ bị nghi. Minh bạch thì mới khỏi lỗi
+  - 1| Tin vào điều tốt đẹp. Lành
+  - 1| Gắn bó chặt như buộc lại. Lòng thành được đền đáp
+18:
+  ten: Sơn Phong Cổ
+  y: Gió quẩn dưới núi, đồ để lâu sinh mọt. Đời hay phải dọn thứ người trước để lại, và nên nghiệp từ chính việc đó.
+  viec: Hợp cải tổ, sửa chữa, vực dậy nơi đang suy, tiếp quản việc gia đình
+  tien: Gỡ nợ cũ, sửa thói cũ rồi tiền mới vào được
+  tinh: Có vết cũ từ gia đình cần chữa, nói ra thì nhẹ
+  khuyen: Tìm hiểu gốc trước khi sửa, sửa xong phải theo dõi
+  hao:
+  - 1| Sửa việc cha để lại. Con giỏi thì người trước không mang tiếng, khó nhưng cuối cùng lành
+  - 0| Sửa việc mẹ để lại. Phải mềm, đừng quá cứng
+  - 0| Sửa mạnh tay nên có chút hối, nhưng không lỗi lớn
+  - -1| Nới tay với chuyện hư hỏng. Để vậy mà đi tiếp thì sẽ tiếc
+  - 1| Sửa việc cũ mà được tiếng khen. Dùng đúng người thì nên danh
+  - 1| Không phục vụ quyền quý, giữ việc của mình ở mức cao. Đứng ngoài danh lợi là một lựa chọn đẹp
+19:
+  ten: Địa Trạch Lâm
+  y: Đất nhìn xuống đầm, người trên đến gần người dưới. Thời đang lên, cơ hội tiến tới gần.
+  viec: Hợp quản lý, giảng dạy, chăm người. Đang lên thì làm nhanh, dứt điểm
+  tien: Thu tăng, nhưng có hạn. Định trước điểm dừng
+  tinh: Ấm áp và chủ động, đừng dùng lời ngọt thay cho việc làm
+  khuyen: Đang tốt đã phải nghĩ tới tháng Tám, lúc mọi thứ đổi chiều
+  hao:
+  - 1| Cảm lòng nhau mà đến. Giữ đúng thì lành
+  - 2| Cảm lòng nhau mà đến. Lành, không gì không lợi
+  - -1| Lấy lời ngọt để tiến. Không lợi, biết lo mà sửa thì hết lỗi
+  - 1| Đến tận nơi, sát việc sát người. Không lỗi
+  - 1| Lãnh đạo bằng hiểu biết, biết dùng người tài. Lành
+  - 1| Đôn hậu mà đến gần người. Lành, không lỗi
+20:
+  ten: Phong Địa Quan
+  y: Gió đi trên đất, nhìn khắp nơi. Thiên về quan sát và hiểu, làm gương hơn là ra lệnh.
+  viec: Hợp nghiên cứu, tư vấn, đánh giá, giáo dục, công việc cần tầm nhìn
+  tien: Xem kỹ rồi mới làm, lợi thế nằm ở nhận định chứ không ở tốc độ
+  tinh: Hay đứng ngoài quan sát người yêu, cần bước vào
+  khuyen: Nhìn lại chính mình trước khi nhìn người
+  hao:
+  - -1| Nhìn như trẻ con. Người thường thì không sao, người có trách nhiệm thì đáng tiếc
+  - -1| Nhìn qua khe cửa. Thấy một góc mà tưởng thấy hết
+  - 0| Nhìn lại việc mình làm để biết nên tiến hay lui
+  - 1| Thấy được cái sáng của nơi lớn. Hợp làm khách quý, cộng sự của người có thế
+  - 1| Nhìn đời mình qua những người mình dẫn dắt. Họ tốt thì mình không lỗi
+  - 0| Người ngoài nhìn vào đời mình. Giữ gương sáng thì không lỗi
+21:
+  ten: Hỏa Lôi Phệ Hạp
+  y: Có vật cản trong miệng, phải cắn đứt mới khép được. Đời hay gặp thứ chặn đường, hợp cách xử lý dứt khoát.
+  viec: Hợp pháp lý, kiểm soát, giải quyết sự cố, việc cần quyết đoán
+  tien: Khoản nợ, vướng mắc phải xử thẳng, để lâu càng cứng
+  tinh: Có điều chen giữa hai người, phải nói rõ
+  khuyen: Mạnh tay nhưng công minh, luật rõ thì người ta phục
+  hao:
+  - 0| Cùm chân, mất ngón. Bị phạt nhẹ sớm nên không phạm lớn, không lỗi
+  - 0| Cắn miếng mềm ngập cả mũi. Hơi quá tay nhưng đúng việc, không lỗi
+  - -1| Cắn thịt khô cũ gặp chất độc. Đụng chuyện cũ nên bị ghét chút ít, không lỗi lớn
+  - 1| Cắn thịt có xương, được mũi tên đồng. Khó mà bền gan thì lành
+  - 0| Cắn thịt khô, được vàng. Đúng nhưng nguy, cẩn trọng thì không lỗi
+  - -2| Gông cổ, mất tai. Nhiều lần không nghe lời cảnh báo nên gặp dữ
+22:
+  ten: Sơn Hỏa Bí
+  y: Lửa dưới chân núi làm núi đẹp lên. Có gu, biết trình bày, nhưng vẻ ngoài chỉ giúp được việc nhỏ.
+  viec: Hợp thiết kế, làm đẹp, truyền thông, thương hiệu
+  tien: Hình ảnh giúp bán hàng, nhưng đừng chi quá tay cho vẻ ngoài
+  tinh: Lãng mạn, chú trọng hình thức. Bền hay không nằm ở phần thật bên trong
+  khuyen: Đẹp nhất là lúc không cần tô vẽ
+  hao:
+  - 0| Trang điểm cho ngón chân, bỏ xe đi bộ. Tự đi bằng sức mình, không nhận thứ không xứng
+  - 0| Trang điểm bộ râu. Đẹp nhờ đi cùng người trên, chưa đứng một mình được
+  - 1| Đẹp và mượt mà. Giữ bền ngay thẳng thì lành
+  - 1| Trắng trong như ngựa trắng. Tưởng giặc hóa ra người đến kết duyên
+  - 0| Trang điểm vườn đồi, lễ vật ít ỏi. Hơi ngại nhưng giản dị thì cuối cùng lành
+  - 1| Trang sức màu trắng. Trở về mộc mạc, không lỗi
+23:
+  ten: Sơn Địa Bác
+  y: Núi mòn dần xuống đất, lớp vỏ bị bóc đi. Có những giai đoạn mất mát, nhưng hạt giống cuối cùng vẫn còn.
+  viec: Không hợp bành trướng lúc nền đang yếu, giữ người và giữ phần lõi
+  tien: Phòng thủ, cắt bớt, đừng đổ thêm tiền vào thứ đang sụt
+  tinh: Mối quan hệ mòn dần từ dưới, chăm lại từ việc nhỏ
+  khuyen: Đối đãi dày dặn với người dưới thì nhà mới vững
+  hao:
+  - -2| Giường mục từ chân. Nền tảng bị ăn mòn mà chưa ai để ý
+  - -2| Giường mục tới khung. Thiếu người đứng về phía mình
+  - 0| Tách khỏi đám đang phá. Mất bạn cũ nhưng không lỗi
+  - -2| Mục tới da thịt. Họa đã sát người
+  - 1| Dẫn cả đoàn đi theo trật tự. Đổi thế xấu thành thuận nhờ biết sắp xếp người
+  - 0| Quả lớn còn lại không bị ăn. Người tốt được xe, kẻ xấu mất nhà. Giữ được lõi thì có ngày gieo lại
+24:
+  ten: Địa Lôi Phục
+  y: Một hào sáng trở lại dưới đáy. Ngã rồi đứng dậy được, đời có những lần bắt đầu lại rất đẹp.
+  viec: Hợp làm lại, quay về nghề cũ, hồi phục thứ từng hỏng
+  tien: Khởi sắc chậm sau lúc cạn, đừng vội tiêu
+  tinh: Có duyên gặp lại, hàn gắn. Nhận lỗi sớm thì dễ
+  khuyen: Sai thì quay lại ngay, đi càng xa càng khó về
+  hao:
+  - 2| Đi chưa xa đã quay lại. Sửa sớm nên không hối, rất lành
+  - 1| Quay về một cách nhẹ nhàng nhờ gần người tốt. Lành
+  - 0| Sai rồi sửa, sửa rồi lại sai. Nguy nhưng còn biết quay lại thì không lỗi
+  - 0| Đi giữa đám đông mà một mình quay về. Theo điều đúng, không theo số đông
+  - 1| Quay về một cách dày dặn, tự xét mình. Không hối
+  - -2| Lạc mà không chịu về. Cố chấp lúc này thì thua lâu dài
+25:
+  ten: Thiên Lôi Vô Vọng
+  y: Sấm đi dưới trời, vạn vật theo tự nhiên. Sống thật thì thông, tính toán quá thì vướng.
+  viec: Làm đúng việc, đúng lẽ, kết quả tự tới. Đường tắt thường phản lại
+  tien: Tránh của bất ngờ không rõ nguồn, tránh đầu cơ
+  tinh: Chân thật là sức hút lớn nhất
+  khuyen: Có tai vạ không do mình gây ra, gặp thì bình tĩnh, đừng chữa quá tay
+  hao:
+  - 1| Lòng ngay thẳng mà đi. Lành
+  - 1| Không gặt vội lúc vừa cày. Làm vì việc chứ không vì công thì đi đâu cũng lợi
+  - -1| Tai bay vạ gió. Người khác dắt bò đi mà mình bị nghi, giữ chứng cứ, đừng oán
+  - 0| Giữ vững được thì không lỗi
+  - 1| Bệnh không do mình gây ra, đừng uống thuốc bừa, tự khỏi
+  - -2| Hết đường mà còn đi thì có họa, không lợi gì
+26:
+  ten: Sơn Thiên Đại Súc
+  y: Trời nằm trong núi, chứa được cái rất lớn. Tích học, tích đức, tích của rồi mới dùng.
+  viec: Hợp việc lớn cần nền dày, làm cho xã hội hơn là quẩn quanh trong nhà
+  tien: Tích lũy lớn được, tiền nên đi vào học và tài sản bền
+  tinh: Chín muộn mà chắc
+  khuyen: Học từ người xưa, bị chặn lúc trẻ là đang được rèn
+  hao:
+  - -1| Có nguy, nên dừng lại. Đừng lao vào tai họa
+  - 0| Xe tháo trục, tự dừng. Biết lượng sức nên không lỗi
+  - 1| Ngựa hay cùng rong ruổi. Khó mà bền thì lợi, ngày ngày luyện tập rồi hãy đi
+  - 2| Buộc gỗ vào sừng nghé. Ngăn từ lúc còn nhỏ nên rất lành
+  - 1| Răng heo đã thiến. Trị tận gốc tính dữ thì lành
+  - 2| Đường trời thênh thang. Tích đủ rồi, giờ hanh thông
+27:
+  ten: Sơn Lôi Di
+  y: Hình cái miệng, chuyện nuôi dưỡng. Xem người ta ăn gì nói gì, nuôi ai thì biết đời họ.
+  viec: Hợp ẩm thực, chăm sóc, y tế, giáo dục, nghề nói
+  tien: Tự kiếm miếng ăn của mình, đừng nhìn mâm người khác
+  tinh: Ai nuôi dưỡng ai, sự cân bằng này quyết định bền hay không
+  khuyen: Cẩn thận lời nói, tiết chế ăn uống
+  hao:
+  - -2| Bỏ rùa thiêng của mình để nhìn mồm người khác nhai. Có của quý mà đi thèm của người
+  - -1| Quay ngược xin người dưới nuôi, trái lẽ thường. Đi tiếp thì xấu
+  - -2| Trái đạo nuôi dưỡng. Mười năm không dùng được, phải đổi hẳn cách sống
+  - 1| Nhờ người dưới giúp để nuôi việc lớn. Nhìn chăm chú như cọp, không lỗi
+  - 0| Trái lẽ thường nhưng giữ yên thì lành. Đừng làm việc mạo hiểm lớn
+  - 1| Mọi người nhờ mình mà được nuôi. Gánh nặng nhưng lành, vượt được việc lớn
+28:
+  ten: Trạch Phong Đại Quá
+  y: Xà nhà oằn vì quá nặng. Đời có lúc gánh quá sức, và cũng chính lúc đó làm được điều phi thường.
+  viec: Hợp lúc khủng hoảng, việc không ai dám nhận. Đừng biến quá tải thành lối sống
+  tien: Đòn bẩy cao là nguy, giảm tải trước khi mở thêm
+  tinh: Duyên lệch tuổi, lệch hoàn cảnh vẫn có thể thành
+  khuyen: Dám đứng một mình không sợ, nhưng phải chống xà trước khi nó gãy
+  hao:
+  - 0| Lót cỏ trắng bên dưới. Cẩn thận tới mức thừa thì không lỗi
+  - 1| Cây dương khô trổ rễ mới. Duyên muộn, cơ hội muộn mà tốt
+  - -2| Xà nhà oằn gãy. Tự gánh hết, không ai đỡ được
+  - 1| Xà được chống lên. Lành, nhưng đừng trông thêm chỗ khác
+  - 0| Cây dương khô trổ hoa. Đẹp mà không lâu, không khen không chê
+  - -1| Lội sông nước ngập đầu. Hy sinh vì việc đúng, dữ nhưng không đáng trách
+29:
+  ten: Thuần Khảm
+  y: Hiểm lại thêm hiểm, nước chảy mãi không ngừng. Người mang quẻ này trưởng thành qua gian nan, giữ được lòng tin là qua được.
+  viec: Hợp nghề đối mặt rủi ro, biển nước, kỹ thuật khó, tâm lý
+  tien: Nhiều bẫy, chỉ cầu được nhỏ, đừng đánh lớn
+  tinh: Sâu sắc và hay lo, cần người kiên nhẫn
+  khuyen: Rèn hằng ngày để quen với khó. Trong hiểm, giữ lòng thật là lối ra
+  hao:
+  - -2| Hiểm chồng hiểm, rơi vào hố sâu. Chưa quen đã lao vào
+  - 0| Trong nước có hiểm, cầu nhỏ thì được
+  - -2| Tới lui đều hiểm. Tạm dừng, đừng làm gì thêm
+  - 0| Chén rượu, giỏ cơm đưa qua cửa sổ. Lễ mọn mà thật lòng, cuối cùng không lỗi
+  - 0| Nước chưa đầy hố nhưng đã phẳng. Sắp qua, đừng tham thêm
+  - -2| Bị trói vào bụi gai ba năm. Sai đường quá lâu nên khó gỡ
+30:
+  ten: Thuần Ly
+  y: Hai lần sáng nối nhau. Thông minh, sáng rõ, nhưng lửa phải bám vào thứ gì đó mới cháy được.
+  viec: Hợp tri thức, công nghệ, nghệ thuật, truyền thông, việc cần được nhìn thấy
+  tien: Đến theo danh tiếng, đi cũng nhanh nếu không có chỗ giữ
+  tinh: Nồng nhiệt, cần người điềm tĩnh để bám vào
+  khuyen: Nuôi tính mềm như nuôi con bò cái thì lửa mới bền
+  hao:
+  - 0| Bước chân còn lộn xộn. Kính cẩn thì không lỗi
+  - 2| Lửa vàng ở giữa. Sáng mà vừa phải, rất lành
+  - -2| Mặt trời xế bóng. Không vui hát được thì chỉ còn than tuổi già
+  - -2| Bùng lên rồi cháy rụi. Đến quá nhanh thì tàn cũng nhanh
+  - 1| Nước mắt ròng ròng, than thở. Biết lo biết sợ nên lại lành
+  - 1| Ra quân chỉ bắt kẻ cầm đầu. Sửa đúng chỗ hỏng, không lỗi
+31:
+  ten: Trạch Sơn Hàm
+  y: Núi và đầm thông khí, hai lòng cảm nhau. Nhạy cảm với người khác, sống bằng sự rung động.
+  viec: Hợp nghề chạm vào cảm xúc như tư vấn, nghệ thuật, bán hàng, chăm sóc
+  tien: Theo thiện cảm mà tới, đừng quyết theo cảm xúc
+  tinh: Quẻ của tình yêu, cưới hỏi thuận khi hai bên thật lòng
+  khuyen: Để lòng trống thì mới nhận được người khác
+  hao:
+  - 0| Rung động ở ngón chân. Mới có ý, chưa có gì
+  - -1| Rung động ở bắp chân. Vội đi thì xấu, ở yên thì lành
+  - -1| Rung động ở đùi, chỉ biết chạy theo người. Đi thì tiếc
+  - 1| Lòng ngay thì lành. Còn bồn chồn qua lại thì chỉ người quen mới theo
+  - 0| Rung động ở lưng. Không bị lay động, không hối
+  - -1| Rung động ở miệng lưỡi. Nói hay mà lòng chưa chắc có
+32:
+  ten: Lôi Phong Hằng
+  y: Sấm gió đi cùng nhau, bền mà vẫn động. Vận nằm ở sự lâu dài, theo một đường tới cùng.
+  viec: Hợp nghề càng lâu càng quý, đừng đổi liên tục
+  tien: Đều đặn thắng đột phá, hợp đầu tư dài hạn
+  tinh: Quẻ của vợ chồng lâu năm, bền nhờ thói quen tốt
+  khuyen: Đứng vững, đừng đổi hướng. Bền là đổi cách làm mà không đổi đích
+  hao:
+  - -2| Đào sâu ngay từ đầu. Đòi bền chắc quá sớm thì hỏng
+  - 1| Hối hận tan đi vì giữ được mức giữa lâu dài
+  - -1| Không giữ được nết mình. Có thể bị xấu hổ
+  - -1| Ruộng không có chim. Kiên trì nhầm chỗ thì công cốc
+  - 0| Bền một mực nghe theo. Hợp vai hỗ trợ, không hợp vai quyết định
+  - -2| Lay động mãi không yên. Đổi tới đổi lui thì không được gì
+33:
+  ten: Thiên Sơn Độn
+  y: Trời lùi xa khỏi núi. Biết rút lui đúng lúc là tài năng, không phải thất bại.
+  viec: Hợp làm độc lập, hậu trường. Rời nơi không hợp sớm hơn là muộn
+  tien: Chốt lời, thu gọn, giữ phần chắc
+  tinh: Cần khoảng riêng, giữ khoảng cách mà không ghét bỏ
+  khuyen: Xa kẻ xấu bằng sự nghiêm trang, không cần giận dữ
+  hao:
+  - -1| Lui sau cùng, còn cái đuôi. Nguy, đừng bày việc mới
+  - 0| Buộc bằng da bò vàng. Ý chí chắc, không ai lay được
+  - -1| Muốn lui mà còn vướng. Mệt và nguy, chỉ nên lo việc nhỏ trong nhà
+  - 1| Lui dù vẫn còn thích. Người vững làm được, người yếu thì không
+  - 1| Lui một cách đẹp đẽ. Giữ đúng thì lành
+  - 2| Lui thong dong, không vướng gì. Không gì không lợi
+34:
+  ten: Lôi Thiên Đại Tráng
+  y: Sấm trên trời, sức mạnh đang dâng. Khỏe và quyết đoán, nguy ở chỗ ỷ vào sức.
+  viec: Hợp việc cần lực và tốc độ, giữ khuôn phép thì đi xa
+  tien: Dám làm lớn được, nhưng có hàng rào thì đừng húc
+  tinh: Mạnh mẽ dễ thành áp đặt
+  khuyen: Điều gì không đúng phép thì đừng bước vào, dù thừa sức
+  hao:
+  - -2| Mạnh ở ngón chân, tiến là dữ. Sức có nhưng nền chưa có
+  - 1| Giữ mức giữa thì lành
+  - -1| Dê đực húc rào, mắc sừng. Kẻ nhỏ dùng sức, người khôn thì không
+  - 1| Rào mở, sừng không mắc. Hối hận hết, sức mạnh có đường đi
+  - 0| Mất dê ở chỗ dễ. Bỏ bớt tính hung hăng, không hối
+  - -1| Húc rào không tiến không lui. Biết là khó mà chịu thì cuối cùng lành
+35:
+  ten: Hỏa Địa Tấn
+  y: Mặt trời mọc lên khỏi đất. Đường đời đi lên, được người trên nhìn thấy và nâng đỡ.
+  viec: Thăng tiến rõ, hợp tổ chức lớn, nơi công lao được ghi nhận
+  tien: Tăng theo vị trí, có thưởng, có lộc từ người trên
+  tinh: Công khai, sáng sủa, có người lớn ủng hộ
+  khuyen: Tự làm sáng mình, đừng tiến bằng cách rình rập
+  hao:
+  - 1| Muốn tiến mà bị cản. Chưa được tin thì cứ thong thả, không lỗi
+  - 1| Tiến mà lo. Giữ đúng thì lành, nhận phúc từ người phụ nữ lớn tuổi hoặc bậc bề trên
+  - 1| Mọi người tin mình. Hối hận hết
+  - -1| Tiến như chuột đồng, vừa tham vừa sợ. Dù đúng vẫn nguy
+  - 2| Được mất đừng lo. Cứ đi, lành, không gì không lợi
+  - 0| Tiến tới chóp sừng. Chỉ nên dùng sức để sửa mình, cứng quá thì tiếc
+36:
+  ten: Địa Hỏa Minh Di
+  y: Mặt trời chìm vào đất, ánh sáng bị thương. Người sáng gặp thời tối, sống được nhờ biết giấu.
+  viec: Gặp người trên không sáng suốt thì làm tốt mà đừng phô, chờ thời
+  tien: Giữ kín tình hình, tránh khoe và tránh tranh
+  tinh: Giữ nỗi đau trong lòng nhiều, cần một người để nói
+  khuyen: Bên ngoài mờ đi, bên trong vẫn sáng
+  hao:
+  - -1| Bay mà rũ cánh. Phải rời đi, thiếu thốn, bị người ta nói, nhưng đi là đúng
+  - 1| Bị thương đùi trái, nhờ ngựa khỏe cứu. Được giúp kịp thời thì lành
+  - 0| Đi săn phương nam, bắt được kẻ cầm đầu. Có kết quả lớn, nhưng đừng sửa gấp
+  - 0| Hiểu được tận lòng kẻ tối. Biết rồi thì ra khỏi cửa
+  - 0| Như Cơ Tử giả điên giữ mình. Trong cảnh xấu nhất vẫn không mất cái sáng
+  - -2| Trước lên trời, sau xuống đất. Cao mà không sáng thì rơi
+37:
+  ten: Phong Hỏa Gia Nhân
+  y: Gió từ lửa trong nhà mà ra. Gốc của mọi thành bại nằm ở gia đình và nếp nhà.
+  viec: Hợp kinh doanh gia đình, quản trị nội bộ, nghề chăm người
+  tien: Nhà yên thì tiền giữ được, người giữ tay hòm rất quan trọng
+  tinh: Rất coi trọng gia đình, ai việc nấy thì êm
+  khuyen: Nói có căn cứ, làm có trước sau, nhà tự theo
+  hao:
+  - 1| Đặt nếp từ đầu. Hối hận không có
+  - 1| Không cần làm gì to tát, lo bữa cơm trong nhà. Giữ đúng thì lành
+  - 0| Nghiêm quá thì kêu ca nhưng vẫn lành. Buông thả cười đùa thì cuối cùng tiếc
+  - 2| Làm giàu cho nhà. Rất lành
+  - 1| Người đứng đầu lấy tình thương giữ nhà. Đừng lo, lành
+  - 1| Có uy, có tin, và tự nghiêm với mình trước. Cuối cùng lành
+38:
+  ten: Hỏa Trạch Khuê
+  y: Lửa bốc lên, nước chảy xuống, hai hướng khác nhau. Hay thấy mình lạc điệu, nhưng khác biệt vẫn làm chung việc nhỏ được.
+  viec: Hợp việc cần góc nhìn riêng. Hợp tác thì chia việc rõ, đừng đòi giống nhau
+  tien: Làm nhỏ thì tốt, góp vốn chung dễ lệch ý
+  tinh: Hiểu lầm nhiều hơn là hết thương, kiểm chứng trước khi giận
+  khuyen: Giữ cái chung lớn, chấp nhận cái khác nhỏ
+  hao:
+  - 0| Mất ngựa đừng đuổi, nó tự về. Gặp người mình không ưa cũng cứ tiếp
+  - 0| Gặp chủ trong ngõ nhỏ. Gặp nhau không đúng nghi thức nhưng không lỗi
+  - -1| Xe bị kéo lùi, người bị nhục. Khởi đầu tệ mà kết thúc được
+  - 0| Lẻ loi, gặp được người cùng lòng. Nguy nhưng không lỗi
+  - 1| Người trong họ thân nhau như cắn miếng mềm. Đi thì có gì lỗi, còn có phúc
+  - 1| Nghi người ta là quỷ, giương cung rồi hạ xuống. Hóa ra người đến kết thân, gặp mưa thì lành
+39:
+  ten: Thủy Sơn Kiển
+  y: Nước trên núi, đường đi khập khiễng. Đường tắt thường bị chặn, phải vòng, phải nhờ người.
+  viec: Gặp khó thì đổi hướng và tìm người giỏi, cố xông là dại
+  tien: Dừng đầu tư mới, gỡ khó trước
+  tinh: Hai người cùng khó thì càng gắn, đừng đổ lỗi
+  khuyen: Vấp thì quay lại xem mình
+  hao:
+  - 1| Đi thì khó, quay lại được khen. Chờ là đúng
+  - 0| Khó chồng khó mà không phải vì mình. Gánh việc của người khác, đáng trọng
+  - 0| Đi thì khó, quay về được đón mừng
+  - 0| Đi thì khó, quay lại liên kết với người khác
+  - 1| Khó lớn, bạn bè kéo tới. Giữ được mức giữa nên có người giúp
+  - 2| Đi thì khó, quay lại được to lớn. Lành, nên gặp người có tầm
+40:
+  ten: Lôi Thủy Giải
+  y: Sấm mưa làm tan cái ngột ngạt. Giỏi gỡ rối, vận tới sau khi tháo được nút thắt.
+  viec: Hợp giải quyết sự cố, tư vấn, hòa giải. Xong việc thì về, đừng bày thêm
+  tien: Gỡ xong nợ thì nhẹ hẳn. Việc cần làm thì làm sớm
+  tinh: Tha lỗi được thì nhẹ cho cả hai
+  khuyen: Buông thứ đã xong, đừng ôm lại
+  hao:
+  - 1| Vừa thoát khó. Không lỗi
+  - 1| Bắt ba con cáo, được mũi tên vàng. Loại kẻ gian mà giữ ngay thẳng thì lành
+  - -1| Vác đồ mà ngồi xe sang, tự gọi cướp tới. Ở chỗ không xứng thì mất
+  - 0| Bỏ ngón chân cái đi, bạn mới tới. Dứt mối quan hệ dở thì người tốt mới tin
+  - 1| Người vững tự gỡ được mình. Kẻ xấu thấy vậy cũng lui
+  - 2| Bắn con chim ưng trên tường cao, trúng. Chuẩn bị đủ rồi mới ra tay, không gì không lợi
+41:
+  ten: Sơn Trạch Tổn
+  y: Bớt dưới thêm trên. Mất trước được sau, sống giản dị lại hóa đầy.
+  viec: Hợp tinh gọn, bớt việc phụ để dồn vào việc chính
+  tien: Cắt chi, chịu lỗ nhỏ để giữ lớn. Lễ mọn mà thật là đủ
+  tinh: Hai người thì vừa, ba người thì thừa
+  khuyen: Bớt giận, chặn ham muốn
+  hao:
+  - 0| Xong việc mình thì tới giúp ngay. Liệu mức mà bớt
+  - 0| Giữ nguyên, tiến là xấu. Không bớt mình mới là giúp người
+  - 0| Ba người đi thì mất một, một người đi thì được bạn. Chuyện gì cũng cần đúng số người
+  - 1| Bớt cái tật của mình, càng nhanh càng vui
+  - 2| Có người tặng món rất quý, từ chối không được. Rất lành
+  - 1| Không lấy của ai mà vẫn thêm được. Lành, có người theo giúp không vì riêng ai
+42:
+  ten: Phong Lôi Ích
+  y: Bớt trên thêm dưới, gió sấm giúp nhau. Thời được thêm, càng cho đi càng có.
+  viec: Hợp mở rộng, khởi công việc lớn, giúp được nhiều người
+  tien: Lúc nên đầu tư cho đúng việc, lợi chia ra thì sinh thêm
+  tinh: Hai bên làm nhau tốt lên
+  khuyen: Thấy hay thì theo, có lỗi thì sửa ngay
+  hao:
+  - 2| Hợp làm việc lớn. Rất lành, không lỗi
+  - 2| Có người tặng món rất quý, từ chối không được. Bền thì lành mãi
+  - 0| Được thêm nhờ việc không may. Dùng nó giúp người, giữ lòng thật thì không lỗi
+  - 1| Đi đường giữa, nói thì người trên nghe. Hợp dời đổi việc lớn
+  - 2| Lòng thật muốn làm lợi cho người. Khỏi hỏi cũng biết rất lành
+  - -2| Không ai thêm cho, còn có người đánh. Lòng không bền, chỉ biết lấy
+43:
+  ten: Trạch Thiên Quải
+  y: Nước dâng tới trời, sắp vỡ. Tới lúc phải dứt khoát, nhưng dứt bằng lẽ phải chứ không bằng vũ lực.
+  viec: Hợp quyết định khó, cải cách, nói thẳng nơi công khai
+  tien: Dứt khoản xấu, đừng ngồi trên lộc mà không chia
+  tinh: Nói rõ rồi dứt, dây dưa càng đau
+  khuyen: Công khai lý do, báo người nhà trước, đừng cậy sức
+  hao:
+  - -1| Mạnh ở ngón chân trước. Đi mà không thắng nổi thì là lỗi
+  - 0| Cảnh giác hô hào, đêm có giặc cũng không sợ. Phòng bị sẵn
+  - -1| Mạnh ở gò má, lộ mặt là dữ. Quyết trong lòng, chịu bị hiểu lầm thì không lỗi
+  - -1| Đi đứng chật vật. Nên để người dắt, tiếc là nghe mà không tin
+  - 0| Nhổ rau sam cho dứt gốc. Đi giữa đường thì không lỗi
+  - -2| Không còn ai để kêu. Cuối cùng dữ
+44:
+  ten: Thiên Phong Cấu
+  y: Gió dưới trời, gặp gỡ bất ngờ. Đời nhiều cuộc gặp tình cờ, có cái là cơ hội, có cái là mầm họa nhỏ.
+  viec: Hợp giao tiếp rộng, truyền đạt. Cơ hội bất ngờ phải xét kỹ
+  tien: Lợi tới tình cờ, coi chừng khoản nhỏ lớn dần thành gánh
+  tinh: Sức hút mạnh, dễ say nắng. Không vội cưới
+  khuyen: Chặn điều dở khi còn là một mầm
+  hao:
+  - 0| Buộc vào thanh hãm bằng đồng. Dừng thì lành, buông ra thì gặp dữ
+  - 0| Trong bếp có cá. Giữ được, nhưng đừng để lan sang khách
+  - -1| Đi đứng chật vật. Nguy nhưng chưa có lỗi lớn
+  - -2| Trong bếp không có cá. Mất người dưới, mất lòng người
+  - 1| Lá kỷ bọc quả dưa, giữ cái đẹp trong lòng. Điều tốt từ trời rơi xuống
+  - -1| Gặp ở chóp sừng. Cứng quá nên tiếc, không lỗi
+45:
+  ten: Trạch Địa Tụy
+  y: Nước tụ trên đất, người tụ về một chỗ. Có duyên quy tụ, việc lớn cần đông người và một niềm tin chung.
+  viec: Hợp tổ chức, sự kiện, cộng đồng, quản lý tập thể
+  tien: Vốn góp tụ về được, phòng bất trắc khi đông người
+  tinh: Gặp nhau trong đám đông, gia đình đông vui
+  khuyen: Tụ được rồi thì phòng điều ngoài dự tính
+  hao:
+  - 0| Tin mà không trọn nên lúc tụ lúc tan. Cứ kêu lên, bắt tay một cái là cười, đừng lo
+  - 1| Được người kéo vào. Lòng thành thì lễ mọn cũng đủ
+  - -1| Muốn tụ mà than thở. Không lợi, đi thì không lỗi nhưng hơi tiếc
+  - 2| Rất lành thì mới không lỗi. Việc quá lớn nên phải làm thật tốt
+  - 0| Tụ được nhờ địa vị. Người chưa tin thì giữ bền điều đúng, hối hận hết
+  - 0| Than thở nước mắt nước mũi. Cô đơn nhưng biết lo nên không lỗi
+46:
+  ten: Địa Phong Thăng
+  y: Cây mọc lên từ đất. Lên từng nấc, chắc và đều, không nhảy cóc.
+  viec: Thăng tiến theo bậc, gặp người lớn nâng đỡ, đừng ngại xin gặp
+  tien: Tăng dần đều, hợp tích lũy dài
+  tinh: Lớn lên cùng nhau
+  khuyen: Gom cái nhỏ thành cao lớn
+  hao:
+  - 2| Được tin mà lên. Rất lành
+  - 1| Lòng thành thì lễ mọn cũng được. Không lỗi
+  - 1| Lên như vào thành trống. Không ai cản
+  - 1| Được dùng vào việc trọng. Lành, không lỗi
+  - 1| Giữ đúng thì lành, lên từng bậc
+  - -1| Lên trong tối. Không biết dừng, chỉ hợp cho việc tu sửa không ngừng
+47:
+  ten: Trạch Thủy Khốn
+  y: Đầm cạn nước. Những lúc bị vây, nói không ai tin, nhưng người có tầm thì từ đó mà nên.
+  viec: Bớt nói, để kết quả nói. Kiên định với chí của mình
+  tien: Túng lúc này lúc khác, đừng nhờ vả chỗ không vững
+  tinh: Dễ tủi thân, thấy không được hiểu
+  khuyen: Khốn mà không mất cái vui trong lòng thì thông
+  hao:
+  - -2| Mông kẹt ở gốc cây, vào hang tối ba năm không ra. Đừng ngồi yên trong bế tắc
+  - 0| Kẹt giữa rượu thịt, rồi chức vị tới. Đủ đầy mà vẫn bí, đi đánh thì xấu, giữ lòng thành
+  - -2| Kẹt ở đá, bám vào gai, về nhà không thấy vợ. Dựa nhầm chỗ, mất cả chỗ về
+  - 0| Tới chậm chạp, kẹt trong xe vàng. Hơi tiếc mà có kết quả
+  - 0| Bị trên dưới cùng ép. Từ từ rồi gỡ được, giữ lòng thành
+  - 0| Vướng trong dây leo, động là hối. Biết hối mà đi thì lành
+48:
+  ten: Thủy Phong Tỉnh
+  y: Giếng nước cả làng dùng, đổi làng không đổi giếng. Là nguồn cho người khác, giá trị nằm ở chiều sâu.
+  viec: Hợp nghề phục vụ lâu dài, chuyên môn sâu, thứ ai cũng cần
+  tien: Nguồn đều, không cạn không tràn. Hỏng thường vì bỏ dở phút cuối
+  tinh: Cho nhiều, cần được múc và cũng cần được bồi
+  khuyen: Kéo gàu gần tới miệng mà vỡ là công cốc, làm cho trọn
+  hao:
+  - -1| Giếng bùn không ai uống. Bỏ bê mình lâu quá
+  - -1| Nước giếng chỉ đủ cho cá con, gàu thì rò. Có tài mà không ai múc
+  - 0| Giếng đã trong mà chưa ai uống, thật tiếc. Gặp người sáng thì cùng hưởng
+  - 0| Đang xây lại thành giếng. Lúc tu bổ, không lỗi
+  - 1| Giếng trong, nước lạnh, ai cũng uống. Tài năng được dùng
+  - 2| Giếng múc xong không đậy. Rộng lòng với mọi người, rất lành
+49:
+  ten: Trạch Hỏa Cách
+  y: Lửa trong đầm, hai bên diệt nhau nên phải đổi. Đời có những lần thay da đổi thịt lớn.
+  viec: Hợp cải cách, chuyển nghề, đổi mô hình. Đổi khi mọi người đã tin
+  tien: Đổi cách kiếm tiền theo thời, đừng đổi khi chưa có vốn đệm
+  tinh: Quan hệ cần làm mới, hoặc đổi cách sống chung
+  khuyen: Đúng ngày hãy đổi, đổi xong phải khá hơn thì hối hận mới hết
+  hao:
+  - 0| Buộc bằng da bò vàng. Chưa tới lúc đổi, giữ chặt
+  - 1| Tới ngày thì đổi. Đi là lành, không lỗi
+  - -1| Vội đi thì dữ. Bàn đi bàn lại ba lần mới có người tin
+  - 1| Hối hận hết, được tin thì đổi cả mệnh lệnh. Lành
+  - 2| Người lớn đổi như cọp thay lông. Chưa cần bói đã được tin
+  - 0| Người vững đổi như báo, kẻ nhỏ chỉ đổi mặt. Đổi xong thì ở yên mới lành
+50:
+  ten: Hỏa Phong Đỉnh
+  y: Cái vạc nấu ăn, đổi cái sống thành cái chín. Biến vật liệu thô thành giá trị, nuôi được người tài.
+  viec: Hợp gây dựng cái mới sau khi bỏ cái cũ, ẩm thực, chế tác, lãnh đạo
+  tien: Có của thật trong vạc, đừng gánh quá sức mà đổ
+  tinh: Xây tổ ấm mới, có thể có con làm vui
+  khuyen: Giữ vị trí cho ngay, việc mới vững
+  hao:
+  - 0| Vạc lật để đổ cặn. Tưởng ngược mà lại lợi, không lỗi
+  - 1| Vạc có đồ ăn thật. Người ghen cũng không làm gì được, lành
+  - 0| Tai vạc hỏng, có món ngon mà chưa ăn được. Mưa xuống hối hận bớt, cuối cùng lành
+  - -2| Vạc gãy chân, đổ hết thức ăn. Nhận việc quá sức
+  - 1| Vạc tai vàng, quai vàng. Có người giỏi phò, giữ bền thì lợi
+  - 2| Vạc quai ngọc. Cứng mềm vừa độ, rất lành
+51:
+  ten: Thuần Chấn
+  y: Sấm liên hồi, kinh động trăm dặm. Đời nhiều cú sốc bất ngờ, qua rồi lại cười nói được.
+  viec: Hợp việc biến động nhanh, khởi xướng, ứng phó khủng hoảng
+  tien: Lên xuống đột ngột, mất rồi có thể tự về, đừng đuổi theo
+  tinh: Dễ giật mình vì nhau, nói nhẹ lại
+  khuyen: Sợ mà biết sửa mình thì sợ thành phúc
+  hao:
+  - 1| Sấm tới run sợ, sau cười nói. Biết sợ trước nên lành
+  - 0| Sấm tới dữ, mất của, chạy lên đồi. Đừng đuổi, bảy ngày sau lại được
+  - 0| Sấm làm rụng rời. Nhân đó mà đi, mà đổi thì không sao
+  - -1| Sấm rơi vào bùn. Hết đà, chưa tỏa sáng được
+  - 0| Sấm qua lại đều nguy, nhưng không mất gì lớn, việc vẫn còn
+  - -1| Run rẩy nhìn quanh, đi thì dữ. Họa ở nhà bên chứ chưa tới mình, có lời ra tiếng vào
+52:
+  ten: Thuần Cấn
+  y: Hai núi chồng nhau, đứng yên. Tĩnh, chắc, biết dừng, không nghĩ lan ra ngoài phận mình.
+  viec: Hợp chuyên môn sâu, nghiên cứu, giữ gìn, việc cần tập trung một mình
+  tien: Giữ giỏi hơn kiếm, hợp tài sản cố định
+  tinh: Kín đáo, khó mở lòng. Người bên cạnh cần được nghe nói ra
+  khuyen: Dừng đúng lúc, đi đúng lúc, thì đường sáng
+  hao:
+  - 0| Dừng ở ngón chân. Dừng từ đầu nên không lỗi, cần bền
+  - -1| Dừng ở bắp chân, không cứu được người mình theo. Lòng không vui
+  - -2| Dừng ở eo, đứt cả lưng. Gồng cứng sai chỗ, lòng như lửa đốt
+  - 0| Dừng được thân mình. Không lỗi
+  - 1| Dừng ở miệng, nói có thứ tự. Hối hận hết
+  - 1| Dừng một cách dày dặn. Bền tới cuối nên lành
+53:
+  ten: Phong Sơn Tiệm
+  y: Cây trên núi lớn từng chút, chim hồng bay từng chặng. Đi chậm mà đúng thứ tự thì tới nơi cao đẹp.
+  viec: Lên từng bước, bằng cấp và kinh nghiệm đi theo trình tự
+  tien: Tích từ từ, bỏ bước là rơi
+  tinh: Cưới hỏi đúng lễ, đúng trình tự thì lành
+  khuyen: Đừng so tốc độ với ai
+  hao:
+  - 0| Chim hồng đậu bờ nước. Người trẻ gặp nguy, bị nói, nhưng không lỗi
+  - 1| Chim đậu tảng đá, ăn uống vui vẻ. Có chỗ vững, lành
+  - -2| Chim lên đất cằn, chồng đi không về. Bỏ bước, rời đàn thì dữ, chỉ hợp phòng thủ
+  - 0| Chim lên cây, may được cành bằng. Tạm ổn, không lỗi
+  - 1| Chim lên gò, ba năm chưa có con, rồi không gì thắng nổi. Chậm mà được điều mong
+  - 2| Chim lên tầng cao, lông dùng làm vật trang nghiêm. Thành tấm gương
+54:
+  ten: Lôi Trạch Quy Muội
+  y: Em gái về nhà chồng, việc trái trình tự. Dễ bước vào chỗ mình không phải vai chính, cần nhìn tới lâu dài.
+  viec: Vào vai phụ thì làm tốt vai phụ, đừng vội đòi ngôi chính
+  tien: Lợi trước mắt hay đi kèm thiệt về sau
+  tinh: Tình đi trước lý, vội cưới dễ hối
+  khuyen: Biết trước chỗ hỏng để tránh, nghĩ tới cuối đường
+  hao:
+  - 1| Làm vai phụ, què mà vẫn đi được. Biết phận thì đi là lành
+  - 0| Chột mà vẫn thấy. Lặng lẽ giữ mình thì lợi
+  - -1| Mong cao mà phải quay về vai thấp. Đợi hoặc hạ yêu cầu
+  - 0| Lỡ hẹn, cưới muộn nhưng có lúc. Chờ người xứng
+  - 1| Công chúa áo không đẹp bằng em. Quý ở đức chứ không ở vẻ, trăng gần tròn thì lành
+  - -2| Giỏ không có gì, cắt dê không có máu. Hình thức rỗng, không lợi
+55:
+  ten: Lôi Hỏa Phong
+  y: Sấm chớp cùng tới, sáng rực như giữa trưa. Có thời cực thịnh, mà giữa trưa thì mặt trời bắt đầu xế.
+  viec: Thời thịnh thì quyết nhanh, xử rõ, làm việc lớn ngay
+  tien: Thu nhiều, nên giữ một phần cho lúc xế
+  tinh: Rực rỡ, coi chừng nhà lớn mà thiếu người
+  khuyen: Đừng lo, hãy sáng như giữa trưa và biết trưa không kéo dài
+  hao:
+  - 1| Gặp người ngang tài. Đi thì được trọng, đừng quá mức
+  - 0| Che kín tới mức giữa trưa thấy sao. Bị nghi, lấy lòng thật cảm hóa thì lành
+  - -1| Che tối hơn nữa, gãy tay phải. Không làm việc lớn được, không phải lỗi mình
+  - 1| Tối giữa trưa mà gặp người cùng chí. Lành
+  - 2| Người tài tới. Có phúc, có tiếng khen, lành
+  - -2| Nhà to mà che kín, ba năm không thấy ai. Giàu mà cô độc thì dữ
+56:
+  ten: Hỏa Sơn Lữ
+  y: Lửa trên núi, cháy rồi đi. Số nhiều dịch chuyển, xa quê, sống bằng sự nhún nhường nơi đất khách.
+  viec: Hợp đi xa, du lịch, ngoại thương, việc theo dự án
+  tien: Mang theo được mới là của mình, đừng ôm nặng nơi không ở lâu
+  tinh: Duyên phương xa, khó giữ nếu không có chốn về
+  khuyen: Ở nhờ thì nhũn nhặn, việc rắc rối giải nhanh, đừng để lâu
+  hao:
+  - -1| Đi xa mà vụn vặt. Tự rước họa vì chuyện nhỏ
+  - 1| Tới quán trọ, có tiền, có người giúp trung thành
+  - -2| Quán trọ cháy, mất người giúp. Cứng với người dưới thì nguy
+  - 0| Có chỗ ở, có vốn, mà lòng không vui. Chưa phải nơi của mình
+  - 1| Bắn chim trĩ mất một mũi tên. Hy sinh nhỏ, cuối cùng có danh
+  - -2| Chim cháy tổ, cười trước khóc sau. Kiêu nơi đất khách thì mất chỗ dựa
+57:
+  ten: Thuần Tốn
+  y: Gió theo gió, len vào mọi chỗ. Mềm mà thấm, thuyết phục người bằng sự lặp lại kiên trì.
+  viec: Hợp truyền đạt, bán hàng, ngoại giao, tham mưu. Nên có người lớn để theo
+  tien: Lợi nhỏ mà đều, buôn bán hợp
+  tinh: Dịu dàng nhưng hay do dự, ý mình phải nói ra
+  khuyen: Nhắc lại cho rõ rồi mới làm
+  hao:
+  - 0| Tiến rồi lại lui. Cần sự quyết của người lính
+  - 1| Nép dưới giường, dùng nhiều lời thành khẩn. Lành, không lỗi
+  - -1| Nhún mãi thành miễn cưỡng. Tiếc
+  - 1| Hối hận hết, đi săn được ba loại. Có công rõ
+  - 2| Giữ đúng thì lành. Không có đầu mà có cuối, xem trước ba ngày sau ba ngày
+  - -2| Nép dưới giường, mất cả vốn liếng. Nhún quá thì mất mình
+58:
+  ten: Thuần Đoài
+  y: Hai đầm nối nhau, niềm vui truyền qua lại. Có duyên ăn nói, làm người khác vui là vốn trời cho.
+  viec: Hợp giao tiếp, giảng dạy, dịch vụ, giải trí, bán hàng
+  tien: Tới từ lời nói và quan hệ, đi vì vui quá tay
+  tinh: Vui vẻ, dễ mến, cần sự thật lòng phía sau
+  khuyen: Vui với bạn cùng học thì vui mãi
+  hao:
+  - 1| Vui hòa, không bè phái. Lành
+  - 1| Vui thật lòng. Lành, hối hận hết
+  - -2| Chạy đi tìm vui, nịnh để được vui. Dữ
+  - 1| Cân nhắc niềm vui, chưa yên. Dứt được thói dở thì mừng
+  - -1| Tin vào kẻ bào mòn mình. Có nguy
+  - 0| Bị dẫn dụ mà vui. Chưa biết tốt xấu, tùy người dẫn
+59:
+  ten: Phong Thủy Hoán
+  y: Gió thổi trên nước làm băng tan. Làm tan cái đóng cứng giữa người với người, xa rồi lại tụ.
+  viec: Hợp hòa giải, truyền thông, tôn giáo, việc phải đi qua sông nước
+  tien: Dễ tản, cần một mục đích chung để giữ lại
+  tinh: Tan hiểu lầm, bỏ cái tôi thì gần lại
+  khuyen: Có một niềm tin chung thì lòng người tan lại về
+  hao:
+  - 1| Cứu bằng ngựa khỏe. Tan mới chớm mà cứu ngay thì lành
+  - 0| Chạy tới chỗ tựa. Hối hận hết
+  - 0| Bỏ được cái tôi. Không hối
+  - 2| Giải tán bè phái nhỏ để tụ lớn. Rất lành, người thường không nghĩ tới
+  - 0| Ra lệnh lớn như mồ hôi toát ra, chia của kho. Không lỗi
+  - 0| Tan được cái gây đổ máu, đi xa ra. Không lỗi
+60:
+  ten: Thủy Trạch Tiết
+  y: Đầm chứa nước có chừng. Biết giới hạn là sức mạnh, nhưng khắt khe quá thì không ai chịu nổi.
+  viec: Hợp tài chính, quy trình, quản trị, việc cần chừng mực
+  tien: Lập hạn mức rõ, chi có ngưỡng, là quẻ giữ tiền tốt
+  tinh: Có ranh giới thì bền, đừng khắc khổ quá
+  khuyen: Đặt mức mà mình và người khác theo được lâu
+  hao:
+  - 0| Không ra khỏi sân. Biết lúc nào nên kín, không lỗi
+  - -2| Không ra khỏi cổng. Lúc nên đi mà không đi thì lỡ
+  - -1| Không tiết chế thì phải than. Lỗi tại mình
+  - 1| Yên với giới hạn của mình. Hanh thông
+  - 2| Tiết chế mà thấy ngọt. Lành, đi thì được trọng
+  - -1| Tiết chế tới khổ. Giữ mãi thì dữ, nới ra thì hết hối
+61:
+  ten: Phong Trạch Trung Phu
+  y: Gió trên đầm, lòng rỗng mà thật. Chữ tín cảm được cả loài cá, là vốn lớn nhất của đời.
+  viec: Hợp nghề dựa trên uy tín, tư vấn, giáo dục, hợp tác xa
+  tien: Có tín nhiệm nên mượn được sức người khác
+  tinh: Chân thành gọi chân thành
+  khuyen: Xét người thì thong thả, tha được thì tha
+  hao:
+  - 1| Xét trước rồi tin thì lành. Có ý khác thì không yên
+  - 2| Hạc gáy chỗ khuất, con nó họa theo. Có rượu ngon cùng uống, tiếng thật tự có người đáp
+  - -1| Gặp đối thủ, lúc đánh trống lúc thôi, lúc khóc lúc hát. Vui buồn tùy người khác
+  - 0| Trăng gần tròn, mất con ngựa sóng đôi. Rời bạn cũ để theo điều đúng, không lỗi
+  - 1| Lòng tin nắm chặt nhau. Không lỗi
+  - -2| Tiếng gà bay lên trời. Danh vượt quá thực thì dữ
+62:
+  ten: Lôi Sơn Tiểu Quá
+  y: Chim bay để lại tiếng, nên xuống chứ không nên lên. Làm việc nhỏ thật tốt, việc lớn thì chưa.
+  viec: Hợp việc tỉ mỉ, phục vụ, hậu cần. Tránh dự án vượt tầm
+  tien: Tiết kiệm hơi quá một chút vẫn tốt, đừng đánh lớn
+  tinh: Quan tâm từng việc nhỏ là đủ
+  khuyen: Thà quá khiêm, quá tiết kiệm còn hơn quá đà
+  hao:
+  - -2| Chim non đòi bay cao. Dữ
+  - 0| Vượt ông mà gặp bà, không tới vua mà gặp bề tôi. Đúng mức nên không lỗi
+  - -2| Không phòng cho kỹ thì bị hại sau lưng
+  - 0| Không quá mà vẫn gặp. Đi thì nguy, nên răn mình, đừng cố chấp
+  - -1| Mây dày chưa mưa. Có ý lớn mà chưa đủ người
+  - -2| Không gặp mà vượt qua, chim mắc lưới. Quá cao thì chuốc họa
+63:
+  ten: Thủy Hỏa Ký Tế
+  y: Nước trên lửa, việc đã xong. Mọi thứ đúng chỗ, và cũng từ đó bắt đầu lộn xộn nếu lơi tay.
+  viec: Giỏi hoàn thiện, giữ vận hành. Nguy ở chỗ nghĩ là xong
+  tien: Đủ rồi thì lo giữ, đừng mở thêm vì buồn chân
+  tinh: Hợp nhau, đừng coi là đương nhiên
+  khuyen: Đang yên thì nghĩ tới lúc loạn mà phòng
+  hao:
+  - 0| Kéo bánh xe, ướt đuôi. Hãm bớt đà nên không lỗi
+  - 0| Mất rèm xe, đừng tìm, bảy ngày sau lại có
+  - 0| Đánh giặc ba năm mới thắng. Tốn sức, đừng dùng kẻ nhỏ
+  - 0| Áo đẹp có giẻ vá, cả ngày đề phòng. Thấy chỗ rò thì bịt ngay
+  - 1| Mổ bò linh đình không bằng lễ mọn đúng lúc. Thật lòng thì được phúc
+  - -2| Ướt cả đầu. Vượt sông rồi còn ngoái lại, nguy
+64:
+  ten: Hỏa Thủy Vị Tế
+  y: Lửa trên nước, việc chưa xong. Luôn còn đường phía trước, sắp tới bờ là lúc dễ hụt chân nhất.
+  viec: Hợp việc dài hơi, chuyển tiếp. Cẩn thận ở đoạn cuối
+  tien: Chưa về tay thì chưa tính là có
+  tinh: Còn đang tìm nhịp chung, đừng vội kết luận
+  khuyen: Phân biệt rõ từng thứ, đặt đúng chỗ rồi hãy qua sông
+  hao:
+  - -1| Ướt đuôi. Không biết sức mình nên tiếc
+  - 1| Kéo bánh xe lại. Giữ đúng thì lành
+  - -1| Chưa qua mà cố tiến thì dữ. Có người giúp mới vượt sông
+  - 1| Giữ đúng thì lành, hối hận hết. Đánh ba năm rồi được thưởng
+  - 2| Ánh sáng của người vững, có lòng tin. Lành
+  - 0| Tin nhau mà uống rượu, không lỗi. Uống tới ướt đầu thì mất cái tin đó

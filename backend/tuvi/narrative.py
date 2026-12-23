@@ -1,6 +1,6 @@
 """Luận giải chi tiết nhiều tầng theo dạng "vì … nên …" — chạy bằng luật, không cần AI.
 
-Mỗi cung được luận theo 6 lớp:
+Mỗi cung mở đầu bằng «Chốt lại» (chotlai.py: một kết luận sau khi cân được/vướng), rồi 6 lớp căn cứ:
   1. Tổng quan: vị trí, ngũ hành cung với bản mệnh, Thân cư, điểm vượng
   2. Chính tinh: đơn tinh / tổ hợp đồng cung / vô chính diệu, độ sáng, nét riêng theo từng cung
   3. Phụ tinh & Tứ Hóa trong cung
@@ -12,7 +12,9 @@ Mỗi đoạn kèm `basis` (vị trí + sao) để giao diện tô sáng trên l
 from __future__ import annotations
 
 from .analysis import DOMAIN_OF_CUNG, DOMAINS, LUC_CAT, LUC_SAT, Analyzer
+from . import halac
 from .chart import Chart
+from .chotlai import chot_cung
 from .constants import CAN, CHI, HANH_CHI, KHAC, SINH, m12
 from .combos import ComboEngine, Context, context_paragraphs, personal_summary
 from .interpret import kb
@@ -71,6 +73,8 @@ class Narrator:
         self.pair = k["to_hop"]
         self.minor = k["phu_tinh_linh_vuc"]
         self.cung_kb = k["cung_phu_tinh"]["cung"]
+        thu_tu = sorted(range(12), key=lambda p: -self.a.score(p))
+        self.hang = {p: i + 1 for i, p in enumerate(thu_tu)}
 
     # ---------------- tiện ích ----------------
     def mains(self, pos):
@@ -303,17 +307,6 @@ class Narrator:
         if bad:
             txt = " ".join(e for _, e in bad)
             out.append(_p(f"Các sao thử thách trong cung: {txt}", [pos], [s for s, _ in bad], -1))
-        ring = [s for s in names if s in ("Tràng Sinh", "Đế Vượng", "Lâm Quan", "Tuyệt", "Tử", "Bệnh", "Mộ")]
-        for s in ring:
-            meaning = {"Tràng Sinh": "sinh khí dồi dào, lĩnh vực này phát triển bền bỉ",
-                       "Đế Vượng": "khí thế đang ở đỉnh cao, lĩnh vực này mạnh mẽ",
-                       "Lâm Quan": "đang trên đà đi lên, hợp phát triển",
-                       "Tuyệt": "sinh khí yếu, có giai đoạn bế tắc cần đổi hướng",
-                       "Tử": "sinh khí suy, nên giữ gìn hơn là mở rộng",
-                       "Bệnh": "sức bật hạn chế, cần bồi dưỡng thêm",
-                       "Mộ": "tích tụ, cất giữ — hợp tích lũy lâu dài"}[s]
-            out.append(_p(f"Vòng Tràng Sinh đến **{s}** tại cung này: {meaning}.", [pos], [s],
-                          1 if s in ("Tràng Sinh", "Đế Vượng", "Lâm Quan") else -1 if s in ("Tuyệt", "Tử", "Bệnh") else 0))
         return out
 
     # ---------------- lớp 4: tam phương tứ chính ----------------
@@ -376,10 +369,6 @@ class Narrator:
             out.append(_p(f"Đại vận đi qua cung {cung} từ {a0} đến {a1} tuổi (khoảng năm {y0}–{y0 + 9}) — {status}. "
                           f"Trong 10 năm đó, chuyện {DOMAINS[dom].lower()} trở thành chủ đề nổi bật của đời bạn.",
                           [pos], [], 0))
-        years = [y for y in range(cur_year, cur_year + 13) if (y + 8) % 12 == pos][:1]
-        if years:
-            out.append(_p(f"Năm {years[0]} (năm {CHI[pos]}), Thái Tuế đóng tại đây nên lĩnh vực này được \"đánh thức\" — "
-                          f"các sự kiện liên quan dễ xảy ra trong năm đó.", [pos], [], 0))
         return out
 
     # ---------------- lớp 6: lời khuyên ----------------
@@ -391,20 +380,21 @@ class Narrator:
                 tips.append(f"vì có {s}, hãy {t}")
         if cung in ("Mệnh", "Quan Lộc") and mains:
             tips.append(_lc(self.ctx[mains[0]]["loi_khuyen"]).rstrip("."))
-        if score >= 62:
-            tips.insert(0, "đây là thế mạnh — hãy chủ động đầu tư thời gian, công sức vào lĩnh vực này")
-        elif score < 45:
-            tips.insert(0, "đây là lĩnh vực cần chăm chút — chuẩn bị kỹ, đừng chủ quan")
         if not tips:
             return []
         return [_p("Lời khuyên: " + "; ".join(tips) + ".", [pos], [], 0)]
 
     # ---------------- tổng hợp ----------------
-    def palace(self, pos: int, score: int, cur_year: int) -> dict:
+    def palace(self, pos: int, score: int, cur_year: int, que: dict | None = None) -> dict:
         cung = self.c.palaces[pos].name
         dom = DOMAIN_OF_CUNG[cung]
         mains = self.mains(pos) or self.mains(m12(pos + 6))
+        chot = chot_cung(self.c, self.a, pos, self.hang[pos], cur_year, que,
+                         {**({s: x["loi_khuyen"] for s, x in self.ctx.items() if "loi_khuyen" in x}
+                             if cung in ("Mệnh", "Quan Lộc") else {}), **ADVICE})
         sections = [
+            ("chot_lai", "Chốt lại", [_p(t, [pos], chot["stars"] if i == 0 else [], tone)
+                                       for i, (t, tone) in enumerate(chot["parts"])]),
             ("tong_quan", "Tổng quan", self.overview(pos, cung, dom, score)),
             ("chinh_tinh", "Chính tinh — gốc rễ của cung", self.main_stars(pos, cung, dom)),
             ("to_hop", "Luận sâu theo tổ hợp sao", self.combo.palace(pos, cung)),
@@ -494,7 +484,8 @@ class Narrator:
 def detailed_reading(chart: Chart, cur_year: int, context: Context | None = None) -> dict:
     n = Narrator(chart, context)
     a = n.a
-    palaces = [n.palace(m12(chart.menh + i), a.score(m12(chart.menh + i)), cur_year) for i in range(12)]
+    que = halac.compute(chart, cur_year)["tien_thien"]
+    palaces = [n.palace(m12(chart.menh + i), a.score(m12(chart.menh + i)), cur_year, que) for i in range(12)]
     scores = {chart.palaces[p["pos"]].name: a.score(p["pos"]) for p in palaces}
     return {"palaces": palaces, "dai_van": n.dai_van_story(cur_year),
             "personal": personal_summary(chart, n.user_ctx, cur_year, scores)}

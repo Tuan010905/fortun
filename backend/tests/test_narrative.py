@@ -14,7 +14,7 @@ def test_every_palace_has_reasoned_sections():
         assert len(d["palaces"]) == 12 and d["dai_van"]
         for p in d["palaces"]:
             keys = [s["key"] for s in p["sections"]]
-            assert keys[:2] == ["tong_quan", "chinh_tinh"] and "tam_phuong" in keys
+            assert keys[:3] == ["chot_lai", "tong_quan", "chinh_tinh"] and "tam_phuong" in keys
             texts = [x["text"] for s in p["sections"] for x in s["paragraphs"]]
             assert any(t.startswith("Vì ") for t in texts)  # có lập luận "vì … nên …"
             assert all("None" not in t and "{" not in t for t in texts)

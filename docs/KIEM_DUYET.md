@@ -212,3 +212,15 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - Lời giải 51 mức: ForTun tóm ý bài ca gốc (bản chung) bằng lời mới, giọng nhẹ hơn — cần chuyên gia duyệt.
 - Từ điển: `thuat_ngu.yaml` — 12 cung (ý nghĩa + câu hỏi đời thường) và ~25 khái niệm; hiện ở Tử Vi › Thuật ngữ
   và hộp «Cung … là gì?» đầu mỗi cung.
+
+## 12. Kinh Dịch — Bát tự Hà Lạc và phần «Chốt lại» (23/12/2026)
+- Mã: `backend/tuvi/halac.py`; lời: `knowledge/kinh_dich.yaml` (64 quẻ, 384 hào, ForTun viết lại); nguyên văn: `kinh_dich_han.yaml`
+  (zh.wikisource 周易; đã kiểm chữ 九/六 của cả 384 hào khớp hình quẻ).
+- Nguồn luật: guoxueruanjian, hlcul.com (天地数, 元堂), yi958.com (bảng 元堂 theo 12 giờ, 三至尊, lưu niên), trích Học Năng, Wikipedia tiếng Việt.
+- Đã thử lại bằng ví dụ trong nguồn: Cấu/Tiểu Súc, Tiểu Quá→Bác, Dự, Ký Tế→Tấn (đủ 12 mốc tuổi), Đồng Nhân (quẻ từng năm).
+- Chỗ nguồn khác nhau, đã chọn: (a) trụ năm/tháng theo tiết khí (bản tiếng Việt ghi «theo âm lịch»); (b) Khảm, Truân, Kiển có hào chủ
+  5 hoặc 6: xét tháng lẻ/chẵn (yi958), có nguồn xét Đông chí/Hạ chí; tháng ở đây là tháng tiết khí. Bỏ qua Nguyên khí, Hóa công vì nguồn chưa đủ rõ.
+- Sắc thái hào (−2..2) do ForTun chấm theo chữ 吉/凶/吝/厲/无咎 trong hào từ. Cần chuyên gia duyệt.
+- «Chốt lại» (`chotlai.py`, `chot_lai.yaml`): cân căn cứ tốt/xấu của từng cung thành một kết luận, kèm năm và lời quẻ.
+  Đã bỏ câu Vòng Tràng Sinh, câu năm Thái Tuế và hai câu khuyên chung vì gần như ai cũng nhận được.
+- Đo trên 120 lá số ngẫu nhiên: số đoạn mà từ 50% người trở lên cùng nhận giảm từ 22 xuống 2; từ 25% trở lên giảm từ 38 xuống 27; từ 10% trở lên từ 213 xuống 201. Đây là đo độ RIÊNG, không phải độ ĐÚNG.

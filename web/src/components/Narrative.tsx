@@ -63,9 +63,22 @@ export function Paragraph({ p, onHighlight, cung = "", section = "" }: { p: Narr
 
 export default function NarrativeSections({ sections, onHighlight, cung = "" }: { sections: NarrSection[]; onHighlight: HL; cung?: string }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [moCanCu, setMoCanCu] = useState(false);
+  const chot = sections.find((s) => s.key === "chot_lai");
   return (
     <div className="grid gap-4">
-      {sections.map((s) => (
+      {chot && (
+        <section className="rounded-lg p-4 grid gap-2" style={{ background: "var(--gold-soft)" }}>
+          <h3 className="font-serif font-bold text-lg">{chot.title}</h3>
+          {chot.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={chot.key} />)}
+        </section>
+      )}
+      {chot && (
+        <button type="button" className="btn-ghost justify-self-start" aria-expanded={moCanCu} onClick={() => setMoCanCu(!moCanCu)}>
+          {moCanCu ? "Ẩn luận chi tiết" : "Xem luận chi tiết từng sao"}
+        </button>
+      )}
+      {(moCanCu || !chot) && sections.filter((s) => s !== chot).map((s) => (
         <section key={s.key} className="grid gap-2">
           <button type="button" className="flex items-center justify-between text-left"
             onClick={() => setCollapsed((c) => ({ ...c, [s.key]: !c[s.key] }))}>
