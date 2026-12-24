@@ -80,8 +80,8 @@ def main():
     dich.mkdir(parents=True)
     for k, d in tep.items():
         (dich / k).write_bytes(d)
-    (RA / "_headers").write_text("/engine/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-                                 "/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: same-origin\n")
+    # Không đặt nhớ lâu cho /engine: Cloudflare áp cả cho lỗi 404, ai vào lúc đang đổi bản sẽ bị kẹt. Mặc định là hỏi lại (304), vẫn nhanh.
+    (RA / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: same-origin\n")
     ds = [p for p in RA.rglob("*") if p.is_file()]
     lon = max(ds, key=lambda p: p.stat().st_size)
     print(f"• Xong: {RA} — {len(ds)} tệp, {sum(p.stat().st_size for p in ds) / 1e6:.1f} MB, lớn nhất {lon.name} {lon.stat().st_size / 1e6:.1f} MB")
