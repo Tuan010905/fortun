@@ -96,7 +96,7 @@ export default function BirthForm({
       {!compact && (
         <div>
           <h3 className="font-serif font-bold text-xl">Hồ sơ của bạn</h3>
-          <p className="text-xs text-muted mt-1">{BAN_TINH ? "Chỉ lưu trên máy bạn. " : "Dùng chung cho cả bốn hệ thống. "}Giờ sinh càng chính xác, kết quả càng đúng —
+          <p className="text-xs text-muted mt-1">Dùng chung cho cả bốn hệ thống{BAN_TINH && ", chỉ lưu trên máy bạn"}. Giờ sinh càng chính xác, kết quả càng đúng —
             chưa chắc giờ thì dùng Tử Vi › Kiểm chứng để định giờ sau.</p>
         </div>
       )}

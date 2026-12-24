@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Noto_Serif_Display } from "next/font/google";
-import { BAN_TINH } from "@/lib/engine";
 import "./globals.css";
 
 const sans = Be_Vietnam_Pro({
@@ -17,8 +16,7 @@ const serif = Noto_Serif_Display({
 
 export const metadata: Metadata = {
   title: "ForTun — Sao chỉ đường, bạn quyết định",
-  description: BAN_TINH ? "ForTun: lá số Tử Vi, mỗi lời luận ghi rõ căn cứ. Tính ngay trên máy bạn." :
-    "ForTun: Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — mỗi lời luận truy được nguồn sách và luật tính.",
+  description: "ForTun: Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — mỗi lời luận truy được nguồn sách và luật tính.",
 };
 
 export const viewport = { themeColor: "#f3ece1", viewportFit: "cover" as const };

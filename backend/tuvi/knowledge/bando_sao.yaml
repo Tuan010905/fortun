@@ -10,7 +10,7 @@
 
 nguon:
   co_dien: "Ptolemy, Tetrabiblos (thế kỷ 2), bản dịch J. M. Ashmand, 1822 — phạm vi công cộng"
-  tinh_toan: "Lịch thiên văn NASA JPL DE440s (qua Skyfield) — đối chiếu JPL Horizons và Swiss Ephemeris"
+  tinh_toan: "Lịch thiên văn NASA JPL DE440s (bảng rút gọn 1900–2100) — đối chiếu JPL Horizons và Swiss Ephemeris"
   hien_dai: "Lời luận: cách hiểu chiêm tinh hiện đại phổ biến, do ForTun biên soạn"
 
 nguyen_to:

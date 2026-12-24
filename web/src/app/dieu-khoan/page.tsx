@@ -11,8 +11,8 @@ export default function Terms() {
       <h1 className="font-serif text-3xl font-bold text-accent">Điều khoản sử dụng</h1>
       <p className="text-muted">Bản nháp — cần luật sư rà soát trước khi phát hành chính thức.</p>
       <h2 className="font-serif text-lg font-bold">1. Bản chất dịch vụ</h2>
-      <p>ForTun cung cấp nội dung tham khảo về văn hóa, chiêm nghiệm và giải trí dựa trên phương pháp Tử Vi Đẩu Số
-        truyền thống. Nội dung <b>không phải là lời tiên đoán chắc chắn</b> và không thay thế ý kiến chuyên môn về y tế, pháp lý,
+      <p>ForTun cung cấp nội dung tham khảo về văn hóa, chiêm nghiệm và giải trí dựa trên Tử Vi Đẩu Số, thần số học,
+        chiêm tinh phương Tây và Tarot. Nội dung <b>không phải là lời tiên đoán chắc chắn</b> và không thay thế ý kiến chuyên môn về y tế, pháp lý,
         tài chính hay tâm lý. Bạn tự chịu trách nhiệm với các quyết định của mình.</p>
       <h2 className="font-serif text-lg font-bold">2. Những điều chúng tôi không làm</h2>
       <p>Chúng tôi không cung cấp dịch vụ cúng bái, giải hạn, bán bùa ngải hay bất kỳ hoạt động mê tín dị đoan nào; không đưa ra

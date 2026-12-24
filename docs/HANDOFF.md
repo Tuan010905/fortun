@@ -29,8 +29,8 @@
 - AI miễn phí: Ollama cài ở `~/Applications/Ollama.app`, lệnh `~/.local/bin/ollama`, model `qwen2.5:7b`.
   Nếu không chạy: `~/.local/bin/ollama serve &`. Đổi nhà cung cấp: `TUVI_AI_PROVIDER=gemini|anthropic`.
 - Test: `cd backend && .venv/bin/python -m pytest -q`
-- Bản đồ sao cần file `backend/data/ephem/de440s.bsp` (32 MB, NASA JPL, không có trong git) — lệnh tải trong README.
-  Thư viện Python: `backend/requirements.txt` (Skyfield, giấy phép MIT).
+- Bản đồ sao dùng bảng rút gọn `backend/tuvi/bang_sao.bin` (có trong git). File gốc `backend/data/ephem/de440s.bsp` (32 MB, NASA JPL) và
+  Skyfield chỉ cần khi dựng lại bảng (`scripts/dung_bang_sao.py`) hoặc chạy `tests/test_saobang.py` — lệnh tải trong README.
 - Tài khoản thử nghiệm cục bộ: `backend/data/dev_account.json` (không đưa lên git). CSDL: `backend/data/app.db` (SQLite).
 - Lưu ý: chạy uvicorn bằng `.venv/bin/python -m uvicorn` (đường dẫn có dấu cách làm script uvicorn lỗi).
 
@@ -50,7 +50,8 @@ backend/tuvi/   engine (Python, không phụ thuộc web)
   chonngay.py     chọn ngày tốt 7 loại việc (Hoàng đạo, 12 Trực theo tiết khí, Tam Nương, Nguyệt Kỵ + lá số)
   cattoc.py       chọn ngày cắt tóc (Ngọc Hạp Ký + Bành Tổ + 4 bảng dân gian + lá số)
   thansohoc.py    thần số học Pythagoras theo Phillips (+ phần phụ Decoz), hợp đôi thần số
-  bandosao.py     bản đồ sao: Skyfield + NASA JPL DE440s, nhà Placidus/Toàn cung/Đều, múi giờ lịch sử VN
+  saobang.py      vị trí hành tinh, giờ sao từ bảng rút gọn NASA JPL DE440s (Python thuần); bandosao_goc.py: bản gốc qua Skyfield để dựng và so
+  bandosao.py     bản đồ sao: nhà Placidus/Toàn cung/Đều, múi giờ lịch sử VN
   bandosao_luan.py  luận bản đồ sao: góc chiếu, phẩm chất Ptolemy, nguyên tố, «vì … nên …»
   tarot.py        Tarot Rider–Waite–Smith: 78 lá, 4 kiểu trải (có Celtic Cross của Waite), xáo SystemRandom
   saohan.py       sao hạn dân gian: Cửu Diệu + 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc, Thái Tuế + bảng 12 năm làm nhà/cưới
@@ -142,7 +143,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Luật, nguồn, chỗ còn cần chuyên gia duyệt: `docs/KIEM_DUYET.md` mục 12.
 
 ## Cập nhật 24/12/2026 — bản không cần máy chủ (Cloudflare)
-- Chỉ có Hôm nay và Tử Vi. Bộ tính Python chạy trong trình duyệt nhờ Pyodide; không có AI, tài khoản, Admin, góp ý, nhắc, Thần số học, Bản đồ sao, Tarot.
+- Bộ tính Python chạy trong trình duyệt nhờ Pyodide. Lúc đầu chỉ có Hôm nay và Tử Vi; nhắc mỗi sáng và ba hệ thống còn lại thêm sau, xem hai mục cuối.
 - Dựng: `backend/.venv/bin/python scripts/dung_ban_tinh.py` → `web/ban-tinh/` (không lưu vào git).
 - Cầu nối: `backend/tuvi/ban_tinh.py` (cùng đường dẫn như API) và `web/src/lib/engine.ts`, `web/engine-worker.mjs`. Công tắc giao diện: `BAN_TINH`.
 - Đổi API trong `api/main.py` thì sửa cả `ban_tinh.py`; `tests/test_ban_tinh.py` sẽ báo nếu hai bên lệch nhau.
@@ -173,3 +174,12 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Thử: `cd web && node --test sw.test.mjs nhac-worker.test.mjs`. Thử tại chỗ cần `web/.dev.vars` và `wrangler d1 migrations apply fortun-nhac --local`;
   gọi `/cdn-cgi/handler/scheduled` để chạy hẹn giờ.
 - Bản đầy đủ trên máy Mac dùng chung câu chữ của `nhac.py`, vẫn gửi bằng `api/push.py`.
+
+## Bốn hệ thống trên bản Cloudflare (24/12/2026)
+- Bản Cloudflare nay có Hôm nay, Tử Vi, Thần số học, Bản đồ sao, Tarot. Chưa có: Hỏi AI (khóa AI không được để lộ, lượt miễn phí dùng chung
+  dễ bị lạm dụng — phải hỏi chủ dự án trước), tài khoản, Admin, góp ý.
+- `scripts/dung_ban_tinh.py` tạo hai gói: `tuvi.zip` (mã + kiến thức) và `sao.zip` (bảng thiên văn + múi giờ IANA, chỉ tải khi mở Bản đồ sao).
+- Lịch sử rút Tarot nằm trong localStorage `tuvi.tarot`, nơi sinh ở `tuvi.noi_sinh`; mở lại lần rút cũ qua `/api/tarot/doc` của `ban_tinh.py`.
+- `bang_sao.bin` (1900–2100): lệch dưới 0,5″ so với bản gốc; khi hành tinh nằm sát sau Mặt Trời (dưới 1°) có thể lệch vài giây cung vì bảng bỏ
+  qua việc ánh sáng bị bẻ cong. Hai bản dùng chung bảng nên kết quả giống hệt nhau (`tests/test_ban_tinh.py::test_khop_api`).
+- Đo tràn ngang trên điện thoại phải so với 375, không so với `innerWidth`: trang tự nới theo nội dung nên phép so kia luôn bằng 0.

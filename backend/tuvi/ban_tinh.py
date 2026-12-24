@@ -2,13 +2,13 @@
 
 goi(path, body) nhận đúng đường dẫn và dữ liệu như API trong api/main.py và trả cùng kết quả, nhưng không dùng
 FastAPI/pydantic để trình duyệt tải nhẹ. tests/test_ban_tinh.py so từng câu trả lời với API thật.
-Bản này chỉ có Tử Vi: không kèm thần số học, bản đồ sao, Tarot, AI, tài khoản."""
+Bản này có đủ Tử Vi, thần số học, bản đồ sao, Tarot; không có AI và tài khoản."""
 from __future__ import annotations
 
 import json
 from datetime import date
 
-from . import canluong, halac
+from . import bandosao_luan, canluong, halac, tarot, thansohoc
 from .cattoc import MODES as HAIR_MODES, pick_haircut
 from .chart import Chart, ChartInput
 from .chonngay import PURPOSES, pick_days
@@ -102,7 +102,8 @@ def _cac_ngay(b, _today):
 
 
 def _hom_nay(b, today):
-    return today_report(_chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today, b.get("hour"))
+    c, d = _chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today
+    return {**today_report(c, d, b.get("hour")), "than_so": thansohoc.hom_nay(c.solar, d)}
 
 
 def _nhac(b, today):
@@ -118,7 +119,9 @@ def _cat_toc(b, _today):
 
 
 def _hop_doi(b, today):
-    return compatibility(_chart(b["a"]), _chart(b["b"]), b.get("kind") or "tinh_cam", today.year)
+    x, y = _chart(b["a"]), _chart(b["b"])
+    return {**compatibility(x, y, b.get("kind") or "tinh_cam", today.year),
+            "than_so_hoc": thansohoc.compatibility(x.inp.name, x.solar, y.inp.name, y.solar, today.year)}
 
 
 def _chon_ngay(b, _today):
@@ -137,9 +140,49 @@ def _dinh_gio(b, _today):
     return {"results": rectify(_chart(b["birth"]).inp, ev)}
 
 
+def _than_so(b, today):
+    c, y = _chart(b["birth"]), b.get("year") or today.year
+    if not isinstance(y, int) or not 1901 <= y <= 2099:
+        raise Loi("Năm ngoài phạm vi hỗ trợ")
+    return thansohoc.report(c.inp.name, c.solar, y, today)
+
+
+def _bai(f, *a):
+    try:
+        return f(*a)
+    except (ValueError, KeyError) as e:
+        raise Loi(str(e)) from e
+
+
+def _rut_bai(b, _today):
+    return _bai(tarot.draw, b.get("spread") or "ba_la", str(b.get("question") or "")[:300], b.get("picks"), b.get("reversals", True))
+
+
+def _doc_bai(b, _today):
+    """Đọc lại một lần rút cũ (lịch sử nằm trên máy người dùng)."""
+    return _bai(tarot.reading, b["spread"], [(x["id"], bool(x["reversed"])) for x in b["cards"][:10]], str(b.get("question") or "")[:300])
+
+
+def _ban_do_sao(b, _today):
+    x, noi, he = _chart(b["birth"]), b.get("place", {"id": "ha_noi"}), b.get("house_system") or "placidus"
+    if he not in ("placidus", "whole", "equal"):
+        raise Loi("Hệ nhà không hợp lệ")
+    for k, lon_nhat in (("lat", 89.9), ("lon", 180)):
+        v = noi.get(k)
+        if v is not None and not (isinstance(v, (int, float)) and abs(v) <= lon_nhat):
+            raise Loi("Vĩ độ, kinh độ không hợp lệ")
+    try:
+        return bandosao_luan.natal_tai(x.solar, x.inp.hour, x.inp.minute, noi, he)
+    except ValueError as e:
+        raise Loi(str(e)) from e
+
+
 DUONG_DAN = {
     "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
     "/api/nhac": _nhac, "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
+    "/api/than-so-hoc": _than_so, "/api/tarot/draw": _rut_bai, "/api/tarot/doc": _doc_bai, "/api/ban-do-sao": _ban_do_sao,
+    "/api/tarot/cards": lambda b, t: {"cards": tarot.all_cards(), "spreads": tarot.spreads(), "nguon": kb()["tarot"]["nguon"]},
+    "/api/ban-do-sao/noi-sinh": lambda b, t: {"places": list(bandosao_luan.places().values())},
     "/api/thuat-ngu": lambda b, t: kb()["thuat_ngu"],
     "/api/verify/questions": lambda b, t: {"questions": build_questions(_chart(b), t.year)},
     "/api/verify/score": lambda b, t: score_answers(b["answers"]),

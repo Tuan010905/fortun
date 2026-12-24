@@ -266,9 +266,7 @@ def hom_nay(req: TodayReq):
         raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
     c = req.birth.chart()
     r = today_report(c, d, req.hour)
-    pd, py = thansohoc.personal_day(c.solar, d), thansohoc.personal_year(c.solar, d.year)
-    tsh = thansohoc.kb()["than_so_hoc"]
-    r["than_so"] = {"ngay": pd, "ngay_y": tsh["ngay_ca_nhan"][pd], "nam": py, "nam_ten": tsh["nam_ca_nhan"][py]["ten"]}
+    r["than_so"] = thansohoc.hom_nay(c.solar, d)
     return r
 
 
@@ -376,26 +374,10 @@ def natal_places():
 
 def _natal_for(birth: BirthInput, pl: NatalPlace, house_system: str) -> dict:
     """Bản đồ sao: ngày dương lịch + giờ phút địa phương lúc sinh (không áp quy ước giờ Tý của Tử Vi)."""
-    from datetime import datetime as _dt
-    import re
-    c = birth.chart()
-    known = bandosao_luan.places().get(pl.id or "")
-    lat = pl.lat if pl.lat is not None else (known or {}).get("lat")
-    lon = pl.lon if pl.lon is not None else (known or {}).get("lon")
-    tz = pl.tz or (known or {}).get("tz") or "Asia/Ho_Chi_Minh"
-    if lat is None or lon is None:
-        raise HTTPException(400, "Cần chọn nơi sinh hoặc nhập vĩ độ, kinh độ")
-    if not (re.fullmatch(r"[+-]\d{1,2}(:\d{2})?", tz) or re.fullmatch(r"[A-Za-z_]+(/[A-Za-z_+-]+)+", tz)):
-        raise HTTPException(400, "Múi giờ không hợp lệ")
-    local = _dt(c.solar.year, c.solar.month, c.solar.day, birth.hour, birth.minute)
     try:
-        r = bandosao_luan.natal(local, lat, lon, tz, house_system)
-    except Exception as e:  # tz không tồn tại…
-        raise HTTPException(400, f"Không tính được bản đồ sao: {e}") from e
-    r["noi_sinh"] = {"id": pl.id if known else None, "ten": pl.ten or (known or {}).get("ten", "Tọa độ tự nhập"),
-                     "lat": lat, "lon": lon, "tz": tz}
-    r["gio_dia_phuong"] = local.isoformat()
-    return r
+        return bandosao_luan.natal_tai(birth.chart().solar, birth.hour, birth.minute, pl.model_dump(), house_system)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
 
 
 @app.post("/api/ban-do-sao", dependencies=[Depends(limit("chart", 60))])

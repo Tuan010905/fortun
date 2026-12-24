@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { api, Birth, Natal, NatalPlace } from "@/lib/api";
+import { BAN_TINH } from "@/lib/engine";
 import { KeyFacts, Sources } from "./Section";
 
 const T = "︎"; // buộc hiển thị ký hiệu dạng chữ, không thành emoji
@@ -47,7 +48,7 @@ function Wheel({ d }: { d: Natal }) {
   const aspLines = d.aspects.filter((a) => posOf[a.a] !== undefined && posOf[a.b] !== undefined);
 
   return (
-    <svg viewBox={`0 0 ${S} ${S}`} className="w-full max-w-[460px] mx-auto" role="img" aria-label="Vòng tròn bản đồ sao">
+    <svg viewBox={`-12 -4 ${S + 24} ${S + 8}`} className="w-full max-w-[460px] mx-auto" role="img" aria-label="Vòng tròn bản đồ sao">
       <circle cx={c} cy={c} r={R1} fill="var(--surface)" stroke="var(--line)" />
       <circle cx={c} cy={c} r={R2} fill="none" stroke="var(--line)" />
       <circle cx={c} cy={c} r={R3} fill="var(--surface-2)" stroke="var(--line)" />
@@ -131,7 +132,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
   const offTxt = (o: number) => `UTC${o >= 0 ? "+" : "−"}${Math.floor(Math.abs(o))}${Math.abs(o) % 1 ? ":" + String(Math.round((Math.abs(o) % 1) * 60)).padStart(2, "0") : ""}`;
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div className="card p-5 grid gap-3">
         <div>
           <h3 className="font-serif font-bold text-lg">Nơi sinh</h3>
@@ -185,6 +186,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
             {" "}«Nơi khác — tự nhập tọa độ» và nhập múi giờ dạng +07:00.
           </p>
         )}
+        {!d && !err && <p className="text-sm text-muted" role="status">Đang tính…{BAN_TINH && " Lần đầu cần tải thêm hơn 1 MB dữ liệu thiên văn."}</p>}
         {err && <p className="text-bad text-sm">{err}</p>}
       </div>
 
@@ -196,7 +198,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
             { label: "Cung Mọc", value: d.points.asc.cung_ten, note: d.points.asc.do },
             { label: "Thiên đỉnh (MC)", value: d.points.mc.cung_ten, note: d.points.mc.do },
           ]} />
-          <div className="card p-5 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
+          <div className="card p-5 grid gap-4 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
             <Wheel d={d} />
             <div className="grid gap-1 text-sm">
               <table className="w-full text-sm">
@@ -204,8 +206,8 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
                   {d.bodies.map((b) => (
                     <tr key={b.key} className="border-b border-line">
                       <td className="py-1 pr-2 w-6 text-lg">{b.ky_hieu + T}</td>
-                      <td className="pr-2 whitespace-nowrap">{b.ten}</td>
-                      <td className="pr-2 whitespace-nowrap">{SIGN_GLYPH[b.cung] + T} {b.cung_ten} {b.do}</td>
+                      <td className="pr-2">{b.ten}</td>
+                      <td className="pr-2">{SIGN_GLYPH[b.cung] + T} {b.cung_ten} <span className="whitespace-nowrap">{b.do}</span></td>
                       <td className="pr-2 text-muted whitespace-nowrap">nhà {b.nha}</td>
                       <td className="text-bad text-xs">{b.nghich_hanh && !["sun", "moon", "node", "south_node"].includes(b.key) ? "R" : ""}</td>
                     </tr>
@@ -303,14 +305,14 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
               ))}
             </div>
             <p className="text-xs text-muted mt-3">
-              Tính toán: {d.nguon.tinh_toan}. Vị trí hành tinh khớp NASA JPL Horizons dưới 1 giây cung (từ 1950 trở đi);
+              Tính toán: {d.nguon.tinh_toan}. Vị trí hành tinh khớp NASA JPL Horizons dưới 1 giây cung (từ 1950 trở đi; khi hành tinh nằm sát sau Mặt Trời có thể lệch vài giây cung);
               Cung Mọc, Thiên đỉnh và đỉnh nhà khớp Swiss Ephemeris dưới 5 giây cung. Hoàng đạo nhiệt đới, nút Mặt Trăng «thật».
               {" "}Cổ điển: {d.nguon.co_dien}. {d.nguon.hien_dai}.
             </p>
           </details>
           <Sources method="Vị trí hành tinh tính từ lịch thiên văn NASA JPL DE440s, hoàng đạo nhiệt đới, tọa độ biểu kiến của ngày sinh; Cung Mọc và 12 nhà tính từ giờ sao địa phương."
             items={[
-              `Tính toán: ${d.nguon.tinh_toan}. Khớp NASA JPL Horizons dưới 1″ (từ 1950); Cung Mọc, đỉnh nhà khớp Swiss Ephemeris dưới 5″.`,
+              `Tính toán: ${d.nguon.tinh_toan}. Khớp NASA JPL Horizons dưới 1″ (từ 1950; vài giây cung khi hành tinh sát sau Mặt Trời); Cung Mọc, đỉnh nhà khớp Swiss Ephemeris dưới 5″.`,
               `Ý nghĩa cổ điển: ${d.nguon.co_dien}.`,
               `Diễn giải hiện đại: ${d.nguon.hien_dai}.`,
               "Múi giờ Việt Nam theo lịch sử thật (CSDL IANA, miền Bắc +7 từ 1955).",

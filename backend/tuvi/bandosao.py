@@ -1,6 +1,6 @@
 """Bản đồ sao (chiêm tinh phương Tây, hoàng đạo nhiệt đới) — phần tính toán thiên văn.
 
-- Vị trí: lịch thiên văn NASA JPL DE440s qua Skyfield (MIT). Vị trí biểu kiến địa tâm, hoàng đạo và xuân phân của ngày
+- Vị trí: bảng rút từ lịch thiên văn NASA JPL DE440s (saobang.py). Vị trí biểu kiến địa tâm, hoàng đạo và xuân phân của ngày
   (true equinox of date) — đúng quy ước chiêm tinh hiện đại. Đã đối chiếu JPL Horizons (tests/test_bandosao.py).
 - Nút Bắc Mặt Trăng: «thật» (osculating, từ vector vị trí–vận tốc Mặt Trăng) và «trung bình» (Meeus, Astronomical
   Algorithms ch.47).
@@ -13,75 +13,38 @@ from __future__ import annotations
 
 import math
 from datetime import date, datetime, timedelta, timezone
-from functools import lru_cache
-from pathlib import Path
 from zoneinfo import ZoneInfo
 
-EPHEM = Path(__file__).resolve().parent.parent / "data" / "ephem" / "de440s.bsp"
+from .saobang import J2000, do_nghieng, gio_sao, kinh_do, ngay_tt
 
 SIGNS = ["Bạch Dương", "Kim Ngưu", "Song Tử", "Cự Giải", "Sư Tử", "Xử Nữ",
          "Thiên Bình", "Bọ Cạp", "Nhân Mã", "Ma Kết", "Bảo Bình", "Song Ngư"]
 SIGNS_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius",
             "Capricorn", "Aquarius", "Pisces"]
 GLYPH_SIGN = "♈♉♊♋♌♍♎♏♐♑♒♓"
-# khóa nội bộ → (tên Việt, ký hiệu, mã JPL)
+# (khóa nội bộ, tên Việt, ký hiệu)
 PLANETS = [
-    ("sun", "Mặt Trời", "☉", "sun"), ("moon", "Mặt Trăng", "☽", "moon"),
-    ("mercury", "Sao Thủy", "☿", "mercury barycenter"), ("venus", "Sao Kim", "♀", "venus barycenter"),
-    ("mars", "Sao Hỏa", "♂", "mars barycenter"), ("jupiter", "Sao Mộc", "♃", "jupiter barycenter"),
-    ("saturn", "Sao Thổ", "♄", "saturn barycenter"), ("uranus", "Sao Thiên Vương", "♅", "uranus barycenter"),
-    ("neptune", "Sao Hải Vương", "♆", "neptune barycenter"), ("pluto", "Sao Diêm Vương", "♇", "pluto barycenter"),
+    ("sun", "Mặt Trời", "☉"), ("moon", "Mặt Trăng", "☽"),
+    ("mercury", "Sao Thủy", "☿"), ("venus", "Sao Kim", "♀"),
+    ("mars", "Sao Hỏa", "♂"), ("jupiter", "Sao Mộc", "♃"),
+    ("saturn", "Sao Thổ", "♄"), ("uranus", "Sao Thiên Vương", "♅"),
+    ("neptune", "Sao Hải Vương", "♆"), ("pluto", "Sao Diêm Vương", "♇"),
 ]
 NORTH_VN_LAT = 17.0  # vĩ tuyến 17 (sông Bến Hải ~17,0°B)
 
 
-# ---------------- thiên văn ----------------
-@lru_cache
-def _sky():
-    from skyfield.api import Loader
-    if not EPHEM.exists():
-        raise RuntimeError("Thiếu file lịch thiên văn data/ephem/de440s.bsp — xem docs/HANDOFF.md để tải.")
-    load = Loader(str(EPHEM.parent), verbose=False)
-    return load.timescale(builtin=True), load("de440s.bsp")
-
-
+# ---------------- thiên văn (d: số ngày TT kể từ J2000, xem saobang.py) ----------------
 def _norm(x: float) -> float:
     return x % 360.0
 
 
-def ecl_of_date(t, body) -> tuple[float, float]:
-    """Kinh độ, vĩ độ hoàng đạo biểu kiến (độ) — ecliptic & equinox of date."""
-    from skyfield.framelib import ecliptic_frame
-    _, eph = _sky()
-    lat, lon, _ = eph["earth"].at(t).observe(body).apparent().frame_latlon(ecliptic_frame)
-    return float(lon.degrees) % 360.0, float(lat.degrees)
-
-
-def true_node(t) -> float:
-    """Nút Bắc «thật» (osculating): pháp tuyến mặt phẳng quỹ đạo tức thời của Mặt Trăng trong hệ hoàng đạo ngày."""
-    from skyfield.framelib import ecliptic_frame
-    _, eph = _sky()
-    rel = (eph["moon"] - eph["earth"]).at(t)
-    r, v = rel.frame_xyz_and_velocity(ecliptic_frame)
-    rx, ry, rz = r.km
-    vx, vy, vz = v.km_per_s
-    hx, hy = ry * vz - rz * vy, rz * vx - rx * vz
-    return math.degrees(math.atan2(hx, -hy)) % 360.0
-
-
-def mean_node(t) -> float:
-    T = (float(t.tt) - 2451545.0) / 36525.0
+def mean_node(d: float) -> float:
+    T = d / 36525.0
     return (125.0445479 - 1934.1362891 * T + 0.0020754 * T * T + T ** 3 / 467441 - T ** 4 / 60616000) % 360.0
 
 
-def obliquity_true(t) -> float:
-    from skyfield.nutationlib import iau2000b_radians, mean_obliquity
-    _, deps = iau2000b_radians(t)
-    return float(mean_obliquity(t.tdb)) / 3600.0 + math.degrees(float(deps))
-
-
-def ramc(t, lon: float) -> float:
-    return _norm(float(t.gast) * 15.0 + lon)
+def ramc(d: float, lon: float) -> float:
+    return _norm(gio_sao(d) + lon)
 
 
 def mc_asc(ra_mc: float, eps: float, lat: float) -> tuple[float, float]:
@@ -174,27 +137,25 @@ def sign_of(lon: float) -> int:
 
 def compute(local: datetime, lat: float, lon: float, tz: str, house_system: str = "placidus") -> dict:
     """Tính bản đồ sao. local: giờ địa phương (không tz)."""
-    ts, eph = _sky()
     off = tz_offset(local, tz, lat)
     utc = (local - off).replace(tzinfo=timezone.utc)
-    t = ts.from_datetime(utc)
-    t1, t0 = ts.tt_jd(t.tt + 0.5), ts.tt_jd(t.tt - 0.5)
+    d = ngay_tt(utc)
+
+    def vi_tri(key):            # kinh độ và tốc độ (độ/ngày)
+        return kinh_do(key, d), (kinh_do(key, d + 0.5) - kinh_do(key, d - 0.5) + 180) % 360 - 180
 
     bodies = []
-    for key, vi, glyph, code in PLANETS:
-        lo, la = ecl_of_date(t, eph[code])
-        speed = ((ecl_of_date(t1, eph[code])[0] - ecl_of_date(t0, eph[code])[0] + 180) % 360) - 180
-        bodies.append({"key": key, "ten": vi, "ky_hieu": glyph, "lon": lo, "lat": la, "toc_do": speed,
-                       "nghich_hanh": bool(speed < 0)})
-    nn = true_node(t)
-    nn_speed = ((true_node(t1) - true_node(t0) + 180) % 360) - 180
-    bodies.append({"key": "node", "ten": "Nút Bắc (La Hầu)", "ky_hieu": "☊", "lon": nn, "lat": 0.0,
-                   "toc_do": nn_speed, "nghich_hanh": bool(nn_speed < 0), "mean": mean_node(t)})
-    bodies.append({"key": "south_node", "ten": "Nút Nam (Kế Đô)", "ky_hieu": "☋", "lon": _norm(nn + 180), "lat": 0.0,
-                   "toc_do": nn_speed, "nghich_hanh": bool(nn_speed < 0)})
+    for key, vi, glyph in PLANETS:
+        lo, speed = vi_tri(key)
+        bodies.append({"key": key, "ten": vi, "ky_hieu": glyph, "lon": lo, "toc_do": speed, "nghich_hanh": speed < 0})
+    nn, nn_speed = vi_tri("node")
+    bodies.append({"key": "node", "ten": "Nút Bắc (La Hầu)", "ky_hieu": "☊", "lon": nn,
+                   "toc_do": nn_speed, "nghich_hanh": nn_speed < 0, "mean": mean_node(d)})
+    bodies.append({"key": "south_node", "ten": "Nút Nam (Kế Đô)", "ky_hieu": "☋", "lon": _norm(nn + 180),
+                   "toc_do": nn_speed, "nghich_hanh": nn_speed < 0})
 
-    eps = obliquity_true(t)
-    rmc = ramc(t, lon)
+    eps = do_nghieng(d)
+    rmc = ramc(d, lon)
     mc, asc = mc_asc(rmc, eps, lat)
     note = None
     if house_system == "whole":
@@ -224,7 +185,7 @@ def compute(local: datetime, lat: float, lon: float, tz: str, house_system: str 
     sun, moon = bodies[0], bodies[1]
     is_day = house_of(sun["lon"], [_norm(asc + 30 * i) for i in range(12)]) >= 7  # Mặt Trời trên đường chân trời
     return {
-        "utc": utc.isoformat(), "offset": off.total_seconds() / 3600, "jd_tt": float(t.tt),
+        "utc": utc.isoformat(), "offset": off.total_seconds() / 3600, "jd_tt": J2000 + d,
         "lat": lat, "lon": lon, "tz": tz, "he_nha": house_system, "ghi_chu_nha": note,
         "bodies": bodies, "points": points,
         "cusps": [{"nha": i + 1, "lon": c, "cung": sign_of(c), "do": fmt_deg(c)} for i, c in enumerate(cusps)],

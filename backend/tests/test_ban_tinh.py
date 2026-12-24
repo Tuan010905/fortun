@@ -22,10 +22,6 @@ def _ho_so(r):
             "context": r.choice([None, {"hon_nhan": "da_ket_hon", "quan_tam": ["tai_chinh"]}, {"cong_viec": "kinh_doanh", "muc_tieu": "mở quán"}])}
 
 
-def _bo(d):
-    return {k: v for k, v in d.items() if k not in ("than_so", "than_so_hoc")}      # bản Tử Vi không kèm thần số học
-
-
 def test_khop_api():
     cl, r = TestClient(app), random.Random(7)
     for _ in range(6):
@@ -36,16 +32,20 @@ def test_khop_api():
               ("/api/cat-toc", {"birth": a, "mode": "thuong", "start": "2027-01-05", "days": 30}),
               ("/api/hop-doi", {"a": a, "b": b, "kind": "tinh_cam"}), ("/api/hop-doi", {"a": a, "b": b, "kind": "lam_an"}),
               ("/api/chon-ngay", {"births": [a, b], "purpose": "ky_hop_dong", "start": "2027-01-05", "days": 30}),
+              ("/api/than-so-hoc", {"birth": a, "year": 2027}), ("/api/ban-do-sao", {"birth": a, "place": {"id": r.choice(["ha_noi", "tp_hcm", "paris"])}}),
+              ("/api/ban-do-sao", {"birth": a, "place": {"lat": 78.2, "lon": 15.6, "tz": "Europe/Oslo", "ten": "Bắc cực"}, "house_system": r.choice(["placidus", "whole", "equal"])}),
+              ("/api/ban-do-sao", {"birth": a, "place": {"lat": 10, "lon": 106, "tz": "../etc"}}), ("/api/ban-do-sao", {"birth": a, "place": {}}),
               ("/api/verify/questions", a), ("/api/verify/score", {"answers": {"x": "dung", "y": "khong_dung"}}),
               ("/api/rectify", {"birth": a, "events": [{"year": a["year"] + 25, "kind": k} for k in [*list(EVENT_KINDS)[:2], "khong_co"][:r.choice([2, 2, 3])]]})]
         for path, body in ca:
             http = cl.post(path, json=body)
             web = json.loads(goi(path, json.dumps(body), HOM_NAY))
             if http.status_code == 200:
-                assert web.get("ok") == _bo(http.json()), path
+                assert web.get("ok") == http.json(), path
             else:
                 assert http.status_code == 400 and web.get("loi") == http.json()["detail"], (path, http.text, web)
-    assert json.loads(goi("/api/thuat-ngu", "", HOM_NAY))["ok"] == cl.get("/api/thuat-ngu").json()
+    for path in ("/api/thuat-ngu", "/api/tarot/cards", "/api/ban-do-sao/noi-sinh"):
+        assert json.loads(goi(path, "", HOM_NAY))["ok"] == cl.get(path).json(), path
     m = json.loads(goi("/api/meta", "", HOM_NAY))["ok"]
     bo_ai = lambda d: {k: v for k, v in d.items() if not k.startswith("ai_")}
     assert bo_ai(m) == bo_ai(cl.get("/api/meta").json())
@@ -61,7 +61,7 @@ def test_bao_loi():
 
 def test_khong_keo_thu_vien_ngoai():
     ma = ("import sys, tuvi.ban_tinh; "
-          "print([m for m in ('yaml','fastapi','pydantic','numpy','skyfield','httpx','tuvi.thansohoc','tuvi.tarot','tuvi.ai') if m in sys.modules])")
+          "print([m for m in ('yaml','fastapi','pydantic','numpy','skyfield','httpx','tuvi.ai') if m in sys.modules])")
     out = subprocess.run([sys.executable, "-c", ma], cwd=Path(__file__).parent.parent, capture_output=True, text=True)
     assert out.stdout.strip() == "[]", out.stdout + out.stderr
 
@@ -75,17 +75,22 @@ def test_goi_da_dong_du_tep(tmp_path):
     spec = importlib.util.spec_from_file_location("dung_ban_tinh", f)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    zipfile.ZipFile(io.BytesIO(m.goi_tuvi())).extractall(tmp_path)
+    for goi_nen in (m.goi_tuvi(), m.goi_sao()):
+        zipfile.ZipFile(io.BytesIO(goi_nen)).extractall(tmp_path)
     r = random.Random(3)
     a, b = _ho_so(r), _ho_so(r)
     viec = [["/api/meta", {}], ["/api/thuat-ngu", {}], ["/api/chart", a], ["/api/year", {"birth": a, "year": 2027}],
             ["/api/days", {"birth": a, "year": 2027, "month": 3}], ["/api/hom-nay", {"birth": a, "day": "2027-02-09", "hour": 9}],
             ["/api/cat-toc", {"birth": a, "start": "2027-01-05", "days": 30}], ["/api/hop-doi", {"a": a, "b": b, "kind": "lam_an"}],
             ["/api/chon-ngay", {"births": [a], "purpose": "ky_hop_dong", "start": "2027-01-05", "days": 30}], ["/api/verify/questions", a],
+            ["/api/than-so-hoc", {"birth": a}], ["/api/tarot/cards", {}], ["/api/ban-do-sao/noi-sinh", {}],
+            ["/api/tarot/doc", {"spread": "ba_la", "question": "Thử", "cards": [{"id": f"m{i:02}", "reversed": i == 1} for i in range(3)]}],
+            *[["/api/ban-do-sao", {"birth": {**a, "year": n}, "place": {"id": p}}] for n in (1943, 1965, 1990) for p in ("ha_noi", "tp_hcm", "paris", "new_york")],
             ["/api/rectify", {"birth": a, "events": [{"year": a["year"] + 25, "kind": k} for k in list(EVENT_KINDS)[:2]]}]]
     ma = ("import sys, json; from tuvi.ban_tinh import goi\n"
           "for p, b in json.load(sys.stdin): print(goi(p, json.dumps(b), sys.argv[1]))")
-    out = subprocess.run([sys.executable, "-c", ma, HOM_NAY], cwd=tmp_path, input=json.dumps(viec), capture_output=True, text=True)
+    out = subprocess.run([sys.executable, "-c", ma, HOM_NAY], cwd=tmp_path, input=json.dumps(viec), capture_output=True, text=True,
+                         env={"PYTHONTZPATH": "", "PATH": "/usr/bin"})      # như trình duyệt: không có múi giờ của hệ điều hành
     assert out.returncode == 0, out.stderr[-800:]
     for (p, body), dong in zip(viec, out.stdout.splitlines(), strict=True):
         assert json.loads(dong) == json.loads(goi(p, json.dumps(body), HOM_NAY)), p
@@ -106,3 +111,12 @@ def test_nhac_rieng_tung_la_so():
         assert ra[ngay]["body"].startswith(f"Vận {hn['score']}/100")
     assert "sang tháng 12 âm lịch" in ra["2027-01-08"]["body"]
     assert sum(ra[k]["body"] == rb[k]["body"] for k in ra) <= 6
+
+
+def test_tarot():
+    a = json.loads(goi("/api/tarot/draw", json.dumps({"spread": "celtic", "question": "Thử", "reversals": True}), HOM_NAY))["ok"]
+    la = [{"id": p["card"]["id"], "reversed": p["card"]["nguoc_la"]} for p in a["positions"]]
+    assert len({x["id"] for x in la}) == 10
+    assert json.loads(goi("/api/tarot/doc", json.dumps({"spread": "celtic", "question": "Thử", "cards": la}), HOM_NAY))["ok"] == a
+    assert "loi" in json.loads(goi("/api/tarot/draw", json.dumps({"spread": "ba_la", "picks": [1, 1, 1]}), HOM_NAY))
+    assert "loi" in json.loads(goi("/api/tarot/doc", json.dumps({"spread": "khong_co", "cards": la}), HOM_NAY))

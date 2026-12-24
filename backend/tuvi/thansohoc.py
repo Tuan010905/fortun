@@ -306,3 +306,9 @@ def compatibility(name_a: str, da: date, name_b: str, db: date, year: int) -> di
                   "tone": 1 if pya == pyb else 0})
     return {"a": label(ra), "b": label(rb), "kieu": kind, "paragraphs": paras,
             "nguon": "Phillips, chương 14 — so sánh biểu đồ ngày sinh (bổ sung / tương đồng)"}
+
+
+def hom_nay(solar, d: date) -> dict:
+    """Ngày và năm cá nhân cho mục Hôm nay."""
+    k, ngay, nam = kb()["than_so_hoc"], personal_day(solar, d), personal_year(solar, d.year)
+    return {"ngay": ngay, "ngay_y": k["ngay_ca_nhan"][ngay], "nam": nam, "nam_ten": k["nam_ca_nhan"][nam]["ten"]}

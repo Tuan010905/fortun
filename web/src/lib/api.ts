@@ -273,7 +273,7 @@ export type TarotHistoryItem = { id: number; spread: string; ten: string; questi
 export type TarotPick = { spread: string; question: string; cards: { id: string; reversed: boolean }[] };
 
 export type NatalPlace = { id?: string | null; ten: string; lat: number; lon: number; tz: string; nhom?: string };
-export type NatalBody = { key: string; ten: string; ky_hieu: string; lon: number; lat: number; toc_do: number; nghich_hanh: boolean;
+export type NatalBody = { key: string; ten: string; ky_hieu: string; lon: number; toc_do: number; nghich_hanh: boolean;
   cung: number; cung_ten: string; do: string; nha: number };
 export type NatalPoint = { ten: string; lon: number; cung: number; cung_ten: string; do: string };
 export type NatalAspect = { a: string; b: string; a_ten: string; b_ten: string; a_kh: string; b_kh: string; loai: string; ten: string;
@@ -442,6 +442,21 @@ export const profiles = {
 
 export type YearResponse = { year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan | SaoHanChuaSinh };
 
+// Bản không máy chủ: lịch sử rút Tarot nằm trên máy người dùng, giữ 100 lần gần nhất như bản có tài khoản
+const TAROT_KEY = "tuvi.tarot";
+function tarotDaRut(): TarotHistoryItem[] {
+  try { return JSON.parse(localStorage.getItem(TAROT_KEY) || "[]"); } catch { return []; }
+}
+function ghiTarot(x: TarotHistoryItem[]) {
+  try { localStorage.setItem(TAROT_KEY, JSON.stringify(x.slice(0, 100))); } catch { /* hết chỗ hoặc bị chặn: bỏ qua */ }
+}
+function luuTarot(r: TarotReading): number {
+  const id = Date.now();
+  ghiTarot([{ id, spread: r.spread, ten: r.ten, question: r.cau_hoi, created_at: new Date(id).toISOString().slice(0, 19).replace("T", " "),
+    cards: r.positions.map((p) => ({ id: p.card.id, reversed: p.card.nguoc_la, ten_vi: p.card.ten_vi })) }, ...tarotDaRut()]);
+  return id;
+}
+
 export const api = {
   meta: () => send<Meta>("GET", "/api/meta"),
   chart: (b: Birth) => post<ChartResponse>("/api/chart", b),
@@ -454,13 +469,24 @@ export const api = {
     post<TodayReport>("/api/hom-nay", { birth, day, hour: new Date().getHours() }),
   haircut: (birth: Birth, mode: string, start: string, days: number) =>
     post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
-  tarotCards: () => fetch("/api/tarot/cards").then((r) => r.json() as Promise<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>),
-  tarotDraw: (spread: string, question: string, picks: number[] | null, reversals: boolean) =>
-    post<TarotReading>("/api/tarot/draw", { spread, question, picks, reversals }),
-  tarotHistory: () => send<{ items: TarotHistoryItem[] }>("GET", "/api/tarot/history"),
-  tarotHistoryItem: (id: number) => send<TarotReading>("GET", `/api/tarot/history/${id}`),
-  tarotHistoryDelete: (id: number) => send<{ ok: boolean }>("DELETE", `/api/tarot/history/${id}`),
-  natalPlaces: () => fetch("/api/ban-do-sao/noi-sinh").then((r) => r.json() as Promise<{ places: NatalPlace[] }>),
+  tarotCards: () => send<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>("GET", "/api/tarot/cards"),
+  tarotDraw: async (spread: string, question: string, picks: number[] | null, reversals: boolean) => {
+    const r = await post<TarotReading>("/api/tarot/draw", { spread, question, picks, reversals });
+    return BAN_TINH ? { ...r, history_id: luuTarot(r) } : r;
+  },
+  tarotHistory: async () => BAN_TINH ? { items: tarotDaRut() } : send<{ items: TarotHistoryItem[] }>("GET", "/api/tarot/history"),
+  tarotHistoryItem: async (id: number) => {
+    if (!BAN_TINH) return send<TarotReading>("GET", `/api/tarot/history/${id}`);
+    const x = tarotDaRut().find((i) => i.id === id);
+    if (!x) throw new Error("Không tìm thấy lần rút này");
+    return { ...await post<TarotReading>("/api/tarot/doc", { spread: x.spread, question: x.question, cards: x.cards }), history_id: id, created_at: x.created_at };
+  },
+  tarotHistoryDelete: async (id: number) => {
+    if (!BAN_TINH) return send<{ ok: boolean }>("DELETE", `/api/tarot/history/${id}`);
+    ghiTarot(tarotDaRut().filter((i) => i.id !== id));
+    return { ok: true };
+  },
+  natalPlaces: () => send<{ places: NatalPlace[] }>("GET", "/api/ban-do-sao/noi-sinh"),
   natal: (birth: Birth, place: Partial<NatalPlace>, house_system: string) =>
     post<Natal>("/api/ban-do-sao", { birth, place, house_system }),
   numerology: (b: Birth, year: number) => post<Numerology>("/api/than-so-hoc", { birth: b, year }),

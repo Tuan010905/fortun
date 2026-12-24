@@ -128,7 +128,7 @@ File `backend/tuvi/tarot.py`; kho: `tarot_waite.yaml` (nguyên văn), `tarot_la.
 
 ## 9. Bản đồ sao (chiêm tinh phương Tây)
 File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho: `bando_sao.yaml`, `bando_sao_cung.yaml`,
-`bando_sao_nha.yaml`, `noi_sinh.yaml`. Lịch thiên văn `backend/data/ephem/de440s.bsp` (NASA JPL, không lưu trong git).
+`bando_sao_nha.yaml`, `noi_sinh.yaml`. Số liệu: `backend/tuvi/bang_sao.bin`, rút từ lịch thiên văn NASA JPL DE440s bằng `scripts/dung_bang_sao.py`.
 - **Phần tính toán đã kiểm chứng tự động** (`tests/test_bandosao.py`):
   - Vị trí 10 thiên thể khớp **NASA JPL Horizons** (kinh độ hoàng đạo biểu kiến, ecliptic of date) dưới 1″ từ 1950 trở đi;
     năm 1905 Mặt Trăng lệch ~20″ do khác biệt mô hình ΔT lịch sử (không đáng kể với chiêm tinh).

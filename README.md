@@ -10,7 +10,7 @@ kiểm chứng quá khứ, định giờ sinh, và luận giải/hỏi đáp b�
 
 ```bash
 cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-# Bản đồ sao cần lịch thiên văn NASA JPL DE440s (~32 MB, phạm vi công cộng), không đưa lên git:
+# Không bắt buộc: lịch thiên văn gốc NASA JPL DE440s (~32 MB), chỉ để dựng lại hoặc kiểm tra bảng bang_sao.bin:
 mkdir -p data/ephem && curl -L -o data/ephem/de440s.bsp https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp
 ```
 

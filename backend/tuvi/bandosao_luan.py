@@ -1,6 +1,7 @@
 """Bản đồ sao — phần luận: góc chiếu, phẩm chất (Ptolemy), cân bằng nguyên tố, lời luận "vì … nên …"."""
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import datetime
 
@@ -221,3 +222,25 @@ def natal(local: datetime, lat: float, lon: float, tz: str, house_system: str = 
     for cu in c["cusps"]:
         cu["cung_ten"] = SIGNS[cu["cung"]]
     return {**c, **a, "nha_y": [n["y"] for n in k["nha"]], "nguon": k["nguon"]}
+
+
+def natal_tai(solar, gio: int, phut: int, noi: dict, he_nha: str = "placidus") -> dict:
+    """Bản đồ sao từ ngày dương lịch, giờ phút địa phương lúc sinh (không áp quy ước giờ Tý của Tử Vi) và nơi sinh
+    {id | lat, lon, tz, ten}. Báo ValueError kèm câu để hiện cho người dùng."""
+    known = places().get(noi.get("id") or "")
+    lat = noi["lat"] if noi.get("lat") is not None else (known or {}).get("lat")
+    lon = noi["lon"] if noi.get("lon") is not None else (known or {}).get("lon")
+    tz = noi.get("tz") or (known or {}).get("tz") or "Asia/Ho_Chi_Minh"
+    if lat is None or lon is None:
+        raise ValueError("Cần chọn nơi sinh hoặc nhập vĩ độ, kinh độ")
+    if not (re.fullmatch(r"[+-]\d{1,2}(:\d{2})?", tz) or re.fullmatch(r"[A-Za-z_]+(/[A-Za-z_+-]+)+", tz)):
+        raise ValueError("Múi giờ không hợp lệ")
+    local = datetime(solar.year, solar.month, solar.day, gio, phut)
+    try:
+        r = natal(local, lat, lon, tz, he_nha)
+    except Exception as e:  # tz không tồn tại…
+        raise ValueError(f"Không tính được bản đồ sao: {e}") from e
+    r["noi_sinh"] = {"id": noi.get("id") if known else None, "ten": noi.get("ten") or (known or {}).get("ten", "Tọa độ tự nhập"),
+                     "lat": lat, "lon": lon, "tz": tz}
+    r["gio_dia_phuong"] = local.isoformat()
+    return r

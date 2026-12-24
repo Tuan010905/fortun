@@ -4,8 +4,9 @@ uvicorn[standard]==0.54.0
 pydantic==2.13.5
 PyYAML==6.0.3
 httpx==0.28.1
-skyfield==1.55        # bản đồ sao — giấy phép MIT; kéo theo numpy, jplephem, sgp4
+skyfield==1.55        # chỉ để dựng và kiểm tra bảng thiên văn bang_sao.bin (MIT; kéo theo numpy, jplephem, sgp4)
 anthropic==1.11.0     # tùy chọn: AI Claude (trả phí)
 google-genai==2.28.0  # tùy chọn: AI Gemini
 pytest==9.1.1
 pywebpush==2.5.0  # thông báo đẩy nhắc mỗi sáng (miễn phí, chuẩn Web Push)
+tzdata==2026.6       # múi giờ IANA, đóng gói cho bản chạy trong trình duyệt (Apache-2.0)

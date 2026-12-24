@@ -14,7 +14,7 @@ export type Section = "hom_nay" | "tu_vi" | "than_so" | "ban_do_sao" | "tarot" |
 
 const TAT_CA: { key: Section; label: string; short: string; desc: string; needsBirth: boolean; tabs: [Tab, string][] }[] = [
   { key: "hom_nay", label: "Hôm nay", short: "Hôm nay", needsBirth: true,
-    desc: "Tổng hợp trong ngày từ lá số" + (BAN_TINH ? " và lịch truyền thống." : ", lịch truyền thống và thần số học."), tabs: [["hom_nay", "Hôm nay"]] },
+    desc: "Tổng hợp trong ngày từ lá số, lịch truyền thống và thần số học.", tabs: [["hom_nay", "Hôm nay"]] },
   { key: "tu_vi", label: "Tử Vi", short: "Tử Vi", needsBirth: true,
     desc: "Tử Vi Đẩu Số (Nam phái): 12 cung, vận hạn theo năm – tháng – ngày.",
     tabs: [["la_so", "Lá số"], ["van_han", "Vận năm"], ["van_thang", "Vận tháng"], ["kinh_dich", "Kinh Dịch"], ["hop_doi", "Hợp đôi"], ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"],
@@ -30,8 +30,8 @@ const TAT_CA: { key: Section; label: string; short: string; desc: string; needsB
     desc: "Đặt câu hỏi — AI trả lời dựa trên dữ liệu của cả bốn hệ thống, kèm căn cứ.", tabs: [["hoi_ai", "Hỏi AI"]] },
 ];
 
-/** Bản không máy chủ chỉ có Hôm nay và Tử Vi. */
-export const SECTIONS = BAN_TINH ? TAT_CA.filter((s) => s.key === "hom_nay" || s.key === "tu_vi") : TAT_CA;
+/** Bản không máy chủ có đủ bốn hệ thống, chỉ thiếu Hỏi AI (cần khóa AI trên máy chủ). */
+export const SECTIONS = BAN_TINH ? TAT_CA.filter((s) => s.key !== "hoi_ai") : TAT_CA;
 
 export const sectionOf = (t: Tab): Section => SECTIONS.find((s) => s.tabs.some(([k]) => k === t))!.key;
 

@@ -1,11 +1,12 @@
 """Bản đồ sao: đối chiếu NASA JPL Horizons, múi giờ lịch sử Việt Nam, phẩm chất Ptolemy, API."""
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi.testclient import TestClient
 
 from api.main import app
-from tuvi.bandosao import _sky, ecl_of_date, mc_asc, obliquity_true, placidus, ramc, tz_offset, PLANETS
+from tuvi.bandosao import mc_asc, placidus, ramc, tz_offset
 from tuvi.bandosao_luan import dignity, natal, places
+from tuvi.saobang import do_nghieng, kinh_do, ngay_tt
 
 # Kinh độ hoàng đạo biểu kiến (ecliptic of date) từ JPL Horizons, QUANTITIES=31, tâm Trái Đất (500@399), giờ UT
 HORIZONS = [
@@ -23,25 +24,18 @@ HORIZONS = [
 
 
 def test_positions_match_jpl_horizons():
-    ts, eph = _sky()
-    code = {k: c for k, _, _, c in PLANETS}
     for d, key, ref in HORIZONS:
-        if ref is None:
-            continue
-        y, mo, da = map(int, d[:10].split("-"))
-        hh, mm = map(int, d[11:].split(":"))
-        lon, _ = ecl_of_date(ts.utc(y, mo, da, hh, mm), eph[code[key]])
+        lon = kinh_do(key, ngay_tt(datetime.fromisoformat(d).replace(tzinfo=timezone.utc)))
         assert abs((lon - ref + 180) % 360 - 180) * 3600 < 2, (d, key, lon, ref)
 
 
 def test_ascendant_is_on_eastern_horizon():
     """Kiểm độc lập: điểm hoàng đạo ở Cung Mọc phải có độ cao 0° và ở phía đông; MC có góc giờ 0."""
     import math
-    ts, _ = _sky()
     for (y, m, d, h, lat, lon) in [(1990, 5, 15, 1, 21.03, 105.85), (2001, 12, 1, 14, 10.78, 106.70),
                                    (1975, 3, 3, 22, 48.86, 2.35), (2020, 7, 7, 7, -33.87, 151.21)]:
-        t = ts.utc(y, m, d, h)
-        eps, rm = obliquity_true(t), ramc(t, lon)
+        t = ngay_tt(datetime(y, m, d, h, tzinfo=timezone.utc))
+        eps, rm = do_nghieng(t), ramc(t, lon)
         mc, asc = mc_asc(rm, eps, lat)
         e = math.radians(eps)
         for lam, want in ((asc, "asc"), (mc, "mc")):

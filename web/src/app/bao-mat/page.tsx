@@ -9,9 +9,9 @@ function KhongMayChu() {
     <main className="mx-auto w-full max-w-3xl px-4 py-10 grid gap-4 text-sm leading-relaxed">
       <Link href="/" className="text-muted underline">← Về trang chủ</Link>
       <h1 className="font-serif text-3xl font-bold text-accent">Chính sách bảo mật</h1>
-      <p>Bản này không có tài khoản. Lá số được tính ngay trong trình duyệt của bạn.</p>
+      <p>Bản này không có tài khoản. Lá số, thần số học, bản đồ sao và Tarot đều được tính ngay trong trình duyệt của bạn.</p>
       <ul className="list-disc pl-5 grid gap-1">
-        <li><b>Hồ sơ của bạn</b> (tên, giới tính, ngày giờ sinh, bối cảnh) chỉ lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi.
+        <li><b>Hồ sơ của bạn</b> (tên, giới tính, ngày giờ sinh, nơi sinh, bối cảnh) và <b>lịch sử rút Tarot</b> chỉ lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi.
           Muốn xóa, bạn xóa dữ liệu trang này trong cài đặt trình duyệt.</li>
         <li><b>Nếu bạn bật thông báo mỗi sáng</b>, lời nhắc được tính sẵn và cất trên máy bạn. Chúng tôi chỉ giữ địa chỉ nhận thông báo do
           trình duyệt cấp, giờ nhắc và thời điểm gửi gần nhất, không có tên hay ngày sinh. Bấm «Tắt nhắc» là xóa. Thông báo đi qua dịch vụ của

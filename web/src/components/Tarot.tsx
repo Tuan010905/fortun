@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { api, streamText, track, TarotCard, TarotHistoryItem, TarotPick, TarotReading, TarotSpread, User } from "@/lib/api";
+import { BAN_TINH } from "@/lib/engine";
 import { AIReading } from "./AIPanel";
 import { KeyFacts, Sources } from "./Section";
 
@@ -103,10 +104,10 @@ function History({ user, onLogin, onOpen, refresh, currentId }: {
 }) {
   const [items, setItems] = useState<TarotHistoryItem[] | null>(null);
   useEffect(() => {
-    if (!user) return;
+    if (!user && !BAN_TINH) return;
     api.tarotHistory().then((d) => setItems(d.items)).catch(() => setItems([]));
   }, [user, refresh]);
-  if (!user) {
+  if (!user && !BAN_TINH) {
     return (
       <p className="text-xs text-muted">
         <button type="button" className="underline" onClick={onLogin}>Đăng nhập</button> để tự động lưu các lần rút bài và xem lại sau.
@@ -121,7 +122,7 @@ function History({ user, onLogin, onOpen, refresh, currentId }: {
   return (
     <details className="card p-5">
       <summary className="cursor-pointer font-serif font-bold">Lịch sử rút bài {items ? `(${items.length})` : ""}</summary>
-      <p className="text-xs text-muted mt-1">Mỗi lần rút khi đã đăng nhập được lưu tự động (giữ 100 lần gần nhất).</p>
+      <p className="text-xs text-muted mt-1">{BAN_TINH ? "Mỗi lần rút được lưu trên máy bạn" : "Mỗi lần rút khi đã đăng nhập được lưu tự động"} (giữ 100 lần gần nhất).</p>
       <div className="grid gap-2 mt-3">
         {items?.length === 0 && <p className="text-sm text-muted">Chưa có lần rút nào.</p>}
         {items?.map((it) => (
@@ -155,6 +156,8 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
   const [ai, setAi] = useState({ text: "", loading: false, error: "" });
   const [lookup, setLookup] = useState<TarotCard | null>(null);
   const [filter, setFilter] = useState("m");
+  const ketQua = useRef<HTMLDivElement>(null);
+  const cuon = () => setTimeout(() => ketQua.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);   // trên điện thoại, kết quả nằm dưới màn hình
 
   useEffect(() => { api.tarotCards().then(setDeck).catch((e) => setErr(e.message)); }, []);
   const sp = deck?.spreads[spread];
@@ -172,6 +175,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
       setFocus(0);
       setPicking(false);
       setPicks([]);
+      cuon();
     } catch (e) { setErr((e as Error).message); }
   };
 
@@ -194,7 +198,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
   };
 
   const library = useMemo(() => deck?.cards.filter((c) => c.bo === filter) ?? [], [deck, filter]);
-  if (!deck) return <div className="card p-5 text-sm text-muted">{err || "Đang tải bộ bài…"}</div>;
+  if (!deck) return <div className="card p-5 text-sm text-muted">{err || `Đang tải bộ bài…${BAN_TINH ? " Lần đầu có thể mất vài giây." : ""}`}</div>;
 
   return (
     <div className="grid gap-4">
@@ -238,6 +242,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
         )}
       </div>
 
+      <div ref={ketQua} className="scroll-mt-20 -mb-4" />
       {res && (
         <KeyFacts title="Tóm tắt lần rút" facts={[
           { label: "Kiểu trải", value: res.ten },
@@ -258,9 +263,9 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
           {res.spread === "celtic"
             ? <CelticLayout r={res} onPick={setFocus} />
             : (
-              <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
+              <div className="flex flex-wrap justify-center gap-1 sm:gap-4">
                 {res.positions.map((p, i) => (
-                  <div key={i} className={`flex flex-col items-center gap-1 rounded-lg p-1 max-w-[6rem] sm:max-w-none ${focus === i ? "bg-gold-soft" : ""}`}>
+                  <div key={i} className={`flex flex-col items-center gap-1 rounded-lg p-1 max-w-[5.75rem] sm:max-w-none ${focus === i ? "bg-gold-soft" : ""}`}>
                     <CardFace c={p.card} onClick={() => setFocus(i)} />
                     <span className="text-xs font-semibold text-center">{p.vi_tri}</span>
                     <span className="text-[11px] text-muted text-center leading-tight">{p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</span>
@@ -297,12 +302,12 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
             </div>
           )}
           {res.ghi_chu && <p className="text-xs text-muted">{res.ghi_chu}</p>}
-          <div className="grid gap-2">
+          {!BAN_TINH && <div className="grid gap-2">
             <button type="button" className="btn justify-self-start" disabled={!aiEnabled || ai.loading} onClick={askAI}>
               ✦ Nhờ AI kết nối thành câu chuyện
             </button>
             {(ai.text || ai.loading || ai.error) && <AIReading text={ai.text} loading={ai.loading} error={ai.error} />}
-          </div>
+          </div>}
         </div>
       )}
 
@@ -312,7 +317,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
             const r = await api.tarotHistoryItem(id);
             setRes(r); setFocus(0); setAi({ text: "", loading: false, error: "" }); setPicking(false);
             onReading?.(pickOf(r));
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            cuon();
           } catch (e) { setErr((e as Error).message); }
         }} />
 
@@ -334,7 +339,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
         {lookup && <div className="rounded-lg border border-line p-3 mt-3"><CardDetail c={lookup} /></div>}
       </details>
 
-      <Sources method="Bài được xáo bằng bộ sinh số ngẫu nhiên của hệ điều hành; mỗi lá có 50% khả năng ra ngược khi bật lá ngược. Không có điểm số."
+      <Sources method="Bài được xáo bằng bộ sinh số ngẫu nhiên của hệ thống; mỗi lá có 50% khả năng ra ngược khi bật lá ngược. Không có điểm số."
         items={[`${deck.nguon.waite}.`, `${deck.nguon.tranh}.`, `${deck.nguon.hien_dai}.`, deck.nguon.waite_nhan_xet]} />
     </div>
   );
