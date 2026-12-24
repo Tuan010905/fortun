@@ -149,3 +149,9 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Đang chạy ở https://fortun.hoc-cung-tun.workers.dev (Workers static assets, cấu hình `web/wrangler.jsonc`).
 - Đưa bản mới lên: dựng lại rồi `cd web && npx wrangler@4.177.0 deploy`.
 - Bản đầy đủ trên máy Mac không đổi.
+
+## Giao diện be và nâu (24/12/2026)
+- Bảng màu nằm trọn trong `:root` của `web/src/app/globals.css`; dùng biến, không ghi mã màu trong component. App luôn nền be, không đổi theo chế độ tối của máy.
+- `.espresso` là khối nâu đậm (trang chủ, màn hình chờ). `.khung` là khung hai viền của lá số. Nút nằm trong `@layer components` để `hidden`, `lg:hidden` đè được.
+- Chữ tiêu đề: Noto Serif Display. Hình trang chủ `ThienBan.tsx`: 12 địa chi quanh chòm Bắc Đẩu, vị trí sao tính từ xích kinh, xích vĩ thật.
+- Đổi màu logo thì sửa `web/src/app/icon.svg`, `Logo.tsx` và `scripts/make_icons.py` rồi chạy lại script (cần Pillow).

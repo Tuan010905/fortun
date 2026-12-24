@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: BAN_TINH ? "Tử Vi có căn cứ, để tham khảo." : "Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — có căn cứ, để tham khảo.",
     start_url: "/?tab=hom_nay",
     display: "standalone",
-    background_color: "#faf6ef",
-    theme_color: "#9b2c2c",
+    background_color: "#f3ece1",
+    theme_color: "#f3ece1",
     lang: "vi",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

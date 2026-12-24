@@ -107,7 +107,7 @@ function PasswordModal({ onClose }: { onClose: () => void }) {
 export function AccountMenu({ user, onLogin, onUser }: { user: User | null; onLogin: () => void; onUser: (u: User | null) => void }) {
   const [open, setOpen] = useState(false);
   const [pw, setPw] = useState(false);
-  if (!user) return <button type="button" className="btn-ghost" onClick={onLogin}>Đăng nhập</button>;
+  if (!user) return <button type="button" className="btn-ghost whitespace-nowrap" onClick={onLogin}>Đăng nhập</button>;
   return (
     <div className="relative">
       {pw && <PasswordModal onClose={() => setPw(false)} />}

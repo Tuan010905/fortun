@@ -17,13 +17,13 @@ function Tag({ text, color }: { text: string; color: string }) {
   return <span className="text-xs font-semibold rounded-full border px-2 py-0.5 whitespace-nowrap" style={{ color, borderColor: color }}>{text}</span>;
 }
 
-/** Vẽ sáu vạch, hào 1 ở dưới cùng; hào chủ tô màu son. */
+/** Vẽ sáu vạch, hào 1 ở dưới cùng; hào chủ tô màu đồng nhạt. */
 function Hinh({ vach, hao, size = 72 }: { vach: string; hao?: number; size?: number }) {
   return (
     <svg viewBox="0 0 60 66" width={size} height={size * 1.1} role="img" aria-label={hao ? `Hình quẻ, hào chủ là hào ${hao}` : "Hình quẻ"} className="shrink-0">
       {vach.split("").map((v, i) => {
         const y = 57 - i * 11;
-        const fill = hao === i + 1 ? "var(--accent)" : "var(--ink)";
+        const fill = hao === i + 1 ? "#b98a55" : "var(--ink)";
         return v === "1" ? <rect key={i} x="2" y={y} width="56" height="6" rx="1" fill={fill} />
           : <g key={i} fill={fill}><rect x="2" y={y} width="24" height="6" rx="1" /><rect x="34" y={y} width="24" height="6" rx="1" /></g>;
       })}

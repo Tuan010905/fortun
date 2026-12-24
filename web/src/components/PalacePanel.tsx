@@ -60,7 +60,7 @@ export default function PalacePanel({
   return (
     <div className="card p-5 grid gap-4">
       <div>
-        <div className="text-xs uppercase tracking-wider text-muted">{reading.domain_label} · tại {reading.chi}</div>
+        <div className="text-xs text-muted">{reading.domain_label} · tại {reading.chi}</div>
         <h2 className="font-serif text-2xl font-bold text-accent">Cung {reading.cung}</h2>
         <p className="text-sm text-muted">Chủ về: {reading.about}</p>
       </div>

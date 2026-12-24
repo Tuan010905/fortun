@@ -11,8 +11,8 @@ function CardBack({ onClick, picked, label }: { onClick?: () => void; picked?: b
   return (
     <button type="button" onClick={onClick} disabled={picked} aria-label={label}
       className={`relative aspect-[33/56] rounded-md border transition-transform ${picked ? "opacity-25" : "hover:-translate-y-1"}`}
-      style={{ background: "repeating-linear-gradient(45deg, var(--accent, #9B2C2C) 0 6px, #7d2222 6px 12px)", borderColor: "var(--gold)" }}>
-      <span className="absolute inset-1 rounded-sm border" style={{ borderColor: "rgba(183,134,43,.7)" }} />
+      style={{ background: "repeating-linear-gradient(45deg, var(--accent) 0 6px, var(--accent-deep) 6px 12px)", borderColor: "var(--gold)" }}>
+      <span className="absolute inset-1 rounded-sm border" style={{ borderColor: "var(--champagne)" }} />
     </button>
   );
 }
@@ -221,7 +221,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
         </label>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn" onClick={() => { setPicking(true); setPicks([]); setRes(null); }}>
-            ✋ Tự chọn {need} lá
+            Tự chọn {need} lá
           </button>
           <button type="button" className="btn-ghost" onClick={() => run(null)}>Rút ngẫu nhiên</button>
         </div>

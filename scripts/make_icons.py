@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 PUB = ROOT / "web" / "public"
 APP = ROOT / "web" / "src" / "app"
-SON, KEM, VANG = (155, 44, 44), (246, 232, 200), (233, 196, 106)
+NAU, KEM, DONG = (90, 61, 46), (241, 232, 218), (211, 180, 140)
 SS = 4  # vẽ lớn gấp 4 rồi thu nhỏ cho mịn cạnh
 
 
@@ -37,9 +37,9 @@ def draw(size: int, shape: str = "circle", pad: float = 0.0) -> Image.Image:
     img = Image.new("RGBA", (W, W), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     if shape == "circle":
-        d.ellipse([0, 0, W - 1, W - 1], fill=SON)
+        d.ellipse([0, 0, W - 1, W - 1], fill=NAU)
     else:
-        d.rectangle([0, 0, W, W], fill=SON)
+        d.rectangle([0, 0, W, W], fill=NAU)
     k = W / 100 * (1 - 2 * pad)
     off = W * pad
     P = lambda x, y: (off + x * k, off + y * k)  # noqa: E731
@@ -50,7 +50,7 @@ def draw(size: int, shape: str = "circle", pad: float = 0.0) -> Image.Image:
     r = lw / 2
     for x, y in arc + stem:
         d.ellipse([x - r, y - r, x + r, y + r], fill=KEM)
-    d.polygon([P(x, y) for x, y in _sparkle(50, 22, 0.2)], fill=VANG)
+    d.polygon([P(x, y) for x, y in _sparkle(50, 22, 0.2)], fill=DONG)
     return img.resize((size, size), Image.LANCZOS)
 
 

@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { GopYLoai, sendGopY } from "@/lib/api";
 
-const LOAI: [GopYLoai, string][] = [["loi", "🐞 Báo lỗi"], ["kho_hieu", "🤔 Khó hiểu"], ["y_tuong", "💡 Ý tưởng"], ["khen", "👍 Khen"], ["khac", "Khác"]];
+const LOAI: [GopYLoai, string][] = [["loi", "Báo lỗi"], ["kho_hieu", "Khó hiểu"], ["y_tuong", "Ý tưởng"], ["khen", "Khen"], ["khac", "Khác"]];
 const GOI_Y: Record<GopYLoai, string> = {
   loi: "Bạn đang làm gì thì gặp lỗi? Màn hình hiện gì?",
   kho_hieu: "Chỗ nào khó hiểu? Bạn mong nó nói thế nào?",
@@ -36,7 +36,7 @@ export default function GopY({ section, raised = false }: { section: string; rai
         className={`no-print fixed right-3 md:right-5 z-40 rounded-full px-3.5 py-2 text-sm font-semibold shadow-lg
           ${raised ? "bottom-[calc(4.6rem+env(safe-area-inset-bottom))]" : "bottom-[calc(.9rem+env(safe-area-inset-bottom))]"} md:bottom-5`}
         style={{ background: "var(--ink)", color: "var(--bg)" }}>
-        💬 Góp ý
+        Góp ý
       </button>
 
       {open && (
@@ -54,7 +54,7 @@ export default function GopY({ section, raised = false }: { section: string; rai
 
             {state === "done" ? (
               <div className="grid gap-3 text-sm">
-                <p>🙏 Cảm ơn bạn! Góp ý đã được gửi.</p>
+                <p>Cảm ơn bạn! Góp ý đã được gửi.</p>
                 <div className="flex gap-2">
                   <button type="button" className="btn" onClick={close}>Đóng</button>
                   <button type="button" className="btn-ghost" onClick={() => setState("idle")}>Góp ý thêm</button>

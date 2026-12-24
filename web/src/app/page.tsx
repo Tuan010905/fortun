@@ -25,6 +25,7 @@ import GopY from "@/components/GopY";
 import GlossaryPanel from "@/components/Glossary";
 import CanLuong from "@/components/CanLuong";
 import KinhDich from "@/components/KinhDich";
+import ThienBan from "@/components/ThienBan";
 import { BAN_TINH, khoiDong } from "@/lib/engine";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
@@ -129,6 +130,7 @@ export default function Home() {
   const submit = async (b: Birth, fromSaved: number | null = null, openTab: Tab = "la_so") => {
     setLoading(true);
     setErr("");
+    if (BAN_TINH) setInitial(b);       // màn hình chờ thay chỗ ô nhập: giữ lại những gì vừa gõ nếu có lỗi
     if (!meta) api.meta().then(setMeta).catch(() => {});
     try {
       const c = await api.chart(b);
@@ -194,7 +196,7 @@ export default function Home() {
   return (
     <>
     <header className="no-print sticky top-0 z-30 border-b backdrop-blur-md"
-      style={{ borderColor: "var(--line)", background: "color-mix(in srgb, var(--bg) 82%, transparent)" }}>
+      style={{ borderColor: "var(--line)", background: "color-mix(in srgb, var(--bg) 90%, transparent)" }}>
       <div className="mx-auto w-full max-w-6xl px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
         <button type="button" className="m-0 shrink-0" aria-label="Về trang chủ" onClick={goHome}>
           <Logo tagline={!appMode} compact={appMode} />
@@ -214,7 +216,7 @@ export default function Home() {
           {chart && (
             <span className="hidden sm:block">
               <button type="button" className="btn-ghost" onClick={printReport} disabled={printing}>
-                {printing ? "Đang chuẩn bị…" : "⎙ Tải PDF"}
+                {printing ? "Đang chuẩn bị…" : "Tải PDF"}
               </button>
             </span>
           )}
@@ -230,7 +232,16 @@ export default function Home() {
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {/* ================= TRANG CHỦ ================= */}
-      {!appMode && (
+      {BAN_TINH && !appMode && loading && (
+        <div className="espresso rounded min-h-[70vh] grid place-content-center justify-items-center gap-6 p-6 text-center" role="status">
+          <ThienBan className="w-56 quay" />
+          <div className="grid gap-1.5">
+            <p className="font-serif text-2xl">Đang lập lá số</p>
+            <p className="text-sm text-muted">Lần đầu cần tải khoảng 6 MB, những lần sau sẽ nhanh.</p>
+          </div>
+        </div>
+      )}
+      {!appMode && !(BAN_TINH && loading) && (
         <>
           {storedBirth && (
             <div className="card p-4 flex flex-wrap items-center justify-between gap-3">
@@ -247,12 +258,11 @@ export default function Home() {
           <Hero onStart={goForm} onPick={pickSection} />
 
           <section id="ho-so" className="grid gap-5 scroll-mt-24">
-            <div className="ornament">✦ Bắt đầu ✦</div>
+            <div className="ornament">Lập lá số</div>
             <div className="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start">
               <div className="grid gap-4">
                 <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b, null, "hom_nay")} />
                 {!BAN_TINH && <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />}
-                {BAN_TINH && loading && <p className="text-sm text-muted" role="status">Đang chuẩn bị bộ tính. Lần đầu tải khoảng 6 MB nên hơi lâu, những lần sau sẽ nhanh.</p>}
               </div>
               <div className="card p-5 grid gap-4">
                 <h3 className="font-serif font-bold text-lg">Cách dùng</h3>
@@ -266,8 +276,8 @@ export default function Home() {
                   ["3", "Xem căn cứ, hỏi thêm", "Mỗi nhận định ghi rõ nguồn (sao, cung, con số, hành tinh, lá bài). Còn thắc mắc thì hỏi AI."],
                 ]).map(([n, t, d]) => (
                   <div key={n} className="flex gap-3 items-start text-sm">
-                    <span className="w-7 h-7 shrink-0 rounded-full grid place-items-center font-bold text-xs"
-                      style={{ background: "var(--accent)", color: "#fff8ee" }}>{n}</span>
+                    <span className="w-7 h-7 shrink-0 rounded-full border grid place-items-center font-serif text-sm"
+                      style={{ borderColor: "var(--line-strong)", color: "var(--accent)" }}>{n}</span>
                     <div><div className="font-semibold">{t}</div><div className="text-muted leading-relaxed">{d}</div></div>
                   </div>
                 ))}

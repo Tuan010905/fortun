@@ -79,7 +79,7 @@ function Wheel({ d }: { d: Natal }) {
       {/* đường góc chiếu */}
       {aspLines.map((a, i) => {
         const [x1, y1] = pt(posOf[a.a], R3 - 4), [x2, y2] = pt(posOf[a.b], R3 - 4);
-        const col = a.tinh > 0 ? "#2563eb" : a.tinh < 0 ? "#dc2626" : "#b7862b";
+        const col = a.tinh > 0 ? "var(--good)" : a.tinh < 0 ? "var(--bad)" : "var(--gold)";
         return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={col} strokeWidth={a.chinh_xac ? 1.4 : 0.8} opacity={0.75} />;
       })}
       {/* hành tinh */}
@@ -99,7 +99,7 @@ function Wheel({ d }: { d: Natal }) {
       {(["asc", "mc"] as const).map((k) => {
         const [x, y] = pt(d.points[k].lon, R1 + 0);
         return <text key={k} x={x} y={y} fontSize="11" fontWeight="bold" textAnchor="middle" dominantBaseline="central"
-          fill="var(--accent, #9B2C2C)" style={{ paintOrder: "stroke" }} stroke="var(--surface)" strokeWidth={3}>{k === "asc" ? "ASC" : "MC"}</text>;
+          fill="var(--accent)" style={{ paintOrder: "stroke" }} stroke="var(--surface)" strokeWidth={3}>{k === "asc" ? "ASC" : "MC"}</text>;
       })}
     </svg>
   );
@@ -279,7 +279,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
               Góc càng sát (lệch ít) càng mạnh.</p>
             {(allAsp ? d.aspects : d.aspects.slice(0, 10)).map((a, i) => (
               <div key={i} className="text-sm border-l-2 pl-3 leading-relaxed"
-                style={{ borderColor: a.tinh > 0 ? "#2563eb" : a.tinh < 0 ? "#dc2626" : "var(--gold)" }}>
+                style={{ borderColor: a.tinh > 0 ? "var(--good)" : a.tinh < 0 ? "var(--bad)" : "var(--gold)" }}>
                 <div className="font-semibold">{a.a_kh + T} {a.a_ten} {a.ky_hieu + T} {a.ten} {a.b_kh + T} {a.b_ten}
                   <span className="font-normal text-muted text-xs"> · lệch {a.lech_txt}</span></div>
                 <div>{a.y}</div>

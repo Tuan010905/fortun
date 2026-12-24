@@ -18,12 +18,11 @@ export default function ScoreDial({ score, label, size = 112, caption }: { score
   return (
     <div className="grid justify-items-center gap-1 shrink-0" style={{ width: size }}>
       <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${score} điểm${label ? ", " + label : ""}`}>
-        <circle cx="50" cy="50" r={r} fill="var(--surface)" stroke="var(--line)" strokeWidth="6" />
-        <circle cx="50" cy="50" r={r} fill="none" stroke={col} strokeWidth="6" strokeLinecap="round"
+        <circle cx="50" cy="50" r={r} fill="var(--surface)" stroke="var(--line)" strokeWidth="2" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke={col} strokeWidth="3.5"
           strokeDasharray={`${c * pct} ${c}`} transform="rotate(-90 50 50)" />
-        <circle cx="50" cy="50" r={r - 9} fill="none" stroke="var(--line)" strokeDasharray="1 3" />
-        <text x="50" y="50" textAnchor="middle" dominantBaseline="central" fontSize="30" fontWeight="700"
-          fill={col} style={{ fontFamily: "var(--font-serif), Georgia, serif" }}>{score}</text>
+        <text x="50" y="50" textAnchor="middle" dominantBaseline="central" fontSize="32" fontWeight="500"
+          fill="var(--ink)" style={{ fontFamily: "var(--font-serif), Georgia, serif" }}>{score}</text>
       </svg>
       {label && <div className="text-sm font-semibold text-center leading-tight">{label}</div>}
       {caption && <div className="text-[11px] text-muted text-center leading-tight">{caption}</div>}

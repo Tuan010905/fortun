@@ -137,7 +137,7 @@ export default function Forecast({
           {y && y.tuoi >= 1 && <span className="text-muted"> · {y.tuoi} tuổi</span>}</div>
         <div className="flex items-center gap-2">
           <button className="btn-ghost whitespace-nowrap" type="button" onClick={() => setYear(year - 1)}>‹ Năm trước</button>
-          <input className="input !w-20 text-center" type="number" value={year} min={1901} max={2099}
+          <input className="input !w-28 text-center" type="number" value={year} min={1901} max={2099}
             onChange={(e) => setYear(Number(e.target.value))} aria-label="Năm xem" />
           <button className="btn-ghost whitespace-nowrap" type="button" onClick={() => setYear(year + 1)}>Năm sau ›</button>
         </div>
@@ -168,7 +168,7 @@ export default function Forecast({
               <div className="text-sm grid gap-1">
                 <div>Đại vận: cung <b>{y.dai_van_cung}</b>{y.dai_van ? ` (${y.dai_van[0]}–${y.dai_van[1]} tuổi)` : ""}</div>
                 <div>Lưu Thái Tuế: cung <b>{y.thai_tue_cung}</b> · Tiểu vận: cung <b>{y.tieu_van_cung}</b></div>
-                <div className="text-muted text-xs">Sao lưu năm đang hiển thị màu vàng trên lá số.</div>
+                <div className="text-muted text-xs">Sao lưu năm đang hiển thị màu nâu đồng trên lá số.</div>
                 <ScoreNote />
               </div>
             </div>

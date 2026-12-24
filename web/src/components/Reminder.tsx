@@ -93,7 +93,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
 
   return (
     <div className="rounded-lg border border-line p-3 grid gap-2 text-sm">
-      <div className="font-semibold">🔔 Nhắc «Hôm nay» mỗi sáng</div>
+      <div className="font-semibold">Nhắc «Hôm nay» mỗi sáng</div>
       {state === "insecure" && (
         <p className="text-muted">Thông báo chỉ hoạt động khi mở app qua đường dẫn <b>https://</b>. Hãy mở bằng đường dẫn chia sẻ cho điện thoại.</p>
       )}

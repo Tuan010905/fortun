@@ -12,7 +12,7 @@ export default function CanLuong({ d }: { d: CL }) {
       <div className="grid grid-cols-4 gap-2 text-center text-sm">
         {d.parts.map((p) => (
           <div key={p.muc} className="rounded-lg p-2" style={{ background: "var(--surface-2)" }}>
-            <div className="text-[11px] uppercase tracking-wider text-muted">{p.muc}</div>
+            <div className="text-[11px] text-muted">{p.muc}</div>
             <div className="text-xs leading-tight">{p.ten}</div>
             <div className="font-semibold mt-0.5">{p.chu}</div>
           </div>

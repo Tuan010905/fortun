@@ -3,6 +3,7 @@
 /** Phần mở đầu trang chủ: lời giới thiệu + 4 hệ thống ngang hàng (không hệ thống nào được ưu tiên). */
 import type { Section } from "./AppNav";
 import { BAN_TINH } from "@/lib/engine";
+import ThienBan from "./ThienBan";
 
 const SYSTEMS: { key: Section; glyph: string; ten: string; can: string; y: string; nguon: string }[] = [
   { key: "tu_vi", glyph: "命", ten: "Tử Vi", can: "Ngày giờ sinh",
@@ -17,11 +18,13 @@ const SYSTEMS: { key: Section; glyph: string; ten: string; can: string; y: strin
 
 export default function Hero({ onStart, onPick }: { onStart: () => void; onPick: (s: Section) => void }) {
   return (
-    <section className="grid gap-8 pt-2 sm:pt-6">
-      <div className="grid gap-4 max-w-3xl">
+    <section className="grid gap-5">
+      <div className="espresso relative overflow-hidden rounded px-6 pt-10 pb-72 sm:px-12 sm:py-20 md:pr-[46%] lg:min-h-[30rem] grid content-center">
+      <ThienBan className="absolute w-[25rem] max-w-none left-1/2 -translate-x-1/2 -bottom-36 md:left-auto md:translate-x-0 md:bottom-auto md:right-[-3rem] lg:right-8 md:top-1/2 md:-translate-y-1/2 lg:w-[27rem]" />
+      <div className="relative grid gap-5">
         <div className="eyebrow">{BAN_TINH ? "Tử Vi Đẩu Số · Nam phái" : "Tử Vi · Thần số học · Bản đồ sao · Tarot"}</div>
-        <h1 className="font-serif font-bold leading-[1.12] text-[2.1rem] sm:text-[2.6rem] xl:text-[3.2rem] tracking-tight text-balance">
-          Sao chỉ đường, <em className="text-accent whitespace-nowrap">bạn quyết định</em>.
+        <h1 className="font-serif font-medium leading-[1.16] text-[2.2rem] min-[400px]:text-[2.4rem] sm:text-[3.1rem] xl:text-[3.7rem] text-balance">
+          Sao chỉ đường, <br /><span className="text-accent whitespace-nowrap">bạn quyết định</span>.
         </h1>
         <p className="text-base sm:text-lg leading-relaxed text-muted">
           {BAN_TINH ? (
@@ -33,17 +36,18 @@ export default function Hero({ onStart, onPick }: { onStart: () => void; onPick:
           )}
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
-          <button type="button" className="btn text-base px-6 py-3" onClick={onStart}>Nhập hồ sơ miễn phí →</button>
-          <span className="text-xs text-muted">Không cần đăng ký · Không bán giải hạn</span>
+          <button type="button" className="btn text-base" onClick={onStart}>Nhập hồ sơ miễn phí →</button>
+          <span className="text-xs text-muted">Không cần đăng ký. Không bán giải hạn.</span>
         </div>
+      </div>
       </div>
 
       {!BAN_TINH && <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {SYSTEMS.map((s) => (
           <button key={s.key} type="button" onClick={() => onPick(s.key)}
             className="card card-accent lift text-left p-4 sm:p-5 grid gap-1.5 sm:gap-2 content-start">
-            <span className="w-11 h-11 rounded-full grid place-items-center font-serif text-xl font-bold"
-              style={{ background: "var(--gold-soft)", color: "var(--accent)" }}>{s.glyph}</span>
+            <span className="w-11 h-11 rounded-full border grid place-items-center font-serif text-xl"
+              style={{ borderColor: "var(--line-strong)", color: "var(--accent)" }}>{s.glyph}</span>
             <span className="font-serif font-bold text-lg mt-1">{s.ten}</span>
             <span className="hidden sm:block text-sm text-muted leading-relaxed">{s.y}</span>
             <span className="text-xs mt-1"><b>Cần:</b> {s.can}</span>

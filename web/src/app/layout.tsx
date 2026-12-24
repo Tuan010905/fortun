@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, Noto_Serif } from "next/font/google";
+import { Be_Vietnam_Pro, Noto_Serif_Display } from "next/font/google";
 import { BAN_TINH } from "@/lib/engine";
 import "./globals.css";
 
@@ -9,10 +9,10 @@ const sans = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700"],
 });
 
-const serif = Noto_Serif({
+const serif = Noto_Serif_Display({
   variable: "--font-serif",
   subsets: ["vietnamese", "latin"],
-  weight: ["500", "700"],
+  weight: ["500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     "ForTun: Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — mỗi lời luận truy được nguồn sách và luật tính.",
 };
 
-export const viewport = { themeColor: "#9b2c2c", viewportFit: "cover" as const };
+export const viewport = { themeColor: "#f3ece1", viewportFit: "cover" as const };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

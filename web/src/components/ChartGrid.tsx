@@ -51,7 +51,7 @@ export default function ChartGrid({
   const hlStars = new Set(highlight?.stars ?? []);
 
   return (
-    <div className="grid grid-cols-4 grid-rows-4 gap-[3px] bg-line p-[3px] rounded-xl text-[11px] sm:text-xs select-none">
+    <div className="khung"><div className="grid grid-cols-4 grid-rows-4 gap-px bg-line text-[11px] sm:text-xs select-none">
       {palaces.map((p) => {
         const [r, c] = CELL[p.pos];
         const main = p.stars.filter((s) => s.group === "chinh");
@@ -71,14 +71,14 @@ export default function ChartGrid({
             style={{ gridRow: r, gridColumn: c }}
             className={`relative overflow-hidden text-left p-1 sm:p-2 min-h-[120px] sm:min-h-[150px] flex flex-col gap-0.5 transition-colors
               ${isHl ? "bg-hl" : isSel ? "bg-gold-soft" : inTp ? "bg-surface-2" : "bg-surface"}
-              ${isSel ? "outline-2 outline-gold z-10" : ""}`}
+              ${isSel ? "outline-2 -outline-offset-2 outline-accent z-10" : ""}`}
           >
             <div className="flex items-start justify-between gap-1">
-              <span className="font-semibold text-accent uppercase tracking-wide text-[10px] sm:text-[11px]">
+              <span className="font-semibold min-w-0 text-accent text-[11px] sm:text-xs">
                 {p.name}
-                {p.is_than && <span className="ml-1 rounded bg-accent text-white px-1 normal-case">Thân</span>}
+                {p.is_than && <span className="ml-1 inline-block bg-accent text-surface px-1">Thân</span>}
               </span>
-              <span className="text-muted text-[10px]">{p.dai_van[0]}</span>
+              <span className="shrink-0 text-muted text-[10px]">{p.dai_van[0]}</span>
             </div>
             <div className="flex flex-col">
               {main.length ? (
@@ -146,6 +146,6 @@ export default function ChartGrid({
         {luuLabel && <div className="mt-1 text-gold font-medium">{luuLabel}</div>}
         <div className="text-[10px] text-muted mt-1">{info.school_name}</div>
       </div>
-    </div>
+    </div></div>
   );
 }

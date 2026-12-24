@@ -30,15 +30,15 @@ function InstallHint() {
   }, []);
   if (installed) return null;
   if (inApp) {
-    return <p className="text-xs text-muted">📲 Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính{BAN_TINH ? "" : " và nhận nhắc mỗi sáng"}.</p>;
+    return <p className="text-xs text-muted">Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính{BAN_TINH ? "" : " và nhận nhắc mỗi sáng"}.</p>;
   }
   if (evt) {
-    return <button type="button" className="btn-ghost" onClick={() => evt.prompt()}>📲 Cài lên màn hình chính để xem mỗi ngày</button>;
+    return <button type="button" className="btn-ghost" onClick={() => evt.prompt()}>Cài lên màn hình chính để xem mỗi ngày</button>;
   }
   if (ios) {
-    return <p className="text-xs text-muted">📲 Mẹo: trên iPhone, bấm nút Chia sẻ → “Thêm vào MH chính” để mở “Hôm nay của bạn” như một app.</p>;
+    return <p className="text-xs text-muted">Mẹo: trên iPhone, bấm nút Chia sẻ → “Thêm vào MH chính” để mở “Hôm nay của bạn” như một app.</p>;
   }
-  return <p className="text-xs text-muted">📲 Mẹo: dùng menu trình duyệt → “Cài đặt ứng dụng / Thêm vào màn hình chính” để xem mỗi ngày.</p>;
+  return <p className="text-xs text-muted">Mẹo: dùng menu trình duyệt → “Cài đặt ứng dụng / Thêm vào màn hình chính” để xem mỗi ngày.</p>;
 }
 
 export default function Today({
@@ -78,7 +78,7 @@ export default function Today({
       <div className="card p-4 grid gap-2">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <div className="text-xs uppercase tracking-wider text-muted">Hôm nay của {birth.name || "bạn"}</div>
+            <div className="text-xs text-muted">Hôm nay của {birth.name || "bạn"}</div>
             <div className="font-serif font-bold">{r.weekday}, {fmt(r.date)} · ÂL {r.lunar.day}/{r.lunar.month}</div>
           </div>
           <ScoreDial score={r.score} label={r.rating} size={78} caption="vận riêng" />
@@ -96,7 +96,7 @@ export default function Today({
       <div className="card p-5 grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-xs uppercase tracking-wider text-muted">{isToday ? "Hôm nay của bạn" : "Xem ngày"}</div>
+            <div className="text-xs text-muted">{isToday ? "Hôm nay của bạn" : "Xem ngày"}</div>
             <h3 className="font-serif text-xl font-bold">{r.weekday}, {fmt(r.date)}</h3>
             <div className="text-sm text-muted">Âm lịch {r.lunar.text} · ngày {r.can_chi}</div>
           </div>
@@ -160,11 +160,11 @@ export default function Today({
 
         {r.than_so && (
           <div className="text-sm rounded-lg p-2.5 border border-line">
-            <b>🔢 Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân {r.than_so.nam} ({r.than_so.nam_ten}).
+            <b>Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân {r.than_so.nam} ({r.than_so.nam_ten}).
           </div>
         )}
         <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>
-          <b>✂ Cắt tóc hôm nay:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
+          <b>Cắt tóc hôm nay:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
         </div>
 
         <div className="text-sm grid gap-1.5">

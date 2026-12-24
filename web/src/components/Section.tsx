@@ -12,11 +12,11 @@ export function KeyFacts({ title = "Tóm tắt", facts }: { title?: string; fact
     <section className="card p-4 sm:p-5 grid gap-3" aria-label={title}>
       <div className="eyebrow">{title}</div>
       {/* tự chia cột theo bề ngang thật của khung (cột hẹp cạnh lá số → 2 cột, toàn trang → 3–4 cột) */}
-      <div className="grid gap-2.5 grid-cols-[repeat(auto-fit,minmax(8.25rem,1fr))]">
+      <div className="grid gap-x-5 gap-y-3 grid-cols-[repeat(auto-fit,minmax(8.25rem,1fr))]">
         {facts.map((f) => (
-          <div key={f.label} className="rounded-lg p-3 grid gap-0.5 content-start" style={{ background: "var(--surface-2)" }}>
-            <div className="text-[11px] uppercase tracking-wider text-muted">{f.label}</div>
-            <div className="font-serif font-bold text-lg leading-snug"
+          <div key={f.label} className="border-t pt-2.5 pb-1 grid gap-0.5 content-start border-line">
+            <div className="text-xs text-muted">{f.label}</div>
+            <div className="font-serif font-bold text-xl leading-snug"
               style={f.score !== undefined ? { color: scoreTone(f.score) } : undefined}>{f.value}</div>
             {f.note && <div className="text-xs text-muted leading-snug">{f.note}</div>}
           </div>

@@ -69,7 +69,7 @@ export default function NarrativeSections({ sections, onHighlight, cung = "" }: 
   return (
     <div className="grid gap-4">
       {chot && (
-        <section className="rounded-lg p-4 grid gap-2" style={{ background: "var(--gold-soft)" }}>
+        <section className="border-y py-4 px-4 grid gap-3 border-line" style={{ background: "var(--gold-soft)" }}>
           <h3 className="font-serif font-bold text-lg">{chot.title}</h3>
           {chot.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={chot.key} />)}
         </section>
