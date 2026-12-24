@@ -4,6 +4,7 @@ import tempfile
 
 os.environ.setdefault("TUVI_DB", os.path.join(tempfile.mkdtemp(), "test.db"))
 
+import re
 from datetime import date, datetime  # noqa: E402
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -28,8 +29,9 @@ def test_vapid_key_is_valid_p256_point():
 def test_morning_message_is_short_and_specific():
     c = Chart(ChartInput("Thử", "nam", 1990, 5, 15, hour=8))
     msg = loi_nhac(c, date(2026, 10, 12))   # 12/10/2026: Tam Nương
-    assert msg["title"] == "Thử, Thứ Hai 12/10: bình thường" and "Vận 52/100" in msg["body"] and "Tam Nương" in msg["body"]
-    assert "Giờ tốt:" in msg["body"] and len(msg["body"]) <= 210 and msg["url"] == "/?tab=hom_nay"
+    assert msg["title"] == "Thử, Thứ Hai 12/10: bình thường, 50/100" and len(msg["body"]) <= 210 and msg["url"] == "/?tab=hom_nay"
+    # nói việc cụ thể: việc gì, giờ nào, việc nào chờ tới ngày nào
+    assert re.match(r"(Nên|Khá nhất hôm nay): .+ \(\d+h–\d+h\)", msg["body"]) and re.search(r"Nên chờ: .+ \(tới (T\d|CN) \d\d/\d\d\)", msg["body"])
 
 
 def test_subscribe_status_test_unsubscribe(monkeypatch):
@@ -43,7 +45,7 @@ def test_subscribe_status_test_unsubscribe(monkeypatch):
     sent = []
     monkeypatch.setattr(push, "send", lambda row, msg: sent.append(msg) or True)
     assert c.post("/api/push/test", json={"endpoint": SUB["endpoint"]}).status_code == 200
-    assert sent and "Vận " in sent[0]["body"]
+    assert sent and "/100" in sent[0]["title"] and sent[0]["body"]
     c.post("/api/push/unsubscribe", json={"endpoint": SUB["endpoint"]})
     assert c.post("/api/push/status", json={"endpoint": SUB["endpoint"]}).json()["on"] is False
 

@@ -178,7 +178,8 @@ def test_bad_day_overrides_conclusion_and_headline():
     r = build_pack(C, Context.from_dict(None), "12/10/2026 tôi định đầu tư lớn có dễ thành công không", 2026, date(2026, 10, 11))
     assert r["verdict"]["ket_luan"].startswith("KHÔNG NÊN LÀM VÀO NGÀY ĐÓ")      # 12/10/2026 là Tam Nương, Hắc đạo
     h = day_headline(r["pack"])
-    assert "12/10/2026" in h and "không nên" in h and "13/10/2026" in h and "19/10/2026" not in h
+    # trong tuần không có ngày hợp hơn cho việc ký kết → phải chỉ ra ngày cụ thể trong tháng tới; 19/10 vận riêng thấp nên không nêu
+    assert "12/10/2026" in h and "không nên" in h and "28/10/2026" in h and "19/10/2026" not in h
     r = build_pack(C, Context.from_dict(None), "ngày nào trong tháng nên đầu tư", 2026, date(2026, 10, 11))
     assert "06/11/2026" in day_headline(r["pack"])
 

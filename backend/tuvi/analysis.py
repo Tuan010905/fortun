@@ -128,7 +128,7 @@ class Analyzer:
         return total
 
     # (trung bình, độ lệch chuẩn) của điểm thô, đo trên 400 lá số ngẫu nhiên × 12 cung
-    CALIBRATION = {"natal": (11.2, 5.2), "year": (12.8, 5.9), "month": (14.3, 6.6)}
+    CALIBRATION = {"natal": (11.2, 5.2), "year": (12.8, 5.9), "month": (14.3, 6.6), "day": (15.4, 7.2), "hour": (16.5, 6.9)}
 
     def _level(self) -> str:
         names = [n for v in self.overlay.values() for n in v]
@@ -138,11 +138,14 @@ class Analyzer:
             return "year"
         return "natal"
 
-    def score(self, pos: int) -> int:
+    @classmethod
+    def quy_diem(cls, raw: float, level: str) -> int:
         """Quy về thang 0..100: 50 là trung bình, ±15 điểm ứng với 1 độ lệch chuẩn."""
-        mean, std = self.CALIBRATION[self._level()]
-        s = 50 + 15 * (self.raw_score(pos) - mean) / std
-        return int(max(5, min(95, round(s))))
+        mean, std = cls.CALIBRATION[level]
+        return int(max(5, min(95, round(50 + 15 * (raw - mean) / std))))
+
+    def score(self, pos: int) -> int:
+        return self.quy_diem(self.raw_score(pos), self._level())
 
     # -------- phân tích một cung --------
     def palace(self, pos: int) -> PalaceAnalysis:

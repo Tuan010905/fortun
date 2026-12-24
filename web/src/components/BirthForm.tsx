@@ -4,14 +4,14 @@ import { BAN_TINH } from "@/lib/engine";
 import { useState } from "react";
 import { Birth, CHI, UserContext } from "@/lib/api";
 
-const HON_NHAN: [string, string][] = [["doc_than", "Độc thân"], ["dang_yeu", "Đang yêu"], ["da_ket_hon", "Đã kết hôn"], ["ly_hon", "Ly hôn / ly thân"]];
-const CONG_VIEC: [string, string][] = [["hoc_sinh", "Đang đi học"], ["nhan_vien", "Làm công / nhân viên"], ["quan_ly", "Quản lý"],
+export const HON_NHAN: [string, string][] = [["doc_than", "Độc thân"], ["dang_yeu", "Đang yêu"], ["da_ket_hon", "Đã kết hôn"], ["ly_hon", "Ly hôn / ly thân"]];
+export const CONG_VIEC: [string, string][] = [["hoc_sinh", "Đang đi học"], ["nhan_vien", "Làm công / nhân viên"], ["quan_ly", "Quản lý"],
   ["kinh_doanh", "Kinh doanh"], ["tu_do", "Làm tự do"], ["chua_di_lam", "Chưa đi làm / tìm việc"], ["nghi_huu", "Đã nghỉ hưu"]];
-const CON_CAI: [string, string][] = [["chua_co", "Chưa có con"], ["co_con", "Đã có con"]];
+export const CON_CAI: [string, string][] = [["chua_co", "Chưa có con"], ["co_con", "Đã có con"]];
 const QUAN_TAM: [string, string][] = [["su_nghiep", "Sự nghiệp"], ["tai_chinh", "Tiền bạc"], ["tinh_cam", "Tình cảm"],
   ["suc_khoe", "Sức khỏe"], ["gia_dinh", "Gia đình, con cái"], ["hoc_tap", "Học tập"], ["nha_cua", "Nhà cửa"], ["xuat_ngoai", "Đi xa, xuất ngoại"]];
 
-function Chips({ options, value, onChange }: { options: [string, string][]; value: string | null | undefined; onChange: (v: string | null) => void }) {
+export function Chips({ options, value, onChange }: { options: [string, string][]; value: string | null | undefined; onChange: (v: string | null) => void }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {options.map(([k, l]) => (

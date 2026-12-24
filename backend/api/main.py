@@ -265,7 +265,7 @@ def hom_nay(req: TodayReq):
     if d.year < 1902 or d.year > 2098:
         raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
     c = req.birth.chart()
-    r = today_report(c, d, req.hour)
+    r = today_report(c, d, req.hour, req.birth.user_context())
     r["than_so"] = thansohoc.hom_nay(c.solar, d)
     return r
 
@@ -559,10 +559,15 @@ async def ai_chat(req: ChatReq):
             pass
     previous = next((m.content for m in reversed(req.history) if m.role == "user"), "")
     if "hom_nay" in hoidap.detect(req.message, previous)["he_khac"]:
-        tr = today_report(c, date.today())
+        tr = today_report(c, date.today(), ctx=req.birth.user_context())
         extra["hom_nay"] = {"ngay": f"{tr['weekday']} {tr['date']} (âm lịch {tr['lunar']['text']}, ngày {tr['can_chi']})",
                             "diem": tr["score"], "xep_loai": tr["rating"], "cung": tr["cung"],
                             "ly_do": [r if isinstance(r, str) else r.get("text", "") for r in tr["reasons"]],
+                            "viec_nen_lam_hom_nay" if tr["viec"]["noi"] else "viec_kha_nhat_hom_nay":
+                                [f"{v['ten']}" + (f", {v['gio']['khung']}" if v["gio"] else "") + f": {v['lam']}. Căn cứ: {v['vi']}"
+                                 for v in tr["viec"]["nen"]],
+                            "viec_nen_cho": [f"{v['ten']}" + (f", chờ tới {v['ngay']['thu']} {v['ngay']['ngan'].split()[-1]}" if v["ngay"] else "")
+                                             + f". Căn cứ: {v['vi']}" for v in tr["viec"]["cho"]],
                             "nen": tr["do"], "tranh": tr["avoid"], "gio_tot": [h.get("ten", h.get("chi")) for h in tr["hours"]],
                             "thang_nay": tr["month"]}
     built = hoidap.build_pack(c, req.birth.user_context(), req.message, y, date.today(), previous, extra)
@@ -622,9 +627,9 @@ def _check_endpoint(url: str) -> None:
         raise HTTPException(400, "Địa chỉ nhận thông báo không hợp lệ")
 
 
-def _morning_for(birth_json: str) -> dict:
-    b = BirthInput(**json.loads(birth_json))
-    return next(iter(nhieu_ngay(b.chart(), push.today_vn(), 1, b.user_context()).values()))
+def _morning_for(row) -> dict:
+    b = BirthInput(**json.loads(row["birth_json"]))
+    return next(iter(nhieu_ngay(b.chart(), push.today_vn(), 1, b.user_context(), row["hour"]).values()))
 
 
 @app.get("/api/push/key")
@@ -658,7 +663,7 @@ async def push_test(req: PushEndpointReq):
     row = push.get(req.endpoint)
     if not row:
         raise HTTPException(404, "Chưa bật nhắc trên thiết bị này")
-    ok = await asyncio.to_thread(push.send, row, _morning_for(row["birth_json"]))
+    ok = await asyncio.to_thread(push.send, row, _morning_for(row))
     if not ok:
         raise HTTPException(502, "Không gửi được thông báo — hãy tắt rồi bật lại nhắc")
     return {"ok": True}
@@ -669,7 +674,7 @@ async def _push_loop():
     while True:
         try:
             for row in await asyncio.to_thread(push.due):
-                msg = await asyncio.to_thread(_morning_for, row["birth_json"])
+                msg = await asyncio.to_thread(_morning_for, row)
                 if await asyncio.to_thread(push.send, row, msg):
                     push.mark_sent(row["endpoint"], push.today_vn())
         except Exception:  # noqa: BLE001 — vòng nhắc không được chết vì một lỗi lẻ

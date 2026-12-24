@@ -157,6 +157,13 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Chữ tiêu đề: Noto Serif Display. Hình trang chủ `ThienBan.tsx`: 12 địa chi quanh chòm Bắc Đẩu, vị trí sao tính từ xích kinh, xích vĩ thật.
 - Đổi màu logo thì sửa `web/src/app/icon.svg`, `Logo.tsx` và `scripts/make_icons.py` rồi chạy lại script (cần Pillow).
 
+## Vận ngày (24/12/2026)
+- Lý do làm lại: một câu chung cho cả mảng gia đạo (3/12 cung) nên "quan tâm cha mẹ, tránh tranh chấp tài sản" hiện trung vị 37%, cao nhất 62% số ngày.
+- `today.day_summary` trả `chot`, `luan` (chuyện nổi lên theo cung lưu nhật, chỗ thuận theo Hóa Lộc ngày, chỗ vướng theo Hóa Kỵ ngày), `mang` (điểm từng mảng). `do`/`avoid`/`reasons` rút từ `luan`.
+- Câu chữ ở `knowledge/van_ngay.yaml`: 10 sao Kỵ × 12 cung, 10 sao Lộc × 12 cung, 12 cung × 3 mức, thêm bộ câu cho người đi học. Câu mới phải dưới 80 ký tự để vừa thông báo.
+- `forecast.DiemNgay`: điểm ngày cộng thêm Tứ Hóa theo can ngày (mức hiệu chỉnh "day"), dùng chung cho Hôm nay, Vận tháng, Chọn ngày, Cắt tóc và lời nhắc.
+- `forecast.TIPS_CUNG`: lời khuyên năm và tháng cũng tách theo cung. Chống lặp: `tests/test_vanngay.py`.
+
 ## Vận tháng (24/12/2026)
 - Mục riêng Tử Vi › Vận tháng (`VanThang.tsx`, `/api/thang`), mở ra là tháng âm đang sống; Hôm nay và Vận năm đều dẫn sang. Vận năm chỉ còn lưới tháng.
 - `tuvi/vanthang.py`: cung tháng đọc như Mệnh của tháng, 5 mảng, điểm nóng Tứ Hóa (tháng chạm năm hoặc gốc), đối chiếu cách khởi từ Tiểu hạn. Điểm chung của tháng vẫn lấy như `month_forecast`, có bài kiểm thử giữ hai nơi bằng nhau.
@@ -183,3 +190,9 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - `bang_sao.bin` (1900–2100): lệch dưới 0,5″ so với bản gốc; khi hành tinh nằm sát sau Mặt Trời (dưới 1°) có thể lệch vài giây cung vì bảng bỏ
   qua việc ánh sáng bị bẻ cong. Hai bản dùng chung bảng nên kết quả giống hệt nhau (`tests/test_ban_tinh.py::test_khop_api`).
 - Đo tràn ngang trên điện thoại phải so với 375, không so với `innerWidth`: trang tự nới theo nội dung nên phép so kia luôn bằng 0.
+
+## Việc hôm nay (24/12/2026)
+
+- `backend/tuvi/viecngay.py` chọn việc theo hoàn cảnh, chọn giờ, chỉ ngày hợp hơn; câu chữ ở `knowledge/viec_ngay.yaml`. `today.py` và `nhac.py` dùng lại.
+- Mục Hôm nay hỏi nhanh công việc, tình cảm, con cái (`hoi`); trả lời thì `page.tsx: luuBoiCanh` lưu hồ sơ và viết lại lời nhắc (chỉ bản Cloudflare; bản đầy đủ phải bấm «Lưu giờ / đổi lá số»).
+- Bộ tính đổi thì lời nhắc đã cất chỉ viết lại sau khi người dùng mở app một lần.

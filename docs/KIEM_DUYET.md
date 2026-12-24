@@ -21,6 +21,9 @@ Các điểm dưới đây là **khác biệt giữa các nguồn** hoặc **n�
 | Đẩu Quân / lưu nguyệt | Từ Thái Tuế năm xem đếm nghịch đến tháng sinh, thuận đến giờ sinh = tháng Giêng | Khởi từ cung Tiểu hạn, đếm như vậy (1 trong 3 cách của Thái Thứ Lang); có người đếm thuận/thuận hoặc lấy thẳng cung Tiểu hạn | Khác phái thật sự. App dùng cách Thái Tuế (khẩu quyết An Đẩu Quân, iztro), mục Vận tháng hiện cả cách Tiểu hạn để đối chiếu. **Cần người am hiểu chốt** |
 | Tháng nhuận khi xem vận tháng | Cùng cung với tháng chính | iztro chia đôi: nửa sau tính sang tháng kế | Quy ước, chưa thấy sách cổ nói rõ |
 | Điểm từng mảng của tháng, lời luận `knowledge/van_thang.yaml` | Trung bình cung xoay theo tháng và cung gốc cùng tên | — | ForTun tự đặt và tự viết, **chưa ai duyệt** |
+| Vận ngày: cung lưu nhật, can chi ngày, Tứ Hóa theo can ngày | Cung tháng đếm thuận theo ngày âm; Tứ Hóa ngày cộng vào điểm | — | So với iztro 1.800 lượt (300 lá số): chỉ lệch ở tháng nhuận, ở vài tháng lịch Việt Nam khác lịch Trung Quốc, và Hóa Khoa ngày Nhâm (khác phái) |
+| Lời khuyên từng ngày `knowledge/van_ngay.yaml` (336 câu) | Nghĩa sao đối chiếu mingli.study, airr69.pixnet.net, zhihu 624736952, iztro.com/learn/mutagen | — | Các trang phổ thông, không phải sách gốc; câu khuyên do ForTun viết, **chưa ai duyệt** |
+| Mức "nhẹ / vừa / đáng chú ý" của lộc và vướng trong ngày | Đếm số tầng (gốc, năm, tháng) đã sẵn sao cùng loại ở cung đó | — | Theo ý "Kỵ chồng Kỵ"; thang ba mức do ForTun tự đặt |
 
 ## 2. Bảng Miếu/Vượng/Đắc/Bình/Hãm
 File `backend/tuvi/stars.py` → `_BRIGHT_RAW`. Bảng 14 chính tinh + Xương Khúc, Kình Đà, Hỏa Linh, Không Kiếp
@@ -226,3 +229,10 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - «Chốt lại» (`chotlai.py`, `chot_lai.yaml`): cân căn cứ tốt/xấu của từng cung thành một kết luận, kèm năm và lời quẻ.
   Đã bỏ câu Vòng Tràng Sinh, câu năm Thái Tuế và hai câu khuyên chung vì gần như ai cũng nhận được.
 - Đo trên 120 lá số ngẫu nhiên: số đoạn mà từ 50% người trở lên cùng nhận giảm từ 22 xuống 2; từ 25% trở lên giảm từ 38 xuống 27; từ 10% trở lên từ 213 xuống 201. Đây là đo độ RIÊNG, không phải độ ĐÚNG.
+
+## Việc hôm nay, chọn giờ và bảng 12 trực (24/12/2026)
+
+- **Chấm việc:** `chonngay.PURPOSES`, dùng chung cho «Hôm nay», «Chọn ngày», thông báo sáng và Hỏi AI. Từ 65 là nên, dưới 40 là nên chờ.
+- **Trực hợp và kỵ:** theo Khâm định Hiệp Kỷ Biện Phương Thư quyển 10–11 (zh.wikisource.org), đối chiếu chogia.vn, docungtamlinh.com.vn, old-lazy.blogspot.com, blogphongthuy.com. Trái nhau thì để trung tính: Chấp (ký kết), Khai và Kiến (cưới hỏi), Mãn (cưới hỏi), Bình (ký kết), Thu (chuyển nhà).
+- **Vận giờ:** cung giờ, can giờ khớp thư viện iztro 630/630 giờ thử. Hóa Lộc, Hóa Kỵ khớp 621/630; 9 giờ lệch cùng một người sinh 15/9/1978, hôm lịch Việt Nam và Trung Quốc lệch nhau một ngày.
+- **Cần chuyên gia duyệt:** trọng số điểm, mọi câu khuyên trong `viec_ngay.yaml` và `van_ngay.yaml`.

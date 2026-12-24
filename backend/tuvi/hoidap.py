@@ -333,10 +333,11 @@ def _day_pack(chart: Chart, when: dict, topics: list[str], message: str, today: 
         xau = [x for x, on in (("Tam Nương", tr["tam_nuong"]), ("Nguyệt Kỵ", tr["nguyet_ky"])) if on] \
             + (["vận riêng thấp"] if r["van_rieng_thap"] else []) \
             + [x["text"] for x in r["reasons"] if x["tone"] < 0 and "xung" in x["text"]]
-        quanh = [pk.score_day(d + timedelta(days=i)) for i in range(-3, 8) if i and d + timedelta(days=i) >= today]
-        tot = sorted([q for q in quanh if not q["hard_bad"] and not q["van_rieng_thap"]
-                      and q["score"] >= max(r["score"] + 5, 60)],
-                     key=lambda q: -q["score"])[:3]
+        def hon(tu: int, den: int) -> list[dict]:
+            quanh = [pk.score_day(d + timedelta(days=i)) for i in range(tu, den) if i and d + timedelta(days=i) >= today]
+            return [q for q in quanh if not q["hard_bad"] and not q["van_rieng_thap"] and q["score"] >= max(r["score"] + 5, 60)]
+        # trong tuần không có ngày nào hơn thì tìm tiếp trong một tháng, để câu trả lời luôn có ngày cụ thể
+        tot = sorted(hon(-3, 8), key=lambda q: -q["score"])[:3] or hon(8, 31)[:3]
         return {"ngay_duoc_hoi": {
             "ngay": f"{r['weekday']} {d.strftime('%d/%m/%Y')} (âm lịch {r['lunar']}, ngày {r['can_chi']})"
                     + (" — NGÀY ĐÃ QUA" if d < today else ""),

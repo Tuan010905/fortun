@@ -347,12 +347,26 @@ export type PickedDay = {
 };
 export type PickResult = { purpose: string; days: PickedDay[]; top: PickedDay[]; note: string };
 
+export type ViecNgay = { date: string; thu: string; ngan: string; khung: string | null; diem: number; ket: string };
+export type Viec = {
+  key: string; ten: string; goi: string; ket: "nen" | "duoc" | "cho"; diem: number; lam: string; vi: string;
+  gio: { h: number; chi: string; khung: string; hoang_dao: boolean; qua: boolean } | null;
+  ngay: ViecNgay | null;       // việc nên chờ: ngày gần nhất hợp hơn
+};
+
 export type TodayReport = {
   date: string; weekday: string; score: number; rating: string;
   lunar: { day: number; month: number; year: number; leap: boolean; text: string };
   can_chi: string;
   reasons: { text: string; tone: number; pos?: number }[];
-  do: string[]; avoid: string[]; hop_viec: string[];
+  chot: string; tom_mang: string; co: string[];
+  viec: { nen: Viec[]; noi: boolean; cho: Viec[]; duoc: string[]; kem: string[]; nghi: boolean };
+  gio: { chi: string; khung: string; cung: string; pos: number; tone: number; hoang_dao: boolean; xung: boolean; nhan: string; viec: string[]; now: boolean; qua: boolean }[];
+  hoi: "cong_viec" | "hon_nhan" | "con_cai" | null;      // điều nên hỏi thêm để gợi ý đúng việc
+  tuan_viec: { key: string; ten: string; ngay: ViecNgay | null }[];
+  luan: { loai: "cung" | "loc" | "ky"; nhan: string; ten: string; cung: string; pos: number; tone: number; muc: number; muc_chu: string; y: string; lam: string; can_cu: string }[];
+  mang: { key: string; ten: string; score: number; rating: string; sao: string[] }[];
+  do: string[]; avoid: string[];
   cung: string | null; pos: number | null;
   lich: { than: string; hoang_dao: boolean; truc: string; tam_nuong: boolean; nguyet_ky: boolean; hy_than: string; tai_than: string };
   hours: { chi: string; khung: string; than: string; now: boolean }[];
@@ -465,8 +479,8 @@ export const api = {
   months: (b: Birth, year: number) => post<VanThang>("/api/thang", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
-  today: (birth: Birth, day?: string) =>
-    post<TodayReport>("/api/hom-nay", { birth, day, hour: new Date().getHours() }),
+  /** hour: giờ hiện tại, chỉ truyền khi xem đúng hôm nay để không gợi ý giờ đã qua */
+  today: (birth: Birth, day: string, hour?: number) => post<TodayReport>("/api/hom-nay", { birth, day, hour }),
   haircut: (birth: Birth, mode: string, start: string, days: number) =>
     post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
   tarotCards: () => send<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>("GET", "/api/tarot/cards"),

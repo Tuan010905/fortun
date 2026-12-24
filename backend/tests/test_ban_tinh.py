@@ -108,8 +108,8 @@ def test_nhac_rieng_tung_la_so():
     assert all(n["title"].startswith(("Thứ", "Chủ")) for n in rb.values())
     for ngay in list(ra)[::9]:
         hn = json.loads(goi("/api/hom-nay", json.dumps({"birth": a, "day": ngay}), "2026-12-25"))["ok"]
-        assert ra[ngay]["body"].startswith(f"Vận {hn['score']}/100")
-    assert "sang tháng 12 âm lịch" in ra["2027-01-08"]["body"]
+        assert ra[ngay]["title"].endswith(f", {hn['score']}/100")
+    assert ra["2027-01-08"]["body"].startswith("Sang tháng 12 âm lịch")
     assert sum(ra[k]["body"] == rb[k]["body"] for k in ra) <= 6
 
 

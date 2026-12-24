@@ -3,7 +3,7 @@
 Phương pháp (v1, cần chuyên gia hiệu chỉnh trọng số):
 - Năm: kết hợp cung Đại vận, cung Lưu Thái Tuế, cung Tiểu vận; phủ thêm sao lưu năm.
 - Tháng: cung Lưu nguyệt (Đẩu Quân) với sao gốc + sao lưu năm + Tứ Hóa tháng.
-- Ngày: cung Lưu nhật + xung/hợp địa chi ngày với tuổi.
+- Ngày: cung Lưu nhật, phủ thêm Tứ Hóa theo can ngày + xung/hợp địa chi ngày với tuổi.
 """
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ from datetime import date
 from .analysis import DOMAIN_OF_CUNG, DOMAINS, Analyzer
 from .chart import Chart
 from .constants import CHI, m12
+from .schools import HOA_NAMES
+from .stars import STAR_INFO
 from .vanhan import luu_nguyet, luu_nhat, luu_nien, year_can_chi
 
 TIPS = {
@@ -52,6 +54,25 @@ TIPS = {
         "bad": "Giữ bình tĩnh, tránh nóng vội, ưu tiên việc chắc chắn",
     },
 }
+
+# Một mảng gồm nhiều cung thì nói đúng cung đang động, không dùng câu chung của cả mảng
+TIPS_CUNG = {
+    "Phụ Mẫu": {"good": "Xin ý kiến cha mẹ, cấp trên; nộp hồ sơ, làm thủ tục còn treo",
+                "bad": "Giữ hòa khí với cha mẹ, cấp trên; đọc kỹ giấy tờ trước khi ký"},
+    "Huynh Đệ": {"good": "Hợp tác, nhờ vả anh chị em và bạn thân đều dễ",
+                 "bad": "Việc chung, chuyện vay mượn với anh chị em, bạn thân cần nói rõ từ đầu"},
+    "Tử Tức": {"good": "Dành sức cho con cháu hoặc việc bạn đang gây dựng, dễ có kết quả",
+               "bad": "Kiên nhẫn với con cháu, người nhỏ tuổi; dự án riêng nên đi chậm mà chắc"},
+    "Nô Bộc": {"good": "Mở rộng quan hệ, tìm người làm cùng, giao bớt việc",
+               "bad": "Chọn bạn mà chơi, tránh đứng ra bảo lãnh, chuyện riêng nên giữ kín"},
+    "Thiên Di": {"good": "Thuận đi xa, ra ngoài gặp đối tác và quý nhân",
+                 "bad": "Cẩn thận khi đi xa, chuẩn bị kỹ giấy tờ và lịch trình"},
+}
+
+
+def meo(cung: str, loai: str) -> str:
+    return (TIPS_CUNG.get(cung) or TIPS[DOMAIN_OF_CUNG[cung]])[loai]
+
 
 TAM_NUONG = {3, 7, 13, 18, 22, 27}
 NGUYET_KY = {5, 14, 23}
@@ -122,15 +143,15 @@ def _actions(sigs: list[dict], limit: int = 3) -> dict:
     do, avoid = [], []
     seen = set()
     for s in sigs:
-        key = (s["domain"], s["polarity"])
+        key = (s["cung"], s["polarity"])
         if key in seen or s["polarity"] == 0:
             continue
         seen.add(key)
         reason = f"{', '.join(s['stars'])} — tại cung {s['cung']}"
         if s["polarity"] > 0 and len(do) < limit:
-            do.append({"text": TIPS[s["domain"]]["good"], "reason": reason, "domain": s["domain"]})
+            do.append({"text": meo(s["cung"], "good"), "reason": reason, "domain": s["domain"]})
         elif s["polarity"] < 0 and len(avoid) < limit:
-            avoid.append({"text": TIPS[s["domain"]]["bad"], "reason": reason, "domain": s["domain"]})
+            avoid.append({"text": meo(s["cung"], "bad"), "reason": reason, "domain": s["domain"]})
     return {"nen": do, "tranh": avoid}
 
 
@@ -190,13 +211,42 @@ def month_forecast(chart: Chart, year: int) -> list[dict]:
     return months
 
 
-def day_forecast(chart: Chart, year: int, month: int, leap: bool = False) -> list[dict]:
-    ln = luu_nien(chart, year)
-    mo = next(m for m in luu_nguyet(chart, year) if m["month"] == month and m["leap"] == leap)
-    a = Analyzer(chart, _merge(_overlay(ln["stars"]), _overlay(mo["stars"])))
+class DiemNgay:
+    """Điểm 12 cung theo từng ngày của một tháng âm: nền (sao gốc + sao lưu năm + lưu tháng) tính một lần,
+    mỗi ngày cộng thêm Tứ Hóa theo can ngày với cùng trọng số tam phương tứ chính như Analyzer."""
+
+    CHIEU = {0: 1.0, 4: 0.45, 8: 0.45, 6: 0.6}
+
+    def __init__(self, chart: Chart, year: int, month: int, leap: bool = False):
+        self.chart = chart
+        self.nam = luu_nien(chart, year)["stars"]
+        self.thang = next(m for m in luu_nguyet(chart, year) if m["month"] == month and m["leap"] == leap)["stars"]
+        a = Analyzer(chart, _merge(_overlay(self.nam), _overlay(self.thang)))
+        self.nen = [a.raw_score(p) for p in range(12)]
+        self.giam = [0.75 if a.tuan_triet(p) else 1.0 for p in range(12)]
+
+    def tu_hoa(self, can: int) -> list[tuple[str, str, int]]:
+        """[(Hóa Lộc, sao, cung)…] theo can ngày."""
+        return [(h, s, self.chart.star_pos[s]) for h, s in zip(HOA_NAMES, self.chart.school["tu_hoa"][can])
+                if s in self.chart.star_pos]
+
+    def _tho(self, pos: int, *cans: int) -> float:
+        them = sum(STAR_INFO[h][3] * self.CHIEU.get(m12(p - pos), 0) for can in cans for h, _, p in self.tu_hoa(can))
+        return self.nen[pos] + them * self.giam[pos]
+
+    def diem(self, can: int, pos: int) -> int:
+        return Analyzer.quy_diem(self._tho(pos, can), "day")
+
+    def diem_gio(self, can_ngay: int, can_gio: int, pos: int) -> int:
+        """Vận giờ: thêm Tứ Hóa theo can giờ lên trên Tứ Hóa của ngày."""
+        return Analyzer.quy_diem(self._tho(pos, can_ngay, can_gio), "hour")
+
+
+def day_forecast(chart: Chart, year: int, month: int, leap: bool = False, dn: DiemNgay | None = None) -> list[dict]:
+    dn = dn or DiemNgay(chart, year, month, leap)
     days = []
     for d in luu_nhat(chart, year, month, leap):
-        s = a.score(d["pos"])
+        s = dn.diem(d["can"], d["pos"])
         notes = []
         if LUC_XUNG[d["chi"]] == chart.year_chi:
             s -= 8

@@ -1,17 +1,73 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Chips, CON_CAI, CONG_VIEC, HON_NHAN } from "./BirthForm";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
 import Reminder, { IN_APP_BROWSER } from "./Reminder";
 import { KeyFacts, Sources } from "./Section";
 import { BAN_TINH } from "@/lib/engine";
 import { caiDat } from "@/lib/nhac";
-import { api, Birth, TodayReport } from "@/lib/api";
+import { api, Birth, TodayReport, UserContext, Viec } from "@/lib/api";
 import { RichText } from "./Narrative";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
+const vien = (t: number) => (t > 0 ? "var(--good)" : t < 0 ? "var(--bad)" : "var(--line)");
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const fmt = (s: string) => s.split("-").reverse().join("/");
+const hoaDau = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const thuongDau = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
+const HOI: Record<NonNullable<TodayReport["hoi"]>, { cau: string; chon: [string, string][] }> = {
+  cong_viec: { cau: "Bạn đang làm gì?", chon: CONG_VIEC },
+  hon_nhan: { cau: "Chuyện tình cảm của bạn hiện thế nào?", chon: HON_NHAN },
+  con_cai: { cau: "Bạn đã có con chưa?", chon: CON_CAI },
+};
+
+/** Hỏi từng điều một, để việc gợi ý đúng với cuộc sống của người xem. */
+function HoiNhanh({ hoi, ctx, onBoiCanh }: { hoi: NonNullable<TodayReport["hoi"]>; ctx: UserContext; onBoiCanh: (c: UserContext) => void }) {
+  const [an, setAn] = useState(false);
+  if (an) return null;
+  return (
+    <div className="grid gap-2 bg-surface-2 p-3.5 text-sm">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="font-semibold">{HOI[hoi].cau}</span>
+        <button type="button" className="text-xs text-muted underline underline-offset-2 shrink-0" onClick={() => setAn(true)}>Để sau</button>
+      </div>
+      <Chips options={HOI[hoi].chon} value={null} onChange={(v) => v && onBoiCanh({ ...ctx, [hoi]: v })} />
+      <p className="text-xs text-muted">Bấm một ô để app gợi ý đúng việc của bạn hơn. {BAN_TINH ? "Câu trả lời chỉ lưu trên máy bạn." : "Câu trả lời lưu cùng hồ sơ."}</p>
+    </div>
+  );
+}
+
+function ViecNen({ x }: { x: Viec }) {
+  return (
+    <li className="grid gap-1 border-l-2 border-good pl-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h5 className="font-serif font-bold text-lg leading-snug">{x.ten}</h5>
+        {x.gio && <span className="font-semibold tabular-nums whitespace-nowrap">{x.gio.khung}{x.gio.qua && <span className="font-normal text-sm text-muted"> · đã qua</span>}</span>}
+      </div>
+      <p className="leading-relaxed">{x.lam}.</p>
+      <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>.</p>
+    </li>
+  );
+}
+
+function ViecCho({ x, onDay }: { x: Viec; onDay: (d: string) => void }) {
+  return (
+    <li className="grid gap-1 border-l-2 border-bad pl-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <h5 className="font-serif font-bold text-lg leading-snug">{x.ten}</h5>
+        {x.ngay && (
+          <button type="button" className="font-semibold tabular-nums whitespace-nowrap underline underline-offset-4 decoration-gold" onClick={() => onDay(x.ngay!.date)}>
+            Chờ tới {x.ngay.ngan}{x.ngay.khung ? `, ${x.ngay.khung}` : ""}
+          </button>
+        )}
+      </div>
+      <p className="leading-relaxed">Nếu phải làm {x.ngay ? "ngay" : "trong ngày"}: {x.lam}.</p>
+      <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>{x.ngay ? <>, ngày {x.ngay.ngan.split(" ")[1]} là <span className="tabular-nums">{x.ngay.diem}</span></> : ""}.</p>
+    </li>
+  );
+}
 
 type InstallEvent = Event & { prompt: () => Promise<void> };
 
@@ -45,28 +101,41 @@ function InstallHint() {
 export default function Today({
   birth,
   onHighlight,
-  compact = false,
-  onOpen,
   onMonth,
+  onBoiCanh,
 }: {
   birth: Birth;
   onMonth?: (year: number, label: string) => void;
   onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
-  compact?: boolean;
-  onOpen?: () => void;
+  onBoiCanh?: (c: UserContext) => void;
 }) {
   const [day, setDay] = useState(() => iso(new Date()));
+  const [gio, setGio] = useState(() => new Date().getHours());
+  const nayRef = useRef(day);
   const [r, setR] = useState<TodayReport | null>(null);
   const [err, setErr] = useState("");
   const [chuaNhac, setChuaNhac] = useState(false);
   useEffect(() => setChuaNhac(BAN_TINH && !caiDat()), []);
 
+  // App để mở trên điện thoại qua đêm: mở lại thì sang đúng ngày và giờ hiện tại
+  useEffect(() => {
+    const mo = () => {
+      if (document.visibilityState !== "visible") return;
+      const cu = nayRef.current;
+      nayRef.current = iso(new Date());
+      setGio(new Date().getHours());
+      setDay((d) => (d === cu ? nayRef.current : d));
+    };
+    document.addEventListener("visibilitychange", mo);
+    return () => document.removeEventListener("visibilitychange", mo);
+  }, []);
+
   useEffect(() => {
     let alive = true;
     setErr("");
-    api.today(birth, day).then((x) => alive && setR(x)).catch((e) => alive && setErr(e.message));
+    api.today(birth, day, day === iso(new Date()) ? gio : undefined).then((x) => alive && setR(x)).catch((e) => alive && setErr(e.message));
     return () => { alive = false; };
-  }, [birth, day]);
+  }, [birth, day, gio]);
 
   const shift = (n: number) => {
     const d = new Date(day + "T12:00:00");
@@ -78,27 +147,16 @@ export default function Today({
   if (err) return <div className="card p-4 text-sm text-bad">{err}</div>;
   if (!r) return <div className="card p-4 text-sm text-muted">Đang xem ngày…</div>;
 
-  if (compact) {
-    return (
-      <div className="card p-4 grid gap-2">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <div className="text-xs text-muted">Hôm nay của {birth.name || "bạn"}</div>
-            <div className="font-serif font-bold">{r.weekday}, {fmt(r.date)} · ÂL {r.lunar.day}/{r.lunar.month}</div>
-          </div>
-          <ScoreDial score={r.score} label={r.rating} size={78} caption="vận riêng" />
-        </div>
-        {r.reasons[0] && <p className="text-sm"><RichText text={r.reasons[0].text} /></p>}
-        {r.do[0] && <p className="text-sm text-good">✓ {r.do[0]}</p>}
-        {r.avoid[0] && <p className="text-sm text-bad">⚠ {r.avoid[0]}</p>}
-        {onOpen && <button type="button" className="btn justify-self-start" onClick={onOpen}>Xem đầy đủ hôm nay →</button>}
-      </div>
-    );
-  }
+  const { viec } = r;
+  const hetNgay = r.gio.length > 0 && r.gio.every((g) => g.qua);
+  const conLai = hetNgay ? r.gio : r.gio.filter((g) => !g.qua);
+  const thuan = conLai.filter((g) => g.tone > 0);
+  const gioTot = thuan.length ? thuan : conLai.filter((g) => g.tone === 0 && g.hoang_dao);
+  const xemNgay = (d: string) => { setDay(d); document.getElementById("ngay")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   return (
     <div className="grid gap-4">
-      <div className="card p-5 grid gap-4">
+      <div id="ngay" className="card p-5 grid gap-4 scroll-mt-20">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs text-muted">{isToday ? "Hôm nay của bạn" : "Xem ngày"}</div>
@@ -111,11 +169,17 @@ export default function Today({
             <button type="button" className="btn-ghost" onClick={() => shift(1)}>›</button>
           </div>
         </div>
-        {isToday && chuaNhac && (
-          <button type="button" className="btn justify-self-start"
-            onClick={() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
-            Nhận thông báo vận hạn mỗi sáng
-          </button>
+        <p className="leading-relaxed font-semibold text-lg">{r.chot}</p>
+        {isToday && (gio >= 20 || chuaNhac) && (
+          <div className="flex flex-wrap gap-2">
+            {gio >= 20 && <button type="button" className="btn" onClick={() => shift(1)}>Xem việc ngày mai</button>}
+            {chuaNhac && (
+              <button type="button" className={gio >= 20 ? "btn-ghost" : "btn"}
+                onClick={() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
+                Nhận thông báo vận hạn mỗi sáng
+              </button>
+            )}
+          </div>
         )}
       </div>
 
@@ -124,51 +188,114 @@ export default function Today({
         { label: "Theo lịch", value: r.lich.hoang_dao ? "Hoàng đạo" : "Hắc đạo",
           note: <>Trực {r.lich.truc}{r.lich.tam_nuong ? " · Tam Nương" : ""}{r.lich.nguyet_ky ? " · Nguyệt Kỵ" : ""}</> },
         ...(r.than_so ? [{ label: "Ngày cá nhân", value: `Số ${r.than_so.ngay}`, note: "Thần số học" }] : []),
-        { label: "Giờ tốt", value: r.hours.slice(0, 2).map((h) => h.chi).join(", ") || "—",
-          note: r.hours[0] ? `${r.hours[0].khung}${r.hours.length > 2 ? ` · +${r.hours.length - 2} giờ khác` : ""}` : undefined },
+        { label: isToday && !hetNgay ? "Giờ thuận còn lại" : "Giờ thuận", value: gioTot[0]?.khung ?? "—",
+          note: hetNgay ? "đã qua, xem ngày mai" : gioTot.length > 1 ? `và ${gioTot.length - 1} khung khác` : gioTot.length ? undefined : "không có khung nào nổi" },
       ]} />
 
-      <div className="card p-5 grid gap-4">
-        <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
+      <section className="card p-5 grid gap-5" aria-labelledby="viec">
+        <h3 id="viec" className="font-serif text-xl font-bold">{isToday ? "Việc hôm nay" : `Việc ngày ${fmt(r.date).slice(0, 5)}`}</h3>
+        {r.hoi && onBoiCanh && <HoiNhanh key={r.hoi} hoi={r.hoi} ctx={birth.context ?? {}} onBoiCanh={onBoiCanh} />}
+        {viec.nen.length > 0 && (
+          <div className="grid gap-3">
+            <h4 className="font-semibold text-good">{viec.noi ? "Nên làm" : "Khá nhất trong ngày"}</h4>
+            <ul className="grid gap-4">{viec.nen.map((x) => <ViecNen key={x.key} x={x} />)}</ul>
+          </div>
+        )}
+        {viec.cho.length > 0 && (
+          <div className="grid gap-3">
+            <h4 className="font-semibold text-bad">Nên chờ ngày khác</h4>
+            <ul className="grid gap-4">{viec.cho.map((x) => <ViecCho key={x.key} x={x} onDay={xemNgay} />)}</ul>
+          </div>
+        )}
+        <div className="text-sm grid gap-1.5 border-t border-line pt-4">
+          {viec.duoc.length > 0 && <p><b>Bình thường, lúc nào tiện thì làm:</b> {viec.duoc.join("; ")}.</p>}
+          {viec.kem.length > 0 && <p><b>Cũng kém hợp:</b> {viec.kem.join("; ")}.</p>}
+          <p className="text-muted">Việc có hạn chót, đã hẹn hoặc liên quan sức khỏe thì cứ làm đúng hạn. Đây là gợi ý theo lá số và lịch cổ, không phải lời khuyên tài chính hay y tế.</p>
+        </div>
+      </section>
+
+      {r.gio.length > 0 && (
+        <section className="card p-5 grid gap-3" aria-labelledby="gio">
+          <h3 id="gio" className="font-serif text-xl font-bold">Giờ nào làm gì</h3>
+          <ol>
+            {r.gio.map((g) => (
+              <li key={g.chi} aria-current={g.now ? "time" : undefined}
+                className={`grid grid-cols-[4.75rem_1fr_auto] gap-x-3 items-baseline py-2 border-t border-line first:border-t-0 ${g.qua ? "opacity-55" : ""} ${g.now ? "bg-gold-soft -mx-3 px-3" : ""}`}>
+                <span className="tabular-nums text-sm font-semibold">{g.khung}</span>
+                <span className="leading-snug">
+                  {g.viec.length ? <b>{hoaDau(g.viec.join(", "))}</b> : g.tone < 0 ? <>Tránh: {thuongDau(g.nhan)}</> : g.nhan}
+                  {g.now && <span className="text-xs text-accent font-semibold whitespace-nowrap"> · bây giờ</span>}
+                </span>
+                <span className="text-sm" style={{ color: g.tone > 0 ? "var(--good)" : g.tone < 0 ? "var(--bad)" : "var(--muted)" }}>
+                  {g.xung ? "xung tuổi" : g.tone > 0 ? "thuận" : g.tone < 0 ? "kém" : "thường"}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="text-xs text-muted">Mỗi hai tiếng, vận giờ đi qua một cung trên lá số của bạn. Dòng in đậm là việc nên làm ở trên, đã xếp vào khung giờ hợp nhất của nó.</p>
+        </section>
+      )}
+
+      <section className="card p-5 grid gap-4" aria-labelledby="visao">
+        <h3 id="visao" className="font-serif text-xl font-bold">Vì sao</h3>
+        <div className="grid sm:grid-cols-[auto_1fr] gap-5 items-center">
           <ScoreDial score={r.score} label={r.rating} caption="Vận riêng theo lá số" />
           <div className="grid gap-2">
-            <div className="text-sm font-semibold">Vì sao vận riêng ngày này ở mức {r.rating.toLowerCase()}?</div>
-            {r.reasons.map((x, i) => (
-              <p key={i}
-                className={`text-sm leading-relaxed border-l-2 pl-3 ${x.pos !== undefined && onHighlight ? "cursor-pointer hover:bg-hl/60" : ""}`}
-                style={{ borderColor: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--line)" }}
-                onClick={() => x.pos !== undefined && onHighlight?.({ positions: [x.pos], stars: [] })}>
-                <RichText text={x.text} />
+            {r.tom_mang && <p className="leading-relaxed">{r.tom_mang}</p>}
+            {r.reasons.filter((x) => x.pos === undefined).map((x) => (
+              <p key={x.text} className="text-sm leading-relaxed border-l-2 pl-3" style={{ borderColor: vien(x.tone) }}><RichText text={x.text} /></p>
+            ))}
+            {(r.lich.tam_nuong || r.lich.nguyet_ky) && (
+              <p className="text-sm leading-relaxed border-l-2 pl-3" style={{ borderColor: "var(--bad)" }}>
+                Mùng {r.lunar.day} là ngày {r.lich.tam_nuong ? "Tam Nương" : "Nguyệt Kỵ"}, dân gian kiêng khởi sự việc lớn.
               </p>
+            )}
+          </div>
+        </div>
+
+        {r.luan.length > 0 && (
+          <div className="border-y border-line" aria-label="Ba điểm của ngày">
+            {r.luan.map((x, i) => (
+              <div key={x.loai} className={`grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1.5 py-4 ${i ? "border-t border-line" : ""}`}>
+                <div className="grid content-start gap-0.5">
+                  <div className="text-xs font-semibold" style={{ color: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--gold)" }}>
+                    {x.nhan}{x.loai !== "cung" ? ` · ${x.muc_chu.toLowerCase()}` : ""}
+                  </div>
+                  <h4 className="font-serif font-bold text-lg leading-snug">{x.ten}</h4>
+                </div>
+                <div className="grid gap-1.5">
+                  <p className="leading-relaxed">{x.y}</p>
+                  <p className="flex gap-2 font-semibold"><span aria-hidden="true" className="text-gold">→</span><span>{x.lam}.</span></p>
+                  <p className="text-xs text-muted">
+                    Căn cứ: {x.can_cu}.{" "}
+                    {onHighlight && <button type="button" className="underline underline-offset-2" onClick={() => onHighlight({ positions: [x.pos], stars: [] })}>Xem trên lá số</button>}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
-        </div>
+        )}
 
-        <div className="grid sm:grid-cols-2 gap-3 text-sm">
-          <div className="rounded-lg bg-good-soft p-3 grid gap-1.5">
-            <div className="font-semibold text-good">✓ Nên làm</div>
-            {r.do.length ? r.do.map((x) => <div key={x}>{x}</div>) : <div className="text-muted">Giữ nhịp bình thường.</div>}
+        {r.mang.length > 0 && (
+          <div className="grid gap-2" aria-label="Từng mảng hôm nay">
+            <div className="font-semibold text-sm">Từng mảng {isToday ? "hôm nay" : "trong ngày"}</div>
+            {r.mang.map((x) => (
+              <div key={x.key} className="grid grid-cols-[7.5rem_1fr_2rem] sm:grid-cols-[10rem_1fr_2rem] gap-x-3 items-center text-sm">
+                <span>{x.ten}</span>
+                <span className="h-1.5 bg-surface-2 overflow-hidden" aria-hidden="true">
+                  <span className="block h-full" style={{ width: `${x.score}%`, background: tone(x.score) }} />
+                </span>
+                <b className="text-right tabular-nums font-serif text-base" style={{ color: tone(x.score) }}>{x.score}</b>
+                {x.sao.length > 0 && <span className="col-start-2 col-span-2 text-xs text-muted">{x.sao.join(", ")}</span>}
+              </div>
+            ))}
           </div>
-          <div className="rounded-lg bg-bad-soft p-3 grid gap-1.5">
-            <div className="font-semibold text-bad">⚠ Nên tránh</div>
-            {r.avoid.length ? r.avoid.map((x) => <div key={x}>{x}</div>) : <div className="text-muted">Không có điều gì đáng ngại.</div>}
-          </div>
-        </div>
+        )}
 
-        <div className="text-sm grid gap-1.5">
-          <div className="font-semibold">Hôm nay hợp với</div>
-          {r.hop_viec.length ? (
-            <div className="flex flex-wrap gap-1.5">{r.hop_viec.map((x) => <span key={x} className="btn-ghost">{x}</span>)}</div>
-          ) : (
-            <div className="text-muted">Không phải ngày đẹp để khởi sự việc lớn — hợp làm việc thường ngày, chuẩn bị, sắp xếp.</div>
-          )}
-          <div className="text-xs text-muted">
-            Điểm ở đây là <b>vận riêng</b> của bạn trong ngày. Muốn chấm ngày cho một việc cụ thể (ký kết, khai trương, chuyển nhà…)
-            hãy dùng tab <b>Chọn ngày</b> — điểm «hợp việc» ở đó ghép lịch truyền thống với chính vận riêng này.
-          </div>
-          <ScoreNote />
-        </div>
+        <ScoreNote />
+      </section>
 
+      <section className="card p-5 grid gap-3" aria-label="Xem thêm về ngày này">
         {r.than_so && (
           <div className="text-sm rounded-lg p-2.5 border border-line">
             <b>Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân {r.than_so.nam} ({r.than_so.nam_ten}).
@@ -176,17 +303,6 @@ export default function Today({
         )}
         <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>
           <b>Cắt tóc hôm nay:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
-        </div>
-
-        <div className="text-sm grid gap-1.5">
-          <div className="font-semibold">Giờ tốt (hoàng đạo, không xung tuổi)</div>
-          <div className="flex flex-wrap gap-1.5">
-            {r.hours.map((h) => (
-              <span key={h.chi} className={`btn-ghost ${h.now && isToday ? "!border-good !bg-good-soft font-semibold" : ""}`}>
-                {h.chi} {h.khung}{h.now && isToday ? " · đang là giờ tốt" : ""}
-              </span>
-            ))}
-          </div>
         </div>
 
         <div className="grid sm:grid-cols-3 gap-2 text-sm">
@@ -208,7 +324,7 @@ export default function Today({
             </div>
           )}
         </div>
-      </div>
+      </section>
 
       {isToday && <Reminder birth={birth} />}
 
@@ -227,15 +343,33 @@ export default function Today({
         <p className="text-sm">
           Ngày khá nhất trong tuần tới: <b>{r.best_next.weekday} {fmt(r.best_next.date)}</b> (ÂL {r.best_next.lunar}, điểm {r.best_next.score}).
         </p>
+        {r.tuan_viec.length > 0 && (
+          <div className="grid gap-1 border-t border-line pt-3">
+            <h4 className="font-semibold">Ngày hợp nhất cho từng việc</h4>
+            <ul>
+              {r.tuan_viec.map((x) => (
+                <li key={x.key} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2 border-t border-line first:border-t-0">
+                  <span>{x.ten}</span>
+                  {x.ngay
+                    ? <button type="button" className="font-semibold tabular-nums underline underline-offset-4 decoration-gold" onClick={() => xemNgay(x.ngay!.date)}>
+                        {x.ngay.ngan}{x.ngay.khung ? `, ${x.ngay.khung}` : ""}</button>
+                    : <span className="text-sm text-muted">chưa có ngày hợp</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <InstallHint />
       </div>
 
-      <Sources method="Vận riêng = điểm của cung lưu nhật trên lá số (có tính sao lưu năm, lưu tháng), trừ điểm khi ngày xung tuổi."
+      <Sources method="Điểm hợp việc ghép hai phần: cung chủ của việc đó trên lá số trong ngày, và lịch cổ (hoàng đạo, 12 trực, Tam Nương, Nguyệt Kỵ, xung hợp tuổi). Từ 65 là nên làm, dưới 40 là nên chờ; mục Chọn ngày dùng đúng điểm này. Vận riêng là điểm của cung lưu nhật, trừ bớt khi ngày xung tuổi."
         items={[
-          "Lưu nhật, sao lưu năm/tháng: Tử Vi Đẩu Số Nam phái (Thái Thứ Lang).",
-          "Hoàng đạo/Hắc đạo, 12 Trực, Tam Nương, Nguyệt Kỵ, giờ hoàng đạo: lịch vạn niên truyền thống; trực tính theo tiết khí.",
-          "Ngày cá nhân: thần số học Pythagoras (David A. Phillips).",
-          "Ngày cắt tóc: Ngọc Hạp Thông Thư.",
+          "Lưu nhật, sao lưu năm và tháng: Tử Vi Đẩu Số Nam phái (Thái Thứ Lang).",
+          "Vận giờ: đếm từ cung lưu nhật, can giờ theo ngũ thử độn. Vị trí cung đã đối chiếu với thư viện độc lập iztro.",
+          "Trực hợp và kỵ từng việc: Khâm định Hiệp Kỷ Biện Phương Thư quyển 10 và 11, đối chiếu các trang lịch tiếng Việt. Chỗ các sách trái nhau thì không cộng, không trừ.",
+          "Tứ Hóa của ngày: tính theo can ngày, nghĩa từng sao đối chiếu nhiều nguồn.",
+          "Câu khuyên cách làm và cách chấm điểm do ForTun viết, chưa có chuyên gia duyệt.",
+          "Ngày cá nhân: thần số học Pythagoras (David A. Phillips). Ngày cắt tóc: Ngọc Hạp Thông Thư.",
         ]} />
     </div>
   );

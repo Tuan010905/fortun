@@ -57,9 +57,10 @@ export default function Reminder({ birth }: { birth: Birth }) {
   useEffect(() => {
     if (!BAN_TINH) return;
     let song = true;
-    xemTruoc(birth).then((x) => song && setMau(x)).catch(() => {});
+    setCua(caiDat()?.birth ?? null);           // trả lời câu hỏi nhanh thì hồ sơ đang nhắc cũng đổi theo
+    xemTruoc(birth, hour).then((x) => song && setMau(x)).catch(() => {});
     return () => { song = false; };
-  }, [birth]);
+  }, [birth, hour]);
 
   const enable = async () => {
     setBusy(true); setMsg("");
@@ -148,8 +149,10 @@ export default function Reminder({ birth }: { birth: Birth }) {
         <>
           <p className="text-muted">
             {khac
-              ? <>Đang nhắc theo lá số <b>{cua.name || "khác"}</b>. Bấm «Lưu» để chuyển sang <b>{birth.name || "lá số đang mở"}</b>.</>
-              : <>Mỗi sáng: điểm vận, chuyện nổi nhất trong ngày, việc nên làm hoặc nên tránh và giờ tốt, tính theo lá số của <b>{birth.name || "bạn"}</b>.</>}
+              ? cua.name === birth.name
+                ? <>Hồ sơ vừa đổi. Bấm «Lưu» để nhắc theo hồ sơ mới.</>
+                : <>Đang nhắc theo lá số <b>{cua.name || "khác"}</b>. Bấm «Lưu» để chuyển sang <b>{birth.name || "lá số đang mở"}</b>.</>
+              : <>Mỗi sáng: việc nên làm và giờ hợp, việc nên chờ và chờ tới ngày nào, điều cần để ý. Tính theo lá số của <b>{birth.name || "bạn"}</b>.</>}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-1.5 whitespace-nowrap">Giờ nhắc

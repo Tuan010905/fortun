@@ -23,7 +23,8 @@ def test_clash_day_flagged():
         d = date(2026, 10, 6 + i) if 6 + i <= 31 else date(2026, 11, 6 + i - 31)
         r = today_report(c, d)
         if r["can_chi"].endswith("Tý"):
-            assert any("xung" in x["text"] for x in r["reasons"]) and r["hop_viec"] == []
+            assert any("xung" in x["text"] for x in r["reasons"]) and "xung tuổi bạn" in r["chot"]
+            assert not {"ky_hop_dong", "xuat_hanh", "khai_truong"} & {x["key"] for x in r["viec"]["nen"]}
             return
     raise AssertionError("không tìm thấy ngày Tý")
 

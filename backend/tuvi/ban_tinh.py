@@ -103,11 +103,11 @@ def _cac_ngay(b, _today):
 
 def _hom_nay(b, today):
     c, d = _chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today
-    return {**today_report(c, d, b.get("hour")), "than_so": thansohoc.hom_nay(c.solar, d)}
+    return {**today_report(c, d, b.get("hour"), _ctx(b["birth"])), "than_so": thansohoc.hom_nay(c.solar, d)}
 
 
 def _nhac(b, today):
-    return {"ngay": nhieu_ngay(_chart(b["birth"]), today, _so_ngay(b), _ctx(b["birth"]))}
+    return {"ngay": nhieu_ngay(_chart(b["birth"]), today, _so_ngay(b), _ctx(b["birth"]), max(5, min(11, int(b.get("hour") or 7))))}
 
 
 def _so_ngay(b) -> int:

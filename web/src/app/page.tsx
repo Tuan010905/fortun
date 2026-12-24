@@ -28,8 +28,8 @@ import CanLuong from "@/components/CanLuong";
 import KinhDich from "@/components/KinhDich";
 import ThienBan from "@/components/ThienBan";
 import { BAN_TINH, khoiDong } from "@/lib/engine";
-import { boSungNhac } from "@/lib/nhac";
-import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
+import { boSungNhac, capNhatNhac } from "@/lib/nhac";
+import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, UserContext, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
 const CHART_TABS: Tab[] = ["la_so", "van_han", "kiem_chung"];   // các mục cần nhìn lá số bên cạnh
@@ -159,11 +159,23 @@ export default function Home() {
       setTrackProfile(b);
       track("open_profile", openTab);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
+      if (BAN_TINH) capNhatNhac(b).catch((e) => console.warn("nhắc:", e));
     } catch (e) {
       setErr((e as Error).message);
     } finally {
       setLoading(false);
     }
+  };
+
+  /** Trả lời câu hỏi nhanh ở mục Hôm nay: đổi bối cảnh mà không mở lại hồ sơ, không nhảy mục. */
+  const luuBoiCanh = (context: UserContext) => {
+    if (!birth) return;
+    const b = { ...birth, context };
+    setBirth(b); setInitial(b); setStoredBirth(b);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
+    if (BAN_TINH) capNhatNhac(b).catch((e) => console.warn("nhắc:", e));
+    if (savedId && editing?.id === savedId) profiles.update(savedId, editing.label, editing.relation, b).catch(() => {});
+    api.chart(b).then(setChart).catch(() => {});        // phần luận cung cũng viết theo bối cảnh mới
   };
 
   const runAI = async (title: string, body: Record<string, unknown>) => {
@@ -409,7 +421,7 @@ export default function Home() {
                 <VanThang key={`${thangMo?.year}${thangMo?.label}`} birth={birth} currentYear={currentYear} mo={thangMo} aiEnabled={aiEnabled}
                   onAskAI={(year, month, label) => { runAI(`Vận ${label.toLowerCase()} năm ${year}`, { task: "thang", year, month }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
               )}
-              {chart && birth && tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} onMonth={moThang} />}
+              {chart && birth && tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
               {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}}
                 hairModes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}
