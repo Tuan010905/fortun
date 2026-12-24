@@ -17,6 +17,7 @@ from .forecast import day_forecast, lifetime_curve, month_forecast, year_forecas
 from .hopdoi import KINDS, compatibility
 from .interpret import full_reading, kb
 from .narrative import Narrator, detailed_reading
+from .nhac import nhieu_ngay
 from .saohan import sao_han_year
 from .schools import SCHOOLS
 from .today import today_report
@@ -104,6 +105,10 @@ def _hom_nay(b, today):
     return today_report(_chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today, b.get("hour"))
 
 
+def _nhac(b, today):
+    return {"ngay": nhieu_ngay(_chart(b["birth"]), today, _so_ngay(b), _ctx(b["birth"]))}
+
+
 def _so_ngay(b) -> int:
     return max(7, min(180, int(b.get("days") or 60)))
 
@@ -134,7 +139,7 @@ def _dinh_gio(b, _today):
 
 DUONG_DAN = {
     "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
-    "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
+    "/api/nhac": _nhac, "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
     "/api/thuat-ngu": lambda b, t: kb()["thuat_ngu"],
     "/api/verify/questions": lambda b, t: {"questions": build_questions(_chart(b), t.year)},
     "/api/verify/score": lambda b, t: score_answers(b["answers"]),

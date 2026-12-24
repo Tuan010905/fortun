@@ -3,6 +3,8 @@
 /** Bật/tắt thông báo nhắc «Hôm nay của bạn» mỗi sáng (Web Push). iPhone: phải mở từ Màn hình chính (iOS 16.4+). */
 import { useEffect, useState } from "react";
 import { Birth, track } from "@/lib/api";
+import { BAN_TINH } from "@/lib/engine";
+import { batNhac, caiDat, LoiNhac, tatNhac, thuNhac, xemTruoc } from "@/lib/nhac";
 
 const KEY = "tuvi.nhac";
 type State = "loading" | "unsupported" | "ios_install" | "in_app" | "denied" | "off" | "on" | "insecure";
@@ -26,6 +28,8 @@ export default function Reminder({ birth }: { birth: Birth }) {
   const [hour, setHour] = useState(7);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [cua, setCua] = useState<Birth | null>(null);        // lá số đang được nhắc (bản không máy chủ)
+  const [mau, setMau] = useState<LoiNhac | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -37,6 +41,11 @@ export default function Reminder({ birth }: { birth: Birth }) {
       if (ios && !standalone) return setState("ios_install");
       if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return setState("unsupported");
       if (Notification.permission === "denied") return setState("denied");
+      if (BAN_TINH) {
+        const c = caiDat();
+        if (c) { setHour(c.gio); setCua(c.birth); }
+        return setState(c && Notification.permission === "granted" ? "on" : "off");
+      }
       const reg = await navigator.serviceWorker.register("/sw.js");
       const sub = await reg.pushManager.getSubscription();
       if (!sub) return setState("off");
@@ -45,12 +54,25 @@ export default function Reminder({ birth }: { birth: Birth }) {
     })().catch(() => setState("unsupported"));
   }, []);
 
+  useEffect(() => {
+    if (!BAN_TINH) return;
+    let song = true;
+    xemTruoc(birth).then((x) => song && setMau(x)).catch(() => {});
+    return () => { song = false; };
+  }, [birth]);
+
   const enable = async () => {
     setBusy(true); setMsg("");
     try {
       // Phải gọi ngay trong lúc bấm nút — iPhone chỉ cho xin quyền khi người dùng chủ động bấm
       const perm = await Notification.requestPermission();
       if (perm !== "granted") { setState(perm === "denied" ? "denied" : "off"); return; }
+      if (BAN_TINH) {
+        await batNhac(birth, hour);
+        setCua(birth); setState("on");
+        setMsg("Đã bật. Bấm «Gửi thử» để nhận ngay một thông báo.");
+        return;
+      }
       const reg = await navigator.serviceWorker.register("/sw.js");
       await navigator.serviceWorker.ready;
       const { key } = await fetch("/api/push/key").then((r) => r.json());
@@ -69,6 +91,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
   const disable = async () => {
     setBusy(true); setMsg("");
     try {
+      if (BAN_TINH) { await tatNhac(); setCua(null); setState("off"); return; }
       const reg = await navigator.serviceWorker.getRegistration();
       const sub = await reg?.pushManager.getSubscription();
       if (sub) { await postJson("/api/push/unsubscribe", { endpoint: sub.endpoint }); await sub.unsubscribe(); }
@@ -81,6 +104,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
   const test = async () => {
     setBusy(true); setMsg("");
     try {
+      if (BAN_TINH) { await thuNhac(); setMsg("Đã gửi. Thông báo sẽ hiện sau vài giây."); return; }
       const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
       if (!sub) throw new Error("Chưa bật nhắc trên thiết bị này");
       await postJson("/api/push/test", { endpoint: sub.endpoint });
@@ -89,11 +113,19 @@ export default function Reminder({ birth }: { birth: Birth }) {
   };
 
   if (state === "loading") return null;
+  const khac = BAN_TINH && state === "on" && cua && JSON.stringify(cua) !== JSON.stringify(birth);
   const hours = [5, 6, 7, 8, 9, 10, 11];
 
   return (
-    <div className="rounded-lg border border-line p-3 grid gap-2 text-sm">
-      <div className="font-semibold">Nhắc «Hôm nay» mỗi sáng</div>
+    <div id="nhac" className="card p-5 grid gap-3 text-sm">
+      <h3 className="font-serif font-bold text-base">Thông báo vận hạn mỗi sáng</h3>
+      {mau && (
+        <div className="rounded-lg border border-line bg-surface-2 p-3 grid gap-1">
+          <div className="text-xs text-muted">Sáng mai {birth.name || "lá số này"} sẽ nhận</div>
+          <div className="font-semibold">{mau.title}</div>
+          <div>{mau.body}</div>
+        </div>
+      )}
       {state === "insecure" && (
         <p className="text-muted">Thông báo chỉ hoạt động khi mở app qua đường dẫn <b>https://</b>. Hãy mở bằng đường dẫn chia sẻ cho điện thoại.</p>
       )}
@@ -105,7 +137,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
         <ol className="text-muted list-decimal pl-5 grid gap-0.5">
           <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới Safari.</li>
           <li>Chọn <b>Thêm vào MH chính</b> → <b>Thêm</b>.</li>
-          <li>Mở <b>ForTun</b> từ màn hình chính, vào lại tab Hôm nay để bật nhắc.</li>
+          <li>Mở <b>ForTun</b> từ màn hình chính{BAN_TINH && ", nhập lại hồ sơ một lần"}, vào mục Hôm nay rồi bấm <b>Bật nhắc</b>.</li>
         </ol>
       )}
       {state === "unsupported" && <p className="text-muted">Trình duyệt này chưa hỗ trợ thông báo. Trên iPhone cần iOS 16.4 trở lên.</p>}
@@ -115,10 +147,12 @@ export default function Reminder({ birth }: { birth: Birth }) {
       {(state === "off" || state === "on") && (
         <>
           <p className="text-muted">
-            Mỗi sáng gửi tóm tắt: điểm vận riêng, nên làm, nên tránh, giờ tốt — của <b>{birth.name || "lá số này"}</b>.
+            {khac
+              ? <>Đang nhắc theo lá số <b>{cua.name || "khác"}</b>. Bấm «Lưu» để chuyển sang <b>{birth.name || "lá số đang mở"}</b>.</>
+              : <>Mỗi sáng: điểm vận, chuyện nổi nhất trong ngày, việc nên làm hoặc nên tránh và giờ tốt, tính theo lá số của <b>{birth.name || "bạn"}</b>.</>}
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex items-center gap-1.5">Giờ nhắc
+            <label className="flex items-center gap-1.5 whitespace-nowrap">Giờ nhắc
               <select className="input w-auto" value={hour} disabled={busy} onChange={(e) => setHour(Number(e.target.value))}>
                 {hours.map((h) => <option key={h} value={h}>{h}:00</option>)}
               </select>
@@ -127,14 +161,16 @@ export default function Reminder({ birth }: { birth: Birth }) {
               <button type="button" className="btn" disabled={busy} onClick={enable}>{busy ? "Đang bật…" : "Bật nhắc"}</button>
             ) : (
               <>
-                <button type="button" className="btn-ghost" disabled={busy} onClick={enable}>Lưu giờ / đổi lá số</button>
+                <button type="button" className="btn-ghost" disabled={busy} onClick={enable}>{BAN_TINH ? "Lưu" : "Lưu giờ / đổi lá số"}</button>
                 <button type="button" className="btn-ghost" disabled={busy} onClick={test}>Gửi thử</button>
                 <button type="button" className="btn-ghost" disabled={busy} onClick={disable}>Tắt nhắc</button>
               </>
             )}
           </div>
-          {state === "on" && <p className="text-xs text-good">Đang bật — nhắc lúc {hour}:00 (giờ Việt Nam).</p>}
-          <p className="text-xs text-muted">Máy chủ phải đang chạy vào giờ nhắc thì mới gửi được.</p>
+          {state === "on" && <p className="text-xs text-good">Đang bật: {BAN_TINH ? "nhắc mỗi sáng theo giờ trên máy bạn, có thể trễ vài phút." : `nhắc lúc ${hour}:00 (giờ Việt Nam).`}</p>}
+          <p className="text-xs text-muted">{BAN_TINH
+            ? "Lời nhắc được tính sẵn và cất trên máy bạn. Ngày sinh không gửi đi đâu. Lâu nhất 3 tháng bạn mở app một lần để nạp tiếp."
+            : "Máy chủ phải đang chạy vào giờ nhắc thì mới gửi được."}</p>
         </>
       )}
       {msg && <p className="text-xs">{msg}</p>}

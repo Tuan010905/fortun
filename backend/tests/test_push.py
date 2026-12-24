@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import api.main as m  # noqa: E402
 from api import push  # noqa: E402
 from tuvi.chart import Chart, ChartInput  # noqa: E402
-from tuvi.today import today_report  # noqa: E402
+from tuvi.nhac import loi_nhac  # noqa: E402
 
 BIRTH = {"name": "Thử", "gender": "nam", "year": 1990, "month": 5, "day": 15, "hour": 8}
 SUB = {"endpoint": "https://web.push.apple.com/QGabc123", "keys": {"p256dh": "BPk" + "a" * 84, "auth": "x" * 22}}
@@ -27,9 +27,9 @@ def test_vapid_key_is_valid_p256_point():
 
 def test_morning_message_is_short_and_specific():
     c = Chart(ChartInput("Thử", "nam", 1990, 5, 15, hour=8))
-    msg = push.morning_message(today_report(c, date(2026, 10, 12)))   # 12/10/2026: Tam Nương
-    assert msg["title"].startswith("Thứ Hai 12/10 · vận riêng 52") and "Tam Nương" in msg["title"]
-    assert "Giờ tốt:" in msg["body"] and len(msg["body"]) < 300 and msg["url"] == "/?tab=hom_nay"
+    msg = loi_nhac(c, date(2026, 10, 12))   # 12/10/2026: Tam Nương
+    assert msg["title"] == "Thử, Thứ Hai 12/10: bình thường" and "Vận 52/100" in msg["body"] and "Tam Nương" in msg["body"]
+    assert "Giờ tốt:" in msg["body"] and len(msg["body"]) <= 210 and msg["url"] == "/?tab=hom_nay"
 
 
 def test_subscribe_status_test_unsubscribe(monkeypatch):
@@ -43,7 +43,7 @@ def test_subscribe_status_test_unsubscribe(monkeypatch):
     sent = []
     monkeypatch.setattr(push, "send", lambda row, msg: sent.append(msg) or True)
     assert c.post("/api/push/test", json={"endpoint": SUB["endpoint"]}).status_code == 200
-    assert sent and "vận riêng" in sent[0]["title"]
+    assert sent and "Vận " in sent[0]["body"]
     c.post("/api/push/unsubscribe", json={"endpoint": SUB["endpoint"]})
     assert c.post("/api/push/status", json={"endpoint": SUB["endpoint"]}).json()["on"] is False
 

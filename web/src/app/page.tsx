@@ -28,6 +28,7 @@ import CanLuong from "@/components/CanLuong";
 import KinhDich from "@/components/KinhDich";
 import ThienBan from "@/components/ThienBan";
 import { BAN_TINH, khoiDong } from "@/lib/engine";
+import { boSungNhac } from "@/lib/nhac";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
@@ -87,7 +88,7 @@ export default function Home() {
   const [savedRefresh, setSavedRefresh] = useState(0);
 
   useEffect(() => {
-    if (BAN_TINH) khoiDong();
+    if (BAN_TINH) { khoiDong(); setTimeout(() => boSungNhac().catch((e) => console.warn("nhắc:", e)), 5000); }
     else auth.me().then((d) => setUser(d.user)).catch(() => {});
     track("open_app", "", document.referrer ? `từ ${new URL(document.referrer).hostname}` : "");
     api.meta().then(setMeta).catch(() => {});

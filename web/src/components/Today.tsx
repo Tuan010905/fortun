@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
 import Reminder, { IN_APP_BROWSER } from "./Reminder";
 import { KeyFacts, Sources } from "./Section";
+import { BAN_TINH } from "@/lib/engine";
+import { caiDat } from "@/lib/nhac";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
-import { BAN_TINH } from "@/lib/engine";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -30,7 +31,7 @@ function InstallHint() {
   }, []);
   if (installed) return null;
   if (inApp) {
-    return <p className="text-xs text-muted">Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính{BAN_TINH ? "" : " và nhận nhắc mỗi sáng"}.</p>;
+    return <p className="text-xs text-muted">Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính và nhận nhắc mỗi sáng.</p>;
   }
   if (evt) {
     return <button type="button" className="btn-ghost" onClick={() => evt.prompt()}>Cài lên màn hình chính để xem mỗi ngày</button>;
@@ -57,6 +58,8 @@ export default function Today({
   const [day, setDay] = useState(() => iso(new Date()));
   const [r, setR] = useState<TodayReport | null>(null);
   const [err, setErr] = useState("");
+  const [chuaNhac, setChuaNhac] = useState(false);
+  useEffect(() => setChuaNhac(BAN_TINH && !caiDat()), []);
 
   useEffect(() => {
     let alive = true;
@@ -108,6 +111,12 @@ export default function Today({
             <button type="button" className="btn-ghost" onClick={() => shift(1)}>›</button>
           </div>
         </div>
+        {isToday && chuaNhac && (
+          <button type="button" className="btn justify-self-start"
+            onClick={() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" })}>
+            Nhận thông báo vận hạn mỗi sáng
+          </button>
+        )}
       </div>
 
       <KeyFacts facts={[
@@ -201,12 +210,14 @@ export default function Today({
         </div>
       </div>
 
+      {isToday && <Reminder birth={birth} />}
+
       <div className="card p-5 grid gap-3">
         <h3 className="font-serif font-bold">7 ngày tới</h3>
         <div className="grid grid-cols-7 gap-1.5">
           {r.week.map((w) => (
             <button key={w.date} type="button" onClick={() => setDay(w.date)}
-              className={`rounded-lg border p-1.5 text-center ${w.date === r.date ? "border-gold bg-gold-soft" : "border-line hover:bg-surface-2"}`}>
+              className={`rounded-lg border py-1.5 px-0 text-center ${w.date === r.date ? "border-gold bg-gold-soft" : "border-line hover:bg-surface-2"}`}>
               <div className="text-xs font-semibold">{w.weekday}</div>
               <div className="text-[11px] text-muted">{w.date.slice(8, 10)}/{w.date.slice(5, 7)}</div>
               <div className="font-bold tabular-nums" style={{ color: tone(w.score) }}>{w.score}</div>
@@ -217,7 +228,6 @@ export default function Today({
           Ngày khá nhất trong tuần tới: <b>{r.best_next.weekday} {fmt(r.best_next.date)}</b> (ÂL {r.best_next.lunar}, điểm {r.best_next.score}).
         </p>
         <InstallHint />
-        {isToday && !BAN_TINH && <Reminder birth={birth} />}
       </div>
 
       <Sources method="Vận riêng = điểm của cung lưu nhật trên lá số (có tính sao lưu năm, lưu tháng), trừ điểm khi ngày xung tuổi."

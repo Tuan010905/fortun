@@ -9,10 +9,13 @@ function KhongMayChu() {
     <main className="mx-auto w-full max-w-3xl px-4 py-10 grid gap-4 text-sm leading-relaxed">
       <Link href="/" className="text-muted underline">← Về trang chủ</Link>
       <h1 className="font-serif text-3xl font-bold text-accent">Chính sách bảo mật</h1>
-      <p>Bản này không có tài khoản và không có máy chủ riêng. Lá số được tính ngay trong trình duyệt của bạn.</p>
+      <p>Bản này không có tài khoản. Lá số được tính ngay trong trình duyệt của bạn.</p>
       <ul className="list-disc pl-5 grid gap-1">
         <li><b>Hồ sơ của bạn</b> (tên, giới tính, ngày giờ sinh, bối cảnh) chỉ lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi.
           Muốn xóa, bạn xóa dữ liệu trang này trong cài đặt trình duyệt.</li>
+        <li><b>Nếu bạn bật thông báo mỗi sáng</b>, lời nhắc được tính sẵn và cất trên máy bạn. Chúng tôi chỉ giữ địa chỉ nhận thông báo do
+          trình duyệt cấp, giờ nhắc và thời điểm gửi gần nhất, không có tên hay ngày sinh. Bấm «Tắt nhắc» là xóa. Thông báo đi qua dịch vụ của
+          Apple, Google, Mozilla hoặc Microsoft, tùy máy bạn.</li>
         <li><b>Chúng tôi không ghi</b> bạn xem mục nào hay xem lá số của ai.</li>
         <li><b>Cloudflare</b>, nơi lưu trang này, xử lý thông tin kỹ thuật của mỗi lượt truy cập, ví dụ địa chỉ mạng, theo chính sách của họ.</li>
       </ul>

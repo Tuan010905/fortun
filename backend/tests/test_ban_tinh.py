@@ -89,3 +89,20 @@ def test_goi_da_dong_du_tep(tmp_path):
     assert out.returncode == 0, out.stderr[-800:]
     for (p, body), dong in zip(viec, out.stdout.splitlines(), strict=True):
         assert json.loads(dong) == json.loads(goi(p, json.dumps(body), HOM_NAY)), p
+
+
+def test_nhac_rieng_tung_la_so():
+    """Lời nhắc tính sẵn: đủ ngày, vừa khung thông báo, điểm khớp mục Hôm nay, mỗi người một khác."""
+    from datetime import timedelta
+    r = random.Random(11)
+    a = {**_ho_so(r), "name": "Nguyễn Văn An"}
+    ra = json.loads(goi("/api/nhac", json.dumps({"birth": a, "days": 60}), "2026-12-25"))["ok"]["ngay"]
+    rb = json.loads(goi("/api/nhac", json.dumps({"birth": {**_ho_so(r), "name": ""}, "days": 60}), "2026-12-25"))["ok"]["ngay"]
+    assert list(ra) == [(date(2026, 12, 25) + timedelta(i)).isoformat() for i in range(60)]
+    assert all(n["title"].startswith("An, ") and len(n["body"]) <= 210 for n in ra.values())
+    assert all(n["title"].startswith(("Thứ", "Chủ")) for n in rb.values())
+    for ngay in list(ra)[::9]:
+        hn = json.loads(goi("/api/hom-nay", json.dumps({"birth": a, "day": ngay}), "2026-12-25"))["ok"]
+        assert ra[ngay]["body"].startswith(f"Vận {hn['score']}/100")
+    assert "sang tháng 12 âm lịch" in ra["2027-01-08"]["body"]
+    assert sum(ra[k]["body"] == rb[k]["body"] for k in ra) <= 6

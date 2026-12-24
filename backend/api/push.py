@@ -83,26 +83,6 @@ def today_vn() -> date:
     return datetime.now(TZ).date()
 
 
-def morning_message(report: dict) -> dict:
-    """Tóm tắt «Hôm nay» thành một thông báo ngắn (iPhone hiện ~4 dòng)."""
-    d = date.fromisoformat(report["date"])
-    lich = report["lich"]
-    flags = [x for x, on in (("Tam Nương", lich["tam_nuong"]), ("Nguyệt Kỵ", lich["nguyet_ky"])) if on]
-    if any(r["tone"] < 0 and "xung" in r["text"] for r in report["reasons"]):
-        flags.append("xung tuổi")
-    parts = []
-    if report["do"]:
-        parts.append("Nên: " + report["do"][0].rstrip("."))
-    if report["avoid"]:
-        parts.append("Tránh: " + report["avoid"][0].rstrip("."))
-    if report["hours"]:
-        parts.append("Giờ tốt: " + ", ".join(h["chi"] for h in report["hours"][:3]))
-    title = f"{report['weekday']} {d.strftime('%d/%m')} · vận riêng {report['score']} ({report['rating'].lower()})"
-    if flags:
-        title += " · " + ", ".join(flags)
-    return {"title": title, "body": ". ".join(parts) + ".", "url": "/?tab=hom_nay", "tag": f"hom-nay-{d.isoformat()}"}
-
-
 def send(row, message: dict) -> bool:
     """Gửi 1 thông báo. Trả False và xóa đăng ký nếu điện thoại đã hủy (404/410)."""
     from pywebpush import WebPushException, webpush

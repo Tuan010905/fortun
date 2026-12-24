@@ -1,9 +1,14 @@
 {
-  // Bản ForTun không cần máy chủ: chỉ gồm tệp tĩnh, không có mã chạy trên Cloudflare (miễn phí).
+  // Bản ForTun không cần máy chủ: tệp tĩnh, cộng một Worker nhỏ hẹn giờ gửi thông báo mỗi sáng (đều trong gói miễn phí).
   // Dựng trước bằng scripts/dung_ban_tinh.py, rồi: npx wrangler@4.177.0 deploy
+  // Khóa riêng VAPID_JWK là secret trên Cloudflare; bản cất trên máy ở backend/data/vapid-cloudflare.json (không lên git).
   "name": "fortun",
+  "main": "./nhac-worker.mjs",
   "compatibility_date": "2026-12-17",
-  "assets": { "directory": "./ban-tinh", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "assets": { "directory": "./ban-tinh", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "vars": { "VAPID_KHOA": "BOWMjGDUviACbC5MEPwrNmaudsiaIyjX0oPnlv5MMKQ03QOD8hHWPZ6pVfZ2SAyq-n_twCnnnhhfqqTICozmrkk", "LIEN_HE": "https://fortun.hoc-cung-tun.workers.dev" },
+  "d1_databases": [{ "binding": "DB", "database_name": "fortun-nhac", "database_id": "d44e8364-11b9-4590-94e7-af9c995b5d3b", "migrations_dir": "nhac-d1" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
   "workers_dev": true,
   "preview_urls": false
 }

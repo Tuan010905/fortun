@@ -70,7 +70,7 @@ def main():
                        env={**os.environ, "NEXT_PUBLIC_BAN_TINH": "1", "NEXT_PUBLIC_ENGINE_V": v, "NEXT_DIST_DIR": "ban-tinh"})
     finally:
         (WEB / "tsconfig.json").write_bytes(tsconfig)
-    for thua in ("admin", "admin.html", "admin.txt", "tarot", "brand", "sw.js"):       # không thuộc bản này
+    for thua in ("admin", "admin.html", "admin.txt", "tarot", "brand"):       # không thuộc bản này
         p = RA / thua
         if p.is_dir():
             shutil.rmtree(p)

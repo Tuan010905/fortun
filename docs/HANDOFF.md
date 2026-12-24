@@ -161,3 +161,15 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - `tuvi/vanthang.py`: cung tháng đọc như Mệnh của tháng, 5 mảng, điểm nóng Tứ Hóa (tháng chạm năm hoặc gốc), đối chiếu cách khởi từ Tiểu hạn. Điểm chung của tháng vẫn lấy như `month_forecast`, có bài kiểm thử giữ hai nơi bằng nhau.
 - Lời luận ở `knowledge/van_thang.yaml`: 15 nhóm sao × 6 mảng (thêm học hành). Dưới 19 tuổi không luận tiền bạc và tình cảm.
 - Nguồn hai cách tính: https://github.com/SylarLong/iztro , https://sonchu.vn/nghien-cuu/chuong-18-nguyet-van , https://tuvisonkhiem.vn/nguyet-van/ , https://ginowu001.pixnet.net/blog/posts/9230712716
+
+## Thông báo mỗi sáng trên bản Cloudflare (24/12/2026)
+
+- Điện thoại tính sẵn 90 ngày lời nhắc (`backend/tuvi/nhac.py`, gọi qua `/api/nhac` của `ban_tinh.py`) và cất trong Cache `fortun-nhac`
+  (`web/src/lib/nhac.ts`). Cloudflare không nhận tên hay ngày sinh.
+- `web/nhac-worker.mjs`: Worker + D1 `fortun-nhac`, chạy mỗi 5 phút, tối đa 40 máy một lượt (gói miễn phí cho 50 lượt gọi ra ngoài),
+  gửi bù trong 3 giờ. Tín hiệu gửi đi rỗng, `web/public/sw.js` lấy lời nhắc của ngày hôm đó ra hiện.
+- Khóa ký: secret `VAPID_JWK` trên Cloudflare, bản cất ở `backend/data/vapid-cloudflare.json` (không lên git). Mất khóa thì tạo khóa mới,
+  sửa `VAPID_KHOA` trong `wrangler.jsonc`; máy người dùng tự đăng ký lại ở lần mở app sau.
+- Thử: `cd web && node --test sw.test.mjs nhac-worker.test.mjs`. Thử tại chỗ cần `web/.dev.vars` và `wrangler d1 migrations apply fortun-nhac --local`;
+  gọi `/cdn-cgi/handler/scheduled` để chạy hẹn giờ.
+- Bản đầy đủ trên máy Mac dùng chung câu chữ của `nhac.py`, vẫn gửi bằng `api/push.py`.

@@ -31,6 +31,7 @@ from tuvi.combos import Context
 from tuvi.narrative import Narrator, detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, pick_days
+from tuvi.nhac import nhieu_ngay
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
@@ -640,8 +641,8 @@ def _check_endpoint(url: str) -> None:
 
 
 def _morning_for(birth_json: str) -> dict:
-    c = BirthInput(**json.loads(birth_json)).chart()
-    return push.morning_message(today_report(c, push.today_vn()))
+    b = BirthInput(**json.loads(birth_json))
+    return next(iter(nhieu_ngay(b.chart(), push.today_vn(), 1, b.user_context()).values()))
 
 
 @app.get("/api/push/key")
