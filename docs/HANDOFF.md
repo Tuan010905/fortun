@@ -155,3 +155,9 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - `.espresso` là khối nâu đậm (trang chủ, màn hình chờ). `.khung` là khung hai viền của lá số. Nút nằm trong `@layer components` để `hidden`, `lg:hidden` đè được.
 - Chữ tiêu đề: Noto Serif Display. Hình trang chủ `ThienBan.tsx`: 12 địa chi quanh chòm Bắc Đẩu, vị trí sao tính từ xích kinh, xích vĩ thật.
 - Đổi màu logo thì sửa `web/src/app/icon.svg`, `Logo.tsx` và `scripts/make_icons.py` rồi chạy lại script (cần Pillow).
+
+## Vận tháng (24/12/2026)
+- Mục riêng Tử Vi › Vận tháng (`VanThang.tsx`, `/api/thang`), mở ra là tháng âm đang sống; Hôm nay và Vận năm đều dẫn sang. Vận năm chỉ còn lưới tháng.
+- `tuvi/vanthang.py`: cung tháng đọc như Mệnh của tháng, 5 mảng, điểm nóng Tứ Hóa (tháng chạm năm hoặc gốc), đối chiếu cách khởi từ Tiểu hạn. Điểm chung của tháng vẫn lấy như `month_forecast`, có bài kiểm thử giữ hai nơi bằng nhau.
+- Lời luận ở `knowledge/van_thang.yaml`: 15 nhóm sao × 6 mảng (thêm học hành). Dưới 19 tuổi không luận tiền bạc và tình cảm.
+- Nguồn hai cách tính: https://github.com/SylarLong/iztro , https://sonchu.vn/nghien-cuu/chuong-18-nguyet-van , https://tuvisonkhiem.vn/nguyet-van/ , https://ginowu001.pixnet.net/blog/posts/9230712716

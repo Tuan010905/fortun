@@ -3,7 +3,7 @@
 import { BAN_TINH } from "@/lib/engine";
 import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
-import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearForecast, YearResponse } from "@/lib/api";
+import { Action, api, Birth, ChartResponse, YearForecast, YearResponse } from "@/lib/api";
 import { Paragraph, RichText } from "./Narrative";
 import { ScoreBar } from "./PalacePanel";
 import SaoHan from "./SaoHan";
@@ -69,21 +69,6 @@ function Actions({ nen, tranh }: { nen: Action[]; tranh: Action[] }) {
   );
 }
 
-function DayCalendar({ days }: { days: DayForecast[] }) {
-  return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-1.5">
-      {days.map((d) => (
-        <div key={d.lunar_day} title={`${d.can_chi} · cung ${d.cung}${d.notes.length ? " · " + d.notes.join(", ") : ""}`}
-          className={`rounded-md p-1.5 text-center border ${d.tag === "tot" ? "border-good bg-good-soft" : d.tag === "can_than" ? "border-bad bg-bad-soft" : "border-line bg-surface"}`}>
-          <div className="text-sm font-semibold">{d.lunar_day}</div>
-          <div className="text-[10px] text-muted">{d.solar.slice(8, 10)}/{d.solar.slice(5, 7)}</div>
-          <div className="h-1 mt-1 rounded-full" style={{ background: tone(d.score) }} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function Forecast({
   birth,
   chart,
@@ -92,19 +77,19 @@ export default function Forecast({
   onAskAI,
   aiEnabled,
   onHighlight,
+  onMonth,
 }: {
   birth: Birth;
   chart: ChartResponse;
   currentYear: number;
   onYearStars: (y: YearForecast | null) => void;
   onHighlight: (h: { positions: number[]; stars: string[] }) => void;
-  onAskAI: (task: "nam" | "thang", year: number, month?: number) => void;
+  onAskAI: (task: "nam", year: number) => void;
+  onMonth: (year: number, label: string) => void;
   aiEnabled: boolean;
 }) {
   const [year, setYear] = useState(currentYear);
   const [data, setData] = useState<YearResponse | null>(null);
-  const [month, setMonth] = useState<MonthForecast | null>(null);
-  const [days, setDays] = useState<DayForecast[] | null>(null);
   const [err, setErr] = useState("");
 
   useEffect(() => {
@@ -113,29 +98,21 @@ export default function Forecast({
       if (!alive) return;
       setData(d);
       onYearStars(d.year);
-      setMonth(null);
-      setDays(null);
     }).catch((e) => setErr(e.message));
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [birth, year]);
 
-  const pickMonth = (m: MonthForecast) => {
-    setMonth(m);
-    setDays(null);
-    api.days(birth, year, m.month, m.leap).then((d) => setDays(d.days)).catch((e) => setErr(e.message));
-  };
-
   const y = data?.year;
   const sh = data?.sao_han;
   const best = data?.months.length ? [...data.months].sort((a, b) => b.score - a.score)[0] : null;
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       {/* Chọn năm xem — mọi phần bên dưới đi từ rộng tới hẹp: cả đời → năm → tháng → ngày */}
       <div className="card p-4 flex flex-wrap items-center gap-3 justify-between">
         <div className="text-sm"><span className="text-muted">Đang xem năm</span> <b className="font-serif text-lg">{year}{y ? ` · ${y.can_chi}` : ""}</b>
           {y && y.tuoi >= 1 && <span className="text-muted"> · {y.tuoi} tuổi</span>}</div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button className="btn-ghost whitespace-nowrap" type="button" onClick={() => setYear(year - 1)}>‹ Năm trước</button>
           <input className="input !w-28 text-center" type="number" value={year} min={1901} max={2099}
             onChange={(e) => setYear(Number(e.target.value))} aria-label="Năm xem" />
@@ -192,45 +169,28 @@ export default function Forecast({
       {data?.sao_han && <SaoHan d={data.sao_han} />}
 
       {data && data.months.length > 0 && (
-        <div className="card p-5 grid gap-4">
+        <div className="card p-5 grid gap-3">
           <h3 className="font-serif font-bold text-lg">Từng tháng năm {year} (âm lịch)</h3>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2">
             {data.months.map((m) => (
-              <button key={m.label} type="button" onClick={() => pickMonth(m)}
-                className={`rounded-lg border p-2.5 text-left ${month?.label === m.label ? "border-gold bg-gold-soft" : "border-line bg-surface hover:bg-surface-2"}`}>
+              <button key={m.label} type="button" onClick={() => onMonth(year, m.label)}
+                className="rounded-lg border p-2.5 text-left border-line bg-surface hover:bg-surface-2">
                 <div className="flex justify-between items-baseline">
                   <span className="font-semibold text-sm">{m.label}</span>
                   <span className="font-bold tabular-nums" style={{ color: tone(m.score) }}>{m.score}</span>
                 </div>
                 <div className="text-[11px] text-muted">{m.can_chi} · từ {m.solar_start.slice(8, 10)}/{m.solar_start.slice(5, 7)}</div>
-                <div className="text-[11px]">{m.rating} · {m.focus_domain}</div>
+                <div className="text-[11px]">{m.rating}</div>
               </button>
             ))}
           </div>
-          {month && (
-            <div className="grid gap-3 border-t border-line pt-4">
-              <div className="flex flex-wrap justify-between gap-2 items-baseline">
-                <h4 className="font-serif font-bold">{month.label} ({month.can_chi}) — trọng tâm: {month.focus_domain}</h4>
-                <span className="text-sm text-muted">Lưu nguyệt tại cung {month.cung}</span>
-              </div>
-              <div className="text-sm text-muted">
-                Tứ Hóa tháng: {month.tu_hoa.map((h) => `${h.hoa.replace("Hóa ", "")} (${h.star}) → ${h.cung}`).join(" · ")}
-              </div>
-              <Actions nen={month.actions.nen} tranh={month.actions.tranh} />
-              <div className="grid gap-2">
-                <div className="text-sm font-semibold">Lịch ngày trong tháng <span className="font-normal text-muted">(xanh: ngày thuận cho bạn, đỏ: nên cẩn trọng)</span></div>
-                {days ? <DayCalendar days={days} /> : <p className="text-sm text-muted">Đang tính…</p>}
-              </div>
-              {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
-                onClick={() => onAskAI("thang", year, month.month)}>✦ Luận chi tiết tháng này bằng AI</button>}
-            </div>
-          )}
+          <p className="text-xs text-muted">Bấm vào một tháng để xem công việc, tiền bạc, tình cảm, sức khỏe và ngày nên dùng của tháng đó.</p>
         </div>
       )}
 
-      <Sources method="Điểm năm = Đại vận 35% + Lưu Thái Tuế 35% + Tiểu vận 30%, mỗi phần là điểm cung tương ứng khi có sao lưu năm; tháng dùng lưu nguyệt, ngày dùng lưu nhật."
+      <Sources method="Điểm năm = Đại vận 35% + Lưu Thái Tuế 35% + Tiểu vận 30%, mỗi phần là điểm cung tương ứng khi có sao lưu năm."
         items={[
-          "Đại vận, tiểu vận, lưu niên, lưu nguyệt, lưu nhật: Tử Vi Đẩu Số Nam phái.",
+          "Đại vận, tiểu vận, lưu niên: Tử Vi Đẩu Số Nam phái.",
           "Sao hạn (Cửu Diệu), 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc: tín ngưỡng dân gian Việt Nam — hệ thống khác Tử Vi, đối chiếu nhiều nguồn lịch vạn niên.",
           "Tỉ lệ 35/35/30 là quy ước của ForTun, chưa hiệu chỉnh bằng dữ liệu thật.",
         ]} />

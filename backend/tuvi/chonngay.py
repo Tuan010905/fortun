@@ -13,7 +13,7 @@ from datetime import date, timedelta
 
 from .chart import Chart
 from .constants import CAN, CHI, GIO_KHUNG, tam_hop_group
-from .forecast import LUC_HOP, LUC_XUNG, day_forecast, month_forecast
+from .forecast import LUC_HOP, LUC_XUNG, NGUYET_KY, TAM_NUONG, day_forecast, month_forecast
 from .lunar import _sun_longitude, default_tz, jd_from_date, solar_to_lunar
 from .schools import HOA_NAMES
 
@@ -22,8 +22,6 @@ THAN = ["Thanh Long", "Minh Đường", "Thiên Hình", "Chu Tước", "Kim Qu�
 HOANG_DAO = {"Thanh Long", "Minh Đường", "Kim Quỹ", "Thiên Đức", "Ngọc Đường", "Tư Mệnh"}
 TRUC = ["Kiến", "Trừ", "Mãn", "Bình", "Định", "Chấp", "Phá", "Nguy", "Thành", "Thu", "Khai", "Bế"]
 CAN_XUNG = {0: 6, 6: 0, 1: 7, 7: 1, 2: 8, 8: 2, 3: 9, 9: 3}
-TAM_NUONG = {3, 7, 13, 18, 22, 27}
-NGUYET_KY = {5, 14, 23}
 
 # Ghép lịch với vận riêng: vận riêng (điểm ngày theo lá số, như tab «Hôm nay») chiếm 40% phần chênh so với 50;
 # vận riêng dưới 40 thì ngày không được xếp «tốt nhất» và điểm bị chặn ở mức «bình» — để hai tab không nói ngược nhau.

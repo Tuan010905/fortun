@@ -93,6 +93,11 @@ def dau_quan_pos(chart: Chart, year: int) -> int:
     return m12(chi - (chart.lunar_month - 1) + chart.hour_chi)
 
 
+def thang_gieng_tieu_han(chart: Chart, year: int) -> int:
+    """Cách thứ hai (Vân Đằng Thái Thứ Lang): khởi từ cung Tiểu hạn thay vì Thái Tuế, rồi đếm như trên."""
+    return m12(tieu_van_pos(chart, year) - (chart.lunar_month - 1) + chart.hour_chi)
+
+
 def luu_nguyet(chart: Chart, year: int) -> list[dict]:
     """12 tháng âm lịch của năm xem (thêm tháng nhuận nếu có)."""
     first = dau_quan_pos(chart, year)

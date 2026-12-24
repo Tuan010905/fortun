@@ -53,6 +53,8 @@ TIPS = {
     },
 }
 
+TAM_NUONG = {3, 7, 13, 18, 22, 27}
+NGUYET_KY = {5, 14, 23}
 LUC_XUNG = {0: 6, 1: 7, 2: 8, 3: 9, 4: 10, 5: 11, 6: 0, 7: 1, 8: 2, 9: 3, 10: 4, 11: 5}
 LUC_HOP = {0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6}
 
@@ -203,7 +205,8 @@ def day_forecast(chart: Chart, year: int, month: int, leap: bool = False) -> lis
             s += 5
             notes.append(f"Ngày {CHI[d['chi']]} lục hợp tuổi {CHI[chart.year_chi]}")
         s = max(5, min(95, s))
-        days.append({**d, "cung": chart.palaces[d["pos"]].name, "score": s, "rating": _label(s), "notes": notes})
+        days.append({**d, "cung": chart.palaces[d["pos"]].name, "score": s, "rating": _label(s), "notes": notes,
+                     "kieng": "Tam Nương" if d["lunar_day"] in TAM_NUONG else "Nguyệt Kỵ" if d["lunar_day"] in NGUYET_KY else ""})
     ranked = sorted(days, key=lambda x: -x["score"])
     good = {d["lunar_day"] for d in ranked[:4]}
     bad = {d["lunar_day"] for d in ranked[-3:]}

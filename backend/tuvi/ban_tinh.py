@@ -20,6 +20,7 @@ from .narrative import Narrator, detailed_reading
 from .saohan import sao_han_year
 from .schools import SCHOOLS
 from .today import today_report
+from .vanthang import van_thang
 from .verify import EVENT_KINDS, build_questions, rectify, score_answers
 
 _FIELDS = {"name": "", "gender": None, "year": None, "month": None, "day": None, "hour": 12, "minute": 0,
@@ -86,6 +87,10 @@ def _nam(b, today):
             "sao_han": sao_han_year(c, y, fc["score"], fc["label"])}
 
 
+def _van_thang(b, today):
+    return van_thang(_chart(b["birth"]), b.get("year") or today.year, _ctx(b["birth"]))
+
+
 def _cac_ngay(b, _today):
     try:
         return {"days": day_forecast(_chart(b["birth"]), b["year"], b["month"], bool(b.get("leap")))}
@@ -128,7 +133,7 @@ def _dinh_gio(b, _today):
 
 
 DUONG_DAN = {
-    "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
+    "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
     "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
     "/api/thuat-ngu": lambda b, t: kb()["thuat_ngu"],
     "/api/verify/questions": lambda b, t: {"questions": build_questions(_chart(b), t.year)},

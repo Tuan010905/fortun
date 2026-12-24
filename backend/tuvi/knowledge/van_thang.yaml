@@ -1,0 +1,140 @@
+# Vận từng tháng. ForTun tự viết, dựa trên nghĩa truyền thống của sao và cung.
+# cung: tháng rơi vào cung gốc nào thì chuyện gì được đặt lên bàn (chu_de) và cách dùng tháng đó (dung).
+cung:
+  Mệnh: {chu_de: "chuyện của chính bạn, từ sức lực, hình ảnh tới một quyết định cá nhân", dung: "Tự quyết việc đang chờ mình gật đầu, đừng đợi người khác đẩy"}
+  Phụ Mẫu: {chu_de: "cha mẹ, cấp trên, giấy tờ và người lớn tuổi", dung: "Gọi về nhà, xử lý hồ sơ còn treo, xin ý kiến người đi trước"}
+  Phúc Đức: {chu_de: "tâm trạng, giấc ngủ và việc trong họ", dung: "Chừa thời gian nghỉ thật sự, việc họ hàng thì góp phần vừa sức"}
+  Điền Trạch: {chu_de: "nhà cửa, chỗ ở, đồ đạc và tài sản cố định", dung: "Sửa sang, dọn dẹp, rà lại giấy tờ nhà đất hoặc hợp đồng thuê"}
+  Quan Lộc: {chu_de: "công việc, vị trí và cách người khác đánh giá năng lực của bạn", dung: "Đặt một mục tiêu công việc rõ cho tháng và báo kết quả đúng hạn"}
+  Nô Bộc: {chu_de: "bạn bè, đồng nghiệp, đối tác và người làm cùng", dung: "Xem lại ai đáng tin để giao việc, khoản nợ với bạn bè thì nói cho rõ"}
+  Thiên Di: {chu_de: "đi lại, ra ngoài và gặp người mới", dung: "Đi gặp trực tiếp thay vì nhắn tin, chuẩn bị kỹ trước mỗi chuyến đi"}
+  Tật Ách: {chu_de: sức khỏe và những việc tồn đọng làm bạn mệt, dung: "Giảm bớt đầu việc, ngủ đủ, đi khám nếu có triệu chứng kéo dài"}
+  Tài Bạch: {chu_de: "tiền vào, tiền ra và cách bạn giữ tiền", dung: "Ngồi lại với sổ thu chi, đòi khoản cần đòi, trả khoản cần trả"}
+  Tử Tức: {chu_de: "con cái, người nhỏ tuổi hơn và thứ bạn đang gây dựng", dung: "Dành giờ cố định cho con hoặc cho dự án riêng của mình"}
+  Phu Thê: {chu_de: chuyện hai người và người cộng tác gần nhất, dung: "Hẹn một buổi nói chuyện riêng, không điện thoại, không bàn việc khác"}
+  Huynh Đệ: {chu_de: "anh chị em, bạn thân và việc chung vốn, chung sức", dung: "Hỏi thăm anh chị em, việc chung thì chia phần rõ trước khi bắt tay"}
+
+# chính tinh thủ cung tháng: cách làm việc hợp nhất trong tháng
+chinh_tinh:
+  Tử Vi: Đứng ra cầm trịch được, miễn là chịu nghe một ý trái chiều
+  Thiên Cơ: "Hợp tính toán, học cái mới, đổi cách làm; dở ở chỗ nghĩ nhiều mà chốt chậm"
+  Thái Dương: "Việc càng công khai càng dễ được giúp, nhớ đừng ôm việc của người khác"
+  Vũ Khúc: "Làm bằng con số và thời hạn cụ thể sẽ hiệu quả hơn nói tình cảm"
+  Thiên Đồng: "Đi chậm mà dễ chịu, hợp hòa giải và nghỉ ngơi hơn là lao vào việc khó"
+  Liêm Trinh: "Giữ đúng luật, đúng hẹn, tránh vùng nhập nhằng về giấy tờ và quan hệ"
+  Thiên Phủ: "Hợp giữ và vun thứ đang có, chưa cần mở thêm mặt trận"
+  Thái Âm: "Làm lặng lẽ, chuẩn bị kỹ phía sau, kết quả tới từ việc tích dần"
+  Tham Lang: "Nhiều lời mời và ham muốn, chọn đúng một thứ để theo"
+  Cự Môn: "Lời nói quyết định phần lớn kết quả: nói rõ, viết lại, đừng cãi thắng"
+  Thiên Tướng: "Hợp làm người đứng giữa dàn xếp, đọc kỹ điều khoản trước khi ký"
+  Thiên Lương: "Có người lớn hoặc người có chuyên môn đỡ, nên chủ động hỏi"
+  Thất Sát: "Việc cần quyết nhanh thì quyết được, nhưng tính đường lui trước"
+  Phá Quân: "Dễ phải bỏ cái cũ làm lại, dọn thứ hỏng trước rồi hãy dựng cái mới"
+
+# ảnh hưởng của sao theo mảng. y: điều dễ xảy ra; lam: việc nên làm
+sao:
+  Hóa Lộc:
+    cong_viec: {y: việc trôi hơn và có thêm cơ hội hoặc khách, lam: Nhận thêm một việc có thể đo được kết quả}
+    hoc: {y: học vào hơn và dễ gặp thầy hợp, lam: Học phần khó nhất trong tháng này}
+    tien: {y: có thêm nguồn thu hoặc khoản đang chờ về tới tay, lam: "Chốt khoản thu, báo giá, đòi nợ cũ rồi cất riêng một phần"}
+    tinh_cam: {y: hai bên dễ chiều nhau và dễ mở lời, lam: Nói điều muốn nói và hẹn một dịp vui chung}
+    suc_khoe: {y: người khỏe và ăn ngủ khá, lam: Dựng lại nếp vận động khi đang có sức}
+    nha: {y: nhà có tin vui hoặc thêm đồ đạc cần thiết, lam: "Làm việc mua sắm, sửa chữa đã tính từ trước"}
+  Hóa Quyền:
+    cong_viec: {y: tiếng nói của bạn nặng hơn và dễ được giao quyền, lam: "Xin quyền quyết cụ thể, kèm trách nhiệm cụ thể"}
+    hoc: {y: ý chí mạnh và chịu được áp lực thi cử, lam: Đặt lịch học cứng và giữ nó}
+    tien: {y: bạn chủ động được giá và điều kiện, lam: "Thương lượng lại lương, giá hoặc điều khoản"}
+    tinh_cam: {y: hai bên dám nói rõ mình muốn gì, lam: Hỏi ý người kia trước khi quyết thay}
+    suc_khoe: {y: sức bật tốt nhưng dễ gắng quá, lam: Tập đều thay vì tập nặng}
+    nha: {y: việc nhà có người đứng ra quyết, lam: Chốt việc nhà còn bàn dở và ghi rõ ai lo phần nào}
+  Hóa Khoa:
+    cong_viec: {y: được ghi nhận và giấy tờ đi thuận, lam: "Nộp hồ sơ, báo cáo hoặc xin xác nhận trong tháng này"}
+    hoc: {y: thi cử và bài vở sáng sủa, lam: "Nộp bài, đăng ký thi hoặc xin thư giới thiệu"}
+    tien: {y: tiền tới qua uy tín và giấy tờ rõ ràng, lam: "Dọn hóa đơn, hợp đồng, thuế cho gọn"}
+    tinh_cam: {y: hiểu lầm dễ được gỡ bằng lời tử tế, lam: "Xin lỗi hoặc giải thích chuyện cũ, người kia đang dễ nghe"}
+    suc_khoe: {y: dễ gặp đúng thầy đúng thuốc, lam: Đặt lịch khám định kỳ còn trễ}
+    nha: {y: giấy tờ nhà cửa dễ xong, lam: "Làm thủ tục nhà đất, hộ khẩu, hợp đồng thuê"}
+  Hóa Kỵ:
+    cong_viec: {y: "dễ bị hiểu sai, phải làm lại hoặc vướng thủ tục", lam: "Xác nhận mọi việc bằng văn bản, chưa nên nghỉ việc vì một phút giận"}
+    hoc: {y: dễ rối và mất tập trung vì chuyện ngoài lề, lam: Cắt bớt một môn phụ hoặc một thói quen gây xao nhãng}
+    tien: {y: tiền kẹt hoặc chi ra vì chuyện ngoài dự tính, lam: "Không cho vay, không bảo lãnh, khoản lớn chờ sang tháng"}
+    tinh_cam: {y: dễ suy diễn rồi giận nhau vì chuyện nhỏ, lam: Hỏi thẳng một câu thay vì đoán và đừng quyết chuyện lớn lúc giận}
+    suc_khoe: {y: việc cũ trong người dễ tái lại hoặc ngủ kém, lam: "Ngủ sớm, có dấu hiệu lạ thì đi khám sớm"}
+    nha: {y: việc nhà dây dưa hoặc phát sinh hỏng hóc, lam: "Hoãn đặt cọc nhà đất, kiểm tra điện nước và giấy tờ"}
+  Lộc Tồn:
+    cong_viec: {y: việc đều và chắc chân, lam: Giữ khách quen và việc đang chạy tốt}
+    hoc: {y: kiến thức nền vững lên, lam: Ôn chắc phần cơ bản}
+    tien: {y: "tiền vào đều, hợp giữ hơn là tung ra", lam: Trích ngay một khoản để dành khi tiền về}
+    tinh_cam: {y: tình cảm ổn nhưng ít lời, lam: Nói lời quan tâm ra miệng}
+    suc_khoe: {y: thể trạng ổn định, lam: Giữ nguyên giờ ăn giờ ngủ}
+    nha: {y: nhà cửa yên và giữ được của, lam: Bảo dưỡng thứ đang có trước khi mua thêm}
+  Kình Dương:
+    cong_viec: {y: có người cạnh tranh hoặc va chạm thẳng mặt, lam: "Tranh luận bằng số liệu, không bằng giọng nói"}
+    hoc: {y: áp lực so bì với người khác, lam: So với chính mình tháng trước}
+    tien: {y: dễ chi vì nóng ruột hoặc tranh mua, lam: Khoản lớn chờ ba ngày rồi mới chuyển tiền}
+    tinh_cam: {y: lời qua tiếng lại dễ thành tổn thương, lam: "Đang giận thì dừng, nói tiếp vào hôm sau"}
+    suc_khoe: {y: dễ trầy xước hoặc va quệt, lam: "Lái xe chậm, cẩn thận với dao kéo và máy móc"}
+    nha: {y: trong nhà hoặc với hàng xóm dễ gắt gỏng, lam: Việc tranh chấp nên có người thứ ba đứng giữa}
+  Đà La:
+    cong_viec: {y: việc chậm và bị kéo dài hơn dự tính, lam: Cộng thêm một phần ba thời gian vào mọi thời hạn}
+    hoc: {y: học lâu vào và hay trì hoãn, lam: Chia bài thành phần nhỏ nửa giờ}
+    tien: {y: tiền về trễ, lam: Chừa sẵn tiền mặt cho một tháng chi tiêu}
+    tinh_cam: {y: chuyện khó nói bị để đó nên càng nặng, lam: "Chọn một chuyện nhỏ, nói cho xong"}
+    suc_khoe: {y: mệt dai và lâu hồi, lam: "Giảm việc phụ, nghỉ đủ trước khi thấy kiệt"}
+    nha: {y: việc sửa sang hoặc giấy tờ nhà kéo dài, lam: Thỏa thuận thời hạn và mức phạt trước khi thuê thợ}
+  Thiên Mã:
+    cong_viec: {y: "phải đi lại, đổi chỗ hoặc đổi nhịp làm việc", lam: "Gom việc cần đi vào cùng một tuần, giữ giấy tờ gọn"}
+    hoc: {y: lịch học xáo trộn hoặc phải di chuyển, lam: Chuẩn bị tài liệu học được trên đường}
+    tien: {y: "tiền ra vào nhanh, tốn cho đi lại", lam: Đặt trước hạn mức cho việc đi lại}
+    tinh_cam: {y: xa nhau hoặc gặp nhau ở nơi mới, lam: Hẹn trước lịch gọi và lịch gặp}
+    suc_khoe: {y: di chuyển nhiều nên dễ đuối, lam: Để một ngày trống sau mỗi chuyến đi}
+    nha: {y: có dịp dời chỗ hoặc sắp xếp lại nhà, lam: Chuyển đồ hay sửa nhỏ thì làm gọn một đợt}
+  Không Kiếp:
+    cong_viec: {y: kế hoạch dễ hụt vào phút cuối, lam: Luôn có phương án hai và đừng nói trước việc chưa chắc}
+    hoc: {y: dễ chán giữa chừng, lam: Học cùng một người để giữ nhịp}
+    tien: {y: dễ hao vì món lời nghe quá hay, lam: Tránh xa lời mời lãi cao và đầu tư theo lời kể}
+    tinh_cam: {y: có lúc thấy trống và xa cách, lam: "Đừng thử lòng nhau, hãy nói mình đang cần gì"}
+    suc_khoe: {y: người dễ bồn chồn và thiếu sức, lam: "Ăn đúng bữa, bớt thức khuya"}
+    nha: {y: đồ hỏng hoặc mất mát lặt vặt, lam: Khóa cửa kỹ và chưa đặt cọc nhà đất}
+  Hỏa Linh:
+    cong_viec: {y: việc gấp dồn tới bất ngờ, lam: Để trống một buổi mỗi tuần cho việc phát sinh}
+    hoc: {y: nóng ruột nên học vội, lam: "Làm lại bài sai, đừng chạy tiếp bài mới"}
+    tien: {y: dễ quyết vội rồi tiếc, lam: Không mua khi đang vui quá hoặc bực quá}
+    tinh_cam: {y: nóng lên nhanh mà nguội cũng nhanh, lam: Đếm tới mười trước khi trả lời tin nhắn}
+    suc_khoe: {y: "nóng trong, ngủ chập chờn", lam: "Uống đủ nước, bớt đồ cay và cà phê chiều"}
+    nha: {y: trong nhà dễ to tiếng, lam: Kiểm tra bếp và ổ điện}
+  Khôi Việt:
+    cong_viec: {y: có người trên hoặc người ngoài mở lối, lam: "Nhờ giới thiệu, xin gặp người bạn vẫn ngại nhắn"}
+    hoc: {y: được thầy cô hoặc đàn anh chỉ cho, lam: Mang câu hỏi cụ thể tới hỏi}
+    tien: {y: có người mách mối làm ăn tốt, lam: "Nghe rồi tự kiểm tra lại, đừng bỏ qua"}
+    tinh_cam: {y: có người vun vào hoặc hòa giải, lam: Nhận lời mời của người quen}
+    suc_khoe: {y: dễ được người có chuyên môn giúp, lam: Hỏi bác sĩ điều vẫn thắc mắc}
+    nha: {y: việc nhà có người lớn đỡ lời, lam: Nhờ người lớn nói giúp chuyện khó}
+  Xương Khúc:
+    cong_viec: {y: "viết lách, trình bày và giấy tờ thuận", lam: "Trình bày ý tưởng, ký giấy sau khi đọc kỹ"}
+    hoc: {y: trí nhớ và diễn đạt tốt, lam: Viết lại bài bằng lời của mình}
+    tien: {y: thêm thu từ nghề hoặc từ chữ nghĩa, lam: Chào bán đúng kỹ năng của mình}
+    tinh_cam: {y: lời hay dễ chạm lòng, lam: Viết một lá thư hoặc tin nhắn tử tế}
+    suc_khoe: {y: đầu óc sáng nhưng dễ nghĩ nhiều, lam: Tắt màn hình một giờ trước khi ngủ}
+    nha: {y: giấy tờ và chuyện học của người nhà thuận, lam: Sắp lại hồ sơ gia đình}
+  Tả Hữu:
+    cong_viec: {y: có người xắn tay làm cùng, lam: "Chia việc ra, đừng làm một mình"}
+    hoc: {y: học nhóm có kết quả, lam: Lập nhóm nhỏ hai ba người}
+    tien: {y: có người góp sức kiếm thêm, lam: Hợp tác nhỏ và chia phần trước}
+    tinh_cam: {y: bạn bè hai bên đỡ cho chuyện tình cảm, lam: "Giới thiệu nhau với bạn bè, gia đình"}
+    suc_khoe: {y: có người nhắc và chăm, lam: Rủ một người tập cùng}
+    nha: {y: việc nhà có người phụ, lam: Phân việc cho từng người trong nhà}
+  Đào Hồng:
+    cong_viec: {y: được lòng khách và đồng nghiệp, lam: "Làm việc cần gặp gỡ, giới thiệu, bán hàng"}
+    hoc: {y: dễ vui bạn mà lơ bài, lam: Học xong rồi mới đi chơi}
+    tien: {y: tốn cho làm đẹp và tiệc tùng, lam: Đặt hạn mức cho khoản vui chơi}
+    tinh_cam: {y: có duyên gặp gỡ và không khí ấm lên, lam: "Người chưa có đôi nên nhận lời gặp, người có đôi thì làm mới buổi hẹn"}
+    suc_khoe: {y: vui nên quên nghỉ, lam: Giữ giờ ngủ cả khi có tiệc}
+    nha: {y: trong nhà có hỷ sự hoặc khách tới, lam: Mời một bữa cơm chung}
+  Tang Hổ:
+    cong_viec: {y: không khí nặng và dễ nhận tin không vui, lam: Lùi việc cần tâm trạng tốt sang tuần khác}
+    hoc: {y: buồn chuyện khác nên khó tập trung, lam: Nói với người thân hoặc thầy cô}
+    tien: {y: có khoản chi cho người thân hoặc hiếu hỷ, lam: Để sẵn một khoản dự phòng}
+    tinh_cam: {y: chuyện buồn cũ hay quay lại, lam: "Nghe nhau nói hết, đừng vội khuyên"}
+    suc_khoe: {y: tinh thần xuống kéo cơ thể xuống theo, lam: "Ra ngoài đi bộ mỗi ngày, buồn kéo dài thì tìm người giúp"}
+    nha: {y: lo cho người lớn tuổi trong nhà, lam: "Về thăm, đưa người lớn đi khám nếu cần"}

@@ -18,7 +18,9 @@ Các điểm dưới đây là **khác biệt giữa các nguồn** hoặc **n�
 | Tứ Hóa năm Canh | Nam phái: Âm Khoa, Đồng Kỵ | Thiên Lương: Đồng Khoa, Âm Kỵ | Người dùng chọn được phái |
 | Tứ Hóa năm Nhâm | Thiên Phủ Khoa | Thiên Phủ Khoa | Trung Châu dùng Tả Phù |
 | Tiểu vận | Nam thuận, Nữ nghịch | giống | |
-| Đẩu Quân / lưu nguyệt | Từ Thái Tuế năm xem đếm nghịch đến tháng sinh, thuận đến giờ sinh = tháng Giêng | — | |
+| Đẩu Quân / lưu nguyệt | Từ Thái Tuế năm xem đếm nghịch đến tháng sinh, thuận đến giờ sinh = tháng Giêng | Khởi từ cung Tiểu hạn, đếm như vậy (1 trong 3 cách của Thái Thứ Lang); có người đếm thuận/thuận hoặc lấy thẳng cung Tiểu hạn | Khác phái thật sự. App dùng cách Thái Tuế (khẩu quyết An Đẩu Quân, iztro), mục Vận tháng hiện cả cách Tiểu hạn để đối chiếu. **Cần người am hiểu chốt** |
+| Tháng nhuận khi xem vận tháng | Cùng cung với tháng chính | iztro chia đôi: nửa sau tính sang tháng kế | Quy ước, chưa thấy sách cổ nói rõ |
+| Điểm từng mảng của tháng, lời luận `knowledge/van_thang.yaml` | Trung bình cung xoay theo tháng và cung gốc cùng tên | — | ForTun tự đặt và tự viết, **chưa ai duyệt** |
 
 ## 2. Bảng Miếu/Vượng/Đắc/Bình/Hãm
 File `backend/tuvi/stars.py` → `_BRIGHT_RAW`. Bảng 14 chính tinh + Xương Khúc, Kình Đà, Hỏa Linh, Không Kiếp

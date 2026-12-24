@@ -37,6 +37,7 @@ from tuvi.saohan import sao_han_year
 from tuvi import canluong, halac, tarot, thansohoc
 from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
+from tuvi.vanthang import van_thang
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 
 @asynccontextmanager
@@ -241,6 +242,11 @@ def year(req: YearReq):
         return {"year": fc, "year_story": [], "months": [], "sao_han": sao_han_year(c, y), "chua_sinh": True}
     return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y),
             "sao_han": sao_han_year(c, y, fc["score"], fc["label"])}
+
+
+@app.post("/api/thang")
+def thang(req: YearReq):
+    return van_thang(req.birth.chart(), req.year or _this_year(), req.birth.user_context())
 
 
 @app.post("/api/days")
@@ -494,7 +500,10 @@ def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
                 "luan_nam": [p["text"] for p in Narrator(c).year_story(fc)],
                 "thang": [{k: m[k] for k in ("label", "can_chi", "cung", "score", "rating", "focus_domain",
                                              "actions", "tu_hoa")}
-                          for m in months if req.task == "nam" or m["month"] == req.month]}
+                          for m in months if req.task == "nam" or m["month"] == req.month],
+                **({"luan_thang": [{k: m[k] for k in ("label", "solar_start", "solar_end", "chot", "chu_de", "dung", "cach", "mang", "nong")}
+                                   for m in van_thang(c, y, req.birth.user_context())["months"] if m["month"] == req.month]}
+                   if req.task == "thang" else {})}
     return ctx
 
 

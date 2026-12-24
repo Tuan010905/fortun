@@ -10,6 +10,7 @@ import Hero from "@/components/Hero";
 import ChonNgay from "@/components/ChonNgay";
 import HopDoi from "@/components/HopDoi";
 import Forecast from "@/components/Forecast";
+import VanThang from "@/components/VanThang";
 import PalacePanel, { PatternList, ScoreBar } from "@/components/PalacePanel";
 import { Paragraph } from "@/components/Narrative";
 import Report, { ReportYear } from "@/components/Report";
@@ -81,6 +82,8 @@ export default function Home() {
     }
     setTimeout(() => { window.print(); setPrinting(false); }, 300);
   };
+  const [thangMo, setThangMo] = useState<{ year: number; label: string } | null>(null);   // tháng được bấm từ mục khác
+  const moThang = (year: number, label: string) => { setThangMo({ year, label }); setTab("van_thang"); window.scrollTo({ top: 0 }); };
   const [savedRefresh, setSavedRefresh] = useState(0);
 
   useEffect(() => {
@@ -402,10 +405,14 @@ export default function Home() {
 
               {chart && birth && tab === "van_han" && (
                 <Forecast birth={birth} chart={chart} currentYear={currentYear} onYearStars={setYearStars} aiEnabled={aiEnabled}
-                  onHighlight={setHighlight}
-                  onAskAI={(task, year, month) => runAI(task === "nam" ? `Vận hạn năm ${year}` : `Vận hạn tháng ${month}/${year}`, { task, year, month })} />
+                  onHighlight={setHighlight} onMonth={moThang}
+                  onAskAI={(task, year) => runAI(`Vận hạn năm ${year}`, { task, year })} />
               )}
-              {chart && birth && tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} />}
+              {chart && birth && tab === "van_thang" && (
+                <VanThang key={`${thangMo?.year}${thangMo?.label}`} birth={birth} currentYear={currentYear} mo={thangMo} aiEnabled={aiEnabled}
+                  onAskAI={(year, month, label) => { runAI(`Vận ${label.toLowerCase()} năm ${year}`, { task: "thang", year, month }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+              )}
+              {chart && birth && tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} onMonth={moThang} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
               {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}}
                 hairModes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}

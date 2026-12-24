@@ -8,7 +8,7 @@ import { BAN_TINH } from "@/lib/engine";
  * Máy tính: thanh ngang dưới đầu trang. Điện thoại: thanh dưới đáy như app.
  */
 
-export type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "kiem_chung" | "kinh_dich" | "thuat_ngu"
+export type Tab = "hom_nay" | "la_so" | "van_han" | "van_thang" | "hop_doi" | "chon_ngay" | "kiem_chung" | "kinh_dich" | "thuat_ngu"
   | "than_so" | "ban_do_sao" | "tarot" | "hoi_ai";
 export type Section = "hom_nay" | "tu_vi" | "than_so" | "ban_do_sao" | "tarot" | "hoi_ai";
 
@@ -17,7 +17,7 @@ const TAT_CA: { key: Section; label: string; short: string; desc: string; needsB
     desc: "Tổng hợp trong ngày từ lá số" + (BAN_TINH ? " và lịch truyền thống." : ", lịch truyền thống và thần số học."), tabs: [["hom_nay", "Hôm nay"]] },
   { key: "tu_vi", label: "Tử Vi", short: "Tử Vi", needsBirth: true,
     desc: "Tử Vi Đẩu Số (Nam phái): 12 cung, vận hạn theo năm – tháng – ngày.",
-    tabs: [["la_so", "Lá số"], ["van_han", "Vận hạn"], ["kinh_dich", "Kinh Dịch"], ["hop_doi", "Hợp đôi"], ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"],
+    tabs: [["la_so", "Lá số"], ["van_han", "Vận năm"], ["van_thang", "Vận tháng"], ["kinh_dich", "Kinh Dịch"], ["hop_doi", "Hợp đôi"], ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"],
       ["thuat_ngu", "Thuật ngữ"]] },
   { key: "than_so", label: "Thần số học", short: "Thần số", needsBirth: true,
     desc: "Thần số học Pythagoras theo sách gốc của David A. Phillips.", tabs: [["than_so", "Thần số học"]] },

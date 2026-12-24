@@ -46,8 +46,10 @@ export default function Today({
   onHighlight,
   compact = false,
   onOpen,
+  onMonth,
 }: {
   birth: Birth;
+  onMonth?: (year: number, label: string) => void;
   onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
   compact?: boolean;
   onOpen?: () => void;
@@ -192,6 +194,8 @@ export default function Today({
             <div className="rounded-lg border border-line p-2.5">
               <div className="text-muted text-xs">{r.month.label} âm lịch</div>
               <div><b style={{ color: tone(r.month.score) }}>{r.month.score}</b> · {r.month.rating} · trọng tâm {r.month.focus.toLowerCase()}</div>
+              {onMonth && <button type="button" className="mt-1 text-sm underline underline-offset-4 text-accent text-left"
+                onClick={() => onMonth(r.lunar.year, r.month!.label)}>Xem kỹ tháng này</button>}
             </div>
           )}
         </div>

@@ -113,6 +113,18 @@ export type MonthForecast = {
   tu_hoa: { hoa: string; star: string; pos: number; cung: string }[];
 };
 
+export type MangThang = { key: string; ten: string; score: number; rating: string; muc: "thuan" | "binh" | "giu"; text: string; nen: string[]; can_cu: string };
+export type ThangChiTiet = {
+  month: number; leap: boolean; label: string; can_chi: string; solar_start: string; solar_end: string; cung: string;
+  score: number; rating: string; muc: string; hang: number; chot: string; chu_de: string; dung: string; cach: string;
+  chinh_tinh: string[]; muon: boolean; mang: MangThang[]; nong: { ten: string; text: string; tone: number; pos: number }[];
+  tu_hoa: { hoa: string; star: string; cung: string }[];
+  doi_chieu: { cung: string; score: number; rating: string; khop: "cung" | "lech" | "nguoc" };
+};
+type MocThang = { label: string; score: number; solar_start: string; solar_end: string };
+export type VanThang = { year: number; can_chi: string; tuoi: number; score?: number; months: ThangChiTiet[];
+  viec: { key: string; ten: string; tot: MocThang[]; giu: MocThang[] }[] };
+
 export type DayForecast = {
   lunar_day: number;
   solar: string;
@@ -123,6 +135,7 @@ export type DayForecast = {
   rating: string;
   notes: string[];
   tag: "tot" | "can_than" | "";
+  kieng: "" | "Tam Nương" | "Nguyệt Kỵ";
 };
 
 export type ChartInfo = {
@@ -434,6 +447,7 @@ export const api = {
   chart: (b: Birth) => post<ChartResponse>("/api/chart", b),
   year: (b: Birth, year: number) =>
     post<YearResponse>("/api/year", { birth: b, year }),
+  months: (b: Birth, year: number) => post<VanThang>("/api/thang", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
   today: (birth: Birth, day?: string) =>

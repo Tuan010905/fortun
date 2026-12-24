@@ -1,0 +1,217 @@
+"""Vận từng tháng, luận theo từng mảng.
+
+- Cung tháng (lưu nguyệt) đọc như cung Mệnh của tháng, các cung còn lại xoay theo: Quan = +4, Tài = +8, Phu Thê = +10…
+- Mỗi mảng cân hai cung: cung xoay theo tháng và cung gốc cùng tên, cả hai đã phủ sao lưu năm và lưu tháng.
+- Có hai cách khởi tháng Giêng: từ Thái Tuế (dùng chính) và từ Tiểu hạn (Tân Biên). Cách thứ hai chỉ để đối chiếu.
+"""
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+from .analysis import Analyzer
+from .chart import Chart
+from .combos import Context
+from .constants import CUNG, m12
+from .forecast import TIPS, _label, _merge, _overlay, year_forecast
+from .interpret import kb
+from .lunar import lunar_to_solar
+from .stars import CHINH_TINH
+from .vanhan import luu_nguyet, luu_nien, thang_gieng_tieu_han
+
+# mảng: (tên hiện ra, cung, khóa mẹo chung)
+MANG = {
+    "cong_viec": ("Công việc", "Quan Lộc", "su_nghiep"), "tien": ("Tiền bạc", "Tài Bạch", "tai_chinh"),
+    "tinh_cam": ("Tình cảm", "Phu Thê", "tinh_cam"), "suc_khoe": ("Sức khỏe", "Tật Ách", "suc_khoe"),
+    "nha": ("Nhà cửa, gia đình", "Điền Trạch", "tai_san"),
+}
+NHOM = {"Địa Không": "Không Kiếp", "Địa Kiếp": "Không Kiếp", "Hỏa Tinh": "Hỏa Linh", "Linh Tinh": "Hỏa Linh",
+        "Thiên Khôi": "Khôi Việt", "Thiên Việt": "Khôi Việt", "Văn Xương": "Xương Khúc", "Văn Khúc": "Xương Khúc",
+        "Tả Phù": "Tả Hữu", "Hữu Bật": "Tả Hữu", "Đào Hoa": "Đào Hồng", "Hồng Loan": "Đào Hồng", "Thiên Hỷ": "Đào Hồng",
+        "Tang Môn": "Tang Hổ", "Bạch Hổ": "Tang Hổ"}
+XAU = {"Hóa Kỵ", "Kình Dương", "Đà La", "Không Kiếp", "Hỏa Linh", "Tang Hổ"}
+XAU_RIENG = {("Đào Hồng", "hoc"), ("Đào Hồng", "tien"), ("Đào Hồng", "suc_khoe")}     # vui ở mảng khác nhưng hao ở mảng này
+MANH = {"Hóa Lộc": 3, "Hóa Quyền": 2.5, "Hóa Khoa": 2.5, "Hóa Kỵ": 3, "Lộc Tồn": 2, "Kình Dương": 2, "Đà La": 2, "Không Kiếp": 2.2,
+        "Thiên Mã": 1.2, "Đào Hồng": 1.2, "Tang Hổ": 1}
+TANG = {"thang": 2.0, "nam": 1.2, "goc": 0.7}       # sao của tháng nói về tháng này nhiều nhất
+CAT_HOA = ("Hóa Lộc", "Hóa Quyền", "Hóa Khoa")
+
+
+def _muc(diem: int) -> str:
+    return "thuan" if diem >= 58 else "giu" if diem < 45 else "binh"
+
+
+def _cac_sao(chart: Chart, pos: int, nam: list[dict], thang: list[dict]) -> list[dict]:
+    """Sao đáng nói tại một cung, kèm tầng: gốc, năm, tháng."""
+    out = []
+
+    def them(ten, tang, hoa_cua=None):
+        nhom = NHOM.get(ten, ten)
+        if nhom not in kb()["van_thang"]["sao"]:
+            return
+        chu = f"{hoa_cua} hóa {ten.split()[1]}" if hoa_cua else ten
+        out.append({"nhom": nhom, "chu": chu + {"thang": " của tháng", "nam": " lưu năm", "goc": " gốc"}[tang],
+                    "xau": nhom in XAU, "nang": MANH.get(nhom, 1.5) * TANG[tang], "tang": tang})
+
+    for s in thang:
+        if s["pos"] == pos:
+            them(s["base"], "thang", s.get("target"))
+    for s in nam:
+        if s["pos"] == pos:
+            them(s["base"], "nam", s.get("target"))
+    for st in chart.palaces[pos].stars:
+        them(st.name, "goc", chart.tu_hoa[st.name]["star"] if st.name in chart.tu_hoa else None)
+    return out
+
+
+def _gop(sao: list[dict]) -> list[dict]:
+    """Gộp các sao cùng nhóm, nặng nhất trước."""
+    g: dict[str, dict] = {}
+    for s in sao:
+        x = g.setdefault(s["nhom"], {"nhom": s["nhom"], "xau": s["xau"], "nang": 0.0, "chu": []})
+        x["nang"] += s["nang"]
+        if s["chu"] not in x["chu"]:
+            x["chu"].append(s["chu"])
+    return sorted(g.values(), key=lambda x: -x["nang"])
+
+
+def _hoa(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+def _mang(chart: Chart, a: Analyzer, key: str, cung_thang: int, nam: list[dict], thang: list[dict], hoc_sinh: bool) -> dict:
+    ten, cung, meo = MANG[key]
+    khoa = key
+    if key == "cong_viec" and hoc_sinh:
+        ten, khoa = "Học hành", "hoc"
+    xoay, goc = m12(cung_thang + CUNG.index(cung)), chart.pos_of_cung(cung)
+    diem = round((a.score(xoay) + a.score(goc)) / 2)
+    muc = _muc(diem)
+    sao = _gop([s for p in dict.fromkeys((xoay, goc)) for s in _cac_sao(chart, p, nam, thang)])
+    ma = next((s for s in sao if s["nhom"] == "Thiên Mã"), None)      # Thiên Mã là động, không tốt không xấu
+    sao = [s for s in sao if s is not ma]
+    la_xau = lambda s: s["xau"] or (s["nhom"], khoa) in XAU_RIENG
+    tot, xau = [s for s in sao if not la_xau(s)], [s for s in sao if la_xau(s)]
+    kn = kb()["van_thang"]["sao"]
+    y = lambda x: kn[x["nhom"]][khoa]["y"]
+    lam = lambda x: kn[x["nhom"]][khoa]["lam"]
+    chinh, phu = (xau, tot) if muc == "giu" else (tot, xau)
+    if muc == "binh" and xau and (not tot or xau[0]["nang"] > tot[0]["nang"]):
+        chinh, phu = xau, tot
+    cau, nen, can_cu = [], [], []
+    if chinh:
+        cau.append(_hoa(y(chinh[0])) + ".")
+        nen.append(lam(chinh[0]))
+        can_cu += chinh[0]["chu"][:2]
+        if len(chinh) > 1 and muc != "binh":
+            cau.append(f"Thêm nữa, {y(chinh[1])}.")
+            nen.append(lam(chinh[1]))
+            can_cu += chinh[1]["chu"][:1]
+    if phu:
+        cau.append(f"{'Mặt trái' if phu is xau else 'Bù lại'}: {y(phu[0])}." if chinh else _hoa(y(phu[0])) + ".")
+        nen.append(lam(phu[0]))
+        can_cu += phu[0]["chu"][:2]
+    if ma and ma["nang"] >= 1.4:        # chỉ nói khi là Mã của năm hoặc của tháng
+        cau.append(f"Tháng này {y(ma)}.")
+        nen.append(lam(ma))
+        can_cu += ma["chu"][:1]
+    if not cau:
+        cau.append("Không có sao nào nổi lên ở mảng này, tháng trôi như thường lệ.")
+        nen.append(TIPS["su_nghiep" if khoa == "hoc" else meo]["bad" if muc == "giu" else "good"] if khoa != "hoc" else "Giữ đều nhịp học")
+    return {"key": key, "ten": ten, "score": diem, "rating": _label(diem), "muc": muc, "text": " ".join(cau), "nen": nen[:2],
+            "can_cu": f"{', '.join(can_cu) or 'sao gốc'}; cung {cung} của tháng nằm ở cung {chart.palaces[xoay].name} gốc"
+                      + (f", xét cùng cung {cung} gốc" if xoay != goc else "")}
+
+
+def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict]) -> list[dict]:
+    """Chỗ Tứ Hóa của tháng chạm Tứ Hóa của năm hoặc của lá số gốc: chuyện của năm dễ bật ra vào tháng này."""
+    nen: dict[int, list[tuple[str, str]]] = {}
+    for hoa, v in chart.tu_hoa.items():
+        p = chart.star_pos.get(v["star"])
+        if p is not None:
+            nen.setdefault(p, []).append((hoa, "gốc"))
+    for s in nam:
+        if s["base"].startswith("Hóa") or s["base"] == "Lộc Tồn":
+            nen.setdefault(s["pos"], []).append((s["base"], "năm"))
+    out = []
+    for s in thang:
+        if s["base"] not in ("Hóa Lộc", "Hóa Kỵ"):
+            continue
+        p, cung = s["pos"], chart.palaces[s["pos"]].name
+        chu_de = kb()["van_thang"]["cung"][cung]["chu_de"].removeprefix("chuyện ")
+        o = nen.get(p, [])
+        ky, loc = [t for h, t in o if h == "Hóa Kỵ"], [t for h, t in o if h in ("Hóa Lộc", "Lộc Tồn")]
+        doi = [t for h, t in nen.get(m12(p + 6), []) if h == "Hóa Kỵ" and t == "năm"]
+        sao = f"{s['target']} hóa {s['base'].split()[1]}"
+        if s["base"] == "Hóa Kỵ":
+            if ky:
+                out.append((3, -1, "Kỵ chồng Kỵ", f"{sao} của tháng đè đúng chỗ đã có Hóa Kỵ {' và '.join(dict.fromkeys(ky))} ở cung {cung}. "
+                            f"Chuyện {chu_de} là nơi dễ vướng nhất tháng, đừng quyết việc lớn ở đây.", p))
+            elif doi:
+                out.append((2, -1, "Hai Kỵ chiếu nhau", f"{sao} của tháng ở cung {cung} chiếu thẳng sang Hóa Kỵ của năm ở cung "
+                            f"{chart.palaces[m12(p + 6)].name}. Hai chuyện này dễ kéo nhau rối, gỡ từng việc một.", p))
+            elif loc:
+                out.append((2, 0, "Lộc gặp Kỵ", f"Cung {cung} đang có lộc thì {sao} của tháng tới chặn. Chuyện {chu_de}: có phần được, "
+                            f"nhưng tới chậm hoặc kèm điều kiện.", p))
+        elif ky:
+            out.append((2, 1, "Lộc tháng gỡ Kỵ", f"{sao} của tháng rơi vào cung {cung}, nơi vốn có Hóa Kỵ {' và '.join(dict.fromkeys(ky))}. "
+                        f"Đây là dịp gỡ chuyện còn kẹt về {chu_de}.", p))
+        elif loc:
+            out.append((3, 1, "Lộc chồng Lộc", f"{sao} của tháng gặp lộc sẵn có ở cung {cung}. Chuyện {chu_de} là chỗ nên dồn sức nhất.", p))
+    return [{"ten": t, "text": x, "tone": tone, "pos": p} for _, tone, t, x, p in sorted(out, key=lambda z: -z[0])]
+
+
+def _ngay(d, m, y, nhuan=False) -> date:
+    dd, mm, yy = lunar_to_solar(d, m, y, nhuan)
+    return date(yy, mm, dd)
+
+
+def van_thang(chart: Chart, year: int, ctx: Context | None = None) -> dict:
+    fc = year_forecast(chart, year)
+    if fc["tuoi"] < 1:
+        return {"year": year, "can_chi": fc["can_chi"], "tuoi": fc["tuoi"], "months": [], "viec": []}
+    hoc_sinh = fc["tuoi"] < 19 or (ctx is not None and ctx.cong_viec == "hoc_sinh")
+    # trẻ nhỏ: không luận tiền bạc và tình cảm đôi lứa
+    keys = [k for k in MANG if fc["tuoi"] >= 19 or k not in ("tien", "tinh_cam")]
+    kn = kb()["van_thang"]
+    nam = luu_nien(chart, year)["stars"]
+    nam_ov = _overlay(nam)
+    cac, gieng2 = luu_nguyet(chart, year), thang_gieng_tieu_han(chart, year)
+    months = []
+    for i, mo in enumerate(cac):
+        a = Analyzer(chart, _merge(nam_ov, _overlay(mo["stars"])))
+        pos, pos2 = mo["pos"], m12(gieng2 + mo["month"] - 1)
+        diem, diem2 = a.score(pos), a.score(pos2)
+        ket = (date.fromisoformat(cac[i + 1]["solar_start"]) if i + 1 < len(cac) else _ngay(1, 1, year + 1)) - timedelta(days=1)
+        cung, cung2 = chart.palaces[pos].name, chart.palaces[pos2].name
+        mang = [_mang(chart, a, k, pos, nam, mo["stars"], hoc_sinh) for k in keys]
+        chinh = [s for s in a.names(pos) if s in CHINH_TINH]
+        muon = not chinh
+        chinh = chinh or [s for s in a.names(m12(pos + 6)) if s in CHINH_TINH]
+        khop = "cung" if pos == pos2 or _muc(diem) == _muc(diem2) else "nguoc" if {_muc(diem), _muc(diem2)} == {"thuan", "giu"} else "lech"
+        months.append({
+            "month": mo["month"], "leap": mo["leap"], "label": mo["label"], "can_chi": mo["can_chi"],
+            "solar_start": mo["solar_start"], "solar_end": ket.isoformat(), "pos": pos, "cung": cung,
+            "score": diem, "rating": _label(diem), "muc": _muc(diem),
+            "chu_de": f"Tháng này đặt lên bàn {kn['cung'][cung]['chu_de']}.", "dung": kn["cung"][cung]["dung"],
+            "cach": kn["chinh_tinh"][chinh[0]] if chinh else "", "chinh_tinh": chinh, "muon": muon,
+            "mang": mang, "nong": _diem_nong(chart, nam, mo["stars"]),
+            "tu_hoa": [{"hoa": s["base"], "star": s["target"], "cung": chart.palaces[s["pos"]].name}
+                       for s in mo["stars"] if s["base"].startswith("Hóa")],
+            "doi_chieu": {"cung": cung2, "score": diem2, "rating": _label(diem2), "khop": khop},
+        })
+    thu_tu = sorted(range(len(months)), key=lambda i: -months[i]["score"])
+    for hang, i in enumerate(thu_tu, 1):
+        m = months[i]
+        m["hang"] = hang
+        tot, kem = max(m["mang"], key=lambda x: x["score"]), min(m["mang"], key=lambda x: x["score"])
+        vi = (f"thuận thứ {hang}" if hang <= len(months) / 2 else f"khó thứ {len(months) + 1 - hang}") + f" trong {len(months)} tháng"
+        m["chot"] = f"{m['rating']}, {vi}. " + (
+            f"{'Nên dồn sức cho' if tot['score'] >= 55 else 'Đỡ nhất là'} {tot['ten'].lower()} ({tot['score']}), "
+            f"{'cần giữ nhất là' if kem['score'] < 45 else 'yếu hơn cả là'} {kem['ten'].lower()} ({kem['score']})."
+            if tot["score"] - kem["score"] >= 8 else "Các mảng khá đều nhau, không có mảng nào vượt hẳn.")
+    viec = []
+    for j, k in enumerate(keys):
+        xep = sorted(months, key=lambda m: -m["mang"][j]["score"])
+        rut = lambda m: {"label": m["label"], "score": m["mang"][j]["score"], "solar_start": m["solar_start"], "solar_end": m["solar_end"]}
+        viec.append({"key": k, "ten": months[0]["mang"][j]["ten"], "tot": [rut(m) for m in xep[:2]], "giu": [rut(m) for m in xep[::-1][:2]]})
+    return {"year": year, "can_chi": fc["can_chi"], "tuoi": fc["tuoi"], "score": fc["score"], "months": months, "viec": viec}

@@ -30,7 +30,7 @@ def test_khop_api():
     cl, r = TestClient(app), random.Random(7)
     for _ in range(6):
         a, b = _ho_so(r), _ho_so(r)
-        ca = [("/api/chart", a), ("/api/year", {"birth": a, "year": 2027}), ("/api/year", {"birth": a, "year": a["year"] - 3}),
+        ca = [("/api/chart", a), ("/api/year", {"birth": a, "year": 2027}), ("/api/year", {"birth": a, "year": a["year"] - 3}), ("/api/thang", {"birth": a, "year": 2028}), ("/api/thang", {"birth": a, "year": a["year"] - 3}),
               ("/api/days", {"birth": a, "year": 2027, "month": 3, "leap": False}), ("/api/days", {"birth": a, "year": 2027, "month": 3, "leap": True}),
               ("/api/hom-nay", {"birth": a, "day": "2027-02-09", "hour": 9}), ("/api/hom-nay", {"birth": a}),
               ("/api/cat-toc", {"birth": a, "mode": "thuong", "start": "2027-01-05", "days": 30}),
