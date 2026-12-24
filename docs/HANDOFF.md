@@ -141,10 +141,11 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Hỏi AI: gói có thêm `kinh_dich_ha_lac`; câu hỏi nhắc «năm tới», «năm 2028» được luận đúng năm đó (`hoidap.asked_year`).
 - Luật, nguồn, chỗ còn cần chuyên gia duyệt: `docs/KIEM_DUYET.md` mục 12.
 
-## Cập nhật 24/12/2026 — bản không cần máy chủ (Cloudflare Pages)
+## Cập nhật 24/12/2026 — bản không cần máy chủ (Cloudflare)
 - Chỉ có Hôm nay và Tử Vi. Bộ tính Python chạy trong trình duyệt nhờ Pyodide; không có AI, tài khoản, Admin, góp ý, nhắc, Thần số học, Bản đồ sao, Tarot.
 - Dựng: `backend/.venv/bin/python scripts/dung_ban_tinh.py` → `web/ban-tinh/` (không lưu vào git).
 - Cầu nối: `backend/tuvi/ban_tinh.py` (cùng đường dẫn như API) và `web/src/lib/engine.ts`, `web/engine-worker.mjs`. Công tắc giao diện: `BAN_TINH`.
 - Đổi API trong `api/main.py` thì sửa cả `ban_tinh.py`; `tests/test_ban_tinh.py` sẽ báo nếu hai bên lệch nhau.
-- Đưa lên: `cd web && npx wrangler@4.177.0 pages deploy ban-tinh --project-name <tên>`.
+- Đang chạy ở https://fortun.hoc-cung-tun.workers.dev (Workers static assets, cấu hình `web/wrangler.jsonc`).
+- Đưa bản mới lên: dựng lại rồi `cd web && npx wrangler@4.177.0 deploy`.
 - Bản đầy đủ trên máy Mac không đổi.

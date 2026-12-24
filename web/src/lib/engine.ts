@@ -1,5 +1,5 @@
 /**
- * Bản không cần máy chủ (đưa lên Cloudflare Pages): bộ tính Python của backend chạy trong một Web Worker nhờ Pyodide.
+ * Bản không cần máy chủ (đưa lên Cloudflare): bộ tính Python của backend chạy trong một Web Worker nhờ Pyodide.
  * Gói /engine/<phiên bản>/ do scripts/dung_ban_tinh.py tạo. Ngày sinh không rời khỏi thiết bị.
  */
 export const BAN_TINH = process.env.NEXT_PUBLIC_BAN_TINH === "1";

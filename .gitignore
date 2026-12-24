@@ -9,3 +9,4 @@ web/.next/
 backend/data/
 web/.next-*/
 web/ban-tinh/
+web/.wrangler/

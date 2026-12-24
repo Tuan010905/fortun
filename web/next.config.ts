@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
-/** Bản không cần máy chủ (Cloudflare Pages): xuất ra thư mục out/, xem scripts/dung_ban_tinh.py */
+/** Bản không cần máy chủ (Cloudflare): xuất ra thư mục out/, xem scripts/dung_ban_tinh.py */
 const banTinh: NextConfig = { output: "export", distDir: process.env.NEXT_DIST_DIR ?? "out" };
 
 const nextConfig: NextConfig = {

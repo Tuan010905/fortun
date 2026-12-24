@@ -1,4 +1,4 @@
-"""Dựng bản ForTun không cần máy chủ → web/ban-tinh/, sẵn sàng đưa lên Cloudflare Pages.
+"""Dựng bản ForTun không cần máy chủ → web/ban-tinh/, rồi đưa lên Cloudflare bằng: cd web && npx wrangler@4.177.0 deploy
 
 Chạy:  backend/.venv/bin/python scripts/dung_ban_tinh.py
 Gồm: giao diện xuất tĩnh + Pyodide (Python trong trình duyệt) + mã backend/tuvi cần cho Tử Vi."""

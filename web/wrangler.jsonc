@@ -1,0 +1,9 @@
+{
+  // Bản ForTun không cần máy chủ: chỉ gồm tệp tĩnh, không có mã chạy trên Cloudflare (miễn phí).
+  // Dựng trước bằng scripts/dung_ban_tinh.py, rồi: npx wrangler@4.177.0 deploy
+  "name": "fortun",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./ban-tinh", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "workers_dev": true,
+  "preview_urls": false
+}

@@ -69,7 +69,7 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
-        "cd web && WRANGLER_SEND_METRICS=false exec npx --yes wrangler@4.177.0 pages dev ban-tinh --port 8788 --ip 127.0.0.1"
+        "cd web && WRANGLER_SEND_METRICS=false exec npx --yes wrangler@4.177.0 dev --port 8788 --ip 127.0.0.1"
       ],
       "port": 8788
     }
