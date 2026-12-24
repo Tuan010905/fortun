@@ -5,6 +5,9 @@
 export const BAN_TINH = process.env.NEXT_PUBLIC_BAN_TINH === "1";
 const GOC = `/engine/${process.env.NEXT_PUBLIC_ENGINE_V ?? "dev"}`;
 
+class LoiTai extends Error {}
+const CHUA_TAI = "Chưa tải được bộ tính. Bạn kiểm tra mạng rồi thử lại nhé.";
+
 type Tra = { id: number; ket?: string; hong?: string };
 let may: Worker | null = null;
 let so = 0;
@@ -23,17 +26,27 @@ export function khoiDong(): Worker {
   may = new Worker(`${GOC}/worker.mjs`, { type: "module" });
   may.onmessage = (ev: MessageEvent<Tra>) => {
     const { id, ket, hong } = ev.data;
-    if (hong !== undefined && id < 0) return dung(new Error("Chưa tải được bộ tính. Bạn kiểm tra mạng rồi thử lại nhé."));
+    if (hong !== undefined && id < 0) return dung(new LoiTai(CHUA_TAI));
     const c = cho.get(id);
     cho.delete(id);
     if (ket !== undefined) c?.ok(ket);
     else { console.error(hong); c?.loi(new Error("Có lỗi khi tính. Bạn thử lại nhé.")); }
   };
-  may.onerror = () => dung(new Error("Chưa tải được bộ tính. Bạn kiểm tra mạng rồi thử lại nhé."));
+  may.onerror = () => dung(new LoiTai(CHUA_TAI));
   return may;
 }
 
+/** Mạng chập chờn hoặc vừa đăng bản mới thì tải hỏng: tự tải lại hai lần rồi mới báo lỗi. */
 export async function goiMay<T>(path: string, body?: unknown): Promise<T> {
+  for (const nghi of [2000, 5000]) {
+    try { return await goiMotLan<T>(path, body); }
+    catch (e) { if (!(e instanceof LoiTai)) throw e; }
+    await new Promise((r) => setTimeout(r, nghi));
+  }
+  return goiMotLan<T>(path, body);
+}
+
+async function goiMotLan<T>(path: string, body?: unknown): Promise<T> {
   const w = khoiDong();
   const d = new Date();
   const homNay = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
