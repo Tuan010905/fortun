@@ -1,5 +1,6 @@
 "use client";
 
+import { BAN_TINH } from "@/lib/engine";
 import { Evidence, PalaceNarrative, PalaceReading, Pattern } from "@/lib/api";
 import NarrativeSections from "./Narrative";
 import { CungExplain } from "./Glossary";
@@ -94,10 +95,10 @@ export default function PalacePanel({
         </div>
       )}
 
-      <button type="button" className="btn" onClick={onAskAI} disabled={!aiEnabled}
+      {!BAN_TINH && <button type="button" className="btn" onClick={onAskAI} disabled={!aiEnabled}
         title={aiEnabled ? "" : "Cần bật AI trên máy chủ (xem README)"}>
         ✦ Luận sâu cung này bằng AI
-      </button>
+      </button>}
     </div>
   );
 }

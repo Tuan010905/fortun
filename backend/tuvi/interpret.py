@@ -4,8 +4,6 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-import yaml
-
 from .analysis import DOMAIN_OF_CUNG, DOMAINS, Analyzer
 from .chart import Chart
 from .constants import CHI
@@ -13,14 +11,17 @@ from .constants import CHI
 KB_DIR = Path(__file__).parent / "knowledge"
 
 
-_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)   # bản C nhanh hơn khoảng 10 lần, cùng mức an toàn
-
-
 @lru_cache
 def kb() -> dict:
+    goi = KB_DIR / "kb.pickle"
+    if goi.exists():        # bản trình duyệt: gói do chính scripts/dung_ban_tinh.py tạo, khỏi phải tải và chạy YAML
+        import pickle
+        return pickle.loads(goi.read_bytes())
+    import yaml
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)   # bản C nhanh hơn khoảng 10 lần, cùng mức an toàn
     data = {}
     for f in KB_DIR.glob("*.yaml"):
-        data[f.stem] = yaml.load(f.read_text(encoding="utf-8"), Loader=_LOADER)
+        data[f.stem] = yaml.load(f.read_text(encoding="utf-8"), Loader=loader)
     return data
 
 

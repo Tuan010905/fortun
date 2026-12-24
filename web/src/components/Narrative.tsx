@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import { feedback, NarrParagraph, NarrSection } from "@/lib/api";
+import { BAN_TINH } from "@/lib/engine";
 
 type HL = (h: { positions: number[]; stars: string[] }) => void;
 
@@ -56,7 +57,7 @@ export function Paragraph({ p, onHighlight, cung = "", section = "" }: { p: Narr
       >
         <RichText text={p.text} />
       </p>
-      {p.src && <Feedback p={p} cung={cung} section={section} />}
+      {p.src && !BAN_TINH && <Feedback p={p} cung={cung} section={section} />}
     </div>
   );
 }

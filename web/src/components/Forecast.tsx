@@ -1,5 +1,6 @@
 "use client";
 
+import { BAN_TINH } from "@/lib/engine";
 import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
 import { Action, api, Birth, ChartResponse, DayForecast, MonthForecast, YearForecast, YearResponse } from "@/lib/api";
@@ -181,9 +182,9 @@ export default function Forecast({
               {Object.entries(y.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
             </div>
             <Actions nen={y.actions.nen} tranh={y.actions.tranh} />
-            <button type="button" className="btn justify-self-start" disabled={!aiEnabled} onClick={() => onAskAI("nam", year)}>
+            {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled} onClick={() => onAskAI("nam", year)}>
               ✦ Luận chi tiết năm {year} bằng AI
-            </button>
+            </button>}
           </>
         )}
       </div>
@@ -220,8 +221,8 @@ export default function Forecast({
                 <div className="text-sm font-semibold">Lịch ngày trong tháng <span className="font-normal text-muted">(xanh: ngày thuận cho bạn, đỏ: nên cẩn trọng)</span></div>
                 {days ? <DayCalendar days={days} /> : <p className="text-sm text-muted">Đang tính…</p>}
               </div>
-              <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
-                onClick={() => onAskAI("thang", year, month.month)}>✦ Luận chi tiết tháng này bằng AI</button>
+              {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
+                onClick={() => onAskAI("thang", year, month.month)}>✦ Luận chi tiết tháng này bằng AI</button>}
             </div>
           )}
         </div>

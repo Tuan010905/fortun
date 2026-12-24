@@ -1,5 +1,7 @@
 "use client";
 
+import { BAN_TINH } from "@/lib/engine";
+
 /**
  * Điều hướng chính — 6 mục ngang hàng, xếp theo cách dùng:
  *   Hôm nay (tổng hợp mọi hệ thống) → 4 hệ thống (Tử Vi, Thần số học, Bản đồ sao, Tarot) → Hỏi AI (tổng hợp).
@@ -10,9 +12,9 @@ export type Tab = "hom_nay" | "la_so" | "van_han" | "hop_doi" | "chon_ngay" | "k
   | "than_so" | "ban_do_sao" | "tarot" | "hoi_ai";
 export type Section = "hom_nay" | "tu_vi" | "than_so" | "ban_do_sao" | "tarot" | "hoi_ai";
 
-export const SECTIONS: { key: Section; label: string; short: string; desc: string; needsBirth: boolean; tabs: [Tab, string][] }[] = [
+const TAT_CA: { key: Section; label: string; short: string; desc: string; needsBirth: boolean; tabs: [Tab, string][] }[] = [
   { key: "hom_nay", label: "Hôm nay", short: "Hôm nay", needsBirth: true,
-    desc: "Tổng hợp trong ngày từ lá số, lịch truyền thống và thần số học.", tabs: [["hom_nay", "Hôm nay"]] },
+    desc: "Tổng hợp trong ngày từ lá số" + (BAN_TINH ? " và lịch truyền thống." : ", lịch truyền thống và thần số học."), tabs: [["hom_nay", "Hôm nay"]] },
   { key: "tu_vi", label: "Tử Vi", short: "Tử Vi", needsBirth: true,
     desc: "Tử Vi Đẩu Số (Nam phái): 12 cung, vận hạn theo năm – tháng – ngày.",
     tabs: [["la_so", "Lá số"], ["van_han", "Vận hạn"], ["kinh_dich", "Kinh Dịch"], ["hop_doi", "Hợp đôi"], ["chon_ngay", "Chọn ngày"], ["kiem_chung", "Kiểm chứng"],
@@ -27,6 +29,9 @@ export const SECTIONS: { key: Section; label: string; short: string; desc: strin
   { key: "hoi_ai", label: "Hỏi AI", short: "Hỏi AI", needsBirth: true,
     desc: "Đặt câu hỏi — AI trả lời dựa trên dữ liệu của cả bốn hệ thống, kèm căn cứ.", tabs: [["hoi_ai", "Hỏi AI"]] },
 ];
+
+/** Bản không máy chủ chỉ có Hôm nay và Tử Vi. */
+export const SECTIONS = BAN_TINH ? TAT_CA.filter((s) => s.key === "hom_nay" || s.key === "tu_vi") : TAT_CA;
 
 export const sectionOf = (t: Tab): Section => SECTIONS.find((s) => s.tabs.some(([k]) => k === t))!.key;
 

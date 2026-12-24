@@ -6,6 +6,7 @@ import Reminder, { IN_APP_BROWSER } from "./Reminder";
 import { KeyFacts, Sources } from "./Section";
 import { api, Birth, TodayReport } from "@/lib/api";
 import { RichText } from "./Narrative";
+import { BAN_TINH } from "@/lib/engine";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -29,7 +30,7 @@ function InstallHint() {
   }, []);
   if (installed) return null;
   if (inApp) {
-    return <p className="text-xs text-muted">📲 Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính và nhận nhắc mỗi sáng.</p>;
+    return <p className="text-xs text-muted">📲 Đang mở trong Facebook/Zalo: bấm <b>⋯</b> → «Mở bằng trình duyệt» để cài ForTun lên màn hình chính{BAN_TINH ? "" : " và nhận nhắc mỗi sáng"}.</p>;
   }
   if (evt) {
     return <button type="button" className="btn-ghost" onClick={() => evt.prompt()}>📲 Cài lên màn hình chính để xem mỗi ngày</button>;
@@ -212,7 +213,7 @@ export default function Today({
           Ngày khá nhất trong tuần tới: <b>{r.best_next.weekday} {fmt(r.best_next.date)}</b> (ÂL {r.best_next.lunar}, điểm {r.best_next.score}).
         </p>
         <InstallHint />
-        {isToday && <Reminder birth={birth} />}
+        {isToday && !BAN_TINH && <Reminder birth={birth} />}
       </div>
 
       <Sources method="Vận riêng = điểm của cung lưu nhật trên lá số (có tính sao lưu năm, lưu tháng), trừ điểm khi ngày xung tuổi."

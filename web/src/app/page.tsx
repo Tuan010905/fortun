@@ -25,6 +25,7 @@ import GopY from "@/components/GopY";
 import GlossaryPanel from "@/components/Glossary";
 import CanLuong from "@/components/CanLuong";
 import KinhDich from "@/components/KinhDich";
+import { BAN_TINH, khoiDong } from "@/lib/engine";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
@@ -73,7 +74,7 @@ export default function Home() {
       const y = meta?.current_year ?? new Date().getFullYear();
       const d = await api.year(birth, y);
       setReportYear({ year: y, can_chi: d.year.can_chi, score: d.year.score, label: d.year.label, story: d.year_story, months: d.months, sao_han: d.sao_han });
-      setReportNum(await api.numerology(birth, y).catch(() => null));
+      if (!BAN_TINH) setReportNum(await api.numerology(birth, y).catch(() => null));
     } catch {
       setReportYear(null);
     }
@@ -82,14 +83,15 @@ export default function Home() {
   const [savedRefresh, setSavedRefresh] = useState(0);
 
   useEffect(() => {
-    auth.me().then((d) => setUser(d.user)).catch(() => {});
+    if (BAN_TINH) khoiDong();
+    else auth.me().then((d) => setUser(d.user)).catch(() => {});
     track("open_app", "", document.referrer ? `từ ${new URL(document.referrer).hostname}` : "");
     api.meta().then(setMeta).catch(() => {});
     const q = new URLSearchParams(window.location.search);
     const want = q.get("tab") as Tab | null;
     const saved = loadBirth();
     if (saved) { setInitial(saved); setStoredBirth(saved); }
-    if (q.get("xem") === "tarot" || (want === "tarot" && !saved)) { setSoloTarot(true); setTab("tarot"); }
+    if (!BAN_TINH && (q.get("xem") === "tarot" || (want === "tarot" && !saved))) { setSoloTarot(true); setTab("tarot"); }
     else if (saved && want && ALL_TABS.includes(want)) submit(saved, null, want);
   }, []);
 
@@ -204,7 +206,7 @@ export default function Home() {
               <button type="button" className="btn-ghost !py-1 !px-2.5 text-xs" onClick={goForm}>Đổi</button>
             </span>
           )}
-          {chart && birth && (
+          {!BAN_TINH && chart && birth && (
             <SaveChartButton user={user} birth={birth} savedId={savedId} onLogin={() => setShowAuth(true)}
               editing={editing && editing.id !== savedId ? editing : null}
               onSaved={(p) => { setSavedId(p.id); setEditing(p); setSavedRefresh((x) => x + 1); }} />
@@ -216,15 +218,15 @@ export default function Home() {
               </button>
             </span>
           )}
-          <AccountMenu user={user} onLogin={() => setShowAuth(true)} onUser={(u) => { setUser(u); setSavedId(null); setEditing(null); }} />
+          {!BAN_TINH && <AccountMenu user={user} onLogin={() => setShowAuth(true)} onUser={(u) => { setUser(u); setSavedId(null); setEditing(null); }} />}
         </div>
       </div>
     </header>
 
     <main className={`no-print mx-auto w-full max-w-6xl px-4 py-5 sm:py-8 grid gap-5 ${appMode ? "has-bottom-nav" : ""}`}>
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} onUser={setUser} />}
-      <TrialNotice raised={appMode} />
-      <GopY section={appMode ? tab : "trang_chu"} raised={appMode} />
+      {!BAN_TINH && <TrialNotice raised={appMode} />}
+      {!BAN_TINH && <GopY section={appMode ? tab : "trang_chu"} raised={appMode} />}
       {err && <div className="card p-3 text-bad text-sm">{err}</div>}
 
       {/* ================= TRANG CHỦ ================= */}
@@ -249,24 +251,29 @@ export default function Home() {
             <div className="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start">
               <div className="grid gap-4">
                 <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b, null, "hom_nay")} />
-                <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />
+                {!BAN_TINH && <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />}
+                {BAN_TINH && loading && <p className="text-sm text-muted" role="status">Đang chuẩn bị bộ tính. Lần đầu tải khoảng 6 MB nên hơi lâu, những lần sau sẽ nhanh.</p>}
               </div>
               <div className="card p-5 grid gap-4">
                 <h3 className="font-serif font-bold text-lg">Cách dùng</h3>
-                {[
+                {(BAN_TINH ? [
+                  ["1", "Nhập hồ sơ một lần", "Họ tên, giới tính, ngày giờ sinh. Thông tin chỉ nằm trên máy bạn."],
+                  ["2", "Đọc phần Chốt lại", "Bấm vào từng cung trên lá số để xem kết luận, việc nên làm và những năm cần chú ý."],
+                  ["3", "Xem căn cứ", "Mỗi nhận định ghi rõ sao và cung. Vào Kiểm chứng để so với chuyện đã xảy ra."],
+                ] : [
                   ["1", "Nhập hồ sơ một lần", "Họ tên, giới tính, ngày giờ sinh. Cả bốn hệ thống dùng chung hồ sơ này; Bản đồ sao hỏi thêm nơi sinh."],
                   ["2", "Chọn hệ thống muốn xem", "Hôm nay · Tử Vi · Thần số học · Bản đồ sao · Tarot — chuyển qua lại bằng thanh điều hướng, không phải nhập lại."],
                   ["3", "Xem căn cứ, hỏi thêm", "Mỗi nhận định ghi rõ nguồn (sao, cung, con số, hành tinh, lá bài). Còn thắc mắc thì hỏi AI."],
-                ].map(([n, t, d]) => (
+                ]).map(([n, t, d]) => (
                   <div key={n} className="flex gap-3 items-start text-sm">
                     <span className="w-7 h-7 shrink-0 rounded-full grid place-items-center font-bold text-xs"
                       style={{ background: "var(--accent)", color: "#fff8ee" }}>{n}</span>
                     <div><div className="font-semibold">{t}</div><div className="text-muted leading-relaxed">{d}</div></div>
                   </div>
                 ))}
-                <p className="text-xs text-muted border-t pt-3" style={{ borderColor: "var(--line)" }}>
+                {!BAN_TINH && <p className="text-xs text-muted border-t pt-3" style={{ borderColor: "var(--line)" }}>
                   Chỉ muốn rút Tarot? <button type="button" className="underline text-accent" onClick={() => pickSection("tarot")}>Rút bài ngay</button> — không cần ngày sinh.
-                </p>
+                </p>}
               </div>
             </div>
           </section>
@@ -364,8 +371,8 @@ export default function Home() {
                         {Object.entries(chart.reading.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
                       </div>
                       <PatternList patterns={chart.reading.overview.patterns} onHighlight={setHighlight} />
-                      <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
-                        onClick={() => runAI("Luận tổng quan lá số", { task: "tong_quan" })}>✦ Luận tổng quan bằng AI</button>
+                      {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
+                        onClick={() => runAI("Luận tổng quan lá số", { task: "tong_quan" })}>✦ Luận tổng quan bằng AI</button>}
                     </div>
                   )}
                   {reading && (
@@ -411,7 +418,7 @@ export default function Home() {
     {chart && <Report chart={chart} year={reportYear} num={reportNum} />}
     <footer className={`no-print mt-8 border-t ${appMode ? "mb-20 md:mb-0" : ""}`} style={{ borderColor: "var(--line)" }}>
       <div className="mx-auto w-full max-w-6xl px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-        <span className="font-serif">ForTun — Tử Vi · Thần số học · Bản đồ sao · Tarot. Nội dung để tham khảo, không thay lời khuyên chuyên môn.</span>
+        <span className="font-serif">ForTun — {BAN_TINH ? "Tử Vi" : "Tử Vi · Thần số học · Bản đồ sao · Tarot"}. Nội dung để tham khảo, không thay lời khuyên chuyên môn.</span>
         <span className="flex gap-4">
           <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
           <a href="/bao-mat" className="underline">Chính sách bảo mật</a>

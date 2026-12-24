@@ -1,3 +1,5 @@
+import { BAN_TINH, goiMay } from "./engine";
+
 export type UserContext = {
   hon_nhan?: "doc_than" | "dang_yeu" | "da_ket_hon" | "ly_hon" | null;
   cong_viec?: "hoc_sinh" | "nhan_vien" | "quan_ly" | "kinh_doanh" | "tu_do" | "chua_di_lam" | "nghi_huu" | null;
@@ -224,7 +226,7 @@ export type Glossary = { cung: Record<string, { y: string; hoi: string }>; thuat
 let glossaryCache: Promise<Glossary> | null = null;
 /** Từ điển thuật ngữ — tải một lần, dùng chung cho mọi chỗ. */
 export function glossary(): Promise<Glossary> {
-  glossaryCache ??= fetch("/api/thuat-ngu").then((r) => r.json() as Promise<Glossary>).catch((e) => { glossaryCache = null; throw e; });
+  glossaryCache ??= send<Glossary>("GET", "/api/thuat-ngu").catch((e) => { glossaryCache = null; throw e; });
   return glossaryCache;
 }
 
@@ -369,6 +371,7 @@ export type Meta = {
 };
 
 async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (BAN_TINH) return goiMay<T>(path, body);
   const r = await fetch(path, {
     method,
     headers: { "Content-Type": "application/json" },
@@ -427,7 +430,7 @@ export const profiles = {
 export type YearResponse = { year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan | SaoHanChuaSinh };
 
 export const api = {
-  meta: () => fetch("/api/meta").then((r) => r.json() as Promise<Meta>),
+  meta: () => send<Meta>("GET", "/api/meta"),
   chart: (b: Birth) => post<ChartResponse>("/api/chart", b),
   year: (b: Birth, year: number) =>
     post<YearResponse>("/api/year", { birth: b, year }),
@@ -497,6 +500,7 @@ export function setTrackProfile(b: Birth | null) {
 
 /** Ghi một sự kiện; không bao giờ làm hỏng thao tác của người dùng (lỗi mạng thì bỏ qua). */
 export function track(event: TrackEvent, section = "", detail = "") {
+  if (BAN_TINH) return;      // bản không máy chủ: không ghi lại gì
   try {
     const standalone = window.matchMedia?.("(display-mode: standalone)").matches
       || (navigator as unknown as { standalone?: boolean }).standalone === true;

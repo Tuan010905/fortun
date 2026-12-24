@@ -1,9 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BAN_TINH } from "@/lib/engine";
 
 export const metadata: Metadata = { title: "Chính sách bảo mật — ForTun" };
 
+function KhongMayChu() {
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-10 grid gap-4 text-sm leading-relaxed">
+      <Link href="/" className="text-muted underline">← Về trang chủ</Link>
+      <h1 className="font-serif text-3xl font-bold text-accent">Chính sách bảo mật</h1>
+      <p>Bản này không có tài khoản và không có máy chủ riêng. Lá số được tính ngay trong trình duyệt của bạn.</p>
+      <ul className="list-disc pl-5 grid gap-1">
+        <li><b>Hồ sơ của bạn</b> (tên, giới tính, ngày giờ sinh, bối cảnh) chỉ lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi.
+          Muốn xóa, bạn xóa dữ liệu trang này trong cài đặt trình duyệt.</li>
+        <li><b>Chúng tôi không ghi</b> bạn xem mục nào hay xem lá số của ai.</li>
+        <li><b>Cloudflare</b>, nơi lưu trang này, xử lý thông tin kỹ thuật của mỗi lượt truy cập, ví dụ địa chỉ mạng, theo chính sách của họ.</li>
+      </ul>
+      <p>Xem thêm <Link href="/dieu-khoan" className="underline">Điều khoản sử dụng</Link>.</p>
+    </main>
+  );
+}
+
 export default function Privacy() {
+  if (BAN_TINH) return <KhongMayChu />;
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-10 grid gap-4 text-sm leading-relaxed">
       <Link href="/" className="text-muted underline">← Về trang chủ</Link>

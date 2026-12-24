@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
+import { BAN_TINH } from "@/lib/engine";
+
+export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "ForTun — Sao chỉ đường, bạn quyết định",
     short_name: "ForTun",
-    description: "Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — có căn cứ, để tham khảo.",
+    description: BAN_TINH ? "Tử Vi có căn cứ, để tham khảo." : "Tử Vi, Thần số học, Bản đồ sao và Tarot trong một hồ sơ — có căn cứ, để tham khảo.",
     start_url: "/?tab=hom_nay",
     display: "standalone",
     background_color: "#faf6ef",

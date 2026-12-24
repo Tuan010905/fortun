@@ -63,6 +63,15 @@
         "cd web && API_URL=http://127.0.0.1:8001 NEXT_DIST_DIR=.next-3 npm run dev -- --port 3003"
       ],
       "port": 3003
+    },
+    {
+      "name": "ban-tinh",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd web && WRANGLER_SEND_METRICS=false exec npx --yes wrangler@4.177.0 pages dev ban-tinh --port 8788 --ip 127.0.0.1"
+      ],
+      "port": 8788
     }
   ]
 }

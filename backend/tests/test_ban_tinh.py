@@ -1,0 +1,91 @@
+"""Bản chạy trong trình duyệt phải trả đúng như API máy chủ, và không kéo theo thư viện ngoài."""
+import json
+import random
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from api.main import app
+from tuvi.ban_tinh import DUONG_DAN, goi
+from tuvi.verify import EVENT_KINDS
+
+HOM_NAY = date.today().isoformat()
+
+
+def _ho_so(r):
+    return {"name": r.choice(["", "Nguyễn Thử", "Lê B"]), "gender": r.choice(["nam", "nu"]), "year": r.randint(1935, 2000), "month": r.randint(1, 12),
+            "day": r.randint(1, 28), "hour": r.randint(0, 23), "minute": r.randint(0, 59), "calendar": r.choice(["duong", "am"]),
+            "school": r.choice(["nam_phai", "thien_luong", "trung_chau"]),
+            "context": r.choice([None, {"hon_nhan": "da_ket_hon", "quan_tam": ["tai_chinh"]}, {"cong_viec": "kinh_doanh", "muc_tieu": "mở quán"}])}
+
+
+def _bo(d):
+    return {k: v for k, v in d.items() if k not in ("than_so", "than_so_hoc")}      # bản Tử Vi không kèm thần số học
+
+
+def test_khop_api():
+    cl, r = TestClient(app), random.Random(7)
+    for _ in range(6):
+        a, b = _ho_so(r), _ho_so(r)
+        ca = [("/api/chart", a), ("/api/year", {"birth": a, "year": 2027}), ("/api/year", {"birth": a, "year": a["year"] - 3}),
+              ("/api/days", {"birth": a, "year": 2027, "month": 3, "leap": False}), ("/api/days", {"birth": a, "year": 2027, "month": 3, "leap": True}),
+              ("/api/hom-nay", {"birth": a, "day": "2027-02-09", "hour": 9}), ("/api/hom-nay", {"birth": a}),
+              ("/api/cat-toc", {"birth": a, "mode": "thuong", "start": "2027-01-05", "days": 30}),
+              ("/api/hop-doi", {"a": a, "b": b, "kind": "tinh_cam"}), ("/api/hop-doi", {"a": a, "b": b, "kind": "lam_an"}),
+              ("/api/chon-ngay", {"births": [a, b], "purpose": "ky_hop_dong", "start": "2027-01-05", "days": 30}),
+              ("/api/verify/questions", a), ("/api/verify/score", {"answers": {"x": "dung", "y": "khong_dung"}}),
+              ("/api/rectify", {"birth": a, "events": [{"year": a["year"] + 25, "kind": k} for k in [*list(EVENT_KINDS)[:2], "khong_co"][:r.choice([2, 2, 3])]]})]
+        for path, body in ca:
+            http = cl.post(path, json=body)
+            web = json.loads(goi(path, json.dumps(body), HOM_NAY))
+            if http.status_code == 200:
+                assert web.get("ok") == _bo(http.json()), path
+            else:
+                assert http.status_code == 400 and web.get("loi") == http.json()["detail"], (path, http.text, web)
+    assert json.loads(goi("/api/thuat-ngu", "", HOM_NAY))["ok"] == cl.get("/api/thuat-ngu").json()
+    m = json.loads(goi("/api/meta", "", HOM_NAY))["ok"]
+    bo_ai = lambda d: {k: v for k, v in d.items() if not k.startswith("ai_")}
+    assert bo_ai(m) == bo_ai(cl.get("/api/meta").json())
+
+
+def test_bao_loi():
+    xau = {"gender": "nam", "year": 1990, "month": 2, "day": 31, "hour": 8}
+    assert "không hợp lệ" in json.loads(goi("/api/chart", json.dumps(xau), HOM_NAY))["loi"]
+    assert "loi" in json.loads(goi("/api/chart", json.dumps({**xau, "year": 1500}), HOM_NAY))
+    assert "loi" in json.loads(goi("/api/ai/chat", "{}", HOM_NAY))
+    assert not any("ai/" in p for p in DUONG_DAN)
+
+
+def test_khong_keo_thu_vien_ngoai():
+    ma = ("import sys, tuvi.ban_tinh; "
+          "print([m for m in ('yaml','fastapi','pydantic','numpy','skyfield','httpx','tuvi.thansohoc','tuvi.tarot','tuvi.ai') if m in sys.modules])")
+    out = subprocess.run([sys.executable, "-c", ma], cwd=Path(__file__).parent.parent, capture_output=True, text=True)
+    assert out.stdout.strip() == "[]", out.stdout + out.stderr
+
+
+def test_goi_da_dong_du_tep(tmp_path):
+    """Chạy trên đúng gói sẽ đưa lên mạng (đã bỏ bớt tệp), so với kết quả của mã đầy đủ."""
+    import importlib.util
+    import io
+    import zipfile
+    f = Path(__file__).parents[2] / "scripts" / "dung_ban_tinh.py"
+    spec = importlib.util.spec_from_file_location("dung_ban_tinh", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    zipfile.ZipFile(io.BytesIO(m.goi_tuvi())).extractall(tmp_path)
+    r = random.Random(3)
+    a, b = _ho_so(r), _ho_so(r)
+    viec = [["/api/meta", {}], ["/api/thuat-ngu", {}], ["/api/chart", a], ["/api/year", {"birth": a, "year": 2027}],
+            ["/api/days", {"birth": a, "year": 2027, "month": 3}], ["/api/hom-nay", {"birth": a, "day": "2027-02-09", "hour": 9}],
+            ["/api/cat-toc", {"birth": a, "start": "2027-01-05", "days": 30}], ["/api/hop-doi", {"a": a, "b": b, "kind": "lam_an"}],
+            ["/api/chon-ngay", {"births": [a], "purpose": "ky_hop_dong", "start": "2027-01-05", "days": 30}], ["/api/verify/questions", a],
+            ["/api/rectify", {"birth": a, "events": [{"year": a["year"] + 25, "kind": k} for k in list(EVENT_KINDS)[:2]]}]]
+    ma = ("import sys, json; from tuvi.ban_tinh import goi\n"
+          "for p, b in json.load(sys.stdin): print(goi(p, json.dumps(b), sys.argv[1]))")
+    out = subprocess.run([sys.executable, "-c", ma, HOM_NAY], cwd=tmp_path, input=json.dumps(viec), capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr[-800:]
+    for (p, body), dong in zip(viec, out.stdout.splitlines(), strict=True):
+        assert json.loads(dong) == json.loads(goi(p, json.dumps(body), HOM_NAY)), p
