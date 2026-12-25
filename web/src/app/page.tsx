@@ -423,7 +423,7 @@ export default function Home() {
               )}
               {chart && birth && tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
-              {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}}
+              {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}} viecNho={meta?.viec_nho ?? []}
                 hairModes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}
               {chart && birth && tab === "kiem_chung" && (
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />

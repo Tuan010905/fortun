@@ -1,31 +1,33 @@
 """Hôm nay của bạn: tổng hợp vận ngày theo lá số riêng + lịch truyền thống."""
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 from .chart import Chart
 from .cattoc import haircut_today
-from .chonngay import CAN_XUNG, THU, good_hours, personal_day_score
+from .chonngay import CAN_XUNG, HY_THAN, TAI_THAN, THU, good_hours, ngay_am, personal_day_score
 from .constants import CAN, CHI, CUNG, m12, tam_hop_group
 from .combos import Context
 from .forecast import LUC_HOP, LUC_XUNG, DiemNgay, _label, month_forecast
 from .interpret import kb
+from .ngaynghi import BUON_BAN, mua_tet, ngay_nghi, ten_le, ten_ngay
 from .vanthang import MANG
-from .viecngay import THU_NGAN, HoanCanh, ViecNgay
-
-# Hướng xuất hành theo can ngày (lịch vạn niên phổ biến — cần chuyên gia đối chiếu)
-HY_THAN = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam",
-           "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"]
-TAI_THAN = ["Đông Nam", "Đông Nam", "Chính Đông", "Chính Đông", "Chính Bắc",
-            "Chính Nam", "Tây Nam", "Tây Nam", "Chính Tây", "Tây Bắc"]
+from .viecngay import THU_NGAN, HoanCanh, ViecNgay, tu_gio
 
 MUC = {1: "Nhẹ", 2: "Vừa", 3: "Đáng chú ý"}
+# Câu khuyên nhắc tới việc nào: để không khuyên làm một việc mà «Việc hôm nay» vừa bảo nên chờ
+NHAC_VIEC = {v: re.compile(m) for v, m in {
+    "ky_hop_dong": r"(?<!đăng )\bký\b", "chi_tien": r"\bmua\b|đặt cọc|góp vốn", "xuat_hanh": r"đi xa", "khai_truong": r"mở hàng|ra mắt",
+    "gap_sep": r"xin duyệt|được duyệt|(trình bày|đề xuất) .*sếp|mời sếp|ý kiến sếp|sếp nam nói giúp", "thu_tien": r"thu tiền|khoản thu|đòi|nhắc nợ|báo giá", "gap_go": r"gặp đối tác|gặp khách|\bnhờ\b", "phong_van": r"phỏng vấn|nộp hồ sơ"}.items()}
+BAO_HOAN = re.compile(r"(để|hẹn|dời lại|dời sang) (hôm|lúc|ngày|vài)|chưa (nên|chốt|vội)")
+CHUYEN_NGUOI_LON = re.compile("rượu|lái|lương")      # câu ngày Tết không nói với người chưa đủ 19 tuổi
 CHUA_HOP_TRE = {"Tài Bạch", "Phu Thê", "Tử Tức"}      # chưa đủ 19 tuổi: không luận tiền bạc, đôi lứa, con cái
 
 
 # cung -> việc cùng chủ đề, để phần «vì sao» không nói ngược với danh sách việc
 VIEC_CUA_CUNG = {"Quan Lộc": ("gap_sep", "phong_van"), "Phụ Mẫu": ("gap_sep",), "Nô Bộc": ("gap_go",), "Thiên Di": ("gap_go", "xuat_hanh"),
-                 "Tài Bạch": ("thu_tien", "chi_tien"), "Phu Thê": ("tinh_cam",)}
+                 "Tài Bạch": ("thu_tien", "chi_tien", "khai_truong"), "Phu Thê": ("tinh_cam",)}
 
 
 def _cho_san(chart: Chart, dn: DiemNgay, hoa: tuple[str, ...], pos: int) -> list[str]:
@@ -38,10 +40,26 @@ def _cho_san(chart: Chart, dn: DiemNgay, hoa: tuple[str, ...], pos: int) -> list
     return out
 
 
-def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh, ket: dict[str, str]) -> list[dict]:
+def trai_viec(cau: str, muc: str, nen: set[str], kem: set[str]) -> bool:
+    """Câu khuyên có trái với kết luận của chính việc nó nhắc tới không. nen, kem: việc nên làm, việc nên chờ trong ngày."""
+    c = cau.lower()
+    if muc == "giu":
+        return bool(BAO_HOAN.search(c)) and any(NHAC_VIEC[v].search(c) for v in nen & NHAC_VIEC.keys())
+    return any(NHAC_VIEC[v].search(c) for v in kem & NHAC_VIEC.keys())
+
+
+def viec_kem(vn: ViecNgay, d: date, ket: dict[str, str]) -> set[str]:
+    """Việc không nên khuyên làm trong ngày: nên chờ, việc lớn gặp ngày kiêng, hoặc ngày nghỉ, ngày Tết không làm được."""
+    return {v for v in ket if ket[v] == "cho" or vn.cham(v, d)["kieng"]} | {v for v in NHAC_VIEC if not vn.lam_duoc(v, d)}
+
+
+def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh, ket: dict[str, str], kem: set[str]) -> list[dict]:
     """Ba điểm của ngày: chuyện nổi lên (cung lưu nhật), chỗ thuận (Hóa Lộc ngày), chỗ dễ vướng (Hóa Kỵ ngày).
-    ket: kết luận của từng việc trong ngày (nen / duoc / cho)."""
+    ket: kết luận của từng việc trong ngày (nen / duoc / cho). kem: việc không nên khuyên làm hôm ấy."""
+    viec_nen = {v for v in ket if ket[v] == "nen"}
     kn = kb()["van_ngay"]
+    nghi, tet = ngay_nghi(d), mua_tet(d) == "tet"
+    ranh = nghi and not (hc.viec in BUON_BAN and not ten_le(d))      # người buôn bán, làm tự do vẫn làm cuối tuần
     vong, tuan = d.toordinal() // 12, d.toordinal() // 10      # cung quay lại sau 12 ngày, can quay lại sau 10 ngày thì đổi câu
     ban_be = "bạn cùng lớp" if hc.hoc else {"kinh_doanh": "người làm cùng", "tu_do": "người làm cùng", "chua_di_lam": "bạn bè",
                                             "nghi_huu": "bạn bè"}.get(hc.viec, "đồng nghiệp")
@@ -54,19 +72,39 @@ def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh,
         return s
 
     def bo(cung: str) -> dict:
-        """Bộ câu của cung: câu viết riêng cho hoàn cảnh này nếu có."""
-        return kn["rieng"].get(hc.cau_rieng(cung) or "") or kn["cung"][cung]
+        """Bộ câu của cung: ngày Tết, ngày nghỉ và hoàn cảnh riêng có câu riêng."""
+        b = kn["rieng"].get(hc.cau_rieng(cung) or "") or kn["cung"][cung]
+        if tet:
+            k = "hoc" if cung == "Quan Lộc" and hc.hoc else {"ly_hon": "doc_than"}.get(hc.doi, hc.doi) if cung == "Phu Thê" else None
+            k = k if k in kn["tet"]["rieng"] else None
+            t = kn["tet"]["rieng"][k] if k else kn["tet"]["cung"][cung]
+            return {**t, "o": b["o"], "ngan": b["ngan"]} if cung == "Quan Lộc" and not hc.hoc else t
+        if ranh and cung in kn["nghi"] and "nghi" not in b and (cung != "Quan Lộc" or hc.lam_thue):
+            return kn["nghi"][cung]
+        return b
+
+    da_dung: set[str] = set()
 
     def chon(cung: str, muc: str, hoa: tuple[str, str] | None = None) -> str:
         b = bo(cung)
-        if hoa:
+        ds, xep = b[muc], []
+        if nghi and "nghi" in b:            # việc cần nơi làm việc mở cửa thì đổi sang việc làm được ở nhà
+            ds = b["nghi"].get(muc, ds)
+        elif tet and hc.tre:
+            ds = [c for c in ds if not CHUYEN_NGUOI_LON.search(c)] or b["binh"]
+        elif hoa:
             loai, sao = hoa
             c = b.get(loai, {}).get(sao)
             if c is None and (b is kn["cung"][cung] or b.get("sua")):
                 c = kn[loai][sao]["cung"][cung]
             if c:
-                return cau(c)
-        return cau(b[muc][(tuan if hoa else vong) % len(b[muc])])
+                xep = [c]
+        # mấy ngày nghỉ liền nhau thì đổi câu từng ngày; câu thay cho câu của sao thì khác câu mai sẽ dùng nếu vận ngày vào cung này
+        n = (d.toordinal() + 1) // 12 + 1 if xep else d.toordinal() if nghi else tuan if hoa else vong
+        xep = [cau(x) for x in xep + [ds[(n + i) % len(ds)] for i in range(len(ds))] + (b["binh"] if muc != "binh" else [])]
+        c = next((x for x in xep if x not in da_dung and not trai_viec(x, muc, viec_nen, kem)), xep[0])
+        da_dung.add(c)
+        return c
 
     hoa = {h: (s, p) for h, s, p in dn.tu_hoa(t["can"])}
     out = []
@@ -122,16 +160,29 @@ def _mang_ngay(chart: Chart, dn: DiemNgay, can: int, p0: int, hc: HoanCanh) -> l
     return out
 
 
-def _chot(score: int, viec: dict, co: list[str], hc: HoanCanh) -> str:
+def trai_lich(score: int, viec: dict, co: list[str]) -> str | None:
+    """Vận riêng tốt mà không việc nào thật hợp: vì điều gì trên lịch («» là không do lịch). None: không phải trường hợp này."""
+    if viec["noi"] or _label(score) not in ("Rất thuận", "Thuận"):
+        return None
+    return next((f"ngày {x}" for x in co if x != "xung tuổi bạn"), viec["can"])
+
+
+def _chot(score: int, viec: dict, co: list[str], nep: str) -> str:
     """Một câu cho cả ngày: mức chung và có gì đáng làm."""
+    if (trai := trai_lich(score, viec, co)) is not None:
+        cho = len(viec["cho"])
+        return ("Vận riêng của bạn hôm nay tốt, nhưng " + (f"theo lịch thì vướng {trai} nên chưa việc nào thật hợp. " if trai else "chưa việc nào nổi hẳn lên. ")
+                + (f"{cho} việc nên để ngày khác." if cho else f"{nep[:1].upper()}{nep[1:]}."))
     dau = {"Rất thuận": "Ngày rất thuận", "Thuận": "Ngày thuận", "Bình": "Ngày bình thường", "Cần thận trọng": "Ngày nên đi chậm",
            "Nhiều thử thách": "Ngày khó, giữ là chính"}[_label(score)] + (f" ({' và '.join(co)})" if co else "")
     nen, cho = len(viec["nen"]) if viec["noi"] else 0, len(viec["cho"])
+    if nen and score < 45:
+        return f"{dau}, nhưng vẫn có {nen} việc hợp làm" + (f". {cho} việc nên để ngày khác." if cho else ".")
     if nen:
         return f"{dau}. Có {nen} việc hợp làm hôm nay" + (f", {cho} việc nên để ngày khác." if cho else ".")
     if cho:
         return f"{dau}. Không có việc nào thật nổi, {cho} việc nên để ngày khác."
-    return f"{dau}. Không có việc nào thật nổi, cứ {'học' if hc.hoc else 'làm'} đều như thường."
+    return f"{dau}. Không có việc nào thật nổi, {nep}."
 
 
 def _tom_mang(mang: list[dict]) -> str:
@@ -152,8 +203,9 @@ def day_summary(chart: Chart, d: date, vn: ViecNgay | None = None, ctx: Context 
     score = day["score"] if day else 50
     reasons, avoid = [], []
     xung = LUC_XUNG[t["chi"]] == chart.year_chi
-    viec = vn.viec(d, gio_nay) if day else {"nen": [], "noi": False, "cho": [], "duoc": [], "kem": [], "nghi": False, "ket": {}}
-    luan = _luan(chart, d, t, day, dn, hc, viec["ket"]) if day else []
+    viec = vn.viec(d, gio_nay) if day else {"nen": [], "noi": False, "cho": [], "duoc": [], "kem": [], "nghi": False, "can": "", "ket": {}}
+    viec |= {"nep": hc.nep(d), "xuat_hanh": vn.xuat_hanh(d, tu_gio(gio_nay)) if day else None}
+    luan = _luan(chart, d, t, day, dn, hc, viec["ket"], viec_kem(vn, d, viec["ket"])) if day else []
     if xung:
         score = personal_day_score(score, True)
         nang = CAN_XUNG.get(t["can"]) == chart.year_can
@@ -168,11 +220,12 @@ def day_summary(chart: Chart, d: date, vn: ViecNgay | None = None, ctx: Context 
     do = [x["lam"] for x in nang if x["tone"] >= 0]
     avoid += [x["lam"] for x in nang if x["tone"] < 0]
     if t["tam_nuong"] or t["nguyet_ky"]:
-        avoid.append(f"Mùng {t['lunar'].day} là ngày {'Tam Nương' if t['tam_nuong'] else 'Nguyệt Kỵ'} — dân gian kiêng khởi sự việc lớn")
+        avoid.append(f"{ngay_am(t['lunar'].day)} âm lịch là ngày "
+                     f"{'Tam Nương' if t['tam_nuong'] else 'Nguyệt Kỵ'} — dân gian kiêng khởi sự việc lớn")
     mang = _mang_ngay(chart, dn, t["can"], day["pos"], hc) if day else []
     co = [x for x, on in (("xung tuổi bạn", xung), ("Tam Nương", t["tam_nuong"]), ("Nguyệt Kỵ", t["nguyet_ky"])) if on]
     return {"date": d.isoformat(), "score": score, "rating": _label(score), "t": t, "co": co,
-            "chot": _chot(score, viec, co, hc), "tom_mang": _tom_mang(mang), "viec": viec, "luan": luan, "mang": mang,
+            "le": ten_ngay(d), "chot": _chot(score, viec, co, hc.nep(d)), "tom_mang": _tom_mang(mang), "viec": viec, "luan": luan, "mang": mang,
             "reasons": reasons, "do": list(dict.fromkeys(do))[:3], "avoid": list(dict.fromkeys(avoid))[:3],
             "cung": day["cung"] if day else None, "pos": day["pos"] if day else None}
 

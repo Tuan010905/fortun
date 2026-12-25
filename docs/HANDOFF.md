@@ -196,3 +196,12 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - `backend/tuvi/viecngay.py` chọn việc theo hoàn cảnh, chọn giờ, chỉ ngày hợp hơn; câu chữ ở `knowledge/viec_ngay.yaml`. `today.py` và `nhac.py` dùng lại.
 - Mục Hôm nay hỏi nhanh công việc, tình cảm, con cái (`hoi`); trả lời thì `page.tsx: luuBoiCanh` lưu hồ sơ và viết lại lời nhắc (chỉ bản Cloudflare; bản đầy đủ phải bấm «Lưu giờ / đổi lá số»).
 - Bộ tính đổi thì lời nhắc đã cất chỉ viết lại sau khi người dùng mở app một lần.
+
+### Bổ sung 25/12/2026
+
+- `backend/tuvi/ngaynghi.py`: lịch nghỉ lễ, mùa Tết và `vuong(việc, ngày, hoàn cảnh)` cho biết vì sao hôm ấy khó làm việc đó. Mỗi năm khi Bộ Nội vụ công bố lịch nghỉ thì thêm vào `CONG_BO`.
+- Việc đã bảo «chờ tới ngày D» thì tới ngày D luôn được nêu lại (`ViecNgay.den_hen`, cờ `hen`).
+- Câu khuyên trong ngày không được trái với kết luận của việc nó nhắc tới (`today.trai_viec`, bảng `NHAC_VIEC`). Thêm câu mới có nhắc tới ký, mua, đi xa, gặp sếp, đòi nợ… thì xem bảng này đã bắt được từ đó chưa.
+- «Chọn ngày» biết hoàn cảnh của người thứ nhất, trả thêm `le`, `vuong`, `kieng`; `meta.viec_nho` để chia nhóm việc.
+- `viecngay.chon_ngay` là cửa vào của «Chọn ngày» ở cả hai bản; giờ hợp nhất (`gio`) trùng với giờ «Hôm nay» nêu vào ngày ấy. Khung giờ của từng việc nằm ở `chonngay.khung_gio`.
+- Bài kiểm thử: `tests/test_ngaynghi.py`.

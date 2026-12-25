@@ -306,7 +306,7 @@ def _picker(chart: Chart, purpose: str | None):
     from .chonngay import Picker
     pk = Picker([chart], purpose or "khai_truong")
     if not purpose:
-        pk.p = _VIEC_CHUNG
+        pk.p, pk.viec = _VIEC_CHUNG, None
     return pk
 
 
@@ -322,7 +322,8 @@ def _brief(r: dict) -> str:
 
 
 def _day_pack(chart: Chart, when: dict, topics: list[str], message: str, today: date) -> dict:
-    from .chonngay import good_hours, traditional
+    from .chonngay import good_hours, hen_duoc, khung_gio, traditional
+    from .constants import CHI
     purpose = _purpose(topics, message)
     pk = _picker(chart, purpose)
     viec = pk.p["label"]
@@ -335,7 +336,7 @@ def _day_pack(chart: Chart, when: dict, topics: list[str], message: str, today: 
             + [x["text"] for x in r["reasons"] if x["tone"] < 0 and "xung" in x["text"]]
         def hon(tu: int, den: int) -> list[dict]:
             quanh = [pk.score_day(d + timedelta(days=i)) for i in range(tu, den) if i and d + timedelta(days=i) >= today]
-            return [q for q in quanh if not q["hard_bad"] and not q["van_rieng_thap"] and q["score"] >= max(r["score"] + 5, 60)]
+            return [q for q in quanh if not q["hard_bad"] and not q["vuong"] and hen_duoc(q) and q["score"] >= max(r["score"] + 5, 60)]
         # trong tuần không có ngày nào hơn thì tìm tiếp trong một tháng, để câu trả lời luôn có ngày cụ thể
         tot = sorted(hon(-3, 8), key=lambda q: -q["score"])[:3] or hon(8, 31)[:3]
         return {"ngay_duoc_hoi": {
@@ -345,7 +346,8 @@ def _day_pack(chart: Chart, when: dict, topics: list[str], message: str, today: 
             "van_rieng_trong_ngay": r["van_rieng"],
             "lich": f"ngày {'Hoàng đạo' if r['hoang_dao'] else 'Hắc đạo'} ({r['than']}), trực {r['truc']}",
             "ly_do": [x["text"] for x in r["reasons"]], "xau_theo_lich": xau,
-            "gio_tot": [f"{h['chi']} ({h['khung']})" for h in good_hours(tr["chi"], [chart.year_chi])],
+            **({"luu_y_ngay_nghi": r["vuong"]} if r["vuong"] else {}),
+            "gio_tot": [f"{h['chi']} ({h['khung']})" for h in good_hours(tr["chi"], [chart.year_chi]) if CHI.index(h["chi"]) in khung_gio(purpose, d)],
             "ngay_tot_hon_gan_do": [_brief(q) for q in tot],
             "phuong_phap": "Lịch truyền thống (Hoàng đạo/Hắc đạo, 12 Trực, Tam Nương, Nguyệt Kỵ) kết hợp lá số "
                            "riêng (xung/hợp tuổi, lưu nhật, Tứ Hóa theo can ngày, vận tháng).",
@@ -476,7 +478,8 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
                 + (f"Ngày này KHÔNG thuận — khuyên dời sang: {'; '.join(cn['ngay_tot_hon_gan_do'][:2])}."
                    if xau and cn["ngay_tot_hon_gan_do"] else
                    "Ngày này không thuận, gần đó cũng không có ngày tốt rõ — nên chờ." if xau else
-                   f"Ngày này dùng được; nên bắt đầu vào giờ tốt: {', '.join(cn['gio_tot'][:3])}."))
+                   f"Ngày này dùng được; nên bắt đầu vào giờ tốt: {', '.join(cn['gio_tot'][:3])}.")
+                + (f" Phải nhắc người hỏi: {cn['luu_y_ngay_nghi']}." if cn.get("luu_y_ngay_nghi") else ""))
         if when and "tu" in when:
             verdict["chon_ngay"] = (
                 f"Người hỏi muốn biết NGÀY NÀO trong {when['nhan']} hợp để {pack['chon_ngay']['viec'].lower()}. "
@@ -570,6 +573,8 @@ def day_headline(pack: dict) -> str | None:
         if xau and nd["ngay_tot_hon_gan_do"]:
             line += ". Ngày gần đó tốt hơn: " + "; ".join(
                 x.split(" — ")[0] + " " + x.split(" — ")[1].split(":")[0] for x in nd["ngay_tot_hon_gan_do"][:2])
+        if nd.get("luu_y_ngay_nghi"):
+            line += f". Lưu ý: {nd['luu_y_ngay_nghi'][:1].lower()}{nd['luu_y_ngay_nghi'][1:]}"
         return line + ".\n\n"
     if cn := pack.get("chon_ngay"):
         if cn["ngay_tot_nhat"]:

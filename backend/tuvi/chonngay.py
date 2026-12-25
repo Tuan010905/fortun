@@ -14,6 +14,8 @@ from datetime import date, timedelta
 from .chart import Chart
 from .constants import CAN, CHI, CUNG, GIO_KHUNG, m12, tam_hop_group
 from .forecast import LUC_HOP, LUC_XUNG, NGUYET_KY, TAM_NUONG, DiemNgay, day_forecast, month_forecast
+from .interpret import kb
+from .ngaynghi import mua_tet, ngay_nghi, ten_ngay, vuong
 from .lunar import _sun_longitude, default_tz, jd_from_date, solar_to_lunar
 from .schools import HOA_NAMES
 
@@ -62,7 +64,7 @@ PURPOSES = {
                "good": {"Mãn", "Định", "Thành", "Khai"}, "bad": {"Bình", "Phá", "Thu", "Bế"}},
     "thu_tien": {"label": "Thu tiền, đòi nợ, báo giá", "cung": ["Tài Bạch", "Nô Bộc"], "nho": True,
                  "good": {"Mãn", "Định", "Thành", "Thu"}, "bad": {"Bình", "Phá"}},
-    "chi_tien": {"label": "Mua món lớn, chi khoản lớn", "cung": ["Tài Bạch", "Điền Trạch"], "nho": True, "ky_can": 0,
+    "chi_tien": {"label": "Mua món lớn, chi khoản lớn", "cung": ["Tài Bạch", "Điền Trạch"], "nho": True, "lon": True, "ky_can": 0,
                  "good": {"Mãn", "Thành"}, "bad": {"Kiến", "Bình", "Chấp", "Phá", "Thu", "Bế"}},
     "tinh_cam": {"label": "Hẹn hò, chuyện tình cảm", "cung": ["Phu Thê", "Phúc Đức"], "nho": True, "ky_chi": 9,
                  "good": {"Định", "Thành", "Khai"}, "bad": {"Bình", "Phá", "Thu", "Bế"}},
@@ -71,6 +73,7 @@ PURPOSES = {
     "don_nha": {"label": "Dọn nhà, sửa chữa nhỏ", "cung": ["Điền Trạch", "Tật Ách"], "nho": True,
                 "good": {"Trừ", "Mãn", "Bình", "Phá", "Bế"}, "bad": set()},
 }
+VIEC_NHO = [k for k, v in PURPOSES.items() if v.get("nho")]      # việc hằng ngày, còn lại là việc lớn
 KY_CAN = {0: "ngày can Giáp kiêng xuất tiền"}
 KY_CHI = {5: "ngày Tỵ kiêng đi xa", 9: "ngày Dậu kiêng họp khách", 11: "ngày Hợi kiêng cưới gả"}
 
@@ -81,6 +84,11 @@ LICH_NHO = {"hoang_dao": 5, "hac_dao": -4, "hop": 11, "ky": -11, "tam_nuong": -4
             "xung": -11, "xung_nang": -16, "hop_tuoi": 6}
 NEN, CHO = 65, 40       # từ 65 điểm là «nên», dưới 40 là «nên chờ ngày khác»
 MANG_NHO = 1.6          # hệ số cung chủ việc của việc thường ngày, chỉnh để trung bình khoảng 50, độ lệch khoảng 15 như các điểm khác
+
+
+def ngay_am(n: int) -> str:
+    """«Mùng 7», «Ngày 13»: tiếng Việt chỉ gọi mùng từ 1 tới 10."""
+    return f"{'Mùng' if n <= 10 else 'Ngày'} {n}"
 
 
 def tiet_month_chi(d: date) -> int:
@@ -117,11 +125,49 @@ def good_hours(day_chi: int, year_chis: list[int]) -> list[dict]:
     return out
 
 
+def muc_cung(diem: float) -> str:
+    return "mạnh" if diem >= 60 else "khá" if diem >= 50 else "hơi yếu" if diem > 40 else "yếu"
+
+
+# Các khung giờ làm việc được, tính theo chi giờ: 3 là 5h–7h, 11 là 21h–23h
+KHUNG = {"hanh_chinh": (4, 5, 7, 8), "ca_ngay": (4, 5, 6, 7, 8, 9, 10), "mo_cua": (5, 6, 7, 8, 9, 10), "di_xa": (3, 4, 5, 6, 7, 8), "chuc_tet": (5, 7, 8, 9)}
+KHONG_CO_SEP = {"kinh_doanh", "tu_do", "chua_di_lam", "nghi_huu"}
+
+
+def khung_gio(viec: str | None, d: date, hc=None) -> tuple[int, ...]:
+    """Các giờ thật sự làm được việc này, theo ngày làm hay ngày nghỉ và hoàn cảnh người xem (viecngay.HoanCanh, None là chưa biết)."""
+    kieu, nghi = kb()["viec_ngay"]["viec"].get(viec, {}).get("gio", "di_xa" if viec else "ca_ngay"), ngay_nghi(d)     # cưới hỏi, động thổ: ban ngày
+    nghe, doi, hoc = (hc.viec, hc.doi, hc.hoc) if hc else (None, None, False)
+    if viec == "ky_hop_dong" and d.weekday() == 5:      # thứ Bảy: cơ quan, công chứng có làm thì cũng chỉ buổi sáng
+        return KHUNG[kieu][:2]
+    if viec == "gap_go" and mua_tet(d) == "tet":
+        return KHUNG["chuc_tet"]
+    if kieu == "toi":
+        return (10, 11) if doi == "da_ket_hon" else (7, 8, 9, 10) if nghi else (9, 10)
+    if kieu == "ngoai_gio":             # ngày đi làm, đi học thì chỉ còn buổi tối
+        return KHUNG["ca_ngay"] if nghi or nghe in KHONG_CO_SEP or (hoc and viec == "hoc_tap") else (9, 10)
+    if kieu == "gio_lam":               # người đi làm gặp đối tác, đồng nghiệp trong giờ làm
+        return KHUNG["di_xa"][1:] if nghe in ("nhan_vien", "quan_ly") and not nghi else KHUNG["ca_ngay"]
+    return KHUNG[kieu]
+
+
+def hen_duoc(r: dict) -> bool:
+    """Ngày đáng để hẹn tới hoặc gọi là tốt nhất: vận riêng không thấp, không xung tuổi, không phải ngày kiêng khởi sự."""
+    return not (r["van_rieng_thap"] or r["xung"] or r["kieng"])
+
+
 def ket_luan(r: dict) -> str:
     """nen / duoc / cho: cùng một ngưỡng cho «Chọn ngày» và «Việc hôm nay»."""
     if r["hard_bad"] or r["score"] < CHO:
         return "cho"
     return "nen" if r["score"] >= NEN else "duoc"
+
+
+# Hướng xuất hành theo can ngày (lịch vạn niên phổ biến — cần chuyên gia đối chiếu)
+HY_THAN = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam",
+           "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"]
+TAI_THAN = ["Đông Nam", "Đông Nam", "Chính Đông", "Chính Đông", "Chính Bắc",
+            "Chính Nam", "Tây Nam", "Tây Nam", "Chính Tây", "Tây Bắc"]
 
 
 class LichRieng:
@@ -164,8 +210,9 @@ class LichRieng:
 
 
 class Picker:
-    def __init__(self, charts: list[Chart], purpose: str, lich: list[LichRieng] | None = None):
-        self.charts = charts
+    def __init__(self, charts: list[Chart], purpose: str, lich: list[LichRieng] | None = None, hc=None):
+        """hc: hoàn cảnh người xem (viecngay.HoanCanh), để biết ngày nghỉ có vướng việc này không."""
+        self.charts, self.viec, self.hc = charts, purpose, hc
         self.p = PURPOSES[purpose]
         self.lich = lich or [LichRieng(c) for c in charts]
 
@@ -192,9 +239,9 @@ class Picker:
             if self.p.get(f"ky_{loai}") == t[loai]:
                 s += ghi(w["bach_ky"], f"{bang[t[loai]][:1].upper()}{bang[t[loai]][1:]}, theo lịch cổ.", bang[t[loai]])
         if t["tam_nuong"]:
-            s += ghi(w["tam_nuong"], f"Mùng {t['lunar'].day} âm lịch là ngày Tam Nương — dân gian kiêng làm việc lớn.", "ngày Tam Nương")
+            s += ghi(w["tam_nuong"], f"{ngay_am(t['lunar'].day)} âm lịch là ngày Tam Nương — dân gian kiêng làm việc lớn.", "ngày Tam Nương")
         if t["nguyet_ky"]:
-            s += ghi(w["nguyet_ky"], f"Mùng {t['lunar'].day} âm lịch là ngày Nguyệt Kỵ — nên tránh khởi sự.", "ngày Nguyệt Kỵ")
+            s += ghi(w["nguyet_ky"], f"{ngay_am(t['lunar'].day)} âm lịch là ngày Nguyệt Kỵ — nên tránh khởi sự.", "ngày Nguyệt Kỵ")
 
         people, van_rieng, xung_tuoi = [], [], False
         for c, lr in zip(self.charts, self.lich):
@@ -217,14 +264,14 @@ class Picker:
                 ps += self._theo_cung(lr, d, day, dn, t, name, pr, ghi)
             elif day:
                 ps += (day["score"] - 50) * PERSONAL_WEIGHT
-                if vr < PERSONAL_FLOOR:
-                    ghi(-1, f"Vận riêng của {name} ngày này thấp ({vr}/100 theo lá số, cung "
-                            f"{day['cung']}), nên dù lịch đẹp cũng không xếp vào ngày tốt nhất.", "vận riêng trong ngày thấp", pr)
                 if day["cung"] in self.p["cung"]:
                     ps += ghi(8 if day["score"] >= 50 else 2,
                               f"Vì lưu nhật của {name} rơi đúng cung {day['cung']} (cung chủ việc này)"
                               f"{', cung lại vượng' if day['score'] >= 55 else ''}, nên ngày này "
                               f"\"đánh thức\" đúng lĩnh vực cần làm.", f"vận ngày vào cung {day['cung']}", pr)
+            if day and vr < PERSONAL_FLOOR:
+                ghi(-1, f"Vận riêng của {name} ngày này thấp ({vr}/100 theo lá số, cung "
+                        f"{day['cung']}), nên dù lịch đẹp cũng không xếp vào ngày tốt nhất.", "vận riêng trong ngày thấp", pr)
             # Tứ Hóa theo can ngày
             targets = {c.pos_of_cung(x): x for x in self.p["cung"]}
             for hoa, star in zip(HOA_NAMES, c.school["tu_hoa"][t["can"]]):
@@ -236,8 +283,8 @@ class Picker:
                 diem, _ = lr.cung_ngay(d, cung)
                 ps += (diem - 50) * CUNG_CHU
                 if abs(diem - 50) >= 10 and not any(f"cung {cung}" in x["ngan"] for x in pr):
-                    manh = "mạnh" if diem > 50 else "yếu"
-                    ghi((diem - 50) * CUNG_CHU, f"Cung {cung} (cung chủ việc này) của {name} ngày này {manh} ({diem}/100).", f"cung {cung} đang {manh}", pr)
+                    ghi((diem - 50) * CUNG_CHU, f"Cung {cung} (cung chủ việc này) của {name} ngày này {muc_cung(diem)} ({diem}/100).",
+                        f"cung {cung} đang {muc_cung(diem)}", pr)
             ms = lr.diem_thang(t["lunar"])
             if ms is not None:
                 ps += (ms - 50) * 0.1
@@ -253,17 +300,24 @@ class Picker:
                 score = min(score, NEN - 1)
             elif hoa == {"Hóa Lộc"} and not xung_tuoi:
                 score = max(score, CHO)
-        low = not nho and bool(van_rieng) and min(van_rieng) < PERSONAL_FLOOR
-        if low:
+        low = bool(van_rieng) and min(van_rieng) < PERSONAL_FLOOR      # việc nào cũng vậy: không gọi là ngày tốt nhất, không hẹn vào
+        if low and not nho:
             score = min(score, LOW_PERSONAL_CAP)
+        # Tam Nương, Nguyệt Kỵ kiêng khởi sự, đi xa, buôn bán, ký kết: buộc phải làm thì vẫn được, nhưng không gọi là «nên»
+        kieng = (t["tam_nuong"] or t["nguyet_ky"]) and (not nho or self.p.get("lon", False))
+        if kieng:
+            score = min(score, NEN - 1)
         lun = t["lunar"]
         return {
             "date": d.isoformat(), "weekday": THU[d.weekday()],
             "lunar": f"{lun.day}/{lun.month}{' nhuận' if lun.leap else ''}", "can_chi": f"{CAN[t['can']]} {CHI[t['chi']]}",
             "than": t["than"], "hoang_dao": t["hoang_dao"], "truc": t["truc"], "score": score,
-            "hard_bad": not nho and (xung_tuoi or t["tam_nuong"]),
+            "hard_bad": not nho and (xung_tuoi or t["tam_nuong"]), "kieng": kieng, "xung": xung_tuoi,
             "reasons": reasons, "people": people,
             "van_rieng": min(van_rieng) if van_rieng else None, "van_rieng_thap": low,
+            "le": ten_ngay(d), "vuong": vuong(self.viec, d, self.hc),
+            "luu_y": "Ba ngày Tết chỉ hợp mở hàng lấy ngày. Khai trương mời khách thì nên từ mùng 4, khi mọi người đi làm lại."
+                     if self.viec == "khai_truong" and mua_tet(d) == "tet" else None,
         }
 
     @staticmethod
@@ -283,8 +337,8 @@ class Picker:
             if sao:
                 self._hoa(sao[0], sao[1], c.palaces[sao[2]].name, t["can"], name, lech, pr, ghi)
             elif abs(lech) >= 4:
-                ghi(lech, f"Cung {cung} (cung chủ việc này) của {name} ngày này {'mạnh' if lech > 0 else 'yếu'} ({diem}/100).",
-                    f"cung {cung} đang {'mạnh' if lech > 0 else 'yếu'}", pr)
+                ghi(lech, f"Cung {cung} (cung chủ việc này) của {name} ngày này {muc_cung(diem)} ({diem}/100).",
+                    f"cung {cung} đang {muc_cung(diem)}", pr)
         if day["cung"] in self.p["cung"][:2] and day["score"] >= 50:
             tong += ghi(5, f"Vì lưu nhật của {name} rơi đúng cung {day['cung']}, nên ngày này \"đánh thức\" đúng lĩnh vực cần làm.",
                         f"vận ngày vào cung {day['cung']}", pr)
@@ -293,19 +347,20 @@ class Picker:
     def run(self, start: date, days: int) -> dict:
         res = [self.score_day(start + timedelta(days=i)) for i in range(days)]
         year_chis = [c.year_chi for c in self.charts]
-        ok = [r for r in res if not r["hard_bad"]]
-        ranked = sorted([r for r in ok if not r["van_rieng_thap"]] or ok, key=lambda r: -r["score"])
-        top = ranked[:5]
+        ok = [r for r in res if not r["hard_bad"] and not r["vuong"]]
+        ranked = sorted([r for r in ok if hen_duoc(r)] or ok, key=lambda r: -r["score"])
+        top = [r for r in ranked[:5] if r["score"] >= 50] or ranked[:1]       # dưới trung bình thì đừng gọi là tốt nhất
         for r in top:
-            jd = jd_from_date(*reversed([int(x) for x in r["date"].split("-")]))
-            r["hours"] = good_hours((jd + 1) % 12, year_chis)
+            d = date.fromisoformat(r["date"])
+            khung = khung_gio(self.viec, d, self.hc)
+            r["hours"] = [h for h in good_hours((jd_from_date(d.day, d.month, d.year) + 1) % 12, year_chis) if CHI.index(h["chi"]) in khung]
         for r in res:
-            r["tag"] = "tot_nhat" if r in top else {"nen": "tot", "cho": "tranh"}.get(ket_luan(r), "")
+            r["tag"] = "tot_nhat" if r in top else {"nen": "" if r["vuong"] else "tot", "cho": "tranh"}.get(ket_luan(r), "")
         return {"purpose": self.p["label"], "days": res, "top": top,
                 "note": "Điểm «hợp việc» ghép lịch truyền thống (Hoàng đạo, Trực, Tam Nương, Nguyệt Kỵ) với vận riêng theo "
-                        "lá số (chính là điểm ở tab «Hôm nay»). Đây là quy đổi theo luật truyền thống để dễ so sánh, không "
+                        "lá số (chính là điểm ở tab «Hôm nay»). Ngày nghỉ, ngày Tết khó làm việc này thì không xếp vào tốt nhất. Đây là quy đổi theo luật truyền thống để dễ so sánh, không "
                         "phải xác suất thành công — hãy cân nhắc thêm điều kiện thực tế."}
 
 
-def pick_days(charts: list[Chart], purpose: str, start: date, days: int) -> dict:
-    return Picker(charts, purpose).run(start, days)
+def pick_days(charts: list[Chart], purpose: str, start: date, days: int, hc=None) -> dict:
+    return Picker(charts, purpose, hc=hc).run(start, days)

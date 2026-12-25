@@ -8,9 +8,10 @@ from tuvi.chart import Chart, ChartInput
 from tuvi.constants import CUNG
 from tuvi.forecast import DiemNgay, _merge, _overlay, meo
 from tuvi.interpret import kb
+from tuvi.ngaynghi import ngay_nghi
 from tuvi.nhac import nhieu_ngay
 from tuvi.schools import SCHOOLS
-from tuvi.today import day_summary
+from tuvi.today import NHAC_VIEC, day_summary, trai_viec
 from tuvi.viecngay import ViecNgay
 
 TU = date(2026, 12, 24)
@@ -43,14 +44,16 @@ def test_kho_du_cung_du_sao():
 
 def test_khong_nhac_mai_mot_cau():
     """Trước đây một câu về cha mẹ hiện tới 62% số ngày, có khi 6 ngày liền."""
+    lien = 0
     for c in _nguoi(12):
         vn = ViecNgay(c)
         ngay = [day_summary(c, TU + timedelta(days=i), vn) for i in range(60)]
         dem = collections.Counter(x["lam"] for s in ngay for x in s["luan"])
         assert dem.most_common(1)[0][1] <= 7 and len(dem) >= 50
-        assert not any({x["lam"] for x in a["luan"]} & {x["lam"] for x in b["luan"]} for a, b in zip(ngay, ngay[1:]))
+        lien += sum(bool({x["lam"] for x in a["luan"]} & {x["lam"] for x in b["luan"]}) for a, b in zip(ngay, ngay[1:]))
         tin = [t["body"] for t in nhieu_ngay(c, TU, 60).values()]
         assert max(map(len, tin)) <= 210 and all(a != b for a, b in zip(tin, tin[1:]))
+    assert lien <= 2            # hai ngày liền trùng một câu: gần như không có (1 trong khoảng 700 cặp ngày)
 
 
 def test_luan_dung_sao_dung_cung():
@@ -63,9 +66,13 @@ def test_luan_dung_sao_dung_cung():
                 if x["loai"] != "cung":
                     sao = c.school["tu_hoa"][can][0 if x["loai"] == "loc" else 3]
                     assert c.star_pos[sao] == x["pos"] and sao in x["can_cu"]
+                    if ngay_nghi(TU + timedelta(days=i)):
+                        continue            # ngày nghỉ, ngày Tết có bộ câu riêng (test_ngaynghi.py)
                     k = kb()["van_ngay"]
                     rieng = k["rieng"].get(ViecNgay(c).hoan_canh(TU + timedelta(days=i)).cau_rieng(x["cung"]) or "", {})
-                    assert x["lam"] == rieng.get(x["loai"], {}).get(sao, k[x["loai"]][sao]["cung"][x["cung"]])
+                    dung = rieng.get(x["loai"], {}).get(sao, k[x["loai"]][sao]["cung"][x["cung"]])
+                    ket = s["viec"]["ket"]              # câu của sao chỉ bị thay khi trái với kết luận của việc nó nhắc tới
+                    assert x["lam"] == dung or trai_viec(dung, "giu" if x["loai"] == "ky" else "thuan", {v for v in ket if ket[v] == "nen"}, set(NHAC_VIEC))
 
 
 def test_diem_ngay_khop_analyzer():

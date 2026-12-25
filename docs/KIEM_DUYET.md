@@ -236,3 +236,15 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - **Trực hợp và kỵ:** theo Khâm định Hiệp Kỷ Biện Phương Thư quyển 10–11 (zh.wikisource.org), đối chiếu chogia.vn, docungtamlinh.com.vn, old-lazy.blogspot.com, blogphongthuy.com. Trái nhau thì để trung tính: Chấp (ký kết), Khai và Kiến (cưới hỏi), Mãn (cưới hỏi), Bình (ký kết), Thu (chuyển nhà).
 - **Vận giờ:** cung giờ, can giờ khớp thư viện iztro 630/630 giờ thử. Hóa Lộc, Hóa Kỵ khớp 621/630; 9 giờ lệch cùng một người sinh 15/9/1978, hôm lịch Việt Nam và Trung Quốc lệch nhau một ngày.
 - **Cần chuyên gia duyệt:** trọng số điểm, mọi câu khuyên trong `viec_ngay.yaml` và `van_ngay.yaml`.
+
+### Ngày kiêng khởi sự, ngày nghỉ và ngày Tết (25/12/2026)
+
+- **Tam Nương, Nguyệt Kỵ:** việc lớn (ký kết, mở hàng, mua món lớn, đi xa, cưới hỏi, động thổ, nhập trạch) không bao giờ được gọi là «nên» và không được hẹn vào những ngày này. Việc nhỏ hằng ngày chỉ trừ điểm nhẹ. Nguồn: tienphong.vn (Nguyệt Kỵ: khai trương, động thổ, ký kết), xemlicham.com (Nguyệt Kỵ: đi xa, đi buôn; Tam Nương: cưới hỏi, khai trương), fptshop.com.vn (Tam Nương). Ngọc Hạp Chính Tông chỉ ghi Tam Nương kỵ cưới gả, các việc khác là tục dân gian về sau.
+- **Ngày nghỉ lễ:** Điều 111, 112 Bộ luật Lao động 2019; 24/11 theo Nghị quyết 28/2026/QH16. Tết và Quốc khánh 2027 theo Thông báo 11483/TB-BNV (9/10/2026): Tết nghỉ 4/2–10/2, Quốc khánh 2–3/9. Các năm sau 2027 ước theo luật, khi có thông báo thì thêm vào `ngaynghi.CONG_BO`. Doanh nghiệp tư nhân được tự chọn cách nghỉ Tết nên có thể lệch một ngày.
+- **Tục Tết:** mùng 1 tới mùng 3 nhiều nhà kiêng quét nhà; đầu năm kiêng đòi nợ, vay mượn; khai bút đầu xuân. Nguồn: baodautu.vn, baophapluat.vn, znews.vn, lsvn.vn. Không tìm thấy nguồn nói mùng 1 hằng tháng kiêng đòi nợ nên không thêm luật này. Cũng không có nguồn cho việc kiêng động thổ ngày Tết, nên app chỉ nói họ hàng và thợ đều bận.
+- **Hướng xuất hành ngày Tết:** chỉ dùng Hỷ thần, vì bảng Tài thần giữa các sách khác nhau.
+- **Khai trương dịp Tết:** nhà buôn bán hay «mở hàng lấy ngày» từ mùng 1, mùng 2, còn mở cửa chính thức thường từ mùng 4 tới mùng 6 khi khách và đối tác đi làm lại (vnexpress.net 2691657 và 2710440, vietnamnet.vn 109116, vtcnews.vn ar1003095). Vì vậy ba ngày Tết chỉ gợi ý cho người chọn nghề kinh doanh, kèm lời ghi rõ là mở hàng lấy ngày.
+- **Ngày được gọi là tốt nhất hoặc được hẹn tới** (mọi loại việc, `chonngay.hen_duoc`): vận riêng từ 40, không xung tuổi, không phải Tam Nương hay Nguyệt Kỵ với việc lớn. Dưới 50 điểm thì không gọi là tốt nhất. Các ngưỡng là quy ước của dự án.
+- **Giờ gợi ý:** chỉ nêu giờ làm được việc đó (`chonngay.khung_gio`), không nêu giờ hoàng đạo lúc nửa đêm. Khung giờ là quy ước của dự án.
+- **Cắt tóc:** ngày cả bốn bảng dân gian đều kiêng mà Ngọc Hạp Ký không khen thì xếp «nên tránh» (mùng 1, 2, 12, 21, 28).
+- **Cần chuyên gia duyệt:** câu khuyên dịp Tết và ngày nghỉ (`van_ngay.yaml`: `tet`, `nghi`, `rieng.ket_hon`; `viec_ngay.yaml`: `tet`, `cuoi_nam`, `khai_xuan`, `nghi`).

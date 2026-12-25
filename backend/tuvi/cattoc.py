@@ -17,10 +17,11 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 from .chart import Chart
-from .chonngay import CAN_XUNG, good_hours, traditional
+from .chonngay import CAN_XUNG, KHUNG, good_hours, traditional
 from .constants import CAN, CHI, tam_hop_group
 from .forecast import LUC_HOP, LUC_XUNG, _label, day_forecast
 from .interpret import kb
+from .ngaynghi import mua_tet
 from .schools import HOA_NAMES
 
 MODES = {"thuong": "Cắt tỉa thường ngày", "doi_kieu": "Đổi kiểu tóc lớn / làm đẹp",
@@ -65,6 +66,9 @@ class HaircutPicker:
         lun = t["lunar"]
         ld = lun.day
         reasons, s, hard = [], 50.0, False
+        if mua_tet(d) == "tet":
+            hard = True
+            reasons.append({"text": "Ba ngày Tết tiệm tóc thường nghỉ, cắt trước giao thừa hoặc để qua mùng 3.", "tone": -1, "src": "Lịch"})
         # --- Ngọc Hạp Ký (nguồn chính) ---
         nh = self.d["ngoc_hap"].get(ld)
         if nh:
@@ -92,6 +96,7 @@ class HaircutPicker:
                 txt = f"Dân gian: {f['good']}/{f['n']} nguồn đều cho ngày {ld} là ngày tốt ({f['y']})."
                 tone = 1
             elif f["bad"] == f["n"]:
+                hard = hard or (f["n"] >= 4 and not nh)         # nguồn nào cũng kiêng, sách cổ cũng không khen, thì đừng gọi là bình thường
                 txt = f"Dân gian: {f['bad']}/{f['n']} nguồn đều kiêng ngày {ld} ({f['y']})."
                 tone = -1
             else:
@@ -178,7 +183,7 @@ class HaircutPicker:
         res = [self.score_day(start + timedelta(days=i)) for i in range(days)]
         top = sorted([r for r in res if not r["avoid"]], key=lambda r: -r["score"])[:5]
         for r in top:
-            r["hours"] = good_hours(r["chi"], [self.c.year_chi])
+            r["hours"] = [h for h in good_hours(r["chi"], [self.c.year_chi]) if CHI.index(h["chi"]) in KHUNG["ca_ngay"]]      # giờ tiệm mở cửa
         for r in res:
             r["tag"] = "tot_nhat" if r in top else ("tot" if r["score"] >= 62 else ("tranh" if r["avoid"] else ""))
         return {"mode": MODES[self.mode], "days": res, "top": top, "sources": _data()["nguon"],
@@ -193,5 +198,8 @@ def pick_haircut(chart: Chart, mode: str, start: date, days: int) -> dict:
 
 def haircut_today(chart: Chart, d: date) -> dict:
     r = HaircutPicker(chart, "thuong").score_day(d)
+    # lý do phải cùng chiều với kết luận: nên tránh thì nêu điều xấu, ngày đẹp thì nêu điều tốt
+    chieu = -1 if r["avoid"] else 1 if r["score"] >= 62 else None
+    ly_do = [x for x in r["reasons"] if x["tone"] == chieu] or [x for x in r["reasons"] if x["tone"]] or r["reasons"]
     return {"score": r["score"], "rating": r["rating"], "avoid": r["avoid"],
-            "reason": next((x["text"] for x in r["reasons"] if x["tone"] != 0), "")}
+            "reason": ly_do[0]["text"] if ly_do else "Lịch và lá số đều không có điểm gì nổi."}

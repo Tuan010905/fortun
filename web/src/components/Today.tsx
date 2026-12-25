@@ -47,6 +47,7 @@ function ViecNen({ x }: { x: Viec }) {
         {x.gio && <span className="font-semibold tabular-nums whitespace-nowrap">{x.gio.khung}{x.gio.qua && <span className="font-normal text-sm text-muted"> · đã qua</span>}</span>}
       </div>
       <p className="leading-relaxed">{x.lam}.</p>
+      {x.hen && <p className="text-sm font-semibold text-good">Đây là ngày app đã khuyên chờ cho việc này.</p>}
       <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>.</p>
     </li>
   );
@@ -64,7 +65,7 @@ function ViecCho({ x, onDay }: { x: Viec; onDay: (d: string) => void }) {
         )}
       </div>
       <p className="leading-relaxed">Nếu phải làm {x.ngay ? "ngay" : "trong ngày"}: {x.lam}.</p>
-      <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>{x.ngay ? <>, ngày {x.ngay.ngan.split(" ")[1]} là <span className="tabular-nums">{x.ngay.diem}</span></> : ""}.</p>
+      <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>{x.ngay ? <>, ngày {fmt(x.ngay.date).slice(0, 5)} là <span className="tabular-nums">{x.ngay.diem}</span></> : ""}.</p>
     </li>
   );
 }
@@ -161,7 +162,7 @@ export default function Today({
           <div>
             <div className="text-xs text-muted">{isToday ? "Hôm nay của bạn" : "Xem ngày"}</div>
             <h3 className="font-serif text-xl font-bold">{r.weekday}, {fmt(r.date)}</h3>
-            <div className="text-sm text-muted">Âm lịch {r.lunar.text} · ngày {r.can_chi}</div>
+            <div className="text-sm text-muted">Âm lịch {r.lunar.text} · ngày {r.can_chi}{r.le && <span className="text-accent font-semibold"> · {r.le}</span>}</div>
           </div>
           <div className="flex gap-1.5">
             <button type="button" className="btn-ghost" onClick={() => shift(-1)}>‹</button>
@@ -170,6 +171,12 @@ export default function Today({
           </div>
         </div>
         <p className="leading-relaxed font-semibold text-lg">{r.chot}</p>
+        {viec.xuat_hanh && (
+          <p className="leading-relaxed border-l-2 border-gold pl-4">
+            Giờ xuất hành đẹp nhất với bạn: <b className="tabular-nums whitespace-nowrap">{viec.xuat_hanh.khung}</b> (giờ {viec.xuat_hanh.chi}),
+            đi về hướng <b>{viec.xuat_hanh.huong}</b> trước để đón Hỷ thần.
+          </p>
+        )}
         {isToday && (gio >= 20 || chuaNhac) && (
           <div className="flex flex-wrap gap-2">
             {gio >= 20 && <button type="button" className="btn" onClick={() => shift(1)}>Xem việc ngày mai</button>}
@@ -247,7 +254,7 @@ export default function Today({
             ))}
             {(r.lich.tam_nuong || r.lich.nguyet_ky) && (
               <p className="text-sm leading-relaxed border-l-2 pl-3" style={{ borderColor: "var(--bad)" }}>
-                Mùng {r.lunar.day} là ngày {r.lich.tam_nuong ? "Tam Nương" : "Nguyệt Kỵ"}, dân gian kiêng khởi sự việc lớn.
+                {r.lunar.day <= 10 ? "Mùng" : "Ngày"} {r.lunar.day} âm lịch là ngày {r.lich.tam_nuong ? "Tam Nương" : "Nguyệt Kỵ"}, dân gian kiêng khởi sự việc lớn.
               </p>
             )}
           </div>
@@ -302,7 +309,7 @@ export default function Today({
           </div>
         )}
         <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>
-          <b>Cắt tóc hôm nay:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
+          <b>Cắt tóc {isToday ? "hôm nay" : "ngày này"}:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
         </div>
 
         <div className="grid sm:grid-cols-3 gap-2 text-sm">
@@ -367,6 +374,7 @@ export default function Today({
           "Lưu nhật, sao lưu năm và tháng: Tử Vi Đẩu Số Nam phái (Thái Thứ Lang).",
           "Vận giờ: đếm từ cung lưu nhật, can giờ theo ngũ thử độn. Vị trí cung đã đối chiếu với thư viện độc lập iztro.",
           "Trực hợp và kỵ từng việc: Khâm định Hiệp Kỷ Biện Phương Thư quyển 10 và 11, đối chiếu các trang lịch tiếng Việt. Chỗ các sách trái nhau thì không cộng, không trừ.",
+          "Ngày nghỉ lễ: Bộ luật Lao động 2019, Nghị quyết 28/2026/QH16 và thông báo nghỉ Tết của Bộ Nội vụ. Tục ngày Tết: báo Đầu tư, báo Pháp luật Việt Nam.",
           "Tứ Hóa của ngày: tính theo can ngày, nghĩa từng sao đối chiếu nhiều nguồn.",
           "Câu khuyên cách làm và cách chấm điểm do ForTun viết, chưa có chuyên gia duyệt.",
           "Ngày cá nhân: thần số học Pythagoras (David A. Phillips). Ngày cắt tóc: Ngọc Hạp Thông Thư.",

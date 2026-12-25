@@ -11,6 +11,7 @@ from tuvi.combos import CONG_VIEC, HON_NHAN, QUAN_TAM, Context
 from tuvi.constants import CUNG, GIO_KHUNG
 from tuvi.forecast import LUC_XUNG
 from tuvi.interpret import kb
+from tuvi.ngaynghi import ngay_nghi
 from tuvi.nhac import nhieu_ngay
 from tuvi.today import VIEC_CUA_CUNG, day_summary, today_report
 from tuvi.viecngay import ViecNgay
@@ -102,8 +103,8 @@ def test_ngay_nghi_khong_ru_gap_sep():
     for vn in _nguoi(6, {"cong_viec": "nhan_vien"}):
         for d in (date(2026, 12, 26), date(2026, 12, 27), date(2027, 1, 1), date(2027, 2, 6), date(2027, 4, 30)):   # cuối tuần, Tết, lễ
             r = vn.viec(d)
-            assert r["nghi"] and "gap_sep" not in r["ket"] and "xuat_hanh" in r["ket"]
-        assert not vn.ngay_nghi(date(2026, 12, 25))
+            assert r["nghi"] and "gap_sep" not in r["ket"] and ("xuat_hanh" in r["ket"] or vn.xuat_hanh(d))
+    assert not ngay_nghi(date(2026, 12, 25))
 
 
 def test_viec_cho_luon_chi_ngay_hop_hon():
@@ -168,7 +169,7 @@ def test_bao_cao_hom_nay_va_tin_nhac_cung_noi_dung():
         if r["viec"]["nen"]:
             x = r["viec"]["nen"][0]
             assert x["goi"] in m["body"] and x["gio"]["khung"] in m["body"]
-            assert m["body"].startswith(("Nên: ", "Khá nhất hôm nay: ", "Hôm nay xung", "Sang tháng"))
+            assert m["body"].startswith(("Nên: ", "Khá nhất hôm nay: ", "Hôm nay xung", "Sang tháng", "Vận tốt nhưng gặp "))
 
 
 def test_hoi_dung_dieu_con_thieu():

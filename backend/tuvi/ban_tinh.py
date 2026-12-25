@@ -11,7 +11,7 @@ from datetime import date
 from . import bandosao_luan, canluong, halac, tarot, thansohoc
 from .cattoc import MODES as HAIR_MODES, pick_haircut
 from .chart import Chart, ChartInput
-from .chonngay import PURPOSES, pick_days
+from .chonngay import PURPOSES, VIEC_NHO
 from .combos import Context
 from .forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from .hopdoi import KINDS, compatibility
@@ -23,6 +23,7 @@ from .schools import SCHOOLS
 from .today import today_report
 from .vanthang import van_thang
 from .verify import EVENT_KINDS, build_questions, rectify, score_answers
+from .viecngay import chon_ngay
 
 _FIELDS = {"name": "", "gender": None, "year": None, "month": None, "day": None, "hour": 12, "minute": 0,
            "calendar": "duong", "lunar_leap": False, "school": "nam_phai", "leap_mode": "split", "late_ty_next_day": True}
@@ -69,7 +70,7 @@ def _ngay(s: str) -> date:
 def _meta(_b, today):
     return {"schools": {k: v["ten"] for k, v in SCHOOLS.items()}, "event_kinds": {k: v[2] for k, v in EVENT_KINDS.items()},
             "compat_kinds": {k: v["label"] for k, v in KINDS.items()}, "purposes": {k: v["label"] for k, v in PURPOSES.items()},
-            "hair_modes": HAIR_MODES, "ai_enabled": False, "ai_provider": "", "current_year": today.year}
+            "viec_nho": VIEC_NHO, "hair_modes": HAIR_MODES, "ai_enabled": False, "ai_provider": "", "current_year": today.year}
 
 
 def _la_so(b, today):
@@ -127,7 +128,8 @@ def _hop_doi(b, today):
 def _chon_ngay(b, _today):
     if b["purpose"] not in PURPOSES:
         raise Loi("Việc cần làm không hợp lệ")
-    return pick_days([_chart(x) for x in b["births"][:2]], b["purpose"], _ngay(b["start"]), _so_ngay(b))
+    charts, tu = [_chart(x) for x in b["births"][:2]], _ngay(b["start"])
+    return chon_ngay(charts, b["purpose"], tu, _so_ngay(b), _ctx(b["births"][0]))
 
 
 def _dinh_gio(b, _today):

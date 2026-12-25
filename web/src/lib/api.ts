@@ -341,9 +341,11 @@ export type CompatResult = {
 export type PickedDay = {
   date: string; weekday: string; lunar: string; can_chi: string; than: string; hoang_dao: boolean; truc: string;
   score: number; hard_bad: boolean; tag: "tot_nhat" | "tot" | "tranh" | "";
-  van_rieng: number | null; van_rieng_thap: boolean;
+  van_rieng: number | null; van_rieng_thap: boolean; luu_y: string | null;
+  le: string | null; vuong: string | null;
   reasons: { text: string; tone: number }[];
   hours?: { chi: string; khung: string; than: string }[];
+  gio?: string | null;
 };
 export type PickResult = { purpose: string; days: PickedDay[]; top: PickedDay[]; note: string };
 
@@ -352,6 +354,7 @@ export type Viec = {
   key: string; ten: string; goi: string; ket: "nen" | "duoc" | "cho"; diem: number; lam: string; vi: string;
   gio: { h: number; chi: string; khung: string; hoang_dao: boolean; qua: boolean } | null;
   ngay: ViecNgay | null;       // việc nên chờ: ngày gần nhất hợp hơn
+  hen: boolean;                // mấy hôm trước đã khuyên chờ việc này tới đúng ngày đang xem
 };
 
 export type TodayReport = {
@@ -359,8 +362,9 @@ export type TodayReport = {
   lunar: { day: number; month: number; year: number; leap: boolean; text: string };
   can_chi: string;
   reasons: { text: string; tone: number; pos?: number }[];
-  chot: string; tom_mang: string; co: string[];
-  viec: { nen: Viec[]; noi: boolean; cho: Viec[]; duoc: string[]; kem: string[]; nghi: boolean };
+  le: string | null; chot: string; tom_mang: string; co: string[];
+  viec: { nen: Viec[]; noi: boolean; cho: Viec[]; duoc: string[]; kem: string[]; nghi: boolean;
+    nep: string; can: string; xuat_hanh: { khung: string; chi: string; huong: string } | null };      // xuat_hanh: chỉ có ở mùng 1 tới mùng 3 Tết
   gio: { chi: string; khung: string; cung: string; pos: number; tone: number; hoang_dao: boolean; xung: boolean; nhan: string; viec: string[]; now: boolean; qua: boolean }[];
   hoi: "cong_viec" | "hon_nhan" | "con_cai" | null;      // điều nên hỏi thêm để gợi ý đúng việc
   tuan_viec: { key: string; ten: string; ngay: ViecNgay | null }[];
@@ -393,6 +397,7 @@ export type Meta = {
   ai_provider: string;
   compat_kinds: Record<string, string>;
   purposes: Record<string, string>;
+  viec_nho: string[];
   hair_modes: Record<string, string>;
   current_year: number;
 };

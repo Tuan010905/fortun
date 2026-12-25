@@ -166,7 +166,7 @@ def test_day_table_printed_verbatim():
     from tuvi.hoidap import day_table
     r = build_pack(C, Context.from_dict(None), "ngày nào trong tháng nên đầu tư mạnh", 2026, date(2026, 10, 11))
     t = day_table(r["pack"])
-    assert "Bảng chọn ngày" in t and t.split("Nên tránh")[0].count("\n- ") == 5
+    assert "Bảng chọn ngày" in t and 1 <= t.split("Nên tránh")[0].count("\n- ") <= 5      # ngày dưới 50 điểm thì không nêu
     r = build_pack(C, Context.from_dict(None), "12/10/2026 tôi đầu tư lớn có thành công không", 2026, date(2026, 10, 11))
     t = day_table(r["pack"])
     assert "12/10/2026" in t and "Tam Nương" in t

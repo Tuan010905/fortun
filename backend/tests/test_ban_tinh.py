@@ -105,7 +105,7 @@ def test_nhac_rieng_tung_la_so():
     rb = json.loads(goi("/api/nhac", json.dumps({"birth": {**_ho_so(r), "name": ""}, "days": 60}), "2026-12-25"))["ok"]["ngay"]
     assert list(ra) == [(date(2026, 12, 25) + timedelta(i)).isoformat() for i in range(60)]
     assert all(n["title"].startswith("An, ") and len(n["body"]) <= 210 for n in ra.values())
-    assert all(n["title"].startswith(("Thứ", "Chủ")) for n in rb.values())
+    assert all(n["title"].startswith(("Thứ", "Chủ", "Giao thừa", "Mùng ")) for n in rb.values())
     for ngay in list(ra)[::9]:
         hn = json.loads(goi("/api/hom-nay", json.dumps({"birth": a, "day": ngay}), "2026-12-25"))["ok"]
         assert ra[ngay]["title"].endswith(f", {hn['score']}/100")

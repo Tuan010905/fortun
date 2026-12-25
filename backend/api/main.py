@@ -30,7 +30,7 @@ from tuvi.interpret import full_reading
 from tuvi.combos import Context
 from tuvi.narrative import Narrator, detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
-from tuvi.chonngay import PURPOSES, pick_days
+from tuvi.chonngay import PURPOSES, VIEC_NHO
 from tuvi.nhac import nhieu_ngay
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
@@ -40,6 +40,7 @@ from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.vanthang import van_thang
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
+from tuvi.viecngay import chon_ngay as chon_ngay_viec
 
 @asynccontextmanager
 async def lifespan(_app):
@@ -221,7 +222,7 @@ def meta():
             "event_kinds": {k: v[2] for k, v in EVENT_KINDS.items()},
             "compat_kinds": {k: v["label"] for k, v in KINDS.items()},
             "purposes": {k: v["label"] for k, v in PURPOSES.items()},
-            "hair_modes": HAIR_MODES,
+            "viec_nho": VIEC_NHO, "hair_modes": HAIR_MODES,
             "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year()}
 
 
@@ -399,7 +400,8 @@ def chon_ngay(req: PickDaysReq):
         raise HTTPException(400, "Việc cần làm không hợp lệ")
     if req.start.year < 1902 or req.start.year > 2098:
         raise HTTPException(400, "Ngày bắt đầu ngoài phạm vi hỗ trợ")
-    return pick_days([b.chart() for b in req.births], req.purpose, req.start, req.days)
+    charts = [b.chart() for b in req.births]
+    return chon_ngay_viec(charts, req.purpose, req.start, req.days, req.births[0].user_context())
 
 
 @app.post("/api/verify/questions")
@@ -560,7 +562,7 @@ async def ai_chat(req: ChatReq):
     previous = next((m.content for m in reversed(req.history) if m.role == "user"), "")
     if "hom_nay" in hoidap.detect(req.message, previous)["he_khac"]:
         tr = today_report(c, date.today(), ctx=req.birth.user_context())
-        extra["hom_nay"] = {"ngay": f"{tr['weekday']} {tr['date']} (âm lịch {tr['lunar']['text']}, ngày {tr['can_chi']})",
+        extra["hom_nay"] = {"ngay": f"{tr['weekday']} {tr['date']} (âm lịch {tr['lunar']['text']}, ngày {tr['can_chi']}{', ' + tr['le'] if tr['le'] else ''})",
                             "diem": tr["score"], "xep_loai": tr["rating"], "cung": tr["cung"],
                             "ly_do": [r if isinstance(r, str) else r.get("text", "") for r in tr["reasons"]],
                             "viec_nen_lam_hom_nay" if tr["viec"]["noi"] else "viec_kha_nhat_hom_nay":
