@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from datetime import date, timedelta
 
 from .chart import Chart
@@ -281,10 +282,15 @@ class ViecNgay:
 
         def goi(v: str) -> str:
             return self.loi(v, d)["goi"]
+
+        def goi_kem(v: str) -> str:         # kèm một lý do: ngày kiêng trước, rồi tới điều nặng nhất
+            xau = [x for x in self.cham(v, d)["reasons"] if x["tone"] < 0]
+            vi = min(xau, key=lambda x: (not re.search(r" kiêng |Tam Nương|Nguyệt Kỵ", x["ngan"]), x["w"]), default=None)
+            return f"{goi(v)} ({vi['ngan']})" if vi else goi(v)
         return {"nen": [{**self._viec(v, d, gio[v]), "hen": v in hen} for v in nen], "noi": noi, "can": self._can(d, ket),
                 "cho": [{**self._viec(v, d, self.chon_gio(v, d, tu)), "hen": False} for v in cho],
                 "duoc": [goi(v) for v in ket if ket[v] == "duoc" and v not in nen and not self.cham(v, d)["kieng"]],
-                "kem": [goi(v) for v in ket if v not in cho and "cho" in self.loi(v, d)
+                "kem": [goi_kem(v) for v in ket if v not in cho and "cho" in self.loi(v, d)
                         and (ket[v] == "cho" or (ket[v] == "duoc" and self.cham(v, d)["kieng"]))],
                 "nghi": ngay_nghi(d), "ket": ket}
 

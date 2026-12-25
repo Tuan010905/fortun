@@ -66,7 +66,7 @@ PURPOSES = {
                  "good": {"Mãn", "Định", "Thành", "Thu"}, "bad": {"Bình", "Phá"}},
     "chi_tien": {"label": "Mua món lớn, chi khoản lớn", "cung": ["Tài Bạch", "Điền Trạch"], "nho": True, "lon": True, "ky_can": 0,
                  "good": {"Mãn", "Thành"}, "bad": {"Kiến", "Bình", "Chấp", "Phá", "Thu", "Bế"}},
-    "tinh_cam": {"label": "Hẹn hò, chuyện tình cảm", "cung": ["Phu Thê", "Phúc Đức"], "nho": True, "ky_chi": 9,
+    "tinh_cam": {"label": "Hẹn hò, chuyện tình cảm", "cung": ["Phu Thê", "Phúc Đức"], "nho": True,
                  "good": {"Định", "Thành", "Khai"}, "bad": {"Bình", "Phá", "Thu", "Bế"}},
     "hoc_tap": {"label": "Nhập học, bắt đầu học thứ mới", "cung": ["Quan Lộc", "Phụ Mẫu"], "nho": True,
                 "good": {"Kiến", "Định", "Thành", "Khai"}, "bad": set()},
@@ -152,7 +152,8 @@ def khung_gio(viec: str | None, d: date, hc=None) -> tuple[int, ...]:
 
 
 def hen_duoc(r: dict) -> bool:
-    """Ngày đáng để hẹn tới hoặc gọi là tốt nhất: vận riêng không thấp, không xung tuổi, không phải ngày kiêng khởi sự."""
+    """Ngày đáng để hẹn tới hoặc gọi là tốt nhất: vận riêng không thấp, không xung tuổi, không phải ngày kiêng khởi sự
+    hay ngày cổ thư dặn tránh đúng việc ấy."""
     return not (r["van_rieng_thap"] or r["xung"] or r["kieng"])
 
 
@@ -235,8 +236,10 @@ class Picker:
             s += ghi(w["hop"], f"Trực {t['truc']} hợp với việc {self.p['label'].lower()}.", f"trực {t['truc']} hợp việc này")
         elif t["truc"] in self.p["bad"]:
             s += ghi(w["ky"], f"Trực {t['truc']} kỵ với việc {self.p['label'].lower()}.", f"trực {t['truc']} kỵ việc này")
+        ky_rieng = False
         for loai, bang in (("can", KY_CAN), ("chi", KY_CHI)):
             if self.p.get(f"ky_{loai}") == t[loai]:
+                ky_rieng = True
                 s += ghi(w["bach_ky"], f"{bang[t[loai]][:1].upper()}{bang[t[loai]][1:]}, theo lịch cổ.", bang[t[loai]])
         if t["tam_nuong"]:
             s += ghi(w["tam_nuong"], f"{ngay_am(t['lunar'].day)} âm lịch là ngày Tam Nương — dân gian kiêng làm việc lớn.", "ngày Tam Nương")
@@ -303,8 +306,9 @@ class Picker:
         low = bool(van_rieng) and min(van_rieng) < PERSONAL_FLOOR      # việc nào cũng vậy: không gọi là ngày tốt nhất, không hẹn vào
         if low and not nho:
             score = min(score, LOW_PERSONAL_CAP)
-        # Tam Nương, Nguyệt Kỵ kiêng khởi sự, đi xa, buôn bán, ký kết: buộc phải làm thì vẫn được, nhưng không gọi là «nên»
-        kieng = (t["tam_nuong"] or t["nguyet_ky"]) and (not nho or self.p.get("lon", False))
+        # Tam Nương, Nguyệt Kỵ kiêng khởi sự, đi xa, buôn bán, ký kết; Bành Tổ bách kỵ dặn tránh đúng việc này:
+        # buộc phải làm thì vẫn được, nhưng không gọi là «nên»
+        kieng = ky_rieng or ((t["tam_nuong"] or t["nguyet_ky"]) and (not nho or self.p.get("lon", False)))
         if kieng:
             score = min(score, NEN - 1)
         lun = t["lunar"]

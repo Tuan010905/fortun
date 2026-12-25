@@ -1,7 +1,7 @@
 "use client";
 
 import { BAN_TINH } from "@/lib/engine";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Birth, CHI, UserContext } from "@/lib/api";
 
 export const HON_NHAN: [string, string][] = [["doc_than", "Độc thân"], ["dang_yeu", "Đang yêu"], ["da_ket_hon", "Đã kết hôn"], ["ly_hon", "Ly hôn / ly thân"]];
@@ -65,6 +65,8 @@ export const DEFAULT_BIRTH: Birth = {
 
 const chiOfHour = (h: number) => Math.floor((h + 1) / 2) % 12;
 
+const Loi = ({ children }: { children: React.ReactNode }) => <p role="alert" data-loi className="text-sm text-bad">{children}</p>;
+
 export default function BirthForm({
   initial,
   loading,
@@ -78,7 +80,17 @@ export default function BirthForm({
   submitLabel?: string;
   compact?: boolean;
 }) {
-  const [b, setB] = useState<Birth>(initial);
+  // Hồ sơ mới thì để trống giới tính, ngày và giờ sinh: điền sẵn thì ai lướt qua sẽ nhận sai lá số mà không biết.
+  const moi = initial === DEFAULT_BIRTH;
+  const [b, setB] = useState<Birth>(moi ? { ...initial, day: 0, month: 0, year: 0 } : initial);
+  const [gioiTinh, setGioiTinh] = useState<Birth["gender"] | null>(moi ? null : initial.gender);
+  const [coGio, setCoGio] = useState(!moi);
+  const [thieu, setThieu] = useState(0);          // số lần bấm gửi mà còn thiếu
+  const form = useRef<HTMLFormElement>(null);
+  const duNgay = b.day >= 1 && b.day <= 31 && b.month >= 1 && b.month <= 12 && b.year >= 1901 && b.year <= 2099;
+  useEffect(() => {
+    if (thieu) form.current?.querySelector("[data-loi]")?.scrollIntoView({ block: "center" });
+  }, [thieu]);
   const [advanced, setAdvanced] = useState(false);
   const [showCtx, setShowCtx] = useState(!!initial.context && Object.values(initial.context).some((v) => (Array.isArray(v) ? v.length : v)));
   const set = <K extends keyof Birth>(k: K, v: Birth[K]) => setB((x) => ({ ...x, [k]: v }));
@@ -87,10 +99,13 @@ export default function BirthForm({
 
   return (
     <form
+      ref={form}
+      noValidate
       className={compact ? "grid gap-3 rounded-xl border border-line p-4" : "card card-accent p-5 sm:p-6 grid gap-4"}
       onSubmit={(e) => {
         e.preventDefault();
-        onSubmit(b);
+        if (!gioiTinh || !duNgay || !coGio) return setThieu((n) => n + 1);
+        onSubmit({ ...b, gender: gioiTinh });
       }}
     >
       {!compact && (
@@ -110,14 +125,15 @@ export default function BirthForm({
           <span className="text-muted">Giới tính</span>
           <div className="flex gap-2">
             {(["nam", "nu"] as const).map((g) => (
-              <button type="button" key={g} className="btn-ghost" aria-pressed={b.gender === g}
-                onClick={() => set("gender", g)}>
+              <button type="button" key={g} className="btn-ghost" aria-pressed={gioiTinh === g}
+                onClick={() => setGioiTinh(g)}>
                 {g === "nam" ? "Nam" : "Nữ"}
               </button>
             ))}
           </div>
         </div>
       </div>
+      {thieu > 0 && !gioiTinh && <Loi>Chọn giới tính. Cùng ngày giờ sinh nhưng nam và nữ có vận hạn khác nhau.</Loi>}
 
       <div className="grid gap-1 text-sm">
         <div className="flex items-center justify-between">
@@ -132,16 +148,17 @@ export default function BirthForm({
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          <input className="input" type="number" min={1} max={31} value={b.day} aria-label="Ngày"
+          <input className="input" type="number" inputMode="numeric" min={1} max={31} value={b.day || ""} placeholder="21" aria-label="Ngày"
             onChange={(e) => set("day", Number(e.target.value))} />
-          <input className="input" type="number" min={1} max={12} value={b.month} aria-label="Tháng"
+          <input className="input" type="number" inputMode="numeric" min={1} max={12} value={b.month || ""} placeholder="8" aria-label="Tháng"
             onChange={(e) => set("month", Number(e.target.value))} />
-          <input className="input" type="number" min={1901} max={2099} value={b.year} aria-label="Năm"
+          <input className="input" type="number" inputMode="numeric" min={1901} max={2099} value={b.year || ""} placeholder="1992" aria-label="Năm"
             onChange={(e) => set("year", Number(e.target.value))} />
         </div>
         <div className="grid grid-cols-3 gap-2 text-xs text-muted">
           <span>Ngày</span><span>Tháng</span><span>Năm</span>
         </div>
+        {thieu > 0 && !duNgay && <Loi>Nhập đủ ngày, tháng, năm sinh (năm từ 1901 đến 2099).</Loi>}
         {b.calendar === "am" && (
           <label className="flex items-center gap-2 text-sm mt-1">
             <input type="checkbox" checked={b.lunar_leap} onChange={(e) => set("lunar_leap", e.target.checked)} />
@@ -153,25 +170,27 @@ export default function BirthForm({
       <label className="grid gap-1 text-sm">
         <span className="text-muted">Giờ sinh</span>
         <div className="grid grid-cols-[auto_1fr] gap-3 items-center">
-          <input className="input" type="time" value={time}
+          <input className="input" type="time" value={coGio ? time : ""} style={{ minWidth: "7.5rem", minHeight: "2.9rem" }}
             onChange={(e) => {
               const [h, m] = e.target.value.split(":").map(Number);
-              setB((x) => ({ ...x, hour: h || 0, minute: m || 0 }));
+              setCoGio(!!e.target.value);
+              if (e.target.value) setB((x) => ({ ...x, hour: h || 0, minute: m || 0 }));
             }} />
-          <span className="text-sm">
-            Giờ <b>{CHI[chi]}</b> <span className="text-muted">({GIO[chi]})</span>
-          </span>
+          {coGio
+            ? <span className="text-sm">Giờ <b>{CHI[chi]}</b> <span className="text-muted">({GIO[chi]})</span></span>
+            : <span className="text-sm text-muted">Bấm để chọn giờ sinh</span>}
         </div>
+        {thieu > 0 && !coGio && <Loi>Nhập giờ sinh. Không nhớ rõ thì nhập giờ ước chừng, {compact ? "kết quả sẽ kém chắc hơn" : "rồi định lại ở Tử Vi › Kiểm chứng"}.</Loi>}
       </label>
 
       {!compact && (
-        <button type="button" className="text-sm font-semibold text-accent justify-self-start" onClick={() => setShowCtx((v) => !v)}>
+        <button type="button" className="text-sm font-semibold text-accent justify-self-start text-left" onClick={() => setShowCtx((v) => !v)}>
           {showCtx ? "▾ Bối cảnh của bạn" : "▸ Thêm bối cảnh để luận giải cụ thể hơn (khuyên dùng)"}
         </button>
       )}
       {!compact && showCtx && <ContextFields ctx={b.context ?? {}} onChange={(c) => set("context", c)} />}
 
-      {!compact && <button type="button" className="text-sm text-muted underline justify-self-start"
+      {!compact && <button type="button" className="text-sm text-muted underline justify-self-start text-left"
         onClick={() => setAdvanced((v) => !v)}>
         {advanced ? "Ẩn tùy chọn nâng cao" : "Tùy chọn nâng cao (trường phái, tháng nhuận, giờ Tý)"}
       </button>}

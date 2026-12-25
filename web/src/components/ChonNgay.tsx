@@ -126,7 +126,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
             )}
             {res.top.length === 0 && <p className="text-sm text-muted">Không tìm được ngày phù hợp trong khoảng này — hãy mở rộng thời gian.</p>}
             {soTot > 0 && soTot < res.top.length && (
-              <p className="text-sm">{soTot === 1 ? "Chỉ ngày đầu" : `${soTot} ngày đầu`} thật hợp (từ {NEN} điểm), các ngày sau ở mức khá.</p>
+              <p className="text-sm">{soTot === 1 ? "Chỉ ngày đầu" : `${soTot} ngày đầu`} thật hợp (từ {NEN} điểm), {res.top.length - soTot === 1 ? "ngày cuối" : "các ngày sau"} ở mức khá.</p>
             )}
             {res.top.map((d, i) => (
               <div key={d.date} className={`rounded-lg border p-3 grid gap-2 ${d.score >= NEN ? "border-good bg-good-soft" : "border-line"}`}>

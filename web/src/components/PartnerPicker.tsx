@@ -63,7 +63,7 @@ export default function PartnerPicker({
           {value && mode === "new" && (
             <p className="text-sm text-good">✓ Đã nhập: {value.name || "người thứ hai"} · {value.day}/{value.month}/{value.year}</p>
           )}
-          <BirthForm key={value ? "filled" : "empty"} initial={value ?? { ...DEFAULT_BIRTH, gender: "nu", name: "" }}
+          <BirthForm key={value ? "filled" : "empty"} initial={value ?? DEFAULT_BIRTH}
             loading={false} onSubmit={onChange} submitLabel="Dùng thông tin này" compact />
         </>
       )}

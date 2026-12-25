@@ -47,7 +47,7 @@ function ViecNen({ x }: { x: Viec }) {
         {x.gio && <span className="font-semibold tabular-nums whitespace-nowrap">{x.gio.khung}{x.gio.qua && <span className="font-normal text-sm text-muted"> · đã qua</span>}</span>}
       </div>
       <p className="leading-relaxed">{x.lam}.</p>
-      {x.hen && <p className="text-sm font-semibold text-good">Đây là ngày app đã khuyên chờ cho việc này.</p>}
+      {x.hen && <p className="text-sm font-semibold text-good">Nếu bạn đang chờ ngày tốt cho việc này thì đây là ngày ấy.</p>}
       <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>.</p>
     </li>
   );
@@ -216,7 +216,7 @@ export default function Today({
         )}
         <div className="text-sm grid gap-1.5 border-t border-line pt-4">
           {viec.duoc.length > 0 && <p><b>Bình thường, lúc nào tiện thì làm:</b> {viec.duoc.join("; ")}.</p>}
-          {viec.kem.length > 0 && <p><b>Cũng kém hợp:</b> {viec.kem.join("; ")}.</p>}
+          {viec.kem.length > 0 && <p><b>{viec.cho.length ? "Cũng kém hợp:" : "Kém hợp:"}</b> {viec.kem.join("; ")}.</p>}
           <p className="text-muted">Việc có hạn chót, đã hẹn hoặc liên quan sức khỏe thì cứ làm đúng hạn. Đây là gợi ý theo lá số và lịch cổ, không phải lời khuyên tài chính hay y tế.</p>
         </div>
       </section>

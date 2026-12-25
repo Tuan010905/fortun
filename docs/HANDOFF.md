@@ -204,4 +204,5 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Câu khuyên trong ngày không được trái với kết luận của việc nó nhắc tới (`today.trai_viec`, bảng `NHAC_VIEC`). Thêm câu mới có nhắc tới ký, mua, đi xa, gặp sếp, đòi nợ… thì xem bảng này đã bắt được từ đó chưa.
 - «Chọn ngày» biết hoàn cảnh của người thứ nhất, trả thêm `le`, `vuong`, `kieng`; `meta.viec_nho` để chia nhóm việc.
 - `viecngay.chon_ngay` là cửa vào của «Chọn ngày» ở cả hai bản; giờ hợp nhất (`gio`) trùng với giờ «Hôm nay» nêu vào ngày ấy. Khung giờ của từng việc nằm ở `chonngay.khung_gio`.
+- `BirthForm`: hồ sơ mới (`initial === DEFAULT_BIRTH`) để trống giới tính, ngày và giờ sinh, bắt người dùng tự nhập. Đừng truyền bản sao của `DEFAULT_BIRTH`, nếu không ô lại bị điền sẵn «Nam, 08:00».
 - Bài kiểm thử: `tests/test_ngaynghi.py`.

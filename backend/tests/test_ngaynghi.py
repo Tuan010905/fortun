@@ -7,7 +7,7 @@ import pytest
 
 from tuvi.cattoc import HaircutPicker, haircut_today
 from tuvi.chart import Chart, ChartInput
-from tuvi.chonngay import HY_THAN, PURPOSES, VIEC_NHO, Picker, pick_days
+from tuvi.chonngay import HY_THAN, PURPOSES, VIEC_NHO, Picker, pick_days, traditional
 from tuvi.combos import CONG_VIEC, Context
 from tuvi.interpret import kb
 from tuvi.lunar import solar_to_lunar
@@ -254,3 +254,28 @@ def test_ngay_diem_thap_khong_goi_la_tot_nhat():
         for viec in PURPOSES:
             top = pick_days([vn.chart], viec, date(2026, 12, 25), 30, hc=vn.hoan_canh(date(2026, 12, 25)))["top"]
             assert top and (len(top) == 1 or min(r["score"] for r in top) >= 50), (viec, [r["score"] for r in top])
+
+
+def test_ngay_co_thu_dan_tranh_dung_viec_thi_khong_goi_la_tot_nhat():
+    """Bành Tổ bách kỵ: Giáp không xuất tiền, Tỵ không đi xa, Dậu không hội khách, Hợi không cưới gả."""
+    ky = {"chi_tien": ("can", 0), "xuat_hanh": ("chi", 5), "gap_go": ("chi", 9), "cuoi_hoi": ("chi", 11)}
+    gap = 0
+    for nam, thang, gio in ((1992, 8, 9), (1985, 3, 20), (2001, 11, 4)):
+        c = Chart(ChartInput("A", "nu", nam, thang, 21, hour=gio))
+        for viec, (loai, gt) in ky.items():
+            kq = pick_days([c], viec, date(2026, 12, 25), 90)
+            dinh = [r for r in kq["days"] if traditional(date.fromisoformat(r["date"]))[loai] == gt]
+            gap += len(dinh)
+            assert dinh and all(r["kieng"] and r["score"] < 65 for r in dinh)
+            assert not {r["date"] for r in dinh} & {r["date"] for r in kq["top"]}
+        # «hội khách» là đãi khách, không áp cho chuyện hẹn hò hay chuyện vợ chồng
+        assert not any("kiêng họp khách" in x["ngan"] for r in pick_days([c], "tinh_cam", date(2026, 12, 25), 60)["days"] for x in r["reasons"])
+    assert gap > 60
+
+
+def test_viec_kem_hop_luon_kem_ly_do():
+    for viec in ("nhan_vien", "kinh_doanh", "hoc_sinh"):
+        for vn in _nguoi(viec, 2):
+            for i in range(20):
+                d = date(2026, 12, 25) + i * MOT
+                assert all(re.search(r" \(.+\)$", x) for x in vn.viec(d)["kem"]), (d, vn.viec(d)["kem"])
