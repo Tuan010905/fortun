@@ -15,6 +15,7 @@ from .chart import Chart
 from .combos import Context, key_years
 from .forecast import _merge, _overlay, diem_mang, month_forecast, year_forecast
 from .interpret import kb
+from .lunar import nam_am
 from .narrative import detailed_reading
 from .stars import STAR_INFO
 from .vanhan import luu_nguyet, luu_nien
@@ -219,7 +220,7 @@ def _palace_texts(det: dict, cung: str, full: bool) -> list[str]:
         return []
     out = []
     for sec in pal["sections"]:
-        if not full and sec["key"] not in ("chot_lai", "tong_quan"):
+        if not full and sec["key"] not in ("chot_lai", "boi_canh"):
             continue
         out += [p["text"] for p in sec["paragraphs"]]
     return out
@@ -368,7 +369,8 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
     cfg = _cfg()
     d = detect(message, previous)
     topics = d["topics"] or (["ban_than"] if d["tong_quat"] else [])
-    det = detailed_reading(chart, year, ctx)
+    nay, toi = nam_am(today)
+    det = detailed_reading(chart, nay, ctx, toi)
     fc = year_forecast(chart, year)
     an = Analyzer(chart)
     tuoi = year - chart.lunar_year + 1

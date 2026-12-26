@@ -23,8 +23,8 @@ DOMAIN_OF_CUNG = {
 }
 DOMAINS = {
     "ban_than": "Bản thân", "su_nghiep": "Công danh", "tai_chinh": "Tài lộc", "tinh_cam": "Tình duyên",
-    "suc_khoe": "Sức khỏe", "gia_dinh": "Gia đạo", "quan_he": "Quan hệ & xuất ngoại",
-    "tinh_than": "Phúc đức & tinh thần", "tai_san": "Nhà cửa & tài sản",
+    "suc_khoe": "Sức khỏe", "gia_dinh": "Cha mẹ, anh em, con cái", "quan_he": "Bạn bè, đi xa",
+    "tinh_than": "Tinh thần, dòng họ", "tai_san": "Nhà cửa, tài sản",
 }
 
 
@@ -222,15 +222,15 @@ class Analyzer:
         a, b = m12(pos - 1), m12(pos + 1)
         out = []
         pairs = [
-            (("Kình Dương", "Đà La"), -1, "Kình Đà giáp — bị kẹp giữa áp lực, dễ va chạm"),
-            (("Địa Không", "Địa Kiếp"), -1, "Không Kiếp giáp — dễ hao tán, bất ngờ"),
-            (("Hỏa Tinh", "Linh Tinh"), -1, "Hỏa Linh giáp — nóng vội, biến động"),
-            (("Văn Xương", "Văn Khúc"), 1, "Xương Khúc giáp — được văn chương, học vấn nâng đỡ"),
-            (("Tả Phù", "Hữu Bật"), 1, "Tả Hữu giáp — được người giúp đỡ"),
-            (("Thiên Khôi", "Thiên Việt"), 1, "Khôi Việt giáp — gặp quý nhân"),
-            (("Thái Dương", "Thái Âm"), 1, "Nhật Nguyệt giáp — được che chở, sáng sủa"),
-            (("Tử Vi", "Thiên Phủ"), 1, "Tử Phủ giáp — được bảo hộ, nâng đỡ"),
-            (("Hóa Lộc", "Hóa Quyền"), 1, "Quyền Lộc giáp — được trợ lực về quyền và lộc"),
+            (("Kình Dương", "Đà La"), -1, "Kình Dương và Đà La — chuyện ở cung này hay bị ép từ hai phía, dễ va chạm"),
+            (("Địa Không", "Địa Kiếp"), -1, "Địa Không và Địa Kiếp — chuyện ở cung này dễ hụt vì việc ngoài dự tính"),
+            (("Hỏa Tinh", "Linh Tinh"), -1, "Hỏa Tinh và Linh Tinh — chuyện ở cung này dễ hỏng vì vội"),
+            (("Văn Xương", "Văn Khúc"), 1, "Văn Xương và Văn Khúc — chuyện ở cung này được chữ nghĩa, bằng cấp đỡ"),
+            (("Tả Phù", "Hữu Bật"), 1, "Tả Phù và Hữu Bật — chuyện ở cung này có người hai bên xắn tay giúp"),
+            (("Thiên Khôi", "Thiên Việt"), 1, "Thiên Khôi và Thiên Việt — chuyện ở cung này hay được người trên đỡ"),
+            (("Thái Dương", "Thái Âm"), 1, "Thái Dương và Thái Âm — chuyện ở cung này dễ được nhiều người biết và đỡ"),
+            (("Tử Vi", "Thiên Phủ"), 1, "Tử Vi và Thiên Phủ — chuyện ở cung này có chỗ dựa chắc"),
+            (("Hóa Lộc", "Hóa Quyền"), 1, "Hóa Lộc và Hóa Quyền — chuyện ở cung này được cả tiền lẫn quyền đỡ"),
         ]
         for (x, y), pol, text in pairs:
             if (self.has(a, x) and self.has(b, y)) or (self.has(a, y) and self.has(b, x)):

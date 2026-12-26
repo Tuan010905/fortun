@@ -32,7 +32,7 @@ function Lifetime({ data, stories, birthYear, year, onPick, onHighlight }: {
           );
         })}
       </div>
-      <p className="text-xs text-muted">Bấm vào cột để xem năm đầu của đại vận đó. Cột viền đậm là đại vận hiện tại.</p>
+      <p className="text-xs text-muted">Bấm vào cột để xem năm đầu của đại vận đó. Cột viền đậm là đại vận hiện tại. Điểm trên cột là sức chung của mười năm, từng mảng có điểm riêng ở dưới.</p>
       <div className="grid gap-2 mt-1">
         {stories.map((d) => (
           <button key={d.from} type="button" onClick={() => onHighlight(d.basis)}

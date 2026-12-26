@@ -66,6 +66,7 @@ export default function NarrativeSections({ sections, onHighlight, cung = "" }: 
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [moCanCu, setMoCanCu] = useState(false);
   const chot = sections.find((s) => s.key === "chot_lai");
+  const rieng = sections.find((s) => s.key === "boi_canh");      // năm cụ thể theo hoàn cảnh: nói ngay dưới kết luận, không giấu
   return (
     <div className="grid gap-4">
       {chot && (
@@ -74,12 +75,18 @@ export default function NarrativeSections({ sections, onHighlight, cung = "" }: 
           {chot.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={chot.key} />)}
         </section>
       )}
+      {chot && rieng && (
+        <section className="grid gap-2">
+          <h3 className="font-serif font-bold">{rieng.title}</h3>
+          {rieng.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={rieng.key} />)}
+        </section>
+      )}
       {chot && (
         <button type="button" className="btn-ghost justify-self-start" aria-expanded={moCanCu} onClick={() => setMoCanCu(!moCanCu)}>
           {moCanCu ? "Ẩn luận chi tiết" : "Xem luận chi tiết từng sao"}
         </button>
       )}
-      {(moCanCu || !chot) && sections.filter((s) => s !== chot).map((s) => (
+      {(moCanCu || !chot) && sections.filter((s) => s !== chot && (s !== rieng || !chot)).map((s) => (
         <section key={s.key} className="grid gap-2">
           <button type="button" className="flex items-center justify-between text-left"
             onClick={() => setCollapsed((c) => ({ ...c, [s.key]: !c[s.key] }))}>
@@ -93,7 +100,7 @@ export default function NarrativeSections({ sections, onHighlight, cung = "" }: 
           )}
         </section>
       ))}
-      <p className="text-xs text-muted">Mẹo: bấm vào một đoạn để tô sáng căn cứ trên lá số. Bấm 👍/👎 để cho biết đoạn nào đúng hoặc còn chung chung.</p>
+      <p className="text-xs text-muted">Mẹo: bấm vào một đoạn để tô sáng căn cứ trên lá số.{!BAN_TINH && " Bấm 👍/👎 để cho biết đoạn nào đúng hoặc còn chung chung."}</p>
     </div>
   );
 }

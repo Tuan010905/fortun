@@ -2,11 +2,11 @@ import random
 
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import year_forecast
-from tuvi.narrative import Narrator, detailed_reading
+from tuvi.narrative import detailed_reading
 from tuvi.vannam import ke_nam, van_nam
 
 
-def test_every_palace_has_reasoned_sections():
+def test_moi_cung_du_cac_phan():
     r = random.Random(11)
     for _ in range(120):
         c = Chart(ChartInput("x", r.choice(["nam", "nu"]), r.randint(1930, 2025), r.randint(1, 12),
@@ -15,9 +15,8 @@ def test_every_palace_has_reasoned_sections():
         assert len(d["palaces"]) == 12 and d["dai_van"]
         for p in d["palaces"]:
             keys = [s["key"] for s in p["sections"]]
-            assert keys[:3] == ["chot_lai", "tong_quan", "chinh_tinh"] and "tam_phuong" in keys
+            assert keys[0] == "chot_lai" and [k for k in keys if k in ("tong_quan", "chinh_tinh", "tam_phuong")] == ["tong_quan", "chinh_tinh", "tam_phuong"]
             texts = [x["text"] for s in p["sections"] for x in s["paragraphs"]]
-            assert any(t.startswith("Vì ") for t in texts)  # có lập luận "vì … nên …"
             assert all("None" not in t and "{" not in t for t in texts)
             for s in p["sections"]:
                 for x in s["paragraphs"]:

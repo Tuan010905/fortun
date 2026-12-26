@@ -1,73 +1,86 @@
-# Kết luận từng cung: điều được, điều vướng nói bằng việc cụ thể; cách xử theo 3 thế (thuan / giang_co / vuong).
+# Cách xử theo thế của cung: thuan (từ 55 điểm), giang_co (45 đến 54), vuong (dưới 45). rieng: câu thay thế theo hoàn cảnh.
+# Điều được, điều vướng nằm ở la_so.yaml, theo đúng sao của từng người.
 Mệnh:
-  duoc: bạn tự quyết được đời mình, người khác dễ tin và nghe theo
-  mat: bạn hay tự làm khó mình, hoặc bị hiểu sai ngay từ ấn tượng đầu
   thuan: Nhận vai trò có trách nhiệm rõ ràng, đứng sau quá lâu là phí
   giang_co: Trước khi quyết việc lớn, hỏi một người dám nói trái ý bạn
   vuong: Chọn một nghề, một chỗ và theo đủ ba năm trước khi đổi
+  rieng:
+    hoc_sinh: {thuan: "Nhận vai nhóm trưởng hoặc một việc có trách nhiệm rõ", giang_co: "Trước khi quyết việc lớn, hỏi một người dám nói trái ý bạn", vuong: "Chọn một môn mình khá và theo tới cùng trước khi thử môn khác"}
 Phụ Mẫu:
-  duoc: cha mẹ, thầy hoặc cấp trên thật sự đỡ được bạn khi cần
-  mat: bạn với cha mẹ hoặc cấp trên dễ lệch ý, ít nói được lòng mình
   thuan: Hỏi ý người lớn trước việc trọng, họ mở được cửa cho bạn
   giang_co: Nhận sự giúp đỡ nhưng thỏa thuận trước ai là người quyết
-  vuong: Ở riêng, tự chủ kinh tế sớm thì tình cảm lại dễ chịu hơn
+  vuong: Ở riêng và tự lo tiền bạc thì tình cảm với cha mẹ lại dễ chịu hơn
+  rieng:
+    hoc_sinh: {thuan: "Hỏi ý cha mẹ, thầy cô trước việc quan trọng", giang_co: "Nói rõ phần nào bạn muốn tự làm, phần nào cần giúp", vuong: "Có chuyện thì kể sớm với một người lớn mình tin"}
 Phúc Đức:
-  duoc: gặp chuyện nặng bạn vẫn ngủ được, và hay thoát nạn vào phút cuối
-  mat: đầu óc ít khi được nghỉ, có đủ rồi vẫn thấy thiếu
   thuan: Dùng sức bền tinh thần đó để theo việc dài hơi
   giang_co: Giữ một thói quen tĩnh cố định mỗi ngày, kể cả lúc bận
   vuong: Bớt gánh việc của cả họ, ngủ đủ trước khi quyết bất cứ điều gì
+  rieng:
+    hoc_sinh: {thuan: "Dùng sức bền đó để theo một môn khó tới cùng", giang_co: "Mỗi ngày có một giờ không điện thoại, không bài vở", vuong: "Buồn hay lo quá hai tuần thì nói với cha mẹ hoặc thầy cô"}
 Điền Trạch:
-  duoc: bạn mua hoặc giữ được nhà đất, chỗ ở là nền để làm ăn
-  mat: chuyện nhà đất dây dưa, hay phải chuyển hoặc sửa
-  thuan: Ưu tiên biến tiền dư thành tài sản cố định
+  thuan: Có ý mua nhà thì chuẩn bị giấy tờ và khoản trả trước từ sớm
   giang_co: Mua được, nhưng chỉ khi giấy tờ sạch và khoản vay dưới một phần ba thu nhập
   vuong: Thuê lâu hơn một chút cũng được, đừng đứng tên chung khi chưa rõ phần ai
+  rieng:
+    hoc_sinh: {thuan: "Nhận cố định một việc nhà", giang_co: "Giữ góc học gọn, đồ dùng để đúng chỗ", vuong: "Tìm một chỗ học yên ngoài nhà, như thư viện"}
 Quan Lộc:
-  duoc: năng lực của bạn được công nhận bằng chức vụ, dự án hoặc khách quen
-  mat: việc hay đứt đoạn, đổi chỗ, hoặc làm nhiều mà người khác đứng tên
   thuan: Xin việc khó hơn mức bạn thấy thoải mái, đây là chỗ bạn bật lên
   giang_co: Lên được nhưng có người soi, nên lưu bằng chứng công việc và rõ quyền hạn trước khi nhận
   vuong: Đi đường chuyên môn sâu thay vì đua chức, giữ một nguồn thu phụ
+  rieng:
+    hoc_sinh: {thuan: "Thử sức ở một kỳ thi khó hơn mức quen", giang_co: "Chọn một môn cần kéo điểm, học đều mỗi ngày nửa giờ", vuong: "Hỏi thầy cô đúng chỗ hổng, ôn lại từ phần gốc"}
+    chua_di_lam: {thuan: "Nộp cả những chỗ bạn nghĩ mình chưa đủ", giang_co: "Đặt số hồ sơ nộp mỗi tuần và giữ đúng số ấy", vuong: "Nhận một việc vừa sức trước để có người giới thiệu, rồi hãy chọn"}
+    kinh_doanh: {thuan: "Mở thêm mảng mới khi mảng cũ đã chạy ổn", giang_co: "Ghi rõ ai quyết phần nào với người làm chung", vuong: "Giữ mảng đang ra tiền, cắt mảng lỗ trước khi mở mới"}
+    tu_do: {thuan: "Nâng giá một bậc với khách mới", giang_co: "Chốt phạm vi việc bằng văn bản trước khi nhận", vuong: "Giữ thật chắc hai khách quen rồi hãy tìm khách lớn"}
+    nghi_huu: {thuan: "Nhận dạy lại hoặc cố vấn cho người trẻ", giang_co: "Chọn một việc vừa sức và làm cho xong", vuong: "Bớt nhận việc chung, giữ sức cho mình"}
 Nô Bộc:
-  duoc: bạn có người làm cùng đáng tin, việc khó có người xắn tay
-  mat: bạn giúp người nhiều hơn được giúp, có lúc bị bạn bè hoặc cấp dưới làm thiệt
   thuan: Lập nhóm, chia việc và chia lợi rõ ràng
   giang_co: Thân thì cứ thân, tiền và việc phải có giấy
   vuong: Không bảo lãnh, không cho mượn tên, giữ vòng bạn nhỏ
+  rieng:
+    hoc_sinh: {thuan: "Rủ bạn học chung và nhận phần khó nhất của nhóm", giang_co: "Chơi với ai làm mình học tốt hơn, mượn gì thì trả đúng hẹn", vuong: "Giữ vòng bạn nhỏ, chuyện riêng chỉ kể với một người thật tin"}
 Thiên Di:
-  duoc: ra ngoài bạn gặp người đỡ, càng đi xa nơi sinh càng dễ mở
-  mat: đi lại, giao tiếp bên ngoài hay gặp va chạm hoặc lỡ việc
   thuan: Nhận việc phải đi, mở thị trường, chuyển nơi ở nếu có dịp
   giang_co: Đi được, nhưng chuẩn bị giấy tờ và phương án về
   vuong: Làm từ nơi quen thuộc, chuyến đi quan trọng nên có người đi cùng
+  rieng:
+    hoc_sinh: {thuan: "Thử đi học xa, đi trại hoặc trao đổi nếu có dịp", giang_co: "Đi đâu cũng báo người nhà và chuẩn bị đường về", vuong: "Đi xa thì đi cùng người lớn hoặc đi theo nhóm"}
+    nghi_huu: {thuan: "Mỗi quý đi thăm một nơi hoặc một người quen", giang_co: "Đi được, nhưng chuẩn bị giấy tờ, thuốc men và đường về", vuong: "Chọn chuyến gần, có người đi cùng"}
 Tật Ách:
-  duoc: sức hồi phục tốt, bệnh tới thường nhẹ hoặc phát hiện sớm
-  mat: cơ thể có điểm yếu hay tái lại khi bạn làm quá sức
   thuan: Giữ nếp tập luyện để đừng phí vốn sức khỏe
   giang_co: Khám định kỳ đúng hẹn, khỏe mà chủ quan mới là chỗ hở
   vuong: Xếp ngủ và khám sức khỏe lên trước công việc, có triệu chứng thì đi khám
 Tài Bạch:
-  duoc: bạn có khiếu kiếm tiền và biết giữ một phần
-  mat: tiền vào rồi lại ra vì người khác hoặc vì quyết nhanh
-  thuan: Đặt tỉ lệ đầu tư cố định mỗi tháng và để nó chạy
+  thuan: Đặt tỉ lệ để dành cố định mỗi tháng và để nó tự chạy
   giang_co: Tách tài khoản kiếm và tài khoản giữ, khoản lớn chờ ba ngày mới chi
   vuong: Dựng quỹ dự phòng sáu tháng trước, không vay để đầu tư
+  rieng:
+    hoc_sinh: {thuan: "Để dành đều một phần tiền được cho", giang_co: "Ghi lại khoản đã tiêu trong tháng", vuong: "Muốn mua gì thì chờ ba ngày rồi mới mua"}
+    kinh_doanh: &lam_an {thuan: "Tách tiền làm ăn khỏi tiền nhà, trích lãi đều mỗi tháng", giang_co: "Thu cọc trước, chốt ngày thanh toán bằng giấy", vuong: "Giữ đủ sáu tháng chi phí trước khi mở rộng, không vay để gỡ"}
+    tu_do: *lam_an
+    nghi_huu: {thuan: "Giữ khoản để dành ở nơi an toàn, chi đều mỗi tháng", giang_co: "Khoản lớn hỏi thêm một người trong nhà", vuong: "Không cho vay, không góp vốn, để riêng tiền thuốc men"}
 Tử Tức:
-  duoc: con cái gần gũi và nên người, việc bạn gây dựng có người nối
-  mat: đường con cái chậm hoặc cha mẹ con cái khó hiểu nhau
   thuan: Dành thời gian đều cho con hoặc học trò, công này đền đáp thật
   giang_co: Nghe con nói hết rồi mới dạy
   vuong: Kế hoạch con cái nên hỏi bác sĩ sớm, đừng tự trách hay trách nhau
+  rieng:
+    hoc_sinh: {thuan: "Kèm một em nhỏ hoặc một bạn học yếu hơn", giang_co: "Dành giờ cố định cho việc bạn đang tự làm", vuong: "Việc tự làm thì chia thành chặng ngắn, xong từng chặng"}
+    khong_con: {thuan: "Dành giờ đều cho học trò, người nhỏ tuổi hơn hoặc dự án riêng", giang_co: "Dự án riêng thì đặt mốc nhỏ từng tháng", vuong: "Đang mong con thì đi khám sớm, đừng tự trách hay trách nhau"}
+    co_con: {thuan: "Dành giờ đều cho con, công này đền đáp thật", giang_co: "Nghe con nói hết rồi mới dạy", vuong: "Bớt dạy, thêm chơi cùng, chuyện khó thì nhờ thầy cô hoặc người con tin"}
 Phu Thê:
-  duoc: người bạn đời là chỗ dựa thật, có đôi thì bạn đi xa hơn
-  mat: tình cảm hay qua sóng gió vì cái tôi hoặc vì người ngoài
   thuan: Khi đã đúng người thì đừng chần chừ quá lâu
   giang_co: Thống nhất sớm chuyện tiền và chuyện hai bên gia đình, đó là hai chỗ dễ va nhất
   vuong: Cưới muộn hơn bạn bè lại tốt, tìm hiểu ít nhất qua một lần cùng gặp khó
+  rieng:
+    hoc_sinh: {thuan: "Giữ lời với bạn, thấy quý ai thì cứ làm bạn cho tốt đã", giang_co: "Chuyện tình cảm thì đi chậm, việc học lên trước", vuong: "Buồn vì tình cảm thì kể với một người lớn mình tin"}
+    doc_than: &mot_minh {thuan: "Nhận lời gặp người mới, thấy hợp thì hẹn lần hai trong tuần", giang_co: "Nói rõ điều mình cần từ sớm, không hợp thì dừng nhẹ nhàng", vuong: "Đừng cưới vội vì tuổi, tìm hiểu ít nhất qua một lần cùng gặp khó"}
+    ly_hon: *mot_minh
+    dang_yeu: {thuan: "Khi đã đúng người thì đừng chần chừ quá lâu", giang_co: "Nói sớm chuyện tiền và chuyện hai bên gia đình", vuong: "Cùng nhau qua một việc khó rồi hãy tính cưới"}
+    da_ket_hon: {thuan: "Giữ một buổi riêng hai người mỗi tuần", giang_co: "Thống nhất chuyện tiền và chuyện hai bên gia đình, đó là hai chỗ dễ va nhất", vuong: "Có chuyện thì nói trong ngày, khó quá thì nhờ một người cả hai cùng nể"}
 Huynh Đệ:
-  duoc: anh chị em giúp nhau được việc, không chỉ hỏi thăm
-  mat: anh chị em mỗi người một nơi hoặc dễ mất lòng vì tiền
   thuan: Có thể cùng làm ăn nếu chia vai rõ
   giang_co: Giúp nhau bằng việc thì tốt, bằng tiền thì ghi lại
   vuong: Giữ tình thân, đừng chung vốn
+  rieng:
+    hoc_sinh: {thuan: "Học chung, mỗi người chỉ nhau một môn", giang_co: "Mượn đồ của nhau thì hỏi trước", vuong: "Nhường nhau trước, chuyện khó thì nhờ cha mẹ"}

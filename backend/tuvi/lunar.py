@@ -119,6 +119,12 @@ class LunarDate:
     leap: bool
 
 
+def nam_am(d) -> tuple[int, int]:
+    """(năm âm đang sống, năm đầu tiên nên nhìn tới). Trước Tết vẫn là năm âm cũ; từ tháng 11 âm trở đi thì năm cũ coi như đã xong."""
+    l = solar_to_lunar(d.day, d.month, d.year)
+    return l.year, l.year + (l.month >= 11)
+
+
 def solar_to_lunar(dd: int, mm: int, yy: int, tz: float | None = None) -> LunarDate:
     if tz is None:
         tz = default_tz(yy)

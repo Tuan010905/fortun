@@ -89,6 +89,16 @@ def diem_mang(chart: Chart, a: Analyzer, cung_dau: int, cung: str) -> int:
     return round((a.score(m12(cung_dau + CUNG.index(cung))) + a.score(chart.pos_of_cung(cung))) / 2)
 
 
+def diem_nam(chart: Chart, cung: str, year: int) -> int:
+    """Điểm chuyện của một cung trong một năm, chấm y như từng mảng ở «Vận năm» (nên hai nơi không nói ngược nhau)."""
+    nho = chart.__dict__.setdefault("_nam", {})
+    if year not in nho:
+        ln = luu_nien(chart, year)
+        nho[year] = (Analyzer(chart, _overlay(ln["stars"])), ln["thai_tue_pos"])
+    a, dau = nho[year]
+    return diem_mang(chart, a, dau, cung)
+
+
 def year_forecast(chart: Chart, year: int) -> dict:
     ln = luu_nien(chart, year)
     ov = _overlay(ln["stars"])

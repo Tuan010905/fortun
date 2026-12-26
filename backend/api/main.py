@@ -28,6 +28,7 @@ from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
 from tuvi.combos import Context
+from tuvi.lunar import nam_am
 from tuvi.narrative import detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, VIEC_NHO
@@ -229,11 +230,10 @@ def meta():
 
 @app.post("/api/chart", dependencies=[Depends(limit("chart", 60))])
 def chart(birth: BirthInput):
-    c = birth.chart()
-    y = _this_year()
-    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y, birth.user_context()),
-            "lifetime": lifetime_curve(c), "year": year_forecast(c, y), "can_luong": canluong.compute(c),
-            "ha_lac": halac.compute(c, y)}
+    c, (nay, toi) = birth.chart(), nam_am(date.today())
+    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, nay, birth.user_context(), toi),
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, nay), "can_luong": canluong.compute(c),
+            "ha_lac": halac.compute(c, nay)}
 
 
 @app.post("/api/year")
@@ -452,11 +452,12 @@ def _ai_context(c: Chart, ctx: Context | None = None) -> dict:
     """Ngữ cảnh chung cho AI: thông tin lá số + luận giải luật đã rút gọn."""
     y = _this_year()
     reading = full_reading(c)
-    det = detailed_reading(c, y, ctx)
+    nay, toi = nam_am(date.today())
+    det = detailed_reading(c, nay, ctx, toi)
     fc = year_forecast(c, y)
     return {
         "info": _ai_info(c), "overview": reading["overview"], "domains": reading["domains"],
-        "cung": {p["cung"]: _texts(p, ("tong_quan", "chinh_tinh", "to_hop", "boi_canh")) for p in det["palaces"]},
+        "cung": {p["cung"]: _texts(p, ("chot_lai", "boi_canh", "chinh_tinh", "to_hop")) for p in det["palaces"]},
         "danh_rieng_cho_ban": [p["text"] for p in det["personal"]],
         "hoan_canh_nguoi_dung": ctx.__dict__ if ctx and not ctx.empty() else "chưa cung cấp",
         "dai_van": [{k: d[k] for k in ("from", "to", "cung", "score", "current", "text")} for d in det["dai_van"]],

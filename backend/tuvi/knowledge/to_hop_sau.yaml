@@ -400,7 +400,7 @@
   vcd: true
   tone: 0
   muc_do: 2
-  luan: "bạn có thể làm nhiều ngành khác nhau và thường chọn nghề theo hoàn cảnh hơn là theo một định hướng cố định. Hãy nhìn vào cung đối diện (Phu Thê) và tam hợp (Mệnh, Tài Bạch) để biết lĩnh vực hợp nhất"
+  luan: "bạn có thể làm nhiều ngành khác nhau và thường chọn nghề theo hoàn cảnh hơn là theo một định hướng cố định. Trước khi đổi nghề, viết ra một điều bạn không muốn bỏ ở nghề cũ rồi chọn chỗ giữ được điều ấy"
 - id: quan_tuan_triet
   cung: [Quan Lộc]
   tuan_triet: true
@@ -678,7 +678,7 @@
   vcd: true
   tone: 0
   muc_do: 2
-  luan: "cung phối ngẫu không có chính tinh: hình mẫu người bạn đời không cố định, phụ thuộc nhiều vào hoàn cảnh gặp gỡ. Bạn nên tìm hiểu kỹ tính cách thật của người kia trước khi cam kết"
+  luan: "hình mẫu người bạn đời không cố định, tùy nhiều vào nơi gặp gỡ. Trước khi gắn bó, hãy xem người ấy cư xử ra sao lúc bận, lúc mệt và lúc thiếu tiền"
 
 # =============================== PHỤ MẪU ===============================
 - id: pm_sang_che_cho

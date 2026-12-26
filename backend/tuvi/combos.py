@@ -1,9 +1,9 @@
-"""Áp luật tổ hợp sâu (knowledge/to_hop_sau.yaml) và cá nhân hóa theo bối cảnh người dùng."""
+"""Hoàn cảnh người dùng và luật tổ hợp sâu (knowledge/to_hop_sau.yaml)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .analysis import DOMAIN_OF_CUNG, DOMAINS, Analyzer
+from .analysis import Analyzer
 from .chart import Chart
 from .constants import m12
 from .interpret import kb
@@ -79,7 +79,7 @@ class ComboEngine:
         if r.get("vcd") and any(s in CHINH_TINH for s in names):
             return None
         if r.get("vcd"):
-            facts.append("cung vô chính diệu")
+            facts.append("không có chính tinh")
         if "gioi" in r and r["gioi"] != ("nam" if c.is_male else "nu"):
             return None
         cand = [s for s in mains if s in r["chinh"]] if "chinh" in r else mains
@@ -141,13 +141,14 @@ class ComboEngine:
     def palace(self, pos: int, cung: str, limit: int = 6) -> list[dict]:
         out, matched = [], set()
         for r in self.rules:
-            if cung not in r["cung"]:
+            if cung not in r["cung"] or r.get("tuan_triet"):     # Tuần, Triệt: «Chốt lại» đã nói một câu duy nhất
                 continue
             facts = self._match(r, pos)
             if facts is None:
                 continue
             matched.add(r["id"])
-            text = f"Vì cung {cung} có {_join(facts)}, nên {r['luan'].rstrip('.')}."
+            co = ("" if facts[0].startswith("không") else "có ") + facts[0] + "".join(f", thêm {f}" for f in facts[1:]) if facts else "như vậy"
+            text = f"Vì cung {cung} {co}, nên {r['luan'].rstrip('.')}."
             extra = []
             for key, variants in (r.get("boi_canh") or {}).items():
                 if key == "gioi":
@@ -196,106 +197,3 @@ def key_years(chart: Chart, cung_names: list[str], start: int, n: int,
     good_years = sorted([r for r in res if r["points"] >= 2], key=lambda r: -r["points"])[:3]
     bad_years = sorted([{**r, "why": r["why_bad"]} for r in res if r["points"] <= -2], key=lambda r: r["points"])[:2]
     return {"good": sorted(good_years, key=lambda r: r["year"]), "bad": sorted(bad_years, key=lambda r: r["year"])}
-
-
-def _fmt_years(items):
-    return "; ".join(f"**{r['year']}** ({_join(r['why'][:2])})" for r in items)
-
-
-def context_paragraphs(chart: Chart, ctx: Context, cung: str, cur_year: int) -> list[dict]:
-    if ctx.empty():
-        return []
-    out = []
-    P = lambda t, tone=0: {"text": t, "tone": tone, "basis": {"positions": [chart.pos_of_cung(cung)], "stars": []}}
-    tuoi = cur_year - chart.lunar_year + 1
-    if cung == "Phu Thê" and ctx.hon_nhan:
-        ky = key_years(chart, ["Phu Thê", "Mệnh"], cur_year, 8, {"Hóa Lộc", "Hóa Khoa", "Lộc Tồn"},
-                       {"Hóa Kỵ", "Kình Dương", "Đà La"}, {"Hồng Loan", "Thiên Hỷ", "Đào Hoa"})
-        if ctx.hon_nhan in ("doc_than", "ly_hon"):
-            if ky["good"]:
-                out.append(P(f"Bạn đang {HON_NHAN[ctx.hon_nhan].lower()}: những năm có duyên rõ nhất trong 8 năm tới là "
-                             f"{_fmt_years(ky['good'])}. Vào các năm này, hãy mở rộng giao lưu — khả năng gặp người phù hợp cao hơn.", 1))
-            else:
-                out.append(P("Trong 8 năm tới chưa có năm nào nổi bật về duyên số; tình cảm sẽ đến từ sự chủ động của bạn "
-                             "hơn là từ thời vận.", 0))
-        elif ctx.hon_nhan == "dang_yeu":
-            if ky["good"]:
-                out.append(P(f"Bạn đang yêu: năm thuận để tiến tới hôn nhân là {_fmt_years(ky['good'][:2])}.", 1))
-        elif ctx.hon_nhan == "da_ket_hon":
-            if ky["bad"]:
-                out.append(P(f"Bạn đã kết hôn: những năm cần vun đắp, nhường nhịn nhiều hơn là {_fmt_years(ky['bad'])} — "
-                             f"nên dành thời gian cho nhau, tránh quyết định lớn khi đang căng thẳng.", -1))
-            if ky["good"]:
-                out.append(P(f"Những năm hôn nhân thuận hòa, hợp làm việc lớn cùng nhau (mua nhà, sinh con, đầu tư chung): "
-                             f"{_fmt_years(ky['good'][:2])}.", 1))
-    if cung == "Quan Lộc" and ctx.cong_viec and ctx.cong_viec != "nghi_huu":
-        if ctx.cong_viec == "hoc_sinh":
-            ky = key_years(chart, ["Quan Lộc", "Mệnh", "Phụ Mẫu"], cur_year, 6,
-                           {"Hóa Khoa", "Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Hóa Quyền"}, {"Hóa Kỵ"})
-            label = "năm thi cử, học tập thuận lợi"
-        else:
-            ky = key_years(chart, ["Quan Lộc", "Mệnh"], cur_year, 6,
-                           {"Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Lộc Tồn", "Thiên Khôi", "Thiên Việt"},
-                           {"Hóa Kỵ", "Kình Dương", "Đà La"})
-            label = {"nhan_vien": "năm thuận thăng tiến hoặc đổi sang việc tốt hơn",
-                     "quan_ly": "năm thuận mở rộng quyền hạn, nhận vị trí cao hơn",
-                     "kinh_doanh": "năm thuận mở rộng kinh doanh, ra sản phẩm mới",
-                     "tu_do": "năm thuận nhận dự án lớn, xây dựng tên tuổi",
-                     "chua_di_lam": "năm thuận tìm được việc phù hợp"}[ctx.cong_viec]
-        if ky["good"]:
-            out.append(P(f"Với hoàn cảnh {CONG_VIEC[ctx.cong_viec].lower()}, {label}: {_fmt_years(ky['good'])}.", 1))
-        if ky["bad"]:
-            out.append(P(f"Năm nên thận trọng, giữ vị trí hơn là mạo hiểm: {_fmt_years(ky['bad'])}.", -1))
-    if cung == "Quan Lộc" and ctx.cong_viec == "nghi_huu":
-        out.append(P("Bạn đã nghỉ hưu: năng lượng của cung Quan Lộc nay hợp với việc truyền kinh nghiệm, cố vấn, "
-                     "làm việc thiện nguyện hoặc theo đuổi sở thích có tính sáng tạo.", 0))
-    if cung == "Tài Bạch" and (ctx.cong_viec or "tai_chinh" in ctx.quan_tam):
-        ky = key_years(chart, ["Tài Bạch", "Điền Trạch"], cur_year, 6, {"Hóa Lộc", "Lộc Tồn", "Hóa Quyền"},
-                       {"Hóa Kỵ", "Kình Dương", "Đà La"})
-        if ky["good"]:
-            act = ("mở rộng vốn, đẩy doanh số" if ctx.cong_viec in ("kinh_doanh", "tu_do")
-                   else "đầu tư tích lũy, đàm phán tăng thu nhập")
-            out.append(P(f"Năm tài chính thuận lợi để {act}: {_fmt_years(ky['good'])}.", 1))
-        if ky["bad"]:
-            out.append(P(f"Năm nên phòng thủ về tiền (tránh cho vay, đầu tư mạo hiểm): {_fmt_years(ky['bad'])}.", -1))
-    if cung == "Tử Tức" and ctx.con_cai == "chua_co" and ctx.hon_nhan in ("da_ket_hon", "dang_yeu") and tuoi < 50:
-        ky = key_years(chart, ["Tử Tức"], cur_year, 6, {"Hóa Lộc", "Hóa Khoa", "Lộc Tồn"}, {"Hóa Kỵ"},
-                       {"Thiên Hỷ", "Hồng Loan"})
-        if ky["good"]:
-            out.append(P(f"Những năm cung Tử Tức được kích hoạt tốt — thuận cho việc đón con: {_fmt_years(ky['good'][:2])}. "
-                         f"(Mang tính tham khảo — sức khỏe và kế hoạch của hai vợ chồng là quan trọng nhất.)", 1))
-    if cung == "Tử Tức" and ctx.con_cai == "co_con":
-        out.append(P("Bạn đã có con: cung Tử Tức cũng cho biết quan hệ với con cái — đọc phần chính tinh ở trên như "
-                     "tính cách của con và cách bạn đồng hành cùng con.", 0))
-    return out
-
-
-def personal_summary(chart: Chart, ctx: Context, cur_year: int, palace_scores: dict[str, int]) -> list[dict]:
-    """Phần 'Dành riêng cho bạn' ở đầu bài luận."""
-    out = []
-    tuoi = cur_year - chart.lunar_year + 1
-    dv = next((p for p in chart.palaces if p.dai_van_start <= tuoi <= p.dai_van_start + 9), None)
-    P = lambda t, tone=0, pos=None: {"text": t, "tone": tone, "basis": {"positions": [pos] if pos is not None else [], "stars": []}}
-    if dv:
-        mains = [s.name for s in dv.stars if s.name in CHINH_TINH] or ["(vô chính diệu)"]
-        out.append(P(f"Năm nay bạn {tuoi} tuổi (tuổi mụ), đang ở đại vận cung **{dv.name}** ({dv.dai_van_start}–"
-                     f"{dv.dai_van_start + 9} tuổi) với {_join(mains)}: chủ đề lớn của 10 năm này là "
-                     f"{DOMAINS[DOMAIN_OF_CUNG[dv.name]].lower()}.",
-                     0, dv.pos))
-    status = [x for x in (HON_NHAN.get(ctx.hon_nhan or ""), CONG_VIEC.get(ctx.cong_viec or ""),
-                          CON_CAI.get(ctx.con_cai or "")) if x]
-    if status:
-        out.append(P(f"Hoàn cảnh bạn chia sẻ: {', '.join(s.lower() for s in status)}. Các phần luận về Phu Thê, Quan Lộc, "
-                     f"Tài Bạch và Tử Tức đã được điều chỉnh theo hoàn cảnh này, kèm các năm then chốt riêng cho bạn.", 0))
-    cung_of = {"su_nghiep": "Quan Lộc", "tai_chinh": "Tài Bạch", "tinh_cam": "Phu Thê", "suc_khoe": "Tật Ách",
-               "gia_dinh": "Tử Tức", "hoc_tap": "Quan Lộc", "nha_cua": "Điền Trạch", "xuat_ngoai": "Thiên Di"}
-    for q in ctx.quan_tam:
-        cung = cung_of[q]
-        sc = palace_scores.get(cung, 50)
-        verdict = "là thế mạnh của bạn" if sc >= 60 else "ở mức trung bình" if sc >= 45 else "cần nhiều nỗ lực"
-        out.append(P(f"Điều bạn quan tâm — **{QUAN_TAM[q]}**: xem cung {cung} (điểm {sc}/100, {verdict}). "
-                     f"Phần luận chi tiết của cung {cung} bên dưới trả lời cụ thể cho bạn.",
-                     1 if sc >= 60 else -1 if sc < 45 else 0, chart.pos_of_cung(cung)))
-    if ctx.muc_tieu:
-        out.append(P(f"Mục tiêu bạn chia sẻ: “{ctx.muc_tieu}”. Hãy hỏi trực tiếp ở tab Hỏi AI để được phân tích theo lá số.", 0))
-    return out

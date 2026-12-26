@@ -16,6 +16,7 @@ from .combos import Context
 from .forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from .hopdoi import KINDS, compatibility
 from .interpret import full_reading, kb
+from .lunar import nam_am
 from .narrative import detailed_reading
 from .nhac import nhieu_ngay
 from .saohan import sao_han_year
@@ -75,10 +76,10 @@ def _meta(_b, today):
 
 
 def _la_so(b, today):
-    c, y = _chart(b), today.year
-    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, y, _ctx(b)),
-            "lifetime": lifetime_curve(c), "year": year_forecast(c, y), "can_luong": canluong.compute(c),
-            "ha_lac": halac.compute(c, y)}
+    c, (nay, toi) = _chart(b), nam_am(today)
+    return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, nay, _ctx(b), toi),
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, nay), "can_luong": canluong.compute(c),
+            "ha_lac": halac.compute(c, nay)}
 
 
 def _nam(b, today):
