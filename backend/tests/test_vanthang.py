@@ -88,3 +88,23 @@ def test_diem_chung_trai_diem_mang_thi_noi_ro():
                 assert "Sức chung" not in m["chot"]
             assert m["chot"].endswith(m["chot_mang"])
     assert gap > 5
+
+
+def test_diem_nong_khop_diem_mang():
+    """Chỗ có lộc mà mảng vẫn yếu, chỗ có Kỵ mà mảng vẫn tốt thì phải nói rõ; một cung không có hai câu trái nhau trong cùng tháng."""
+    r, n = random.Random(8), 0
+    for _ in range(40):
+        d = date(1960, 1, 1) + timedelta(days=r.randrange(17000))
+        c = Chart(ChartInput("A", r.choice(("nam", "nu")), d.year, d.month, d.day, hour=r.randrange(24)))
+        for m in van_thang(c, 2027)["months"]:
+            diem = {MANG[g["key"]][1]: g["score"] for g in m["mang"]} | {"Mệnh": m["score"]}
+            theo = {}
+            for x in m["nong"]:
+                theo.setdefault(x["pos"], set()).add(x["tone"])
+                k = diem.get(c.palaces[x["pos"]].name)
+                if k is not None and x["tone"]:
+                    n += 1
+                    assert k >= 45 or x["tone"] < 0 or "vẫn yếu" in x["text"], x
+                    assert k < 55 or x["tone"] > 0 or "vẫn tốt" in x["text"], x
+            assert not any({1, -1} <= t for t in theo.values())
+    assert n > 40

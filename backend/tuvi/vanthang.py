@@ -150,8 +150,10 @@ def _mang(chart: Chart, a: Analyzer, key: str, cung_thang: int, nam: list[dict],
                       + (f", xét cùng cung {cung} gốc" if xoay != goc else "")}
 
 
-def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict], hc: HoanCanh) -> list[dict]:
-    """Chỗ Tứ Hóa của tháng chạm Tứ Hóa của năm hoặc của lá số gốc: chuyện của năm dễ bật ra vào tháng này."""
+def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict], hc: HoanCanh, diem) -> list[dict]:
+    """Chỗ Tứ Hóa của tháng chạm Tứ Hóa của năm hoặc của lá số gốc: chuyện của năm dễ bật ra vào tháng này.
+    diem(cung): điểm của cả mảng trong tháng, để chỗ có lộc mà mảng vẫn yếu (hoặc có Kỵ mà mảng vẫn tốt) thì nói rõ."""
+    co_diem = {c for _, c in MANG.values()}
     nen: dict[int, list[tuple[str, str]]] = {}
     for hoa, v in chart.tu_hoa.items():
         p = chart.star_pos.get(v["star"])
@@ -161,30 +163,41 @@ def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict], hc: HoanCanh) -
         if s["base"].startswith("Hóa") or s["base"] == "Lộc Tồn":
             nen.setdefault(s["pos"], []).append((s["base"], "năm"))
     out = []
-    for s in thang:
-        if s["base"] not in ("Hóa Lộc", "Hóa Kỵ"):
-            continue
+    hai = {s["base"]: s for s in thang if s["base"] in ("Hóa Lộc", "Hóa Kỵ")}
+    chung = len(hai) == 2 and hai["Hóa Lộc"]["pos"] == hai["Hóa Kỵ"]["pos"]
+    for s in hai.values():
         p, cung = s["pos"], chart.palaces[s["pos"]].name
         chu_de = chuyen_cua_cung(hc, cung)["chu_de"].removeprefix("chuyện ")
         o = nen.get(p, [])
         ky, loc = [t for h, t in o if h == "Hóa Kỵ"], [t for h, t in o if h in ("Hóa Lộc", "Lộc Tồn")]
         doi = [t for h, t in nen.get(m12(p + 6), []) if h == "Hóa Kỵ" and t == "năm"]
         sao = f"{s['target']} hóa {s['base'].split()[1]}"
-        if s["base"] == "Hóa Kỵ":
+        k = diem(cung)
+        so = f" ({k} điểm)" if cung in co_diem else ""
+        tot, yeu = f"cả tháng mảng này vẫn tốt{so}", f"cả tháng mảng này vẫn yếu{so}"
+        if chung:           # lộc và Kỵ của tháng cùng rơi một cung: gộp làm một ý, không để hai câu cãi nhau
+            if s["base"] == "Hóa Kỵ":
+                out.append((3, 0, "Lộc và Kỵ cùng cung", f"{hai['Hóa Lộc']['target']} hóa Lộc và {sao} của tháng cùng vào cung {cung}. "
+                            f"Chuyện {chu_de} vừa có phần được vừa có chỗ vướng: nhận phần chắc trước, việc lớn thì chờ xong chỗ vướng.", p))
+        elif s["base"] == "Hóa Kỵ":
             if ky:
                 out.append((3, -1, "Kỵ chồng Kỵ", f"{sao} của tháng đè đúng chỗ đã có Hóa Kỵ {' và '.join(dict.fromkeys(ky))} ở cung {cung}. "
-                            f"Chuyện {chu_de} là nơi dễ vướng nhất tháng, đừng quyết việc lớn ở đây.", p))
+                            f"Chuyện {chu_de} " + (f"dễ có lúc trục trặc, nhưng {tot}. Việc lớn thì chuẩn bị sẵn một phương án dự phòng."
+                                                  if k >= 55 else "dễ vướng, đừng quyết việc lớn ở đây."), p))
             elif doi:
                 out.append((2, -1, "Hai Kỵ chiếu nhau", f"{sao} của tháng ở cung {cung} chiếu thẳng sang Hóa Kỵ của năm ở cung "
-                            f"{chart.palaces[m12(p + 6)].name}. Hai chuyện này dễ kéo nhau rối, gỡ từng việc một.", p))
+                            f"{chart.palaces[m12(p + 6)].name}. Hai chuyện này dễ kéo nhau rối, gỡ từng việc một."
+                            + (f" Riêng {cung}: {tot}, nên gỡ sớm là ổn." if k >= 55 else ""), p))
             elif loc:
                 out.append((2, 0, "Lộc gặp Kỵ", f"Cung {cung} đang có lộc thì {sao} của tháng tới chặn. Chuyện {chu_de}: có phần được, "
                             f"nhưng tới chậm hoặc kèm điều kiện.", p))
         elif ky:
             out.append((2, 1, "Lộc tháng gỡ Kỵ", f"{sao} của tháng rơi vào cung {cung}, nơi vốn có Hóa Kỵ {' và '.join(dict.fromkeys(ky))}. "
-                        f"Đây là dịp gỡ chuyện còn kẹt về {chu_de}.", p))
+                        f"Đây là dịp gỡ chuyện còn kẹt về {chu_de}." + (f" Tuy vậy {yeu}, nên gỡ từng phần nhỏ." if k < 45 else ""), p))
         elif loc:
-            out.append((3, 1, "Lộc chồng Lộc", f"{sao} của tháng gặp lộc sẵn có ở cung {cung}. Chuyện {chu_de} là chỗ nên dồn sức nhất.", p))
+            out.append((3, 0 if k < 45 else 1, "Lộc chồng Lộc", f"{sao} của tháng gặp lộc sẵn có ở cung {cung}. Chuyện {chu_de} "
+                        + (f"được đỡ nhiều, nhưng {yeu} vì các sao khác. Nhận phần chắc tay, chưa nên dồn sức." if k < 45
+                           else "dễ có kết quả, việc đang chờ thì làm trong tháng này."), p))
     return [{"ten": t, "text": x, "tone": tone, "pos": p} for _, tone, t, x, p in sorted(out, key=lambda z: -z[0])]
 
 
@@ -222,7 +235,7 @@ def van_thang(chart: Chart, year: int, ctx: Context | None = None) -> dict:
             "score": diem, "rating": _label(diem), "muc": _muc(diem),
             "chu_de": f"Tháng này đặt lên bàn {chuyen_cua_cung(hc, cung)['chu_de']}.", "dung": chuyen_cua_cung(hc, cung)["dung"],
             "cach": kn["chinh_tinh"][chinh[0]] if chinh else "", "chinh_tinh": chinh, "muon": muon,
-            "mang": mang, "nong": _diem_nong(chart, nam, mo["stars"], hc),
+            "mang": mang, "nong": _diem_nong(chart, nam, mo["stars"], hc, lambda c, a=a, pos=pos: a.score(pos) if c == "Mệnh" else diem_mang(chart, a, pos, c)),
             "tu_hoa": [{"hoa": s["base"], "star": s["target"], "cung": chart.palaces[s["pos"]].name}
                        for s in mo["stars"] if s["base"].startswith("Hóa")],
             "doi_chieu": {"cung": cung2, "score": diem2, "rating": _label(diem2), "khop": khop},

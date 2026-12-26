@@ -53,6 +53,11 @@ def viec_kem(vn: ViecNgay, d: date, ket: dict[str, str]) -> set[str]:
     return {v for v in ket if ket[v] == "cho" or vn.cham(v, d)["kieng"]} | {v for v in NHAC_VIEC if not vn.lam_duoc(v, d)}
 
 
+def _diem_cung(chart: Chart, dn: DiemNgay, can: int, p0: int, cung: str) -> int:
+    """Điểm một cung trong ngày: cung xoay theo vận ngày và cung gốc cùng tên, như cách xem vận tháng. p0: cung lưu nhật."""
+    return round((dn.diem(can, m12(p0 + CUNG.index(cung))) + dn.diem(can, chart.pos_of_cung(cung))) / 2)
+
+
 def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh, ket: dict[str, str], kem: set[str], gio: list[dict]) -> list[dict]:
     """Các điểm của ngày: chuyện nổi lên (cung lưu nhật, chỉ nói khi nó thật mạnh hoặc yếu), chỗ thuận (Hóa Lộc ngày), chỗ dễ vướng (Hóa Kỵ ngày).
     gio: các giờ trong ngày (ViecNgay.cac_gio), để nói rõ chuyện ấy dễ tới lúc nào.
@@ -119,11 +124,19 @@ def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh,
     hoa = {h: (s, p) for h, s, p in dn.tu_hoa(t["can"])}
     out = []
     cung, p0, diem = day["cung"], day["pos"], day["score"]
+    co_diem = {c for _, c in MANG.values()}         # mảng có hiện điểm trên cùng màn hình
+
+    def cua(c: str) -> tuple[int, str]:
+        k = diem if c == "Mệnh" else _diem_cung(chart, dn, t["can"], p0, c)        # «bản thân» phải khớp điểm chung của ngày
+        return k, f" ({k} điểm)" if c in co_diem else ""
     muc = "thuan" if diem >= 55 else "giu" if diem < 45 else "binh"
     viec = {ket[v] for v in VIEC_CUA_CUNG.get(cung, ()) if v in ket}
     # lộc hoặc kỵ của ngày rơi ngay cung này, hoặc việc cùng chủ đề đã có kết luận khác, thì không nói ngược lại
     if (muc == "thuan" and (hoa.get("Hóa Kỵ", ("", -1))[1] == p0 or "cho" in viec)) \
             or (muc == "giu" and (hoa.get("Hóa Lộc", ("", -1))[1] == p0 or "nen" in viec)):
+        muc = "binh"
+    # cả mảng yếu thì đừng khen, cả mảng tốt thì đừng dọa, dù vận ngày đi vào cung này đang nói khác
+    if (muc == "thuan" and cua(cung)[0] < 45) or (muc == "giu" and cua(cung)[0] >= 55):
         muc = "binh"
     if muc != "binh" and not (hc.tre and cung in CHUA_HOP_TRE) and p0 not in (hoa.get("Hóa Lộc", ("", -1))[1], hoa.get("Hóa Kỵ", ("", -1))[1]):
         out.append({"loai": "cung", "nhan": "Chuyện nổi lên hôm nay", "ten": cau(bo(cung)["o"]), "ngan": cau(bo(cung)["ngan"]), "cung": cung, "pos": p0,
@@ -146,12 +159,18 @@ def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh,
         elif trai:
             them = "Chỗ này vốn đang vướng, hôm nay là dịp gỡ bớt." if tone > 0 else \
                 f"Nhờ có sẵn lộc của {' và '.join(trai)} đỡ lại, thường chỉ chậm chứ không hỏng."
-        mo = y(cung, tone)
+        mo, muc_do, bo_cau, (k, so) = y(cung, tone), min(3, 1 + len(san) + (p == p0)), ("thuan" if tone > 0 else "giu"), cua(cung)
         if cung_cho:
             nhan, mo = "Vừa thuận vừa vướng", f"{y(cung, 1)[:-1]}, nhưng cũng {mo[:1].lower()}{mo[1:]}"
+        elif tone > 0 and k < 45:       # có lộc của ngày nhưng cả mảng vẫn yếu: không gọi là thuận
+            nhan, tone, muc_do, bo_cau = "Yếu nhưng có lộc đỡ", 0, 1, "binh"
+            mo, them = f"Cả ngày mảng này vẫn yếu{so}, lộc của ngày chỉ đỡ được một phần. Nên làm việc nhỏ, chưa nên dồn sức.", ""
+        elif tone < 0 and k >= 55:      # Hóa Kỵ của ngày rơi vào mảng đang tốt: chỉ là điều cần để ý
+            nhan, muc_do = "Tốt nhưng cần để ý", 1
+            mo, them = f"Cả ngày mảng này vẫn tốt{so}, chỉ lưu ý: {mo[:1].lower()}{mo[1:]}", "" if san else them
         out.append({"loai": loai, "nhan": nhan, "ten": cau(bo(cung)["o"]), "ngan": cau(bo(cung)["ngan"]), "cung": cung, "pos": p, "tone": tone,
-                    "muc": min(3, 1 + len(san) + (p == p0)), "gio": luc(p, tone), "y": mo + (f" {them}" if them else ""),
-                    "lam": chon(cung, "thuan" if tone > 0 else "giu", (loai, sao)),
+                    "muc": muc_do, "gio": luc(p, tone or 1), "y": mo + (f" {them}" if them else ""),
+                    "lam": chon(cung, bo_cau, None if bo_cau == "binh" else (loai, sao)),
                     "can_cu": f"Ngày can {CAN[t['can']]} làm {sao} hóa {h.split()[1]}" + (f" và {hoa['Hóa Lộc'][0]} hóa Lộc, cả hai đều" if cung_cho else ", sao này")
                               + f" ở cung {cung} của bạn"})
     for x in out:
@@ -166,7 +185,7 @@ def _mang_ngay(chart: Chart, dn: DiemNgay, can: int, p0: int, hc: HoanCanh) -> l
         if hc.tre and key in ("tien", "tinh_cam"):
             continue
         xoay, goc = m12(p0 + CUNG.index(cung)), chart.pos_of_cung(cung)
-        diem = round((dn.diem(can, xoay) + dn.diem(can, goc)) / 2)
+        diem = _diem_cung(chart, dn, can, p0, cung)
         out.append({"key": key, "ten": "Học hành" if key == "cong_viec" and hc.hoc else ten, "score": diem, "rating": _label(diem),
                     "sao": [f"{s} hóa {h.split()[1]}" for h, s, p in dn.tu_hoa(can) if p in (xoay, goc)]})
     return out
@@ -197,10 +216,10 @@ def _chot(score: int, viec: dict, co: list[str], nep: str) -> str:
     return f"{dau}. Không có việc nào thật nổi, {nep}."
 
 
-def _tom_mang(mang: list[dict], score: int) -> str:
+def _tom_mang(mang: list[dict], score: int, co_viec: bool) -> str:
     if not mang:
         return ""
-    trai = loi_trai(score, [x["score"] for x in mang], "hôm nay")
+    trai = loi_trai(score, [x["score"] for x in mang], "hôm nay", *(["nên chỉ chọn đúng việc và giờ đã gợi ý ở trên"] if co_viec else []))
     tot, kem = max(mang, key=lambda x: x["score"]), min(mang, key=lambda x: x["score"])
     if tot["score"] - kem["score"] < 8:
         return trai + "Các mảng hôm nay khá đều nhau."
@@ -237,7 +256,7 @@ def day_summary(chart: Chart, d: date, vn: ViecNgay | None = None, ctx: Context 
     mang = _mang_ngay(chart, dn, t["can"], day["pos"], hc) if day else []
     co = [x for x, on in (("xung tuổi bạn", xung), ("Tam Nương", t["tam_nuong"]), ("Nguyệt Kỵ", t["nguyet_ky"])) if on]
     return {"date": d.isoformat(), "score": score, "rating": _label(score), "t": t, "co": co,
-            "le": ten_ngay(d), "chot": _chot(score, viec, co, hc.nep(d)), "tom_mang": _tom_mang(mang, score), "viec": viec, "luan": luan, "mang": mang,
+            "le": ten_ngay(d), "chot": _chot(score, viec, co, hc.nep(d)), "tom_mang": _tom_mang(mang, score, bool(viec["nen"])), "viec": viec, "luan": luan, "mang": mang,
             "reasons": reasons, "do": list(dict.fromkeys(do))[:3], "avoid": list(dict.fromkeys(avoid))[:3],
             "cung": day["cung"] if day else None, "pos": day["pos"] if day else None}
 

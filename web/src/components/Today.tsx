@@ -285,7 +285,7 @@ export default function Today({
               <div key={x.loai} className={`grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1.5 py-4 ${i ? "border-t border-line" : ""}`}>
                 <div className="grid content-start gap-0.5">
                   <div className="text-xs font-semibold" style={{ color: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--gold)" }}>
-                    {x.nhan}{x.gio ? ` · ${x.gio}` : ""}
+                    {x.nhan}{x.gio ? ` · ${x.gio}${r.gio.some((g) => g.khung === x.gio && g.qua) ? ", đã qua" : ""}` : ""}
                   </div>
                   <h4 className="font-serif font-bold text-lg leading-snug">{x.ten}</h4>
                 </div>

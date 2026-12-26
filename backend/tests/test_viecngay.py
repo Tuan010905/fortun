@@ -212,7 +212,7 @@ def test_gio_vuong_theo_hoa_ky_cua_ngay():
                 assert all(g["tone"] <= 0 for g in gio if g["pos"] == hoa.get("Hóa Kỵ"))
             for x in day_summary(vn.chart, d, vn)["luan"]:
                 if x["gio"]:
-                    assert next(g for g in gio if g["khung"] == x["gio"])["tone"] == x["tone"]
+                    assert next(g for g in gio if g["khung"] == x["gio"])["tone"] == (x["tone"] or 1)      # mảng yếu có lộc đỡ: chỉ giờ thuận mới đáng dùng
 
 
 def test_thang_yeu_thi_khong_ru_viec_lon():

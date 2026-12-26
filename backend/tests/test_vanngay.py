@@ -5,6 +5,7 @@ from datetime import date, timedelta
 
 from tuvi.analysis import Analyzer
 from tuvi.chart import Chart, ChartInput
+from tuvi.combos import Context
 from tuvi.constants import CUNG
 from tuvi.forecast import DiemNgay, _merge, _overlay
 from tuvi.interpret import kb
@@ -68,6 +69,9 @@ def test_luan_dung_sao_dung_cung():
                     assert c.star_pos[sao] == x["pos"] and sao in x["can_cu"]
                     if ngay_nghi(TU + timedelta(days=i)):
                         continue            # ngày nghỉ, ngày Tết có bộ câu riêng (test_ngaynghi.py)
+                    if x["nhan"] == "Yếu nhưng có lộc đỡ":
+                        assert x["loai"] == "loc" and x["tone"] == 0
+                        continue            # mảng đang yếu thì không khuyên theo câu thuận của sao
                     k = kb()["van_ngay"]
                     rieng = k["rieng"].get(ViecNgay(c).hoan_canh(TU + timedelta(days=i)).cau_rieng(x["cung"]) or "", {})
                     dung = rieng.get(x["loai"], {}).get(sao, k[x["loai"]][sao]["cung"][x["cung"]])
@@ -93,3 +97,26 @@ def test_nguoi_con_di_hoc():
             assert not {x["cung"] for x in s["luan"]} & {"Tài Bạch", "Phu Thê", "Tử Tức"}
             assert not any("sếp" in (x["lam"] + x["ten"]).lower() or "nghỉ việc" in x["lam"] for x in s["luan"])
             assert {m["key"] for m in s["mang"]} == {"cong_viec", "suc_khoe", "nha"}
+
+
+def test_cho_thuan_cho_vuong_khop_diem_mang():
+    """Không khen mảng đang yếu, không dọa mảng đang tốt, và không bảo «đừng làm lớn» vào ngày app vừa khuyên làm việc."""
+    from tuvi.vanthang import MANG
+    r, do = random.Random(21), 0
+    for _ in range(14):
+        d = date(1960, 1, 1) + timedelta(days=r.randrange(17000))
+        c = Chart(ChartInput("A", r.choice(("nam", "nu")), d.year, d.month, d.day, hour=r.randrange(24)))
+        ctx = Context.from_dict({"cong_viec": r.choice(("nhan_vien", "kinh_doanh", "tu_do")), "hon_nhan": r.choice(("doc_than", "ket_hon"))})
+        vn = ViecNgay(c, ctx)
+        for i in range(40):
+            s = day_summary(c, date(2026, 12, 26) + timedelta(days=i), vn, ctx)
+            diem = {MANG[x["key"]][1]: x["score"] for x in s["mang"]}
+            for x in s["luan"]:
+                k = diem.get(x["cung"])
+                if k is None or x["nhan"] == "Vừa thuận vừa vướng":
+                    continue
+                do += 1
+                assert k >= 45 or x["tone"] <= 0, (x, k)
+                assert k < 55 or x["tone"] >= 0 or f"vẫn tốt ({k} điểm)" in x["y"], (x, k)
+            assert not (s["viec"]["nen"] and "giữ nhịp đều" in s["tom_mang"])
+    assert do > 300
