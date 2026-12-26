@@ -174,7 +174,8 @@ class TodayReq(BaseModel):
 
 
 class VerifyScoreReq(BaseModel):
-    answers: dict[str, Literal["dung", "gan_dung", "khong_dung", "khong_nho"]]
+    birth: BirthInput
+    answers: dict[str, str] = Field(max_length=40)      # {id câu: năm đã chọn | "nhu_nhau" | "khong_nho"}
 
 
 class RectifyEvent(BaseModel):
@@ -185,6 +186,7 @@ class RectifyEvent(BaseModel):
 class RectifyReq(BaseModel):
     birth: BirthInput
     events: list[RectifyEvent] = Field(min_length=2, max_length=15)
+    buoi: Literal["dem", "sang", "chieu", "toi"] | None = None
 
 
 class AIReadingReq(BaseModel):
@@ -407,12 +409,12 @@ def chon_ngay(req: PickDaysReq):
 
 @app.post("/api/verify/questions")
 def verify_questions(birth: BirthInput):
-    return {"questions": build_questions(birth.chart(), _this_year())}
+    return {"questions": build_questions(birth.chart(), nam_am(date.today())[1] - 1, birth.user_context())}
 
 
 @app.post("/api/verify/score")
 def verify_score(req: VerifyScoreReq):
-    return score_answers(req.answers)
+    return score_answers(req.birth.chart(), nam_am(date.today())[1] - 1, req.birth.user_context(), req.answers)
 
 
 @app.post("/api/rectify", dependencies=[Depends(limit("heavy", 30))])
@@ -421,7 +423,7 @@ def rectify_hour(req: RectifyReq):
         if e.kind not in EVENT_KINDS:
             raise HTTPException(400, f"Loại sự kiện không hợp lệ: {e.kind}")
     c = req.birth.chart()
-    return {"results": rectify(c.inp, [e.model_dump() for e in req.events])}
+    return rectify(c.inp, [e.model_dump() for e in req.events], nam_am(date.today())[0], req.buoi)
 
 
 def _texts(pal: dict, keys: tuple[str, ...] | None = None) -> dict:

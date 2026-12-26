@@ -23,6 +23,11 @@ def _ho_so(r):
             "context": r.choice([None, {"hon_nhan": "da_ket_hon", "quan_tam": ["tai_chinh"]}, {"cong_viec": "kinh_doanh", "muc_tieu": "mở quán"}])}
 
 
+def _tra_loi(a, r):
+    hoi = json.loads(goi("/api/verify/questions", json.dumps(a), HOM_NAY))["ok"]["questions"]
+    return {q["id"]: str(r.choice([*(y["year"] for y in q["years"]), "nhu_nhau", "khong_nho"])) for q in hoi}
+
+
 def test_khop_api():
     cl, r = TestClient(app), random.Random(7)
     for _ in range(6):
@@ -36,8 +41,8 @@ def test_khop_api():
               ("/api/than-so-hoc", {"birth": a, "year": 2027}), ("/api/ban-do-sao", {"birth": a, "place": {"id": r.choice(["ha_noi", "tp_hcm", "paris"])}}),
               ("/api/ban-do-sao", {"birth": a, "place": {"lat": 78.2, "lon": 15.6, "tz": "Europe/Oslo", "ten": "Bắc cực"}, "house_system": r.choice(["placidus", "whole", "equal"])}),
               ("/api/ban-do-sao", {"birth": a, "place": {"lat": 10, "lon": 106, "tz": "../etc"}}), ("/api/ban-do-sao", {"birth": a, "place": {}}),
-              ("/api/verify/questions", a), ("/api/verify/score", {"answers": {"x": "dung", "y": "khong_dung"}}),
-              ("/api/rectify", {"birth": a, "events": [{"year": a["year"] + 25, "kind": k} for k in [*list(EVENT_KINDS)[:2], "khong_co"][:r.choice([2, 2, 3])]]})]
+              ("/api/verify/questions", a), ("/api/verify/score", {"birth": a, "answers": _tra_loi(a, r)}),
+              ("/api/rectify", {"birth": a, "buoi": r.choice([None, "sang", "toi"]), "events": [{"year": a["year"] + 20 + i, "kind": k} for i, k in enumerate(r.choice([list(EVENT_KINDS)[:5], ["cuoi_hoi", "khong_co"]]))]})]
         for path, body in ca:
             http = cl.post(path, json=body)
             web = json.loads(goi(path, json.dumps(body), HOM_NAY))

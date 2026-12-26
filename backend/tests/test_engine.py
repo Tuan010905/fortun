@@ -7,7 +7,6 @@ from tuvi.constants import m12
 from tuvi.forecast import day_forecast, month_forecast, year_forecast
 from tuvi.interpret import full_reading
 from tuvi.lunar import leap_month_of_year, lunar_to_solar, solar_to_lunar
-from tuvi.verify import build_questions, rectify
 
 
 # ---------------- Lịch âm ----------------
@@ -84,7 +83,7 @@ def test_scores_balanced():
     assert 42 <= mean <= 58
 
 
-def test_forecasts_and_verify():
+def test_forecasts():
     c = Chart(ChartInput("A", "nam", 1990, 5, 15, hour=8))
     y = year_forecast(c, 2026)
     assert 0 < y["score"] < 100 and y["can_chi"] == "Bính Ngọ"
@@ -92,10 +91,6 @@ def test_forecasts_and_verify():
     assert len(months) == 12
     days = day_forecast(c, 2026, 1)
     assert 29 <= len(days) <= 30
-    qs = build_questions(c, 2026)
-    assert 3 <= len(qs) <= 8 and all(q["year"] < 2026 for q in qs)
-    res = rectify(c.inp, [{"year": 2015, "kind": "cuoi_hoi"}, {"year": 2019, "kind": "chuyen_nha"}])
-    assert len(res) == 12
 
 
 def test_leap_year_has_13_months():

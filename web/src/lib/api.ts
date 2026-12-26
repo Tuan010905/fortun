@@ -252,13 +252,15 @@ export function glossary(): Promise<Glossary> {
   return glossaryCache;
 }
 
-export type Question = {
-  id: string;
-  year: number;
-  tuoi: number;
-  question: string;
-  basis: string;
-  positions: number[];
+export type Question = { id: string; mang: string; question: string; years: { year: number; tuoi: number; can_chi: string }[] };
+export type VerifyResult = {
+  answered: number; hits: number; ties: number; level: "thieu" | "ro" | "nhinh" | "ngang" | "kem"; label: string; text: string;
+  areas: { ten: string; khop: number; tong: number }[];
+  detail: { id: string; ket_qua: "khop" | "lech" | "nhu_nhau"; text: string; positions: number[] }[];
+};
+export type RectifyResult = {
+  level: "thieu" | "ro" | "nghieng" | "chua"; label: string; text: string;
+  results: { hour_chi: number; label: string; percent: number; menh: string; cuc: string; current: boolean }[];
 };
 
 export type CompatParagraph = { text: string; tone: number; basis: string };
@@ -526,13 +528,8 @@ export const api = {
   pickDays: (births: Birth[], purpose: string, start: string, days: number) =>
     post<PickResult>("/api/chon-ngay", { births, purpose, start, days }),
   questions: (b: Birth) => post<{ questions: Question[] }>("/api/verify/questions", b),
-  score: (answers: Record<string, string>) =>
-    post<{ answered: number; match: number | null; label: string }>("/api/verify/score", { answers }),
-  rectify: (b: Birth, events: { year: number; kind: string }[]) =>
-    post<{ results: { hour_chi: number; label: string; matched: number; total: number; percent: number; menh: string; cuc: string }[] }>(
-      "/api/rectify",
-      { birth: b, events },
-    ),
+  score: (birth: Birth, answers: Record<string, string>) => post<VerifyResult>("/api/verify/score", { birth, answers }),
+  rectify: (birth: Birth, events: { year: number; kind: string }[], buoi: string | null = null) => post<RectifyResult>("/api/rectify", { birth, events, buoi }),
 };
 
 export async function streamText(path: string, body: unknown, onChunk: (t: string) => void) {

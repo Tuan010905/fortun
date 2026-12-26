@@ -141,7 +141,7 @@ def _dinh_gio(b, _today):
     for e in ev:
         if e["kind"] not in EVENT_KINDS:
             raise Loi(f"Loại sự kiện không hợp lệ: {e['kind']}")
-    return {"results": rectify(_chart(b["birth"]).inp, ev)}
+    return rectify(_chart(b["birth"]).inp, ev, nam_am(_today)[0], b.get("buoi"))
 
 
 def _than_so(b, today):
@@ -188,8 +188,8 @@ DUONG_DAN = {
     "/api/tarot/cards": lambda b, t: {"cards": tarot.all_cards(), "spreads": tarot.spreads(), "nguon": kb()["tarot"]["nguon"]},
     "/api/ban-do-sao/noi-sinh": lambda b, t: {"places": list(bandosao_luan.places().values())},
     "/api/thuat-ngu": lambda b, t: kb()["thuat_ngu"],
-    "/api/verify/questions": lambda b, t: {"questions": build_questions(_chart(b), t.year)},
-    "/api/verify/score": lambda b, t: score_answers(b["answers"]),
+    "/api/verify/questions": lambda b, t: {"questions": build_questions(_chart(b), nam_am(t)[1] - 1, _ctx(b))},
+    "/api/verify/score": lambda b, t: score_answers(_chart(b["birth"]), nam_am(t)[1] - 1, _ctx(b["birth"]), b["answers"]),
 }
 
 
