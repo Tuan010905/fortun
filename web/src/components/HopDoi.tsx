@@ -36,8 +36,7 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
         <div>
           <h3 className="font-serif font-bold text-lg">Xem hợp đôi</h3>
           <p className="text-sm text-muted">
-            Không chỉ xem tuổi — hệ thống đối chiếu hai lá số: Mệnh người này rơi vào cung nào của người kia, tính cách có
-            đúng “hình mẫu” cung Phu Thê không, và Tứ Hóa của ai mang lại gì cho ai.
+            So tuổi rồi so hai lá số: ai đỡ được ai việc gì, chỗ nào dễ giận nhau, và năm nào thuận cho cả hai.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -72,10 +71,13 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
               <div className="font-semibold">{res.kind}</div>
               <div>{res.a.name}: tuổi {res.a.tuoi} · mệnh {res.a.menh}</div>
               <div>{res.b.name}: tuổi {res.b.tuoi} · mệnh {res.b.menh}</div>
-              <div className="text-muted">{res.summary.good} điểm hợp · {res.summary.bad} điểm cần lưu ý</div>
               <ScoreNote />
             </div>
           </div>
+          <section className="rounded-lg bg-gold-soft p-4 grid gap-2">
+            <h4 className="font-serif font-bold">Chốt lại</h4>
+            {res.advice.map((a) => <p key={a} className="leading-relaxed">{a}</p>)}
+          </section>
           {res.sections.map((s) => (
             <section key={s.key} className="grid gap-2">
               <h4 className="font-serif font-bold">{s.title}</h4>
@@ -89,17 +91,18 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
             </section>
           ))}
           <section className="grid gap-2">
-            <h4 className="font-serif font-bold">Vận chung trong 6 năm tới</h4>
-            <div className="flex items-end gap-2 h-32">
+            <h4 className="font-serif font-bold">Vận {res.mang} của hai người trong {res.years.length} năm tới</h4>
+            <div className="flex items-end gap-2 h-36">
               {res.years.map((y) => (
-                <div key={y.year} className="flex-1 flex flex-col items-center justify-end h-full"
-                  title={`${res.a.name}: ${y.a} · ${res.b.name}: ${y.b}`}>
+                <div key={y.year} className="flex-1 flex flex-col items-center justify-end h-full">
                   <span className="text-[10px] tabular-nums text-muted">{y.both}</span>
                   <div className="w-full rounded-t-md" style={{ height: `${Math.max(6, y.both)}%`, background: tone(y.both) }} />
-                  <span className="text-[11px] mt-1">{y.year}</span>
+                  <span className="text-xs mt-1">{y.year}</span>
+                  <span className="text-[11px] tabular-nums text-muted whitespace-nowrap">{y.a} · {y.b}</span>
                 </div>
               ))}
             </div>
+            <p className="text-xs text-muted">Hàng số nhỏ dưới mỗi năm: điểm của {res.a.name || "người thứ nhất"} · {res.b.name || "người thứ hai"}. Cột là mức chung, nghiêng về người thấp hơn.</p>
           </section>
           {res.than_so_hoc && (
             <section className="grid gap-2">
@@ -111,10 +114,6 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
               <p className="text-xs text-muted">Căn cứ: {res.than_so_hoc.nguon}. Phần này không tính vào điểm hợp đôi theo Tử Vi.</p>
             </section>
           )}
-          <section className="rounded-lg bg-gold-soft p-3 grid gap-1.5 text-sm">
-            <div className="font-semibold">Lời khuyên</div>
-            {res.advice.map((a) => <p key={a}>{a}</p>)}
-          </section>
           <p className="text-xs text-muted">{res.note}</p>
         </div>
       )}

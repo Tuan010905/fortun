@@ -123,6 +123,19 @@ def _phase(angle: float) -> str:
     return name
 
 
+def _cao_nhat(ds: list[dict]) -> list[dict]:
+    """Mọi nhóm cùng cao điểm nhất: hai nhóm bằng nhau thì phải nói cả hai."""
+    cao = max(x["diem"] for x in ds)
+    return [x for x in ds if x["diem"] == cao]
+
+
+def _troi(ds: list[dict], loai: str, y: list[str]) -> str:
+    if len(ds) == 1:
+        return f"Nổi trội {loai} {ds[0]['ten']} ({ds[0]['phan_tram']}%): {y[0]}."
+    ten = ", ".join(x["ten"] for x in ds[:-1]) + f" và {ds[-1]['ten']}"
+    return f"{ten} cùng nổi trội (mỗi {loai} {ds[0]['phan_tram']}%): " + "; ".join(f"{x['ten']} thì {t}" for x, t in zip(ds, y)) + "."
+
+
 def analyze(c: dict) -> dict:
     k, kc, kn = _k()["bando_sao"], _k()["bando_sao_cung"], _k()["bando_sao_nha"]
     B = {b["key"]: b for b in c["bodies"]}
@@ -144,9 +157,8 @@ def analyze(c: dict) -> dict:
                 for e in k["nguyen_to"]]
     modes = [{"key": m, "ten": k["the_thuc"][m]["ten"], "diem": mo[m], "phan_tram": round(100 * mo[m] / tot)}
              for m in k["the_thuc"]]
-    top_el = max(elements, key=lambda x: x["diem"])
+    top_el, top_mo = _cao_nhat(elements), _cao_nhat(modes)
     low_el = [e for e in elements if e["diem"] <= 1]
-    top_mo = max(modes, key=lambda x: x["diem"])
 
     ruler = k["cung"][asc_sign]["chu"]
     ruler_modern = k["cung"][asc_sign].get("chu_hd")
@@ -159,12 +171,16 @@ def analyze(c: dict) -> dict:
         if key in ("sun", "moon"):
             sign_txt = kc[key][s]
         elif key in ("uranus", "neptune", "pluto"):
-            sign_txt = f"Nét chung của cả thế hệ sinh cùng giai đoạn: {kc['the_he'][key][s]}."
+            sign_txt = kc["the_he"][key]
         elif key == "node":
-            sign_txt = f"Hướng phát triển của đời này là {kc['node'][s]}; Nút Nam ở {SIGNS[(s + 6) % 12]} là thói quen cũ, vùng an toàn."
+            tap, cu = kc["node"][s]
+            sign_txt = f"Nên tập {tap}. Thói quen cũ dễ kéo bạn lại là {cu} (Nút Nam ở {SIGNS[(s + 6) % 12]})."
         else:
             sign_txt = kc[key][s]
-        house_txt = (f"Lĩnh vực cần phát triển: {kn['node'][h - 1]}." if key == "node" else kn[key][h - 1])
+            cung_cung = [B[p]["ten"] for p in ("sun", "moon", "mercury", "venus", "mars") if B[p]["cung"] == s]
+            if key == "saturn" and cung_cung:        # Sao Thổ kìm lại, sao kia thúc tới: hai câu trên màn hình sẽ ngược nhau nếu không nói rõ
+                sign_txt += f" Cung này có cả {' và '.join(cung_cung)}, nên hai nét ấy thay nhau lộ ra: lúc hăng, lúc chùn lại."
+        house_txt = (f"Nơi nên dồn thời gian: {kn['node'][h - 1]}." if key == "node" else kn[key][h - 1])
         dg = dignity(key, s)
         info = k["hanh_tinh"][key]
         planets.append({
@@ -195,13 +211,13 @@ def analyze(c: dict) -> dict:
     east = sum(1 for p in PERSONAL if B[p]["nha"] in (10, 11, 12, 1, 2, 3))
     hemis = []
     if above >= 7:
-        hemis.append("Phần lớn hành tinh nằm trên đường chân trời: bạn hướng ra thế giới bên ngoài, sự nghiệp và xã hội.")
+        hemis.append("Phần lớn hành tinh nằm trên đường chân trời: bạn để tâm tới công việc và người ngoài nhiều hơn chuyện riêng. Mỗi tuần giữ lại hai buổi tối cho mình và người nhà.")
     elif above <= 3:
-        hemis.append("Phần lớn hành tinh nằm dưới đường chân trời: bạn hướng nội, coi trọng đời sống riêng và gia đình.")
+        hemis.append("Phần lớn hành tinh nằm dưới đường chân trời: bạn sống cho đời riêng và gia đình, ít khoe việc mình làm. Việc làm tốt thì nói ra để người khác biết.")
     if east >= 7:
-        hemis.append("Phần lớn hành tinh ở nửa phía đông: bạn tự quyết, chủ động tạo dựng cuộc đời mình.")
+        hemis.append("Phần lớn hành tinh ở nửa phía đông: bạn quen tự quyết. Chuyện dính tới người khác thì hỏi họ trước khi chốt.")
     elif east <= 3:
-        hemis.append("Phần lớn hành tinh ở nửa phía tây: cuộc đời bạn gắn nhiều với người khác, các mối quan hệ.")
+        hemis.append("Phần lớn hành tinh ở nửa phía tây: cơ hội và thay đổi của bạn hay đi cùng một người khác. Chọn bạn đời và người làm chung thật kỹ.")
 
     sun, moon = B["sun"], B["moon"]
     big3 = [
@@ -211,9 +227,9 @@ def analyze(c: dict) -> dict:
     ]
     ruler_b = B[ruler]
     overview = [
-        f"Nổi trội nguyên tố {top_el['ten']} ({top_el['phan_tram']}%): " + k["troi_nguyen_to"][top_el["key"]].split(": ", 1)[1],
+        _troi(top_el, "nguyên tố", [k["troi_nguyen_to"][e["key"]].split(": ", 1)[1].rstrip(".") for e in top_el]),
         *[k["thieu_nguyen_to"][e["key"]] for e in low_el],
-        f"Thể thức nổi trội: {top_mo['ten']} — {k['the_thuc'][top_mo['key']]['y']}.",
+        _troi(top_mo, "thể thức", [k["the_thuc"][m["key"]]["y"] for m in top_mo]),
         f"Chủ tinh bản đồ (chủ của Cung Mọc {SIGNS[asc_sign]}) là {ruler_b['ten']}"
         + (f" (hiện đại: {B[ruler_modern]['ten']})" if ruler_modern else "")
         + f", nằm ở {SIGNS[ruler_b['cung']]}, nhà {ruler_b['nha']}. Chuyện lớn trong đời bạn hay xoay quanh {_k()['bando_sao_goc']['nha'][ruler_b['nha'] - 1]}.",

@@ -52,6 +52,8 @@ export type Pattern = {
   name: string;
   polarity: number;
   meaning: string;
+  nen: string;
+  can_cu: string;
   stars: string[];
   positions: number[];
   note: string;
@@ -348,6 +350,7 @@ export type CompatResult = {
   sections: { key: string; title: string; paragraphs: CompatParagraph[] }[];
   summary: { good: number; bad: number };
   years: { year: number; a: number; b: number; both: number }[];
+  mang: string;
   advice: string[];
   note: string;
   than_so_hoc?: NumerologyCompat;

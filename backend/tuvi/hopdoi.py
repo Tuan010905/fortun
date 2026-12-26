@@ -179,12 +179,13 @@ class Compat:
         return out, pts
 
     def good_years(self, start_year: int, n: int = 6) -> list[dict]:
+        """Mức chung nghiêng về người thấp hơn: một người 85, một người 35 thì không gọi là năm thuận cho cả hai."""
         dom = self.kind["domain"]
         out = []
         for y in range(start_year, start_year + n):
             fa = year_forecast(self.a, y)["domains"][dom]["score"]
             fb = year_forecast(self.b, y)["domains"][dom]["score"]
-            out.append({"year": y, "a": fa, "b": fb, "both": round((fa + fb) / 2)})
+            out.append({"year": y, "a": fa, "b": fb, "both": round((fa + fb + min(fa, fb)) / 3)})
         return out
 
     def run(self, start_year: int) -> dict:
@@ -222,7 +223,7 @@ class Compat:
             "score": score, "label": label,
             "sections": [{**s, "paragraphs": [{k: v for k, v in p.items() if k != "muc"} for p in s["paragraphs"]]} for s in sections],
             "summary": {"good": len(pos), "bad": len(neg)},
-            "years": years, "advice": advice + self.nam_tot(years),
+            "years": years, "mang": "tình cảm" if self.kind["domain"] == "tinh_cam" else "tiền bạc", "advice": advice + self.nam_tot(years),
             "note": "Điểm hợp đôi là quy ước của ForTun, chỉ để tham khảo. Đừng dựa vào nó để quyết cưới, chia tay hay góp vốn.",
         }
 
@@ -235,8 +236,9 @@ class Compat:
         diem = [sum(g["score"] for m in cap for g in m["mang"] if g["key"] == khoa) for cap in zip(*hai)]
         xep = sorted(range(len(diem)), key=lambda i: -diem[i])[:2]
         hop = "bàn chuyện lớn như cưới, mua nhà chung, chuyển chỗ ở" if dom == "tinh_cam" else "mở rộng việc chung hoặc ký thỏa thuận dài hạn"
-        dau = (f"Trong {len(years)} năm tới, năm thuận nhất cho cả hai là {nam} (điểm chung {b['both']}), hợp {hop}." if b["both"] >= 55
-               else f"Trong {len(years)} năm tới chưa năm nào nổi bật cho cả hai, đỡ nhất là {nam} (điểm chung {b['both']}). Việc lớn nên chọn ngày kỹ ở mục Chọn ngày.")
+        diem_nam = f"{self.na} {b['a']} điểm, {self.nb} {b['b']} điểm"
+        dau = (f"Trong {len(years)} năm tới, năm thuận nhất cho cả hai là {nam} ({diem_nam}), hợp {hop}." if b["both"] >= 55 and min(b["a"], b["b"]) >= 45
+               else f"Trong {len(years)} năm tới chưa năm nào thuận rõ cho cả hai, đỡ nhất là {nam} ({diem_nam}). Việc lớn nên chọn ngày kỹ ở mục Chọn ngày.")
         out = [dau + f" Tháng thuận nhất trong năm đó: {ten_thang([hai[0][i] for i in sorted(xep)])}."]
         nu = next((c for c in (self.a, self.b) if not c.is_male), None)
         if dom == "tinh_cam" and nu is not None and self.a.is_male != self.b.is_male:

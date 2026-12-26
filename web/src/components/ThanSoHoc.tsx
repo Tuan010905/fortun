@@ -219,7 +219,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
             linh hồn {t.ten_goi.linh_hon}, biểu đạt {t.ten_goi.bieu_dat}, số tên {t.ten_goi.so_ten}.</p>}
           <p className="text-sm">
             {t.bu_dap.length ? <>Cái tên <b>bù</b> cho số còn thiếu trong ngày sinh: {t.bu_dap.join(", ")}. </> : "Cái tên không bù thêm số nào còn thiếu trong ngày sinh. "}
-            {t.van_thieu.length ? <>Sau khi gộp, vẫn còn thiếu: {t.van_thieu.join(", ")} — đây là những mặt nên chủ động rèn luyện.</> : "Gộp tên và ngày sinh thì đủ cả 9 số."}
+            {t.van_thieu.length ? <>Sau khi gộp, vẫn còn thiếu: {t.van_thieu.join(", ")}. Cách tập nằm ở các dòng «thiếu» của biểu đồ ngày sinh phía trên.</> : "Gộp tên và ngày sinh thì đủ cả 9 số."}
           </p>
           <p className="text-xs text-muted">Quy đổi theo bảng Pythagoras (A, J, S = 1 … I, R = 9), bỏ dấu tiếng Việt, Đ = D.
             Y tính là phụ âm, chỉ là nguyên âm khi từ đó không có A, E, I, O, U (ví dụ My, Vy).</p>

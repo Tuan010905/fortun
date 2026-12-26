@@ -206,3 +206,10 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - `viecngay.chon_ngay` là cửa vào của «Chọn ngày» ở cả hai bản; giờ hợp nhất (`gio`) trùng với giờ «Hôm nay» nêu vào ngày ấy. Khung giờ của từng việc nằm ở `chonngay.khung_gio`.
 - `BirthForm`: hồ sơ mới (`initial === DEFAULT_BIRTH`) để trống giới tính, ngày và giờ sinh, bắt người dùng tự nhập. Đừng truyền bản sao của `DEFAULT_BIRTH`, nếu không ô lại bị điền sẵn «Nam, 08:00».
 - Bài kiểm thử: `tests/test_ngaynghi.py`.
+
+### Bổ sung 26/12/2026 — rà lại độ chính xác và câu chữ mơ hồ
+- Đã lưu trên GitHub, **chưa đưa lên Cloudflare** (bản trên mạng vẫn là commit `986c12a`). Nên đăng trước 1/1/2027, vì bản cũ coi 1/1 dương lịch là đã sang năm âm mới.
+- Lời khen và cảnh báo ở Hôm nay, Vận tháng, thông báo giờ khớp điểm của chính mảng đó (`loi_trai`; ngưỡng 45 và 55 là quy ước của dự án).
+- `knowledge/cach_cuc.yaml` + `patterns.py`: 45 cách cục, điều kiện đối chiếu Tử Vi Đẩu Số Toàn Thư; mỗi cách có nghĩa, việc nên làm, căn cứ.
+- Viết lại: `than_so_hoc.yaml`, `bando_sao_cung.yaml`, `bando_sao_nha.yaml`, một phần `to_hop_sau.yaml`, `chinh_tinh.yaml`. Tất cả vẫn cần người am hiểu duyệt.
+- Còn lại: dựng bản tĩnh, xem thử ở cỡ 375 px (Hợp đôi, Lá số, Kinh Dịch, Bản đồ sao, Thần số học, Tarot, Sao hạn), đăng, so bản trên mạng; cập nhật `KIEM_DUYET.md` mục 4, 5, 7, 8, 9.

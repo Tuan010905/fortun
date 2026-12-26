@@ -89,8 +89,8 @@ export default function KinhDich({ d }: { d: HaLac }) {
             </div>
           </div>
           <p className="leading-relaxed">{n.hao.y}.</p>
+          <p className="text-sm text-muted">Quẻ nói về công việc: {n.viec}. Về tiền bạc: {n.tien}.</p>
           <p className="leading-relaxed"><b>Đặt cạnh Tử Vi:</b> {n.so_sanh_chu}</p>
-          <p className="text-sm text-muted">Công việc: {n.viec}. Tiền bạc: {n.tien}.</p>
         </section>
       )}
 

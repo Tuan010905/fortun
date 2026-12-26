@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from api.main import app
 from tuvi.bandosao import mc_asc, placidus, ramc, tz_offset
 from tuvi.bandosao_luan import dignity, natal, places
+from tuvi.interpret import kb
 from tuvi.saobang import do_nghieng, kinh_do, ngay_tt
 
 # Kinh độ hoàng đạo biểu kiến (ecliptic of date) từ JPL Horizons, QUANTITIES=31, tâm Trái Đất (500@399), giờ UT
@@ -134,3 +135,32 @@ def test_goc_chieu_noi_rieng_tung_cap():
             for k in loai:
                 t, _nhom = loi_goc({"a": x, "b": y, "loai": k})
                 assert t[0].isupper() and t.endswith(".") and ".." not in t, (x, y, k, t)
+
+
+def test_loi_cung_nha_noi_viec_cu_the():
+    """12 cung, 12 nhà mỗi sao một câu riêng, không còn câu hiểu sao cũng được."""
+    k = kb()
+    cu = ("Bài học về", "huyển hóa", "ổi mới về", "ý tưởng về", "tỏa sáng", "ăng lượng", "Phát triển nhờ", "Bài học")
+    for ten in ("bando_sao_cung", "bando_sao_nha"):
+        for sao, ds in k[ten].items():
+            if sao == "the_he":
+                continue
+            assert len(ds) == 12 and len({str(x) for x in ds}) == 12, (ten, sao)
+            assert not [x for x in ds for t in cu if t in str(x)], (ten, sao)
+            if sao != "node":
+                assert all(x.startswith(("Bạn", "Người", "Nhà", "Tiền", "Trong", "Cơ hội", "Đây", "Chuyện", "Dễ", "Nghề", "Chỗ", "Tâm", "Vui", "Mẹ", "Việc",
+                                         "Đồng", "Tình", "Cấp", "Lúc", "Ý", "Lời", "Một", "Có", "Vài")) and x.count(".") >= 2 for x in ds), (ten, sao)
+
+
+def test_nhom_bang_diem_thi_noi_du():
+    """Hai nguyên tố cùng cao nhất thì phải kể cả hai (trước đây chỉ kể nhóm đứng trước)."""
+    bang = 0
+    for i in range(60):
+        r = natal(datetime(1980 + i % 30, 1 + i % 12, 1 + i % 27, (i * 7) % 24, 0), 21.03, 105.85, "Asia/Ho_Chi_Minh")
+        for ds in (r["elements"], r["modes"]):
+            cao = [x["ten"] for x in ds if x["diem"] == max(y["diem"] for y in ds)]
+            cau = [o for o in r["overview"] if "ổi trội" in o and all(t in o.split(":")[0] for t in cao)]
+            assert len(cau) == 1, (cao, r["overview"])
+            bang += len(cao) > 1
+        assert not any(t in p["vi"] for p in r["planets"] for t in ("thiên Vương", "hải Vương", "diêm Vương"))
+    assert bang > 5

@@ -65,6 +65,9 @@ def test_hop_doi_noi_dung_chuyen_cua_cung():
             for c, d in ((a, y["a"]), (b, y["b"])):
                 mang = {g["key"]: g["score"] for g in van_nam(c, y["year"])["mang"]}
                 assert mang["tinh_cam" if i % 2 == 0 else "tien"] == d
+        tot = max(res["years"], key=lambda y: y["both"])
+        if any("thuận nhất cho cả hai" in x for x in res["advice"]):        # «thuận cho cả hai» thì không ai được dưới mức cần giữ
+            assert min(tot["a"], tot["b"]) >= 45
         kl = [x for x in res["advice"] if "Kim Lâu" in x]
         assert bool(kl) == (i % 2 == 0 and a.is_male != b.is_male)
         if kl:

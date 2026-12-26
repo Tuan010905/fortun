@@ -127,3 +127,20 @@ def test_cau_chu_noi_viec_lam():
     assert all("Nên " in v["y"] for v in k["nam_ca_nhan"].values()) and all("Nên " in v for v in k["dinh_cao"].values())
     r = report("Nguyễn Văn A", date(1998, 3, 14), 2026)
     assert all(m["y"].startswith("hợp để ") for m in r["nam_ca_nhan"]["thang"])
+
+
+def test_khong_con_cau_hieu_sao_cung_duoc():
+    """Mỗi số trong biểu đồ và mỗi mũi tên: điều hay gặp + một việc nên làm, không bắt người đọc tự xét «nếu …»."""
+    from tuvi.interpret import kb
+    k = kb()["than_so_hoc"]
+    chu = [v for n in range(1, 10) for q, v in k["bieu_do"][n].items() if q != "y"]
+    chu += [a[x]["y"] for a in k["mui_ten"] for x in ("manh", "trong") if a[x]] + [v["luu_y"] for v in k["so_chu_dao"].values()]
+    assert len(chu) == 46 + 15 + 11
+    for c in chu:
+        assert c.count(".") >= 2 and not [t for t in ("cân bằng", "tích cực", "trải nghiệm", "tỏa sáng", "bài học", "chiều sâu", " nếu ") if t in c.lower()], c
+    # nhiều số 1 mà hàng Tâm hồn trống thì sách nói khác: app tự chọn, không để người đọc tự dò
+    r = report("A", date(1971, 1, 4), 2026)["bieu_do"]["so"][0]
+    assert r["lan"] == 3 and "trầm" in r["y"]
+    r = report("A", date(1981, 1, 2), 2026)["bieu_do"]["so"][0]
+    assert r["lan"] == 3 and "Hoạt ngôn" in r["y"]
+

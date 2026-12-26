@@ -205,7 +205,7 @@ def _chot(score: int, viec: dict, co: list[str], nep: str) -> str:
         return ("Vận riêng của bạn hôm nay tốt, nhưng " + (f"theo lịch thì vướng {trai} nên chưa việc nào thật hợp. " if trai else "chưa việc nào nổi hẳn lên. ")
                 + (f"{cho} việc nên để ngày khác." if cho else f"{nep[:1].upper()}{nep[1:]}."))
     dau = {"Rất thuận": "Ngày rất thuận", "Thuận": "Ngày thuận", "Bình": "Ngày bình thường", "Cần thận trọng": "Ngày nên đi chậm",
-           "Nhiều thử thách": "Ngày khó, giữ là chính"}[_label(score)] + (f" ({' và '.join(co)})" if co else "")
+           "Khó": "Ngày khó, giữ là chính"}[_label(score)] + (f" ({' và '.join(co)})" if co else "")
     nen, cho = len(viec["nen"]) if viec["noi"] else 0, len(viec["cho"])
     if nen and score < 45:
         return f"{dau}, nhưng vẫn có {nen} việc hợp làm" + (f". {cho} việc nên để ngày khác." if cho else ".")

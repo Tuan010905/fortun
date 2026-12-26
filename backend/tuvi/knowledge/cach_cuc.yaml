@@ -1,0 +1,241 @@
+# Cách cục ở cung Mệnh. Khóa là mã của cách; điều kiện nằm trong tuvi/patterns.py.
+#   ten: tên gọi · loai: 1 thuận, -1 cần giữ, 0 hai mặt
+#   nghia: điều hay gặp ngoài đời · nen: một việc làm được ngay (viết thường, không dấu chấm cuối)
+cach:
+  cuc_huong_ly_minh:
+    ten: "Cực hướng Ly minh"
+    loai: 1
+    nghia: "Tử Vi ở Ngọ là chỗ sáng nhất của sao này: có uy, hay được tin giao việc lớn. Dễ nghe lời khen mà bỏ qua lời can."
+    nen: "trước quyết định lớn, nhờ một người dám nói thật xem lại"
+  tu_phu_dong_cung:
+    ten: "Tử Phủ đồng cung"
+    loai: 1
+    nghia: "Tử Vi và Thiên Phủ cùng ở Mệnh: biết sắp đặt, giữ được tiền, hợp việc quản lý. Dễ ôm hết việc vì không tin ai làm bằng mình."
+    nen: "mỗi tháng giao hẳn một việc cho người khác và để họ làm theo cách của họ"
+  tu_phu_vu_tuong:
+    ten: "Tử Phủ Vũ Tướng"
+    loai: 1
+    nghia: "Bốn sao Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng chầu về Mệnh: hợp làm trong tổ chức có cấp bậc, giữ tiền hoặc quản người."
+    nen: "chọn chỗ có đường lên chức rõ, xin nhận phần ngân sách hoặc nhân sự"
+  sat_pha_tham:
+    ten: "Sát Phá Tham"
+    loai: 0
+    nghia: "Thất Sát, Phá Quân, Tham Lang cùng chiếu: đời có nhiều lần bỏ cũ làm mới, chịu thay đổi giỏi hơn người khác. Dễ bỏ ngang khi việc đã vào nếp."
+    nen: "để sẵn sáu tháng chi tiêu trước mỗi lần đổi việc hoặc mở cái mới"
+  co_nguyet_dong_luong:
+    ten: "Cơ Nguyệt Đồng Lương"
+    loai: 1
+    nghia: "Đủ bốn sao Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương quanh Mệnh: hợp việc giấy tờ, kế hoạch, dạy học, chuyên môn. Lên từng bậc, ít khi bật vọt."
+    nen: "theo một chuyên môn tới khi có chứng chỉ hoặc chức danh, tránh việc ăn thua nhanh"
+  nhat_nguyet_tinh_minh:
+    ten: "Nhật Nguyệt tịnh minh"
+    loai: 1
+    nghia: "Thái Dương và Thái Âm đều sáng và cùng chiếu Mệnh: học nhanh, làm việc rõ ràng nên người trên dễ tin."
+    nen: "nhận việc có người chứng kiến kết quả như báo cáo, thuyết trình, dẫn nhóm"
+  nhat_nguyet_phan_boi:
+    ten: "Nhật Nguyệt phản bối"
+    loai: -1
+    nghia: "Thái Dương và Thái Âm đều kém sáng: thường phải tự lo sớm, làm nhiều mà ít người biết. Bù lại, người có cách này mà ít sao dữ thì hay đi xa nhờ chịu khó."
+    nen: "chủ động báo kết quả việc mình làm mỗi tuần, và đo mắt mỗi năm một lần"
+  nhat_chieu_loi_mon:
+    ten: "Nhật chiếu Lôi môn"
+    loai: 1
+    nghia: "Thái Dương ở Mão như mặt trời vừa mọc: có tiếng từ sớm, hợp việc đứng trước nhiều người hoặc việc công."
+    nen: "chọn việc có tên mình trên sản phẩm, và giao đúng ngày đã hứa"
+  kim_xan_quang_huy:
+    ten: "Kim xán quang huy"
+    loai: 1
+    nghia: "Thái Dương ở Ngọ là lúc sáng nhất: nói có người nghe, hợp đứng đầu. Dễ gắt và làm người khác mất mặt."
+    nen: "góp ý riêng, đừng sửa lỗi người khác trước đám đông"
+  nguyet_lang_thien_mon:
+    ten: "Nguyệt lãng Thiên môn"
+    loai: 1
+    nghia: "Thái Âm ở Hợi như trăng sáng giữa trời: tinh ý, học tốt, giữ của bền. Hợp việc chữ nghĩa, thiết kế, nhà đất."
+    nen: "để dành đều mỗi tháng cho một tài sản lâu dài thay vì đổi qua đổi lại"
+  thuy_trung_que_ngac:
+    ten: "Thủy trừng quế ngạc"
+    loai: 1
+    nghia: "Thái Âm ở Tý: nhẹ nhàng, ngay thẳng, hợp việc cố vấn, chăm sóc, nghệ thuật. Hay giữ ý trong lòng rồi buồn một mình."
+    nen: "nói ý kiến ngay trong buổi họp, đừng để về mới nhắn riêng"
+  minh_chau_xuat_hai:
+    ten: "Minh châu xuất hải"
+    loai: 1
+    nghia: "Mệnh ở Mùi không có chính tinh, mặt trời ở Mão và mặt trăng ở Hợi cùng chiếu: đường học và đường thi là lối lên tốt nhất."
+    nen: "dồn sức vào một kỳ thi hoặc một bằng cấp lớn, đừng chia ra nhiều hướng"
+  nhat_nguyet_dong_cung:
+    ten: "Nhật Nguyệt đồng cung"
+    loai: 0
+    nghia: "Thái Dương và Thái Âm cùng ở Mệnh: lúc sôi nổi lúc thu mình, giỏi nhiều thứ nhưng hay đổi ý."
+    nen: "việc lớn để qua một đêm mới chốt, và mỗi lúc chỉ theo một dự án chính"
+  thach_trung_an_ngoc:
+    ten: "Thạch trung ẩn ngọc"
+    loai: 1
+    nghia: "Cự Môn ở Tý hoặc Ngọ có hóa tốt đi kèm: giỏi thật nhưng người ngoài không thấy ngay, thường có tiếng muộn nhờ chuyên môn."
+    nen: "gom sản phẩm đã làm thành một bộ để người khác thấy tay nghề"
+  that_sat_trieu_dau:
+    ten: "Thất Sát triều đẩu"
+    loai: 1
+    nghia: "Thất Sát một mình ở Tý, Ngọ, Dần hoặc Thân: quyết nhanh, chịu được áp lực, hợp tự mở việc hoặc chỉ huy. Làm liều thì lên nhanh mà xuống cũng nhanh."
+    nen: "đặt sẵn mức lỗ phải dừng trước khi bắt đầu việc lớn"
+  tham_vu_dong_hanh:
+    ten: "Tham Vũ đồng hành"
+    loai: 1
+    nghia: "Tham Lang và Vũ Khúc cùng ở Mệnh: sách ghi ngoài 30 tuổi mới khá, tuổi trẻ làm nhiều mà giữ được ít."
+    nen: "trước 30 tuổi lo tay nghề và vốn nhỏ, sau đó mới mở rộng"
+  cu_nhat_dan:
+    ten: "Cự Nhật ở Dần"
+    loai: 1
+    nghia: "Cự Môn và Thái Dương ở Dần: nói rõ và thuyết phục, hợp dạy học, luật, truyền thông, bán hàng. Thường có tiếng trước, có tiền sau."
+    nen: "chọn việc dùng lời nói hằng ngày, và đừng nản khi tiền tới chậm hơn tiếng"
+  cu_nhat_than:
+    ten: "Cự Nhật ở Thân"
+    loai: 0
+    nghia: "Cự Môn và Thái Dương ở Thân như mặt trời về chiều: lúc đầu hăng, về sau dễ chán. Nói hay nhưng dễ vướng lời qua tiếng lại."
+    nen: "đặt ngày xong cho từng việc, và chốt thỏa thuận bằng tin nhắn"
+  cu_co_mao:
+    ten: "Cự Cơ ở Mão"
+    loai: 1
+    nghia: "Cự Môn và Thiên Cơ cùng ở Mão: lý lẽ sắc, học sâu được, hợp nghiên cứu, phân tích, giảng dạy."
+    nen: "viết ra và cho người khác đọc điều mình nghiên cứu, đừng chỉ nói"
+  duong_luong_xuong_loc:
+    ten: "Dương Lương Xương Lộc"
+    loai: 1
+    nghia: "Thái Dương, Thiên Lương, Văn Xương gặp sao Lộc: sách coi là cách của người đi thi, hợp học thuật và nghề cần bằng cấp."
+    nen: "đăng ký thi hoặc nộp hồ sơ vào năm có điểm Công việc cao"
+  quan_than_khanh_hoi:
+    ten: "Quân thần khánh hội"
+    loai: 1
+    nghia: "Tử Vi có Tả Phù, Hữu Bật chầu về: có người giỏi chịu làm cùng, hợp việc cần nhiều tay."
+    nen: "dựng nhóm trước rồi mới nhận việc lớn, và chia phần rõ từ đầu"
+  phu_tuong_trieu_vien:
+    ten: "Phủ Tướng triều viên"
+    loai: 1
+    nghia: "Thiên Phủ và Thiên Tướng cùng chầu về Mệnh: thu nhập đều, có chỗ dựa, được người trên giao việc."
+    nen: "ưu tiên chỗ trả lương đều và làm lâu ở đó, đừng đổi việc chỉ vì chán"
+  hung_tu_trieu_nguyen:
+    ten: "Hùng tú triều nguyên"
+    loai: 1
+    nghia: "Liêm Trinh ở Mùi hoặc Thân, không kèm sao dữ: thẳng, kỷ luật, dễ lên khi còn trẻ. Hợp nghề có quy tắc như pháp lý, kiểm soát, vận hành."
+    nen: "chọn nơi thưởng phạt rõ ràng, tránh chỗ làm theo cảm tình"
+  khoa_quyen_loc_cung:
+    ten: "Khoa Quyền Lộc củng Mệnh (Tam Kỳ gia hội)"
+    loai: 1
+    nghia: "Hóa Khoa, Hóa Quyền, Hóa Lộc cùng chiếu về Mệnh: có tiếng, có quyền, có tiền đủ ba mặt."
+    nen: "tự quyết ở mảng có Hóa Quyền, kiếm tiền ở mảng có Hóa Lộc, và để người khác biết tới mình ở mảng có Hóa Khoa"
+  tam_hoa_lien_chau:
+    ten: "Tam Hóa liên châu"
+    loai: 1
+    nghia: "Hóa Khoa, Hóa Quyền, Hóa Lộc nằm ở ba cung liền nhau Huynh Đệ, Mệnh, Phụ Mẫu: bản thân có lực, người nhà hai bên cũng đỡ được."
+    nen: "việc lớn hỏi người nhà trước rồi hãy tìm người ngoài"
+  song_loc:
+    ten: "Song Lộc"
+    loai: 1
+    nghia: "Lộc Tồn và Hóa Lộc cùng chiếu về Mệnh: thường có từ hai nguồn thu trở lên."
+    nen: "tách tài khoản cho từng nguồn và để dành ngay ngày tiền về"
+  loc_ma_giao_tri:
+    ten: "Lộc Mã giao trì"
+    loai: 1
+    nghia: "Sao Lộc gặp Thiên Mã: tiền tới từ đi lại, buôn bán, khách ở xa. Ngồi một chỗ thì chậm."
+    nen: "nhận việc phải đi gặp khách hoặc bán sang nơi khác, và ghi riêng chi phí đi lại"
+  xuong_khuc_hoi:
+    ten: "Văn Xương, Văn Khúc cùng chiếu"
+    loai: 1
+    nghia: "Học nhanh, nói và viết có duyên. Dễ thích nhiều môn mà không môn nào tới nơi."
+    nen: "mỗi năm học tới nơi một kỹ năng, lấy bài thi hoặc sản phẩm làm mốc"
+  ta_huu_hoi:
+    ten: "Tả Phù, Hữu Bật cùng chiếu"
+    loai: 1
+    nghia: "Lúc kẹt thường có bạn bè hoặc đồng nghiệp đỡ. Làm một mình thì kém hẳn."
+    nen: "thấy sắp kẹt là nhờ ngay, và trả ơn bằng một việc cụ thể"
+  thien_at_cung_menh:
+    ten: "Thiên Ất củng Mệnh"
+    loai: 1
+    nghia: "Thiên Khôi, Thiên Việt một sao ở Mệnh, một sao chiếu về: hay được người lớn tuổi hoặc cấp trên đỡ đúng lúc, nhất là chuyện học và xin việc."
+    nen: "trước kỳ thi hoặc phỏng vấn, xin một người đi trước xem giúp hồ sơ"
+  khoi_viet_hoi:
+    ten: "Thiên Khôi, Thiên Việt cùng chiếu"
+    loai: 1
+    nghia: "Có người đi trước sẵn lòng giúp, nhưng thường phải tự mở lời thì họ mới biết."
+    nen: "mỗi tháng hỏi thăm hai người đi trước trong nghề"
+  cat_tinh_hoi_tu:
+    ten: "Nhiều sao tốt chiếu Mệnh"
+    loai: 1
+  loc_ton_thu_menh:
+    ten: "Lộc Tồn thủ Mệnh"
+    loai: 0
+    nghia: "Giữ tiền chắc, sống dè dặt, hay tự lo một mình. Lộc Tồn ở đâu thì Kình Dương và Đà La cũng đứng hai bên, nên người ngoài dễ thấy bạn khó gần."
+    nen: "mỗi tháng dành một khoản nhỏ cho bạn bè, người nhà, và nhờ người khác bớt một việc"
+  kinh_da_giap_ky:
+    ten: "Kình Đà giáp Kỵ"
+    loai: -1
+    nghia: "Lộc Tồn ở Mệnh gặp Hóa Kỵ, hai bên lại có Kình Dương và Đà La: có tiền nhưng dễ vướng tranh chấp. Đây là thế sách dặn phải giữ kỹ nhất."
+    nen: "vay mượn, góp vốn đều viết giấy, và không đứng tên hộ ai"
+  khong_kiep_giap:
+    ten: "Không Kiếp giáp Mệnh"
+    loai: -1
+    nghia: "Địa Không và Địa Kiếp kẹp hai bên Mệnh: kế hoạch hay bị việc bất ngờ chen ngang, người nhà ít đỡ được."
+    nen: "giữ sẵn ba tháng chi tiêu, và có phương án hai cho mỗi việc lớn"
+  khong_kiep_thu_menh:
+    ten: "Không Kiếp thủ Mệnh"
+    loai: -1
+    nghia: "Nghĩ khác người, hợp việc sáng tạo và kỹ thuật, nhưng tiền và kế hoạch lên xuống thất thường."
+    nen: "tiền vào thì trích để dành ngay trong ngày, việc lớn chia nhỏ để dừng được giữa chừng"
+  linh_xuong_da_vu:
+    ten: "Linh Xương Đà Vũ"
+    loai: -1
+    nghia: "Vũ Khúc ở Mệnh gặp đủ Linh Tinh, Văn Xương, Đà La: dễ dồn tiền vào một chỗ rồi bế tắc khi việc hỏng."
+    nen: "không vay để làm ăn trong năm điểm Tiền bạc dưới 45, và lúc thua lỗ thì nói với người nhà"
+  ma_dau_doi_kiem:
+    ten: "Mã đầu đới kiếm"
+    loai: 0
+    nghia: "Kình Dương ở Ngọ đi cùng sao hợp với nó: gan, chịu khổ được, hợp đi xa lập nghiệp. Tuổi trẻ vất vả, từ trung niên mới dễ khá."
+    nen: "đừng ngại nhận việc ở nơi khác, và giữ kỹ an toàn khi lái xe, dùng máy móc"
+  liem_tham_ti_hoi:
+    ten: "Liêm Tham ở Tị Hợi"
+    loai: -1
+    nghia: "Liêm Trinh và Tham Lang cùng kém sáng: dễ sa đà vào cuộc vui, nợ nhỏ thành lớn, vướng chuyện tình cảm phức tạp."
+    nen: "đặt hạn mức tiền chơi mỗi tháng, và không ký gì trong lúc tiệc tùng"
+  tu_tham_mao_dau:
+    ten: "Đào hoa phạm chủ (Tử Tham ở Mão Dậu)"
+    loai: 0
+    nghia: "Tử Vi và Tham Lang cùng ở Mệnh: có sức hút, nhiều tài lẻ, dễ để chuyện tình cảm chen vào công việc."
+    nen: "tách hẳn công việc và tình cảm, nhất là với khách hàng và người dưới quyền"
+  tu_pha_suu_mui:
+    ten: "Tử Phá ở Sửu Mùi"
+    loai: 0
+    nghia: "Tử Vi và Phá Quân cùng ở Mệnh: thích làm lại từ đầu, không chịu lối cũ, đời có vài lần rẽ hẳn."
+    nen: "trước mỗi lần đổi lớn, viết ra thứ sẽ mất và giữ lại một nguồn thu cũ"
+  cu_ky_menh:
+    ten: "Cự Kỵ đồng cung"
+    loai: -1
+    nghia: "Cự Môn gặp Hóa Kỵ ở Mệnh: lời nói dễ bị hiểu sai rồi thành cãi nhau."
+    nen: "chuyện quan trọng thì nhắn lại bằng chữ sau khi nói, đang giận thì chờ một giờ rồi hãy trả lời"
+  vo_chinh_dieu_tam_khong:
+    ten: "Vô chính diệu đắc Tam Không"
+    loai: 0
+    nghia: "Mệnh không có chính tinh mà gặp đủ ba sao Không: đầu óc linh hoạt, có lúc được lớn bất ngờ nhưng khó giữ lâu. Các sách chưa thống nhất tính những sao Không nào."
+    nen: "có khoản lớn thì cất phần nhiều vào chỗ khó rút"
+  dao_hoa_menh:
+    ten: "Đào hoa ở Mệnh"
+    loai: 0
+    nghia: "Từ hai sao đào hoa trở lên ở Mệnh: dễ gây thiện cảm, hợp việc gặp người, cũng dễ bị hiểu lầm là có ý."
+    nen: "đã có người yêu hoặc gia đình thì nói rõ giới hạn sớm với người khác"
+  sat_tinh_hoi_tu:
+    ten: "Nhiều sao dữ chiếu Mệnh"
+    loai: -1
+
+# Hai cách gom nhiều sao: lời giải ghép theo đúng sao đang có. [điều hay gặp, việc nên làm]
+sat:
+  Kình Dương: ["nóng, hay va chạm", "đang giận thì đừng quyết và đừng lái xe nhanh"]
+  Đà La: ["việc hay dây dưa", "đặt ngày xong cho từng việc"]
+  Hỏa Tinh: ["quyết vội rồi tiếc", "chuyện lớn để qua một đêm mới chốt"]
+  Linh Tinh: ["lo âm ỉ mà không nói", "nói ra trong ngày với đúng người liên quan"]
+  Địa Không: ["kế hoạch hụt phút chót", "việc lớn luôn có phương án hai"]
+  Địa Kiếp: ["tiền tới nhanh, đi cũng nhanh", "tiền vào thì trích để dành ngay trong ngày"]
+cat:
+  Văn Xương: ["học và thi", "mỗi năm lấy một chứng chỉ hoặc bằng cấp"]
+  Văn Khúc: ["nói và viết", "nhận phần trình bày trước nhóm"]
+  Tả Phù: ["bạn bè đỡ", "thấy sắp kẹt là nhờ bạn bè ngay"]
+  Hữu Bật: ["đồng nghiệp đỡ", "rủ người làm cùng từ đầu"]
+  Thiên Khôi: ["người trên nâng đỡ công khai", "xin ý kiến người trên trước việc lớn"]
+  Thiên Việt: ["người trên giúp kín đáo", "giữ liên lạc với người từng giúp mình"]

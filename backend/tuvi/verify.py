@@ -105,7 +105,9 @@ def score_answers(chart: Chart, nam_cuoi: int, ctx: Context | None, answers: dic
     muc = "ro" if p <= 0.05 else "nhinh" if p <= 0.2 else "kem" if 1 - _tu_bang(n, s + 1) <= 0.1 else "ngang"
     tb = f"{n / 2:g}".replace(".", ",")
     text = (f"Khớp {khop} trên {n} câu" + (f", {nhau} câu bạn thấy như nhau" if nhau else "") + f". Đoán bừa thì trung bình trúng {tb} câu, "
-            + (f"và cứ 100 người đoán bừa có khoảng {max(1, round(100 * p))} người đạt bằng hoặc hơn thế. " if p <= 0.5 else "tức là đoán bừa cũng được ngần ấy. ") + KET[muc][1])
+            + (f"và cứ 100 người đoán bừa có khoảng {max(1, round(100 * p))} người đạt bằng hoặc hơn thế. " if p <= 0.5
+               else "bạn được ít hơn hẳn. " if muc == "kem" else "đoán bừa cũng được ngần ấy. " if 2 * s >= n - 1
+               else "bạn được ít hơn một chút, vẫn trong khoảng may rủi. ") + KET[muc][1])
     return {**ra, "level": muc, "label": KET[muc][0], "text": text}
 
 

@@ -182,7 +182,7 @@
   co_bat_ky: [Thiên Mã]
   tone: 0
   muc_do: 2
-  luan: "đây là cách 'Lương Mã phiêu đãng': bạn có thể sống xa quê, đổi chỗ ở nhiều lần, thích tự do và trải nghiệm. Thành công thường đến khi ra ngoài lập nghiệp, nhưng cần một 'chốn về' để tinh thần ổn định"
+  luan: "đây là cách 'Lương Mã phiêu đãng': bạn có thể sống xa quê, đổi chỗ ở nhiều lần, thích đi hơn ở. Làm ăn thường khá hơn khi rời quê, nhưng nên giữ một chỗ cố định để về, như nhà cha mẹ hoặc một phòng thuê lâu dài"
 - id: menh_sat_kinh
   cung: [Mệnh]
   chinh: [Thất Sát]
@@ -190,14 +190,14 @@
   co_bat_ky: [Kình Dương, Đà La, Hỏa Tinh, Linh Tinh]
   tone: -1
   muc_do: 2
-  luan: "dũng khí của bạn rất lớn nhưng kèm theo sự liều lĩnh: dễ va chạm, chấn thương, hoặc quyết định vội gây tổn thất. Hợp môi trường có kỷ luật (quân đội, thể thao, kỹ thuật) để dồn năng lượng đúng chỗ; khi lái xe, chơi thể thao mạo hiểm cần cẩn thận gấp đôi"
+  luan: "dũng khí của bạn rất lớn nhưng kèm theo sự liều lĩnh: dễ va chạm, chấn thương, hoặc quyết định vội gây tổn thất. Hợp môi trường có kỷ luật (quân đội, thể thao, kỹ thuật) để sức ấy có chỗ dùng; khi lái xe, chơi thể thao mạo hiểm cần cẩn thận gấp đôi"
 - id: menh_sat_loc
   cung: [Mệnh]
   chinh: [Thất Sát]
   chieu_bat_ky: [Lộc Tồn, Hóa Lộc]
   tone: 1
   muc_do: 3
-  luan: "Thất Sát gặp lộc: bạn có thể lập nghiệp lớn từ hai bàn tay trắng, đặc biệt qua kinh doanh hoặc khởi nghiệp; càng gặp thử thách càng bộc lộ tài năng"
+  luan: "Thất Sát gặp lộc: bạn có thể lập nghiệp lớn từ hai bàn tay trắng, đặc biệt qua kinh doanh hoặc khởi nghiệp; việc khó mà người khác ngại thì bạn lại làm được"
 - id: menh_pha_xuong_khuc
   cung: [Mệnh]
   chinh: [Phá Quân]
@@ -238,7 +238,7 @@
   chieu_bat_ky: [Địa Không, Thiên Không]
   tone: 0
   muc_do: 1
-  luan: "bạn có thiên hướng triết lý, tâm linh, thích tìm hiểu ý nghĩa cuộc sống; đôi khi thấy mình khác biệt với số đông. Thiền, tôn giáo, nghệ thuật là nơi bạn tìm được sự cân bằng"
+  luan: "bạn hay nghĩ về lẽ sống, có lúc thấy mình khác số đông. Ngồi thiền, đi chùa, đọc sách hoặc làm nghệ thuật là lúc bạn thấy yên, nên giữ một buổi như thế mỗi tuần"
 - id: menh_hinh_kinh
   cung: [Mệnh]
   co: [Thiên Hình]
@@ -258,7 +258,7 @@
   tuan_triet: true
   tone: 0
   muc_do: 2
-  luan: "chính tinh sáng nhưng bị Tuần/Triệt án ngữ: tài năng của bạn có thật nhưng giai đoạn đầu đời khó bộc lộ, nỗ lực chưa được ghi nhận tương xứng. Kiên trì qua tuổi 30, bạn sẽ thấy mọi thứ 'mở' ra rõ rệt"
+  luan: "chính tinh sáng nhưng bị Tuần/Triệt án ngữ: tài năng của bạn có thật nhưng trước khoảng 30 tuổi khó được ghi nhận. Quãng đó nên lo cho chắc nghề và lưu lại những việc mình đã làm được, để sau này có cái mà chứng minh"
 - id: menh_tuan_triet_xau
   cung: [Mệnh]
   sang: xau
@@ -361,7 +361,7 @@
   co: [Hóa Kỵ]
   tone: -1
   muc_do: 2
-  luan: "công việc là nơi bạn dồn nhiều tâm sức và cũng nhiều áp lực nhất; dễ đổi việc vì không hài lòng. Mặt tích cực: Hóa Kỵ khiến bạn chuyên tâm, đào sâu — rất hợp trở thành chuyên gia trong một lĩnh vực hẹp"
+  luan: "công việc là nơi bạn dồn nhiều tâm sức và cũng nhiều áp lực nhất; dễ đổi việc vì không hài lòng. Được cái Hóa Kỵ làm bạn đào rất sâu, nên hợp làm chuyên gia của một mảng hẹp"
 - id: quan_quyen
   cung: [Quan Lộc]
   co: [Hóa Quyền]
@@ -488,7 +488,7 @@
   sang: xau
   tone: -1
   muc_do: 2
-  luan: "tiền 'vào tay trái ra tay phải': bạn hào phóng, hay chi cho người khác, thể diện, nên khó tích lũy. Đặt giới hạn cho việc chi vì người khác là bài học tài chính quan trọng nhất của bạn"
+  luan: "tiền 'vào tay trái ra tay phải': bạn hào phóng, hay chi cho người khác, thể diện, nên khó tích lũy. Mỗi tháng đặt sẵn một khoản cho việc chi vì người khác, hết là thôi"
 - id: tai_dong_ham
   cung: [Tài Bạch]
   chinh: [Thiên Đồng]
@@ -534,7 +534,7 @@
     hon_nhan:
       doc_than: "Với người còn độc thân: đừng vội — người phù hợp thường đến khi bạn đã ổn định sự nghiệp."
       dang_yeu: "Với người đang yêu: hãy dành thời gian hiểu nhau đủ lâu trước khi tiến tới hôn nhân."
-      da_ket_hon: "Với người đã kết hôn: hôn nhân cần được làm mới thường xuyên — cùng nhau có mục tiêu chung, trải nghiệm mới để tránh nhàm chán."
+      da_ket_hon: "Với người đã kết hôn: mỗi năm cùng làm một việc mới như một chuyến đi, một lớp học hay sửa lại nhà, kẻo sống với nhau mà thấy chán."
 - id: phu_tu_phu
   cung: [Phu Thê]
   chinh: [Tử Vi, Thiên Phủ]
@@ -584,7 +584,7 @@
   chinh: [Thiên Cơ]
   tone: 0
   muc_do: 1
-  luan: "người bạn đời thông minh, nhanh nhẹn, có thể ít tuổi hơn hoặc tâm hồn trẻ trung; tình cảm sinh động nhưng hay thay đổi tâm trạng — cần sự thấu hiểu"
+  luan: "người bạn đời thông minh, nhanh nhẹn, có thể ít tuổi hơn hoặc tâm hồn trẻ trung; tình cảm vui nhưng người ấy hay đổi tâm trạng, nên hỏi lý do trước rồi hãy phản ứng"
 - id: phu_cu_ky
   cung: [Phu Thê]
   chinh: [Cự Môn]
@@ -665,7 +665,7 @@
   tuan_triet: true
   tone: 0
   muc_do: 2
-  luan: "duyên đầu thường trắc trở hoặc đến muộn; mối tình đầu khó thành. Đừng nản — mối quan hệ bền vững thường đến sau những bài học đầu đời"
+  luan: "duyên đầu thường trắc trở hoặc đến muộn; mối tình đầu khó thành. Mối sau, khi bạn đã biết mình cần người thế nào, thường bền hơn"
 - id: phu_hong_hy
   cung: [Phu Thê]
   co_bat_ky: [Hồng Loan, Thiên Hỷ]
@@ -702,7 +702,7 @@
   sang: xau
   tone: -1
   muc_do: 2
-  luan: "mẹ hay lo toan, vất vả vì gia đình; bạn và mẹ thương nhau nhưng đôi khi khó bày tỏ. Một lời hỏi thăm thường xuyên có ý nghĩa lớn với mẹ"
+  luan: "mẹ hay lo toan, vất vả vì gia đình; bạn và mẹ thương nhau nhưng đôi khi khó bày tỏ. Mỗi tuần gọi cho mẹ vào một ngày cố định"
 - id: pm_sat_pha
   cung: [Phụ Mẫu]
   chinh: [Thất Sát, Phá Quân]
@@ -765,7 +765,7 @@
   chinh: [Thất Sát, Phá Quân, Tham Lang]
   tone: 0
   muc_do: 2
-  luan: "bạn khó hài lòng với sự an phận, luôn muốn trải nghiệm và thay đổi; niềm vui của bạn đến từ thử thách mới hơn là sự bình yên. Họ hàng thường sống phân tán"
+  luan: "bạn không ngồi yên được lâu, thấy vui khi bắt tay vào việc mới hơn là khi mọi thứ êm. Họ hàng thường sống mỗi người một nơi"
 - id: pd_loc
   cung: [Phúc Đức]
   co_bat_ky: [Hóa Lộc, Lộc Tồn]
@@ -778,13 +778,13 @@
   chieu_bat_ky: [Thiên Quan, Thiên Phúc, Thiên Lương]
   tone: 0
   muc_do: 1
-  luan: "bạn có duyên với tâm linh, tôn giáo hoặc triết học; những lúc khó khăn, đời sống tinh thần là chỗ dựa vững chắc nhất của bạn"
+  luan: "bạn hợp với chuyện chùa chiền, tôn giáo hoặc triết học; lúc khó khăn bạn thường tìm tới đó để vững lại"
 - id: pd_co
   cung: [Phúc Đức]
   chinh: [Thiên Cơ, Cự Môn]
   tone: 0
   muc_do: 1
-  luan: "đầu óc bạn luôn hoạt động, thích suy ngẫm, tìm hiểu ý nghĩa sự việc; cần học cách 'tắt máy' để nghỉ ngơi thật sự"
+  luan: "đầu óc bạn chạy suốt, hay nghĩ lại chuyện đã qua; nên cất điện thoại một tiếng trước giờ ngủ"
 - id: pd_dao
   cung: [Phúc Đức]
   co_bat_ky: [Đào Hoa, Thiên Riêu, Hồng Loan]
@@ -800,7 +800,7 @@
   khong: [Địa Không, Địa Kiếp]
   tone: 1
   muc_do: 3
-  luan: "bạn có duyên với nhà đất: có thể sở hữu nhiều bất động sản và giữ được lâu dài. Đầu tư nhà đất là kênh tích lũy rất hợp với lá số này"
+  luan: "bạn có duyên với nhà đất: có thể sở hữu nhiều bất động sản và giữ được lâu dài. Sách coi nhà đất là chỗ giữ của hợp với lá số này; mua trong sức mình, đừng vay quá"
   boi_canh:
     cong_viec:
       kinh_doanh: "Với người kinh doanh, mặt bằng, kho bãi, tài sản cố định là thế mạnh nên đầu tư."
@@ -834,7 +834,7 @@
   chieu_bat_ky: [Hỏa Tinh, Linh Tinh]
   tone: 1
   muc_do: 2
-  luan: "có khả năng phát nhanh nhờ bất động sản vào đúng thời điểm; hãy theo dõi thị trường và chuẩn bị vốn để nắm cơ hội"
+  luan: "sách nói dễ có lần được lời nhanh nhờ nhà đất; gặp dịp thì kiểm tra pháp lý xong mới đặt cọc"
 - id: dt_nhat
   cung: [Điền Trạch]
   chinh: [Thái Dương]
@@ -950,7 +950,7 @@
   sang: tot
   tone: 1
   muc_do: 2
-  luan: "bạn tỏa sáng ngoài xã hội: được nhiều người biết đến, có danh tiếng ở bên ngoài hơn là trong nhà"
+  luan: "ra ngoài bạn được nhiều người biết đến, có tiếng ở ngoài hơn là trong nhà"
 - id: td_sat
   cung: [Thiên Di]
   chinh: [Thất Sát]
@@ -1047,7 +1047,7 @@
   chinh: [Thất Sát, Phá Quân, Tham Lang]
   tone: 0
   muc_do: 2
-  luan: "con cái cá tính mạnh, độc lập, không thích bị áp đặt; nuôi dạy cần kiên nhẫn và tôn trọng. Đổi lại, con thường có bản lĩnh và tự lập sớm"
+  luan: "con cái cá tính mạnh, độc lập, không thích bị áp đặt; muốn con nghe thì đưa hai lựa chọn cho con tự chọn, đừng ra lệnh. Đổi lại, con thường tự lập sớm"
 - id: tt_ky
   cung: [Tử Tức]
   co: [Hóa Kỵ]

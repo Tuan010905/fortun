@@ -19,19 +19,19 @@ nguyen_to:
   khi: {ten: "Khí", cung: [2, 6, 10], y: "tư duy, giao tiếp, kết nối, ý tưởng"}
   nuoc: {ten: "Nước", cung: [3, 7, 11], y: "cảm xúc, trực giác, sự gắn bó, lòng trắc ẩn"}
 the_thuc:
-  tien_phong: {ten: "Tiên phong", cung: [0, 3, 6, 9], y: "khởi xướng, mở đầu, chủ động"}
-  kien_dinh: {ten: "Kiên định", cung: [1, 4, 7, 10], y: "giữ vững, bền bỉ, khó thay đổi"}
-  linh_hoat: {ten: "Linh hoạt", cung: [2, 5, 8, 11], y: "thích nghi, chuyển đổi, nhiều mặt"}
+  tien_phong: {ten: "Tiên phong", cung: [0, 3, 6, 9], y: "giỏi mở đầu mà hay bỏ dở, nên có người giữ nhịp cùng"}
+  kien_dinh: {ten: "Kiên định", cung: [1, 4, 7, 10], y: "theo tới cùng và khó đổi ý, nên đặt sẵn lúc nào thì dừng"}
+  linh_hoat: {ten: "Linh hoạt", cung: [2, 5, 8, 11], y: "đổi cách làm nhanh, dễ tản ra nhiều hướng, nên mỗi tuần chốt hai việc chính"}
 thieu_nguyen_to:
-  lua: "Ít yếu tố Lửa: cần chủ động nuôi nhiệt huyết, dễ thiếu tự tin khi phải khởi xướng."
-  dat: "Ít yếu tố Đất: dễ lơ là chuyện thực tế (tiền bạc, giấy tờ, sức khỏe) — nên lập kế hoạch cụ thể."
-  khi: "Ít yếu tố Khí: có thể khó diễn đạt hoặc khó nhìn vấn đề một cách khách quan, tách mình ra."
-  nuoc: "Ít yếu tố Nước: có thể ngại bộc lộ cảm xúc; nên tập lắng nghe cảm xúc của mình và người khác."
+  lua: "Ít yếu tố Lửa: bạn hay chờ người khác khởi xướng. Mỗi tháng tự bắt đầu một việc nhỏ."
+  dat: "Ít yếu tố Đất: dễ quên hạn giấy tờ, tiền nong, khám sức khỏe. Đặt lịch nhắc cho ba thứ này."
+  khi: "Ít yếu tố Khí: khó nói cho người khác hiểu ý mình. Chuyện quan trọng thì viết ra trước khi nói."
+  nuoc: "Ít yếu tố Nước: ít nói ra cảm xúc nên người thân khó biết bạn đang buồn. Mỗi tuần kể cho họ một chuyện."
 troi_nguyen_to:
-  lua: "Nổi trội Lửa: sống hăng hái, thích dẫn đầu và hành động nhanh."
-  dat: "Nổi trội Đất: vững vàng, thực tế, làm gì cũng muốn thấy kết quả rõ ràng."
-  khi: "Nổi trội Khí: sống bằng ý tưởng, thích trao đổi, học hỏi, kết nối."
-  nuoc: "Nổi trội Nước: giàu cảm xúc, nhạy cảm, đặt nặng sự gắn bó."
+  lua: "Nổi trội Lửa: làm trước nghĩ sau, thích dẫn đầu, việc dài dễ nguội, nên chia thành chặng ngắn."
+  dat: "Nổi trội Đất: làm gì cũng muốn thấy kết quả cầm được, giữ tiền tốt, ngại đổi, nên mỗi năm thử một cách làm mới."
+  khi: "Nổi trội Khí: nghĩ và nói nhiều, học nhanh, dễ nói nhiều hơn làm, nên gắn mỗi ý tưởng với một ngày bắt đầu."
+  nuoc: "Nổi trội Nước: cảm nhận người khác rất nhanh, gắn bó sâu, dễ quyết theo tâm trạng, nên chuyện lớn để qua một đêm."
 
 # Cung hoàng đạo. chu: chủ tinh cổ điển (Ptolemy I.20); chu_hd: chủ tinh hiện đại (nếu khác)
 cung:
@@ -60,31 +60,31 @@ vuong:
 
 nha:
   - {so: 1, ten: "Nhà 1 — Bản thân", y: "con người bạn thể hiện ra ngoài, dáng vẻ, cách bắt đầu mọi việc"}
-  - {so: 2, ten: "Nhà 2 — Tiền bạc", y: "tiền bạc, tài sản, giá trị bản thân, điều bạn coi là quý"}
+  - {so: 2, ten: "Nhà 2 — Tiền bạc", y: "tiền kiếm được, đồ đạc, thứ bạn coi là quý"}
   - {so: 3, ten: "Nhà 3 — Giao tiếp", y: "giao tiếp, học hành cơ bản, anh chị em, hàng xóm, đi lại gần"}
   - {so: 4, ten: "Nhà 4 — Gia đình", y: "gia đình, cội nguồn, nhà cửa, đời sống nội tâm, cha mẹ"}
-  - {so: 5, ten: "Nhà 5 — Sáng tạo", y: "sáng tạo, niềm vui, tình yêu đôi lứa, con cái, giải trí"}
+  - {so: 5, ten: "Nhà 5 — Niềm vui, con cái", y: "sáng tạo, niềm vui, tình yêu đôi lứa, con cái, giải trí"}
   - {so: 6, ten: "Nhà 6 — Công việc hằng ngày", y: "công việc hằng ngày, thói quen, sức khỏe, sự phục vụ"}
   - {so: 7, ten: "Nhà 7 — Hôn nhân, đối tác", y: "hôn nhân, đối tác, các mối quan hệ một-một, cả đối thủ công khai"}
-  - {so: 8, ten: "Nhà 8 — Chuyển hóa", y: "tiền chung, nợ, thừa kế, sự gắn bó sâu, những thay đổi lớn"}
-  - {so: 9, ten: "Nhà 9 — Mở rộng", y: "học vấn cao, đi xa, niềm tin, triết lý sống, nước ngoài"}
+  - {so: 8, ten: "Nhà 8 — Tiền chung, thay đổi lớn", y: "tiền chung, nợ, thừa kế, sự gắn bó sâu, những thay đổi lớn"}
+  - {so: 9, ten: "Nhà 9 — Học xa, đi xa", y: "học vấn cao, đi xa, niềm tin, triết lý sống, nước ngoài"}
   - {so: 10, ten: "Nhà 10 — Sự nghiệp", y: "sự nghiệp, danh tiếng, vị trí xã hội, mục tiêu đời người"}
   - {so: 11, ten: "Nhà 11 — Bạn bè, cộng đồng", y: "bạn bè, nhóm, cộng đồng, hy vọng và ước mơ"}
-  - {so: 12, ten: "Nhà 12 — Thế giới bên trong", y: "tiềm thức, sự tĩnh lặng, điều ẩn giấu, sự hy sinh, nghỉ ngơi"}
+  - {so: 12, ten: "Nhà 12 — Nghỉ ngơi, chuyện kín", y: "nghỉ ngơi, lúc ở một mình, chuyện giữ kín, việc giúp người mà không kể"}
 
 # Hành tinh. kw: cụm danh từ ngắn dùng trong câu ghép; loai: cát/hung theo Ptolemy I.5 (chỉ 7 sao cổ)
 hanh_tinh:
-  sun: {kw: "bản ngã và ý chí sống", y: "Bản chất cốt lõi, ý chí, sức sống, điều bạn muốn trở thành.", loai: "trung"}
+  sun: {kw: "bản ngã và ý chí sống", y: "Con người chính của bạn, điều bạn muốn trở thành.", loai: "trung"}
   moon: {kw: "cảm xúc và nhu cầu an toàn", y: "Cảm xúc, bản năng, nhu cầu được an toàn, cách bạn tự chăm sóc mình.", loai: "cat"}
-  mercury: {kw: "cách suy nghĩ và giao tiếp", y: "Tư duy, lời nói, học tập, cách xử lý thông tin.", loai: "trung"}
-  venus: {kw: "tình yêu và giá trị", y: "Tình yêu, sự hòa hợp, cái đẹp, điều bạn trân trọng, tiền bạc.", loai: "cat"}
-  mars: {kw: "hành động và ham muốn", y: "Năng lượng hành động, dũng khí, ham muốn, cách bạn tranh đấu.", loai: "hung"}
-  jupiter: {kw: "sự mở rộng và may mắn", y: "Phát triển, lạc quan, niềm tin, cơ hội, sự rộng lượng.", loai: "cat"}
-  saturn: {kw: "kỷ luật và trách nhiệm", y: "Giới hạn, kỷ luật, trách nhiệm, bài học cần thời gian.", loai: "hung"}
-  uranus: {kw: "sự đổi mới và tự do", y: "Đổi mới, bất ngờ, độc lập, muốn phá khuôn (hành tinh thế hệ, đi chậm).", loai: "hien_dai"}
-  neptune: {kw: "trực giác và mơ ước", y: "Mơ ước, trực giác, lòng trắc ẩn, nghệ thuật; cũng là ảo tưởng (hành tinh thế hệ).", loai: "hien_dai"}
-  pluto: {kw: "sức mạnh chuyển hóa", y: "Chuyển hóa sâu, quyền lực, buông bỏ và tái sinh (hành tinh thế hệ).", loai: "hien_dai"}
-  node: {kw: "hướng phát triển của đời này", y: "Nút Bắc: hướng cần học và phát triển; Nút Nam đối diện là thói quen cũ, vùng an toàn.", loai: "diem"}
+  mercury: {kw: "cách suy nghĩ và giao tiếp", y: "Cách nghĩ, nói, viết và học.", loai: "trung"}
+  venus: {kw: "tình yêu và giá trị", y: "Cách yêu, thứ bạn thấy đẹp, thứ bạn chịu chi tiền.", loai: "cat"}
+  mars: {kw: "hành động và ham muốn", y: "Cách bạn bắt tay vào việc, nổi giận và giành phần mình.", loai: "hung"}
+  jupiter: {kw: "sự mở rộng và may mắn", y: "Chỗ dễ gặp may và được giúp, cũng là chỗ dễ làm quá.", loai: "cat"}
+  saturn: {kw: "kỷ luật và trách nhiệm", y: "Chỗ phải làm lâu mới được, nơi bạn thấy nặng trách nhiệm.", loai: "hung"}
+  uranus: {kw: "sự đổi mới và tự do", y: "Chỗ hay có thay đổi đột ngột, nơi bạn không muốn làm giống ai (sao đi chậm, cả một lứa tuổi giống nhau về cung).", loai: "hien_dai"}
+  neptune: {kw: "trực giác và mơ ước", y: "Chỗ bạn hay mơ và dễ nhìn nhầm (sao đi chậm, cả một lứa tuổi giống nhau về cung).", loai: "hien_dai"}
+  pluto: {kw: "sức mạnh chuyển hóa", y: "Chỗ bạn hay giữ chặt và có lúc phải làm lại từ đầu (sao đi chậm, cả một lứa tuổi giống nhau về cung).", loai: "hien_dai"}
+  node: {kw: "hướng phát triển của đời này", y: "Nút Bắc là việc nên tập làm; Nút Nam ở phía đối diện là thói quen cũ dễ quay lại.", loai: "diem"}
 
 # Góc chiếu. Bốn góc của Ptolemy (I.16) + hợp (0°). orb: độ sai cho phép — quy ước hiện đại phổ biến,
 # cộng thêm 2° nếu có Mặt Trời hoặc Mặt Trăng; Nút Mặt Trăng chỉ xét hợp và đối với orb 4°.

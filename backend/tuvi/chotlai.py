@@ -9,7 +9,7 @@ from __future__ import annotations
 from .analysis import Analyzer
 from .chart import Chart
 from .constants import CUNG, m12
-from .forecast import diem_nam
+from .forecast import diem_nam, year_forecast
 from .interpret import kb
 from .stars import STAR_INFO
 from .vanhan import luu_nien
@@ -125,13 +125,21 @@ def tuan_triet(chart: Chart, an: Analyzer, pos: int, tuoi: int) -> str:
 def vi_sao_nam(chart: Chart, an: Analyzer, pos: int, nam: int, tot: bool) -> str:
     """Lý do của một năm: sao lưu vào thẳng cung này, hoặc vào cung mà năm ấy chuyện này đóng."""
     ln, cung = luu_nien(chart, nam), chart.palaces[pos].name
-    xoay = m12(ln["thai_tue_pos"] + CUNG.index(cung))
-    noi = f"cung {chart.palaces[xoay].name}, nơi {cung} của năm ấy đóng"
-    for p, cho in ((pos, "cung này"), (xoay, noi)):
+    if cung == "Mệnh":                           # điểm chung của năm chấm theo ba cung này, nên lý do cũng lấy từ đó
+        cho_xet = [(ln[k], f"cung {chart.palaces[ln[k]].name}, nơi {ten} đóng") for k, ten in
+                   (("thai_tue_pos", "vận năm ấy"), ("dai_van_pos", "đại vận"), ("tieu_van_pos", "tiểu hạn năm ấy")) if ln[k] is not None]
+    else:
+        xoay = m12(ln["thai_tue_pos"] + CUNG.index(cung))
+        cho_xet = [(pos, "cung này"), (xoay, f"cung {chart.palaces[xoay].name}, nơi {cung} của năm ấy đóng")]
+    for p, cho in cho_xet:
         co = {s["base"]: s for s in ln["stars"] if s["pos"] == p}
         s = next((co[b] for b in (LUU_TOT if tot else LUU_XAU) if b in co), None)
         if s:
             return f", vì lưu {s['target'] + ' hóa ' + s['base'].split()[1] if s.get('target') else s['base']} vào {cho}"
+    if cung == "Mệnh":
+        diem, p = (max if tot else min)((an.score(p), p) for p, _ in cho_xet)
+        cho = dict(cho_xet)[p]
+        return f", vì {cho.split(', nơi ')[1].removesuffix(' đóng')} đóng ở cung {chart.palaces[p].name} vốn {'mạnh' if tot else 'yếu'} ({diem})" if (diem >= 57 if tot else diem < 43) else ""
     goc = an.score(xoay)
     if xoay != pos and (goc >= 57 if tot else goc < 43):
         return f", vì {cung} của năm ấy đóng ở cung {chart.palaces[xoay].name} vốn {'mạnh' if tot else 'yếu'} ({goc})"
@@ -139,9 +147,9 @@ def vi_sao_nam(chart: Chart, an: Analyzer, pos: int, nam: int, tot: bool) -> str
 
 
 def cac_nam(chart: Chart, cung: str, tu: int, n: int = 6) -> list[tuple[int, int]]:
-    """(năm, điểm) của một cung trong n năm, đúng điểm mà «Vận năm» đang hiện."""
+    """(năm, điểm) của một cung trong n năm, đúng điểm mà «Vận năm» đang hiện. Riêng cung Mệnh lấy điểm chung của năm."""
     dau = max(tu, chart.lunar_year)
-    return [(y, diem_nam(chart, cung, y)) for y in range(dau, dau + n)]
+    return [(y, year_forecast(chart, y)["score"] if cung == "Mệnh" else diem_nam(chart, cung, y)) for y in range(dau, dau + n)]
 
 
 def sau_nam(chart: Chart, an: Analyzer, pos: int, tu: int) -> str:

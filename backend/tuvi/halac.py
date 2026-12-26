@@ -156,9 +156,9 @@ def _chieu(tone: int, diem: int) -> str:
 SO_SANH = {
     "cung_tot": "Hai phép cùng cho là thuận. Đây là lúc đáng dồn sức nhất.",
     "cung_xau": "Hai phép cùng nhắc dè dặt. Nên giữ phần chắc, hoãn việc lớn.",
-    "que_tot": "Tử Vi cho là chật vật còn quẻ thì sáng. Hoàn cảnh khó, nhưng cách ứng xử trong quẻ là lối ra.",
-    "que_xau": "Tử Vi cho là thuận còn quẻ thì răn. Cơ hội có thật, điều dễ hỏng nằm ở cách làm mà quẻ đang nhắc.",
-    "trung_tinh": "Hai phép không cùng nói mạnh về một phía. Kết quả tùy nhiều vào cách làm.",
+    "que_tot": "Hai phép trái nhau: Tử Vi chấm thấp, quẻ lại tốt. Việc lớn nên theo bên dè dặt, chỉ làm vào tháng điểm cao ở Vận tháng. Còn cách cư xử thì theo lời quẻ.",
+    "que_xau": "Hai phép trái nhau: Tử Vi chấm thuận, quẻ lại răn. Việc vẫn làm được, miễn tránh đúng điều quẻ nhắc ở trên.",
+    "trung_tinh": "Hai phép không bên nào nói mạnh. Nên xem điểm từng mảng ở Vận năm và chọn tháng ở Vận tháng rồi hãy quyết.",
 }
 
 

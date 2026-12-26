@@ -41,7 +41,7 @@ export default function Report({ chart, year, num = null }: { chart: ChartRespon
         {chart.reading.overview.lines.map((l) => <p key={l}>{l}</p>)}
         {chart.detailed.personal.map((p, k) => <p key={k}><RichText text={p.text} /></p>)}
         <p>{Object.values(chart.reading.domains).map((d) => `${d.label}: ${d.score}`).join(" · ")}</p>
-        {chart.reading.overview.patterns.map((p) => <p key={p.id}><b>{p.name}:</b> {p.meaning} {p.note}</p>)}
+        {chart.reading.overview.patterns.map((p) => <p key={p.id}><b>{p.name}:</b> {p.meaning} Nên {p.nen}. {p.note}</p>)}
       </section>
 
       {chart.detailed.palaces.map((pal) => (

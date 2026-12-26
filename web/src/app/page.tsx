@@ -393,6 +393,7 @@ export default function Home() {
                       <div className="grid gap-2">
                         {Object.entries(chart.reading.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
                       </div>
+                      {chart.reading.overview.patterns.length > 0 && <h4 className="font-serif font-bold">Cách cục ở cung Mệnh</h4>}
                       <PatternList patterns={chart.reading.overview.patterns} onHighlight={setHighlight} />
                       {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
                         onClick={() => runAI("Luận tổng quan lá số", { task: "tong_quan" })}>✦ Luận tổng quan bằng AI</button>}

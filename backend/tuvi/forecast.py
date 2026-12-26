@@ -49,7 +49,7 @@ def _label(score: int) -> str:
         return "Bình"
     if score >= 35:
         return "Cần thận trọng"
-    return "Nhiều thử thách"
+    return "Khó"
 
 
 def signals(chart: Chart, luu_stars: list[dict], focus_positions: list[int]) -> list[dict]:

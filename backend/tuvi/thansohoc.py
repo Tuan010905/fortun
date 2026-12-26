@@ -183,7 +183,8 @@ def _bieu_do(counts: dict[int, int]) -> list[dict]:
     out = []
     for n in range(1, 10):
         c = counts[n]
-        out.append({"so": n, "lan": c, "chu_de": d[n]["y"], "y": d[n][min(c, 4)]})
+        k = "3_tram" if n == 1 and c == 3 and not (counts[2] or counts[5] or counts[8]) else min(c, 4)
+        out.append({"so": n, "lan": c, "chu_de": d[n]["y"], "y": d[n][k]})
     return out
 
 

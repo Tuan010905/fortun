@@ -19,7 +19,7 @@ nguon:
   waite_nhan_xet: "Waite: nghĩa bói của các lá Ẩn chính «giả tạo và tùy tiện ở mức cao nhất» (Pictorial Key, III §3)."
 
 bo:
-  m: {ten: "Ẩn chính", y: "22 lá Ẩn chính nói về những bài học lớn, bước ngoặt của đời người."}
+  m: {ten: "Ẩn chính", y: "22 lá Ẩn chính nói về những chuyện lớn, những khúc rẽ của đời người."}
   w: {ten: "Gậy", en: "Wands", nguyen_to: "Lửa", y: "hành động, đam mê, ý chí, sự nghiệp, sáng tạo"}
   c: {ten: "Cốc", en: "Cups", nguyen_to: "Nước", y: "cảm xúc, tình yêu, các mối quan hệ, trực giác"}
   s: {ten: "Kiếm", en: "Swords", nguyen_to: "Khí", y: "lý trí, lời nói, xung đột, sự thật, quyết định"}
@@ -113,9 +113,9 @@ lap_lai:
 
 # Gợi ý đọc tổng thể — quy ước phổ biến hiện đại (không có trong sách Waite), do hệ thống áp dụng.
 tong_the:
-  nhieu_an_chinh: "Nhiều lá Ẩn chính: việc đang hỏi gắn với bài học lớn hoặc bước ngoặt, vượt ngoài chuyện thường ngày."
-  nhieu_nguoc: "Nhiều lá ngược: năng lượng đang bị chặn, trì hoãn hoặc hướng vào bên trong — nên nhìn lại trước khi đẩy mạnh."
+  nhieu_an_chinh: "Nhiều lá Ẩn chính: việc này không nhỏ, quyết xong sẽ kéo theo nhiều chuyện khác. Đừng quyết trong một ngày."
+  nhieu_nguoc: "Nhiều lá ngược: việc đang chậm hoặc bị vướng. Tìm ra chỗ vướng trước rồi hãy đẩy tiếp."
   bo_troi: "Bộ {bo} chiếm ưu thế: trọng tâm câu chuyện nằm ở {y}."
-  hoang_gia: "Nhiều lá hoàng gia (Tiểu Đồng, Hiệp Sĩ, Hoàng Hậu, Vua): có nhiều người tham gia vào việc này, hoặc bạn đang thể hiện nhiều vai trò."
+  hoang_gia: "Nhiều lá hoàng gia (Tiểu Đồng, Hiệp Sĩ, Hoàng Hậu, Vua): có nhiều người can dự. Hỏi cho rõ ai là người quyết cuối cùng."
 
 nguoc_giai_thich: "Lá ra ngược (hình lộn đầu) nghĩa là ý nghĩa của lá bị yếu đi, bị chặn lại, đến chậm, hoặc quay vào bên trong bạn."

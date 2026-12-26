@@ -37,7 +37,9 @@ export function PatternList({ patterns, onHighlight }: { patterns: Pattern[]; on
           className={`text-left rounded-lg p-3 border ${p.polarity > 0 ? "border-good bg-good-soft" : p.polarity < 0 ? "border-bad bg-bad-soft" : "border-line bg-surface-2"}`}>
           <div className="font-semibold">{p.name}</div>
           <div className="text-sm mt-0.5">{p.meaning}</div>
-          <div className="text-xs text-muted mt-1">Căn cứ: {p.stars.join(", ")}{p.note ? ` · ${p.note}` : ""}</div>
+          <div className="text-sm mt-1"><b>Nên:</b> {p.nen}.</div>
+          {p.note && <div className="text-sm mt-1">{p.note}</div>}
+          <div className="text-xs text-muted mt-1">Căn cứ: {p.can_cu}</div>
         </button>
       ))}
     </div>
@@ -85,13 +87,6 @@ export default function PalacePanel({
               </div>
             </div>
           ))}
-        </div>
-      )}
-
-      {reading.patterns.length > 0 && (
-        <div className="grid gap-2">
-          <h3 className="font-serif font-bold">Cách cục</h3>
-          <PatternList patterns={reading.patterns} onHighlight={onHighlight} />
         </div>
       )}
 

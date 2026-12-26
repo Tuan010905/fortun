@@ -105,6 +105,11 @@ def overview(chart: Chart, palaces: list[dict]) -> dict:
     ]
     stars = ", ".join(f"{m['name']}" for m in menh["main_stars"]) or "không có chính tinh"
     lines.append(f"Cung Mệnh có {stars}{' (mượn từ cung đối diện)' if menh['borrowed'] else ''}.")
+    if menh.get("patterns"):
+        if chart.menh in chart.triet:
+            lines.append("Mệnh có Triệt, nên theo sách các cách cục dưới đây từ ngoài 30 tuổi mới rõ.")
+        if chart.menh in chart.tuan:
+            lines.append("Mệnh có Tuần, nên các cách cục dưới đây dù tốt hay xấu đều nhẹ bớt.")
     return {
         "lines": lines,
         "strengths": [{"cung": p["name"], "score": p["score"]} for p in strengths],

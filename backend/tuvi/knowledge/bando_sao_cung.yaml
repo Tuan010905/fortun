@@ -1,143 +1,135 @@
-# Hành tinh trong cung — cách hiểu chiêm tinh hiện đại phổ biến, ForTun biên soạn (cần chuyên gia duyệt).
+# Hành tinh trong cung: điều hay gặp ngoài đời, rồi một việc nên làm. Ý gốc theo cách hiểu chiêm tinh hiện đại phổ biến,
+# ForTun viết lại cho cụ thể (cần chuyên gia duyệt).
 # Thứ tự 12 cung: Bạch Dương, Kim Ngưu, Song Tử, Cự Giải, Sư Tử, Xử Nữ, Thiên Bình, Bọ Cạp, Nhân Mã, Ma Kết, Bảo Bình, Song Ngư.
 
-sun:   # Mặt Trời — bản chất, ý chí
-  - "Bạn sống bằng sự chủ động: muốn đi đầu, thích thử thách và cảm thấy mình sống nhất khi được bắt đầu điều mới. Cần học kiên nhẫn và nghĩ trước khi lao vào."
-  - "Bạn tìm sự vững vàng: làm chậm mà chắc, quý những gì bền lâu và có giá trị thật. Sức mạnh là sự kiên trì; điểm cần lưu ý là tính cố chấp."
-  - "Bạn sống bằng trí tò mò: thích học, thích trò chuyện, nhiều mối quan tâm cùng lúc. Cần chọn lọc để không phân tán."
-  - "Bạn sống bằng trái tim: gia đình và những người thân là trung tâm, giàu tình cảm và bản năng che chở. Dễ tổn thương nên hay khép mình."
-  - "Bạn muốn được tỏa sáng: ấm áp, hào phóng, sáng tạo và cần được ghi nhận. Học cách tỏa sáng mà không cần ai vỗ tay."
-  - "Bạn sống bằng sự chu đáo: thích làm việc tử tế, có ích, sắp xếp mọi thứ cho đúng. Đừng quá khắt khe với chính mình."
-  - "Bạn tìm sự hài hòa: giỏi kết nối, coi trọng công bằng và cái đẹp, sống tốt nhất khi có người đồng hành. Cần tập quyết đoán."
-  - "Bạn sống sâu: cảm xúc mãnh liệt, muốn hiểu tận gốc, trung thành tuyệt đối với điều mình tin. Học cách buông và tha thứ."
-  - "Bạn sống để khám phá: lạc quan, yêu tự do, ham hiểu biết và đi xa. Cần giữ lời hứa và để ý chi tiết."
-  - "Bạn sống bằng mục tiêu: kỷ luật, có trách nhiệm, kiên nhẫn xây dựng thành tựu lâu dài. Đừng quên nghỉ ngơi và tận hưởng."
-  - "Bạn sống theo cách của riêng mình: độc lập, nghĩ khác, quan tâm tới cộng đồng và điều mới. Cần gần gũi hơn về cảm xúc."
-  - "Bạn sống bằng sự cảm thông: giàu trực giác, giàu lòng trắc ẩn, có tâm hồn nghệ sĩ. Cần ranh giới rõ để không bị cuốn theo người khác."
+sun:   # Mặt Trời: con người cốt lõi
+  - "Bạn thích làm ngay, làm trước người khác, và chán rất nhanh khi việc đã vào nếp. Trước khi nhận việc mới, đếm xem còn mấy việc cũ chưa xong."
+  - "Bạn làm chậm mà chắc, giữ tiền và giữ lời, ngại đổi thói quen. Ai khuyên đổi thì thử một tuần rồi hãy từ chối."
+  - "Bạn học nhanh, nói chuyện được với đủ kiểu người, hay làm ba việc cùng lúc. Mỗi ngày chọn một việc phải xong trước khi mở việc khác."
+  - "Bạn lo cho người nhà trước khi lo cho mình, nhớ lâu cả chuyện vui lẫn chuyện buồn. Buồn ai thì nói trong tuần đó, đừng im lặng chờ họ tự hiểu."
+  - "Bạn thích đứng ra làm, hào phóng, và buồn lâu khi công sức không được nhắc tới. Muốn được ghi nhận thì nói thẳng mình đã làm phần nào."
+  - "Bạn để ý chi tiết người khác bỏ qua, và sửa mãi một việc vì chưa ưng. Đặt giờ dừng cho mỗi việc, tới giờ là nộp."
+  - "Bạn nghe được cả hai phía nên hay được nhờ hòa giải, còn chuyện của mình thì chần chừ. Việc nhỏ quyết trong năm phút, việc lớn đặt sẵn ngày phải chọn."
+  - "Bạn tin ít người nhưng đã tin là tin hẳn, và nhớ rất lâu ai từng làm mình đau. Có nghi ngờ thì hỏi thẳng, đừng tự suy đoán."
+  - "Bạn thích đi, thích học cái mới, nói thẳng tới mức có lúc làm người khác phật lòng. Hứa ít lại và ghi lời hứa vào lịch."
+  - "Bạn đặt mục tiêu xa rồi leo từng bậc, ít than dù mệt. Ghi ngày nghỉ vào lịch như một cuộc hẹn, không thì bạn sẽ bỏ qua."
+  - "Bạn nghĩ khác số đông và không đổi ý chỉ vì mọi người làm vậy; người thân có lúc thấy bạn xa cách. Mỗi tuần hỏi thăm riêng một người bạn thương."
+  - "Bạn cảm được người khác đang vui hay buồn rất nhanh, rồi mang luôn chuyện của họ về nhà. Trước khi nhận giúp ai, tập nói «để mình xem lại đã»."
 
-moon:  # Mặt Trăng — cảm xúc, nhu cầu
-  - "Cảm xúc của bạn đến nhanh và đi nhanh; bạn cần được tự do hành động để thấy dễ chịu, khó chịu khi phải chờ đợi."
-  - "Bạn cần sự ổn định để thấy an toàn: nhà cửa yên ấm, bữa ăn ngon, những thói quen quen thuộc. Cảm xúc bền và ít dao động."
-  - "Bạn giải tỏa cảm xúc bằng cách nói ra, trò chuyện; cần sự đa dạng và kích thích trí óc để không thấy bức bối."
-  - "Cảm xúc của bạn sâu và gắn chặt với gia đình; bạn cần được che chở và cũng thích chăm sóc người khác."
-  - "Bạn cần được yêu thương, được để ý; cảm xúc ấm áp, hào phóng, đôi khi tự ái nếu bị xem nhẹ."
-  - "Bạn thấy an toàn khi mọi thứ ngăn nắp, có ích; hay lo lắng nhỏ và thể hiện tình cảm bằng việc làm cụ thể."
-  - "Bạn cần sự hài hòa trong các mối quan hệ; ngại xung đột, dễ chiều người khác mà quên nhu cầu của mình."
-  - "Cảm xúc của bạn mãnh liệt nhưng kín đáo; cần sự tin tưởng tuyệt đối, khó quên khi bị tổn thương."
-  - "Bạn cần không gian và sự tự do; vui vẻ, lạc quan, giải tỏa bằng cách đi xa hoặc học điều mới."
-  - "Bạn kiểm soát cảm xúc tốt, ít bộc lộ; thấy an toàn khi có kế hoạch và tự lo được cho mình."
-  - "Bạn cần tự do về cảm xúc, thích tình bạn hơn sự ràng buộc; đôi khi lý trí hóa cảm xúc."
-  - "Bạn rất nhạy cảm, dễ thấu cảm nỗi đau của người khác; cần thời gian một mình để hồi phục năng lượng."
+moon:  # Mặt Trăng: cảm xúc, nhu cầu bên trong
+  - "Bạn bực nhanh, hết cũng nhanh, và khó ngồi yên khi phải chờ. Lúc nóng, đi bộ mười phút rồi hãy trả lời."
+  - "Bạn yên tâm khi có tiền để dành, bữa ăn quen và chỗ ở không đổi. Khi phải chuyển nhà hay đổi việc, giữ lại vài thói quen cũ."
+  - "Bạn nhẹ lòng khi được kể ra, và chán khi ngày nào cũng giống ngày nào. Có chuyện thì gọi cho một người bạn thay vì nghĩ mãi một mình."
+  - "Bạn gắn với nhà, với mẹ hoặc người nuôi mình, và tâm trạng lên xuống theo chuyện trong nhà. Ngày mệt thì nói trước cho người nhà biết."
+  - "Bạn cần được khen và được để ý, bị bỏ quên thì tự ái. Muốn được quan tâm thì nói ra, đừng chờ người khác đoán."
+  - "Bạn yên lòng khi nhà cửa gọn và việc đã xong, hay lo những chuyện nhỏ. Viết nỗi lo ra giấy, cái nào làm được thì làm ngay, còn lại gạch đi."
+  - "Bạn khó chịu khi xung quanh căng thẳng nên hay chiều người khác cho yên. Mỗi tuần nói ra một điều mình không thích."
+  - "Bạn giấu cảm xúc rất kỹ, và bị phản bội thì khó quên. Chọn một người thật tin để nói hết, đừng giữ một mình quá lâu."
+  - "Bạn vui lại rất nhanh khi được đi đâu đó hoặc học cái mới. Thấy bí bách thì đổi chỗ một ngày trước khi quyết chuyện lớn."
+  - "Bạn ít để ai thấy mình buồn, quen tự lo. Mỗi tuần nhờ người khác một việc nhỏ để đỡ gánh."
+  - "Bạn cần khoảng riêng, và hay phân tích thay vì nói là mình buồn. Thử nói «mình đang buồn» trước khi giải thích vì sao."
+  - "Bạn dễ lây tâm trạng của người bên cạnh, cần lúc ở một mình để hồi lại. Sau buổi gặp đông người, chừa ra một giờ yên tĩnh."
 
-asc:   # Cung Mọc — ấn tượng đầu tiên, cách bước vào đời
-  - "Người khác thấy bạn nhanh nhẹn, thẳng thắn, đầy năng lượng; bạn bước vào mọi việc một cách trực diện."
-  - "Người khác thấy bạn điềm tĩnh, đáng tin, dễ chịu; bạn tiếp cận mọi việc từ tốn và thực tế."
-  - "Người khác thấy bạn hoạt bát, lanh lợi, dễ bắt chuyện; bạn tiếp cận mọi việc bằng sự tò mò."
-  - "Người khác thấy bạn hiền hòa, kín đáo, chu đáo; bạn thận trọng với người lạ nhưng rất ấm áp khi đã thân."
-  - "Người khác thấy bạn nổi bật, tự tin, có phong thái; bạn bước vào đâu cũng dễ được chú ý."
-  - "Người khác thấy bạn gọn gàng, khiêm tốn, tinh ý; bạn quan sát kỹ trước khi hành động."
-  - "Người khác thấy bạn lịch sự, duyên dáng, dễ mến; bạn khéo léo giữ hòa khí."
-  - "Người khác thấy bạn sâu sắc, khó đoán, có sức hút; bạn quan sát nhiều, bộc lộ ít."
-  - "Người khác thấy bạn cởi mở, vui tính, phóng khoáng; bạn tiếp cận mọi việc bằng sự lạc quan."
-  - "Người khác thấy bạn nghiêm túc, chững chạc, đáng tin; bạn tiếp cận mọi việc có kế hoạch."
-  - "Người khác thấy bạn khác biệt, thân thiện nhưng hơi xa cách; bạn có cách nhìn riêng, không theo số đông."
-  - "Người khác thấy bạn dịu dàng, mơ màng, dễ cảm thông; bạn tiếp cận mọi việc bằng cảm nhận."
+asc:   # Cung Mọc: ấn tượng đầu tiên, cách bước vào việc mới
+  - "Người mới gặp thấy bạn nhanh, thẳng, hơi vội. Buổi gặp đầu, hỏi người ta một câu trước khi nói về mình."
+  - "Người mới gặp thấy bạn điềm đạm, dễ tin, hơi chậm. Việc gấp thì nói rõ giờ nào xong để người ta yên tâm."
+  - "Người mới gặp thấy bạn lanh, dễ bắt chuyện, nói nhiều thứ một lúc. Cuối buổi, chốt lại một câu là đã hẹn gì."
+  - "Người mới gặp thấy bạn hiền và giữ ý, thân rồi mới mở lòng. Chào trước để không bị tưởng là lạnh."
+  - "Người mới gặp nhớ mặt bạn ngay và thấy bạn tự tin. Nhường người khác nói trước vài phút để khỏi bị coi là lấn."
+  - "Người mới gặp thấy bạn gọn gàng, để ý kỹ, ít nói về mình. Khen một điểm tốt trước khi chỉ ra chỗ sai."
+  - "Người mới gặp thấy bạn lịch sự, dễ mến, nhưng khó biết bạn thật sự nghĩ gì. Nói rõ điều mình chọn thay vì «sao cũng được»."
+  - "Người mới gặp thấy bạn ít nói, nhìn kỹ, khó đoán. Kể một chuyện nhỏ về mình để người ta bớt e dè."
+  - "Người mới gặp thấy bạn vui, cởi mở, hay đùa. Buổi gặp nghiêm túc thì bớt đùa và đến đúng giờ."
+  - "Người mới gặp thấy bạn nghiêm và chững hơn tuổi. Cười và hỏi thăm một câu trước khi vào việc."
+  - "Người mới gặp thấy bạn thân thiện mà vẫn có khoảng cách, cách nhìn hơi lạ. Nhớ tên và hỏi lại chuyện lần trước của họ."
+  - "Người mới gặp thấy bạn dịu, dễ nói chuyện, hơi lơ đãng. Ghi lại giờ hẹn và việc đã hứa ngay lúc nói."
 
-mercury:
-  - "Suy nghĩ nhanh, nói thẳng, quyết đoán; dễ nói trước nghĩ sau."
-  - "Suy nghĩ chậm mà chắc, thực tế; học kỹ, nhớ lâu nhưng khó đổi ý."
-  - "Đầu óc nhanh nhạy, giỏi ngôn ngữ, ham đọc ham hỏi; dễ phân tán."
-  - "Suy nghĩ gắn với cảm xúc, trí nhớ tốt về người và kỷ niệm; nói năng tế nhị."
-  - "Nói năng tự tin, có sức thuyết phục, thích kể chuyện; đôi khi cố chấp với ý mình."
-  - "Tư duy phân tích, tỉ mỉ, chính xác; giỏi xử lý chi tiết, dễ cầu toàn."
-  - "Suy nghĩ cân nhắc, nhìn nhiều phía, ăn nói khéo; có thể chần chừ khi quyết định."
-  - "Tư duy sâu, giỏi điều tra, đọc vị người khác; nói ít mà sắc."
-  - "Suy nghĩ rộng, thích triết lý và ý tưởng lớn; dễ bỏ qua chi tiết."
-  - "Tư duy có hệ thống, thực tế, có kế hoạch; ăn nói nghiêm túc, chắc chắn."
-  - "Tư duy độc đáo, khoa học, đi trước thời đại; thích tranh luận ý tưởng."
-  - "Tư duy bằng hình ảnh và trực giác, giàu tưởng tượng; dễ mơ hồ với số liệu."
+mercury:   # cách nghĩ, nói, học
+  - "Bạn nghĩ nhanh, nói thẳng, hay trả lời trước khi nghe hết. Chờ người ta dứt câu, nhất là lúc họp."
+  - "Bạn học chậm nhưng nhớ lâu, đã tin gì thì khó đổi. Việc phải quyết gấp thì xin tài liệu trước để đọc."
+  - "Bạn học nhanh, nói nhanh, thích nhiều thứ nên dễ bỏ dở. Mỗi tháng học xong hẳn một thứ."
+  - "Bạn nhớ lâu những lời người ta nói với mình, và nghĩ theo cảm xúc. Chuyện tiền nong thì viết số ra rồi mới tính."
+  - "Bạn nói có lực, kể chuyện cuốn, khó nhận mình sai. Trước khi chốt, hỏi «mình có bỏ sót gì không»."
+  - "Bạn thấy lỗi nhỏ rất nhanh, hợp việc số liệu, biên tập, kiểm tra. Đừng để một lỗi nhỏ giữ cả việc lớn lại."
+  - "Bạn cân nhắc nhiều phía nên nói khéo, hợp đàm phán, nhưng chốt chậm. Viết hai cột được và mất rồi chọn trong ngày."
+  - "Bạn hỏi tới cùng, đoán ý người khác giỏi, nói ít mà trúng. Câu nào dễ làm đau thì để qua hôm sau hãy quyết có nói không."
+  - "Bạn thích ý tưởng lớn, ngoại ngữ, chuyện xa, và hay bỏ qua chi tiết. Nhờ người khác soát giấy tờ trước khi gửi."
+  - "Bạn nghĩ có thứ tự, nói chắc, hợp lập kế hoạch. Nói thêm lý do để người nghe không thấy như bị ra lệnh."
+  - "Bạn hay nghĩ ra cách làm khác người và thích tranh luận. Thử ý tưởng ở việc nhỏ trước rồi mới thuyết phục cả nhóm."
+  - "Bạn nghĩ bằng hình ảnh và cảm giác, hay quên số và giờ. Đặt nhắc trong điện thoại cho mọi việc có hạn."
 
-venus:
-  - "Yêu nhanh, chủ động theo đuổi, thích sự sôi nổi trong tình cảm."
-  - "Yêu chung thủy, bền bỉ, trọng sự gần gũi thể xác và cái đẹp hữu hình; giữ của tốt."
-  - "Yêu bằng trò chuyện, cần người hợp ý, vui tính; thích sự mới mẻ."
-  - "Yêu bằng sự chăm sóc, gắn bó với gia đình; cần cảm giác an toàn trong tình cảm."
-  - "Yêu nồng nhiệt, hào phóng, thích được ngưỡng mộ và lãng mạn."
-  - "Thể hiện tình yêu bằng sự chu đáo, giúp đỡ cụ thể; kén chọn."
-  - "Yêu hài hòa, trọng sự công bằng và thẩm mỹ trong quan hệ; rất hợp đời sống lứa đôi."
-  - "Yêu sâu sắc, mãnh liệt, cần sự trọn vẹn; dễ ghen."
-  - "Yêu tự do, thích cùng nhau khám phá; cần người bạn đời cởi mở."
-  - "Yêu nghiêm túc, thận trọng, coi trọng cam kết lâu dài và sự ổn định."
-  - "Yêu như bạn bè, cần không gian riêng, thích người độc đáo."
-  - "Yêu lãng mạn, hy sinh, đầy cảm thông; dễ lý tưởng hóa người mình yêu."
+venus:   # cách yêu, cách tiêu cho điều mình thích
+  - "Bạn thích ai thì nói luôn, và chán khi mọi thứ quá êm. Qua ba tháng đầu rồi hãy quyết chuyện lâu dài."
+  - "Bạn yêu lâu, thích sự gần gũi, bữa ngon, món quà dùng được, và hay giữ người yêu hơi chặt. Để họ có một buổi riêng mỗi tuần."
+  - "Bạn yêu qua trò chuyện, cần người vui tính và nhắn tin đều. Đã có người thương thì nói rõ ai chỉ là bạn."
+  - "Bạn thương ai thì nấu nướng, chăm sóc, nhớ từng ngày kỷ niệm, và dễ dỗi ngầm. Buồn thì nói ngay trong ngày."
+  - "Bạn yêu hết lòng, thích được khen và được rủ đi chơi. Nói cho người ấy biết bạn thích được quan tâm thế nào."
+  - "Bạn thương ai thì làm giúp việc cụ thể, và hay để ý lỗi nhỏ của họ. Mỗi lần góp ý, khen trước một điều."
+  - "Bạn thích có đôi, khéo chiều, ngại cãi nhau. Chuyện không hài lòng thì nói khi nó còn nhỏ."
+  - "Bạn yêu sâu, muốn biết hết về người kia, dễ ghen. Nghi thì hỏi thẳng, đừng xem trộm điện thoại."
+  - "Bạn hợp người thích đi, thích học, và sợ bị giữ chặt. Cùng đi xa một chuyến trước khi nói chuyện cưới."
+  - "Bạn chọn kỹ, yêu chậm, quý người có trách nhiệm. Nói lời thương ra miệng, đừng chỉ lo tiền và lo việc."
+  - "Bạn yêu như bạn thân, cần khoảng riêng, thích người khác lạ. Cần ở một mình thì báo trước để họ khỏi lo."
+  - "Bạn dễ thương, dễ tha thứ, và hay nhìn người ta tốt hơn thật. Nhìn việc họ làm trong ba tháng, đừng chỉ nghe lời."
 
-mars:
-  - "Hành động mạnh mẽ, nhanh, dám đối đầu; dễ nóng."
-  - "Hành động bền bỉ, chậm nhưng không bỏ cuộc; khi giận rất khó nguôi."
-  - "Hành động linh hoạt, nhiều việc cùng lúc; tranh luận bằng lời."
-  - "Hành động vì gia đình, bảo vệ người thân; cảm xúc chi phối hành động, dễ giận dỗi ngầm."
-  - "Hành động tự tin, nhiệt tình, muốn tỏa sáng; tự ái khi bị thách thức."
-  - "Hành động có phương pháp, cẩn thận, chăm chỉ; dễ căng thẳng vì chi tiết."
-  - "Hành động khéo léo, thích hợp tác; ngại đối đầu trực tiếp."
-  - "Hành động quyết liệt, kiên trì, có chiến lược; khi đã muốn thì làm tới cùng."
-  - "Hành động hăng hái, thích phiêu lưu, vì lý tưởng; dễ bốc đồng."
-  - "Hành động có kỷ luật, tham vọng, bền bỉ leo lên — vị trí Sao Hỏa rất mạnh."
-  - "Hành động vì ý tưởng và cộng đồng, theo cách riêng; không thích bị ra lệnh."
-  - "Hành động theo cảm hứng và trực giác; năng lượng lên xuống, dễ né tránh xung đột."
+mars:   # cách làm việc và cách giận
+  - "Bạn bắt tay làm ngay, nóng nhanh, hợp việc cần tốc độ. Đang giận thì đừng nhắn tin và đừng lái xe nhanh."
+  - "Bạn làm chậm mà không bỏ cuộc; ít giận, nhưng đã giận thì lâu. Nói ra khi mới khó chịu, đừng dồn lại."
+  - "Bạn làm nhiều việc cùng lúc, cãi bằng lời rất giỏi. Cắt còn hai việc chính mỗi tuần."
+  - "Bạn làm hăng nhất khi vì người nhà; giận thì im và dỗi. Nói rõ mình giận điều gì ngay trong ngày."
+  - "Bạn làm mạnh khi có người xem và khen, nóng khi bị coi thường. Bị chê thì hỏi cụ thể chỗ nào rồi hãy đáp."
+  - "Bạn làm kỹ, có thứ tự, dễ căng vì chuyện nhỏ. Vận động đều mỗi ngày để xả căng."
+  - "Bạn làm tốt khi có người làm cùng, ngại đối đầu nên hay bực ngầm. Không đồng ý thì nói ngay tại chỗ."
+  - "Bạn đã muốn gì thì theo tới cùng, tính kỹ, ít để lộ. Cuộc hơn thua nào hết ý nghĩa thì dừng."
+  - "Bạn hăng với chuyến đi, cuộc thi, lý tưởng, và hay hứa quá sức. Nhận việc thì hỏi hạn chót trước."
+  - "Bạn bền, biết đặt mốc, leo từng bậc, vì đây là chỗ Sao Hỏa làm việc tốt nhất. Nghỉ trước khi kiệt sức, đừng để sau."
+  - "Bạn làm theo cách riêng, ghét bị sai bảo, hăng khi vì việc chung. Thỏa thuận trước phần nào mình được tự quyết."
+  - "Bạn làm theo hứng, lúc rất hăng lúc buông, hay tránh cãi vã. Chia việc thành từng phần ba mươi phút để khỏi chờ hứng."
 
-jupiter:
-  - "May mắn đến khi bạn dám tiên phong; niềm tin vào bản thân mở đường."
-  - "Phát triển nhờ sự kiên nhẫn và tích lũy vật chất; dễ hưởng thụ quá đà."
-  - "Phát triển nhờ học hỏi, giao tiếp, kết nối nhiều người."
-  - "Phát triển nhờ gia đình, sự che chở và lòng tốt — vị trí Sao Mộc rất mạnh."
-  - "Phát triển nhờ sự tự tin, sáng tạo, hào phóng."
-  - "Phát triển nhờ làm việc tỉ mỉ, phục vụ; cần tránh lo lắng chuyện nhỏ."
-  - "Phát triển nhờ hợp tác, đối tác, các mối quan hệ công bằng."
-  - "Phát triển nhờ đi sâu, nghiên cứu, chuyển hóa; may mắn từ tài sản chung."
-  - "Phát triển nhờ học vấn, đi xa, niềm tin rộng mở."
-  - "Phát triển chậm nhưng chắc nhờ kỷ luật và trách nhiệm."
-  - "Phát triển nhờ bạn bè, cộng đồng, những ý tưởng mới."
-  - "Phát triển nhờ lòng trắc ẩn, trực giác và đời sống tinh thần."
+jupiter:   # cửa dễ gặp may, và chỗ dễ quá đà
+  - "Bạn hay gặp may khi tự đứng ra làm trước. Có ý tưởng thì thử bản nhỏ ngay trong tháng."
+  - "Bạn khá lên nhờ để dành đều và giữ tài sản lâu. Coi chừng tiền ăn uống, mua sắm tăng theo thu nhập."
+  - "Cơ hội thường tới từ người quen, lớp học, bài viết. Mỗi tháng làm quen thêm một người trong nghề."
+  - "Cơ hội thường tới qua người nhà hoặc chuyện nhà cửa; ở đây Sao Mộc được nâng lên. Giữ liên lạc đều với họ hàng."
+  - "Bạn được giúp khi tự tin và rộng rãi. Nhận phần trình bày, và đặt hạn mức cho khoản chi để đãi người khác."
+  - "Bạn tiến lên nhờ làm kỹ việc nhỏ và giúp người đều đặn. Học thêm một kỹ năng dùng được ngay ở chỗ làm."
+  - "Cơ hội thường tới qua người làm chung. Trước khi chung việc, viết rõ ai góp gì, ai hưởng gì."
+  - "Bạn khá lên nhờ hiểu sâu một nghề và từ những khoản góp chung. Tiền chung phải có giấy tờ."
+  - "Bạn hợp học cao, ngoại ngữ, đi xa; ở đây Sao Mộc rất thuận. Mỗi năm học một môn hoặc tới một nơi mới."
+  - "Bạn tiến chậm mà chắc, hay lo thiếu nên ít dám xin. Mỗi năm một lần, xin tăng lương hoặc nhận việc lớn hơn."
+  - "Cơ hội thường tới từ nhóm, bạn bè và cái mới. Tham gia một nhóm cùng nghề và góp việc thật."
+  - "Bạn hay được giúp đúng lúc bí, và tốt với người khác tới mức quên mình. Giúp ai bằng tiền thì chỉ đưa khoản mất được."
 
-saturn:
-  - "Bài học về sự kiên nhẫn và kiểm soát nóng vội; tự lập từ sớm."
-  - "Bài học về tiền bạc và giá trị bản thân; xây dựng tài chính chậm mà chắc."
-  - "Bài học về giao tiếp, học tập; cần tự tin vào trí tuệ của mình."
-  - "Bài học về gia đình và cảm xúc; có thể từng thiếu sự che chở, phải tự tạo chỗ dựa."
-  - "Bài học về tự tin và thể hiện bản thân; ngại thể hiện, cần tự cho phép mình tỏa sáng."
-  - "Bài học về công việc và sức khỏe; làm việc rất có trách nhiệm, dễ ôm việc."
-  - "Bài học về cam kết và quan hệ; hôn nhân nghiêm túc, thường bền khi đến muộn."
-  - "Bài học về sự tin tưởng và buông bỏ; cần đối diện nỗi sợ sâu kín."
-  - "Bài học về niềm tin và triết lý sống; nghiêm túc với học vấn."
-  - "Kỷ luật và tham vọng tự nhiên — Sao Thổ ở nhà mình, rất vững."
-  - "Bài học về vai trò trong tập thể; tư duy có hệ thống, nguyên tắc."
-  - "Bài học về ranh giới và nỗi sợ mơ hồ; cần biến trực giác thành việc cụ thể."
+saturn:   # chỗ hay sợ, phải tập lâu mới vững
+  - "Bạn ngại bắt đầu vì sợ sai. Làm thử bản nhỏ trước, đừng chờ đủ tự tin."
+  - "Bạn hay lo thiếu tiền dù đang đủ. Để dành một số cố định mỗi tháng, phần còn lại cho phép mình tiêu."
+  - "Bạn ngại phát biểu vì sợ nói sai. Viết trước ba ý rồi nói đúng ba ý đó."
+  - "Bạn quen tự lo từ nhỏ, khó nhận sự chăm sóc. Khi người nhà ngỏ ý giúp, nhận một lần."
+  - "Bạn ngại đưa việc mình làm ra vì sợ bị chê. Cho một người tin được xem trước."
+  - "Bạn ôm việc vì sợ người khác làm không kỹ. Mỗi tuần giao đi một việc và không sửa lại."
+  - "Bạn coi lời hứa là chuyện lớn nên cưới hỏi, làm chung thường chậm. Chậm cũng được, miễn nói rõ ý mình với người kia."
+  - "Bạn khó tin người và khó buông chuyện cũ. Viết chuyện đó ra, còn làm được gì thì làm, không thì thôi hẳn."
+  - "Bạn học nghiêm túc và khó đổi điều đã tin. Mỗi năm đọc một cuốn sách trái ý mình."
+  - "Bạn có kỷ luật và chịu được đường dài, vì đây là cung của chính Sao Thổ. Đừng lấy công việc làm thước đo duy nhất cho mình."
+  - "Bạn giữ nguyên tắc trong nhóm, có lúc cứng. Hỏi ý mọi người trước khi đặt luật."
+  - "Bạn hay lo những điều không rõ là gì. Viết nỗi lo thành một việc cụ thể rồi làm việc đó."
 
-# Hành tinh thế hệ: cùng cung với cả lứa sinh trong nhiều năm — chỉ nói nét chung của thế hệ.
+# Ba sao chậm: cả lứa sinh cùng nhiều năm có chung vị trí này, nên không bịa ra nét riêng cho từng người.
 the_he:
-  uranus: ["đổi mới bằng hành động", "đổi mới về tiền bạc, giá trị", "đổi mới về thông tin, giao tiếp", "đổi mới về gia đình",
-           "đổi mới trong sáng tạo, tình yêu", "đổi mới trong công việc, sức khỏe", "đổi mới trong quan hệ, hôn nhân",
-           "đổi mới về tình dục, quyền lực", "đổi mới về niềm tin, giáo dục", "đổi mới về cơ cấu xã hội",
-           "đổi mới công nghệ, cộng đồng", "đổi mới về tinh thần, nghệ thuật"]
-  neptune: ["lý tưởng về sự tiên phong", "lý tưởng về giá trị vật chất", "lý tưởng về tri thức", "lý tưởng về quê hương, gia đình",
-            "lý tưởng về sáng tạo, tình yêu", "lý tưởng về phục vụ, sức khỏe", "lý tưởng về hòa bình, quan hệ",
-            "lý tưởng về chiều sâu tâm linh", "lý tưởng về tự do, niềm tin", "lý tưởng về trật tự, thể chế",
-            "lý tưởng về nhân loại, công nghệ", "lý tưởng về tâm linh, nghệ thuật"]
-  pluto: ["chuyển hóa bằng hành động", "chuyển hóa về tài nguyên", "chuyển hóa về thông tin", "chuyển hóa về gia đình, quốc gia",
-          "chuyển hóa trong sáng tạo, cá nhân", "chuyển hóa trong công việc, sức khỏe", "chuyển hóa trong quan hệ, công lý",
-          "chuyển hóa sâu sắc về tâm lý, quyền lực", "chuyển hóa niềm tin, tôn giáo", "chuyển hóa thể chế, quyền lực xã hội",
-          "chuyển hóa công nghệ, cộng đồng", "chuyển hóa tâm linh"]
+  uranus: "Sao này ở mỗi cung khoảng 7 năm nên bạn bè cùng lứa đều giống bạn. Nét riêng của bạn nằm ở dòng nhà ngay dưới."
+  neptune: "Sao này ở mỗi cung khoảng 14 năm nên cả lứa đều giống bạn. Nét riêng của bạn nằm ở dòng nhà ngay dưới."
+  pluto: "Sao này ở mỗi cung hơn 10 năm, có cung tới 30 năm, nên cả một thế hệ giống bạn. Nét riêng của bạn nằm ở dòng nhà ngay dưới."
 
-node:  # Nút Bắc trong cung — hướng cần phát triển
-  - "học cách tự đứng ra, dám làm theo ý mình"
-  - "học cách xây dựng sự ổn định và tự tạo giá trị cho mình"
-  - "học cách lắng nghe, tò mò và trao đổi cởi mở"
-  - "học cách mở lòng, chăm sóc và đón nhận tình cảm"
-  - "học cách tự tin thể hiện bản thân, sáng tạo"
-  - "học cách làm việc cụ thể, chăm chút từng chi tiết"
-  - "học cách hợp tác, nhường nhịn và cân bằng với người khác"
-  - "học cách buông bỏ, chia sẻ và chuyển hóa"
-  - "học cách mở rộng tầm nhìn, tìm ý nghĩa lớn hơn"
-  - "học cách nhận trách nhiệm và xây dựng mục tiêu dài hạn"
-  - "học cách đóng góp cho cộng đồng, sống vì điều lớn hơn bản thân"
-  - "học cách tin vào trực giác, sống bao dung và buông kiểm soát"
+node:  # Nút Bắc trong cung: [điều nên tập, thói quen cũ của cung đối diện]
+  - ["tự chọn mà không hỏi hết mọi người", "chờ ý người khác rồi mới quyết"]
+  - ["tự kiếm và tự giữ tiền của mình, sống đều đặn", "cuốn vào chuyện và tiền của người khác"]
+  - ["hỏi và nghe trước khi kết luận", "tin là mình đã biết rồi"]
+  - ["nói ra mình cần gì và dành giờ cho người nhà", "lấy công việc để tránh chuyện tình cảm"]
+  - ["đưa việc mình làm ra cho người khác xem", "đứng lẫn trong nhóm và giữ khoảng cách"]
+  - ["làm theo lịch, xong từng việc nhỏ", "mơ rồi để đó"]
+  - ["hỏi ý người kia trước khi quyết", "làm một mình cho nhanh"]
+  - ["nói thật với người thân và chia sẻ chuyện tiền", "giữ khư khư thứ đang có"]
+  - ["học một thứ tới nơi, đi xa để nhìn rộng hơn", "biết mỗi thứ một ít"]
+  - ["nhận trách nhiệm và đặt mục tiêu vài năm", "lui về nhà mỗi khi gặp khó"]
+  - ["góp sức cho nhóm mà không cần được nhắc tên", "làm để được khen"]
+  - ["tin cảm nhận của mình và chấp nhận việc chưa hoàn hảo", "kiểm tra và lo từng chi tiết"]
