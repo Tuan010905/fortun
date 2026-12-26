@@ -3,9 +3,8 @@
 import { BAN_TINH } from "@/lib/engine";
 import { useEffect, useState } from "react";
 import ScoreDial, { ScoreNote } from "./ScoreDial";
-import { Action, api, Birth, ChartResponse, YearForecast, YearResponse } from "@/lib/api";
-import { Paragraph, RichText } from "./Narrative";
-import { ScoreBar } from "./PalacePanel";
+import { api, Birth, ChartResponse, MocThang, VanNam, YearForecast, YearResponse } from "@/lib/api";
+import { RichText } from "./Narrative";
 import SaoHan from "./SaoHan";
 import { KeyFacts, Sources } from "./Section";
 
@@ -50,22 +49,65 @@ function Lifetime({ data, stories, birthYear, year, onPick, onHighlight }: {
   );
 }
 
-function Actions({ nen, tranh }: { nen: Action[]; tranh: Action[] }) {
+const dm = (s: string) => `${Number(s.slice(8, 10))}/${Number(s.slice(5, 7))}`;
+
+/** Tên tháng bấm được, mở thẳng sang Vận tháng. */
+function CacThang({ ds, onMonth }: { ds: MocThang[]; onMonth: (label: string) => void }) {
   return (
-    <div className="grid sm:grid-cols-2 gap-3 text-sm">
-      <div className="rounded-lg bg-good-soft p-3 grid gap-2">
-        <div className="font-semibold text-good">✓ Nên</div>
-        {nen.length ? nen.map((a, i) => (
-          <div key={i}><div>{a.text}</div><div className="text-xs text-muted">Căn cứ: {a.reason}</div></div>
-        )) : <div className="text-muted">Không có tín hiệu nổi bật.</div>}
-      </div>
-      <div className="rounded-lg bg-bad-soft p-3 grid gap-2">
-        <div className="font-semibold text-bad">⚠ Cần lưu ý</div>
-        {tranh.length ? tranh.map((a, i) => (
-          <div key={i}><div>{a.text}</div><div className="text-xs text-muted">Căn cứ: {a.reason}</div></div>
-        )) : <div className="text-muted">Không có tín hiệu nổi bật.</div>}
-      </div>
-    </div>
+    <>
+      {ds.map((m, i) => (
+        <span key={m.label}>{i ? ", " : ""}
+          <button type="button" className="underline decoration-line underline-offset-4 tabular-nums" onClick={() => onMonth(m.label)}>
+            {m.label.toLowerCase()} âm ({dm(m.solar_start)}–{dm(m.solar_end)})
+          </button>
+        </span>
+      ))}
+    </>
+  );
+}
+
+function TungMang({ d, onMonth, onHighlight }: {
+  d: VanNam; onMonth: (label: string) => void; onHighlight: (h: { positions: number[]; stars: string[] }) => void;
+}) {
+  return (
+    <section className="card px-5 sm:px-6 py-2" aria-label={`Từng mảng năm ${d.year}`}>
+      {d.mang.map((x, i) => (
+        <div key={x.key} className={`grid gap-2 py-4 ${i ? "border-t border-line" : ""}`}>
+          <div className="flex items-baseline justify-between gap-3">
+            <h4 className="font-serif font-bold text-lg leading-snug">{x.ten}</h4>
+            <div className="text-sm whitespace-nowrap"><b className="text-xl font-serif tabular-nums" style={{ color: tone(x.score) }}>{x.score}</b> <span className="text-muted">{x.rating}</span></div>
+          </div>
+          <p className="leading-relaxed">{x.text}</p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
+            <dt className="font-semibold text-good">Nên</dt>
+            <dd>{x.nen.viec}.{x.nen.thang.length > 0 && <> {x.muc === "giu" ? "Tháng dễ thở nhất" : "Hợp nhất"}: <CacThang ds={x.nen.thang} onMonth={onMonth} />.</>}</dd>
+            <dt className="font-semibold text-bad">Tránh</dt>
+            <dd>{x.tranh.viec[0].toUpperCase() + x.tranh.viec.slice(1)}{x.tranh.thang.length > 0 && <>, nhất là <CacThang ds={x.tranh.thang} onMonth={onMonth} /></>}.</dd>
+          </dl>
+          {x.dan_gian && <p className="text-sm text-muted">{x.dan_gian}</p>}
+          <button type="button" className="text-xs text-muted text-left" title="Bấm để xem căn cứ trên lá số" onClick={() => onHighlight({ positions: x.pos, stars: [] })}>Căn cứ: {x.can_cu}.</button>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function ChuyenKhac({ d, onHighlight }: { d: VanNam; onHighlight: (h: { positions: number[]; stars: string[] }) => void }) {
+  if (!d.khac.length) return null;
+  return (
+    <section className="card p-5 grid gap-4">
+      <h3 className="font-serif font-bold text-lg">Những chuyện khác trong năm {d.year}</h3>
+      {d.khac.map((x) => (
+        <button key={x.cung} type="button" className="text-left border-l-2 pl-4 grid gap-0.5" title="Bấm để xem căn cứ trên lá số"
+          style={{ borderColor: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--gold)" }}
+          onClick={() => onHighlight({ positions: [x.pos], stars: [] })}>
+          <span className="font-semibold">{x.ten}</span>
+          <span className="leading-relaxed">{x.text}</span>
+          <span className="text-sm flex gap-2"><span aria-hidden="true" className="text-gold">→</span><span>{x.lam}.</span></span>
+          <span className="text-xs text-muted">Căn cứ: {x.can_cu}.</span>
+        </button>
+      ))}
+    </section>
   );
 }
 
@@ -105,7 +147,8 @@ export default function Forecast({
 
   const y = data?.year;
   const sh = data?.sao_han;
-  const best = data?.months.length ? [...data.months].sort((a, b) => b.score - a.score)[0] : null;
+  const nam = data?.nam;
+  const best = nam?.thang.tot;
   return (
     <div className="grid grid-cols-1 gap-4">
       {/* Chọn năm xem — mọi phần bên dưới đi từ rộng tới hẹp: cả đời → năm → tháng → ngày */}
@@ -126,8 +169,8 @@ export default function Forecast({
           { label: "Đại vận", value: `Cung ${y.dai_van_cung}`, note: y.dai_van ? `${y.dai_van[0]}–${y.dai_van[1]} tuổi` : undefined },
           ...(sh && !("chua_sinh" in sh && sh.chua_sinh) ? [{ label: "Sao hạn", value: sh.sao.ten,
             note: [sh.han?.ten, sh.tam_tai.pham ? "Tam Tai" : null, sh.kim_lau.pham ? "Kim Lâu" : null].filter(Boolean).join(" · ") || "Không phạm Tam Tai, Kim Lâu" }] : []),
-          ...(best ? [{ label: "Tháng thuận nhất", value: best.label, score: best.score,
-            note: `${best.score}/100 · từ ${best.solar_start.slice(8, 10)}/${best.solar_start.slice(5, 7)}` }] : []),
+          ...(best ? [{ label: nam.con_lai ? "Tháng thuận nhất còn lại" : "Tháng thuận nhất", value: best.label, score: best.score,
+            note: `${best.score}/100 · ${dm(best.solar_start)}–${dm(best.solar_end)}` }] : []),
         ]} />
       )}
 
@@ -149,22 +192,22 @@ export default function Forecast({
                 <ScoreNote />
               </div>
             </div>
-            {data && data.year_story.length > 0 && (
-              <div className="grid gap-2">
-                <h4 className="font-serif font-bold">Luận giải năm {year}</h4>
-                {data.year_story.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} />)}
+            {nam && (
+              <div className="grid gap-1.5">
+                <p className="leading-relaxed font-semibold">{nam.chot}</p>
+                <p className="leading-relaxed">{nam.de_tai}</p>
+                {nam.con_lai && <p className="text-sm text-muted">Năm {year} đang trôi, nên phần dưới chỉ nói những tháng còn lại.</p>}
               </div>
             )}
-            <div className="grid gap-2">
-              {Object.entries(y.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
-            </div>
-            <Actions nen={y.actions.nen} tranh={y.actions.tranh} />
             {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled} onClick={() => onAskAI("nam", year)}>
               ✦ Luận chi tiết năm {year} bằng AI
             </button>}
           </>
         )}
       </div>
+
+      {nam && nam.year === year && <TungMang d={nam} onMonth={(l) => onMonth(year, l)} onHighlight={onHighlight} />}
+      {nam && nam.year === year && <ChuyenKhac d={nam} onHighlight={onHighlight} />}
 
       {data?.sao_han && <SaoHan d={data.sao_han} />}
 
@@ -188,11 +231,12 @@ export default function Forecast({
         </div>
       )}
 
-      <Sources method="Điểm năm = Đại vận 35% + Lưu Thái Tuế 35% + Tiểu vận 30%, mỗi phần là điểm cung tương ứng khi có sao lưu năm."
+      <Sources method="Điểm năm = Đại vận 35% + Lưu Thái Tuế 35% + Tiểu vận 30%, mỗi phần là điểm cung tương ứng khi có sao lưu năm. Điểm từng mảng: cung Thái Tuế đọc như cung Mệnh của năm, lấy trung bình cung xoay theo năm và cung gốc cùng tên. Tháng nên làm, tháng nên tránh là tháng mảng ấy cao nhất, thấp nhất ở Vận tháng."
         items={[
           "Đại vận, tiểu vận, lưu niên: Tử Vi Đẩu Số Nam phái.",
           "Sao hạn (Cửu Diệu), 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc: tín ngưỡng dân gian Việt Nam — hệ thống khác Tử Vi, đối chiếu nhiều nguồn lịch vạn niên.",
-          "Tỉ lệ 35/35/30 là quy ước của ForTun, chưa hiệu chỉnh bằng dữ liệu thật.",
+          "Lời luận và việc nên làm do ForTun viết theo nghĩa truyền thống của sao. Tỉ lệ 35/35/30 là quy ước của ForTun, chưa kiểm chứng bằng dữ liệu thật.",
+          "Sức khỏe và tiền bạc chỉ để tham khảo, không thay bác sĩ hay người tư vấn tài chính.",
         ]} />
     </div>
   );

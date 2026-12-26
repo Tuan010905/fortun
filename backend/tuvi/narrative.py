@@ -450,36 +450,6 @@ class Narrator:
                         "basis": {"positions": [pos], "stars": mains}})
         return out
 
-    def year_story(self, fc: dict) -> list[dict]:
-        """Diễn giải vận năm từ kết quả forecast.year_forecast."""
-        c = self.c
-        out = []
-        tt = fc["thai_tue_pos"]
-        out.append(_p(f"Năm {fc['year']} ({fc['can_chi']}), Thái Tuế đóng tại cung **{c.palaces[tt].name}** "
-                      f"({self.star_desc(tt)}), nên chủ đề nổi bật của năm là "
-                      f"{DOMAINS[DOMAIN_OF_CUNG[c.palaces[tt].name]].lower()}. Bạn đang ở đại vận cung "
-                      f"**{fc['dai_van_cung']}**, tiểu vận tại cung **{fc['tieu_van_cung']}**.",
-                      [tt, fc["tieu_van_pos"]] + ([fc["dai_van_pos"]] if fc["dai_van_pos"] is not None else []), [], 0))
-        for s in fc["luu_stars"]:
-            if s["base"] not in ("Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"):
-                continue
-            cung = c.palaces[s["pos"]].name
-            dom = DOMAIN_OF_CUNG[cung]
-            m = self.minor.get(s["base"], {})
-            eff = (f"trong năm này {m[dom]}" if m.get(dom) else
-                   f"năm nay chuyện {DOMAINS[dom].lower()} mang dấu ấn {m.get('chung', '')}")
-            out.append(_p(f"Vì Can năm {fc['can_chi'].split()[0]} khiến **{s.get('target')} hóa {s['base'].split()[1]}** "
-                          f"rơi vào cung {cung} của bạn, nên {eff}.", [s["pos"]], [s.get("target", "")],
-                          -1 if s["base"] == "Hóa Kỵ" else 1))
-        for name, label in (("Lộc Tồn", "có lộc, thu nhập ổn định hơn ở"), ("Thiên Mã", "có sự di chuyển, thay đổi ở"),
-                            ("Kình Dương", "dễ có cạnh tranh, va chạm ở"), ("Đà La", "dễ chậm trễ, dây dưa ở")):
-            s = next((x for x in fc["luu_stars"] if x["base"] == name), None)
-            if s:
-                cung = c.palaces[s["pos"]].name
-                out.append(_p(f"Lưu {name} vào cung {cung}: năm nay {label} chuyện {DOMAINS[DOMAIN_OF_CUNG[cung]].lower()}.",
-                              [s["pos"]], [], -1 if name in ("Kình Dương", "Đà La") else 1))
-        return out
-
 
 def detailed_reading(chart: Chart, cur_year: int, context: Context | None = None) -> dict:
     n = Narrator(chart, context)

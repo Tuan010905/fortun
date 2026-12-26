@@ -76,7 +76,8 @@ export default function Home() {
     try {
       const y = meta?.current_year ?? new Date().getFullYear();
       const d = await api.year(birth, y);
-      setReportYear({ year: y, can_chi: d.year.can_chi, score: d.year.score, label: d.year.label, story: d.year_story, months: d.months, sao_han: d.sao_han });
+      setReportYear({ year: y, can_chi: d.year.can_chi, score: d.year.score, label: d.year.label, story: d.year_story, months: d.months, sao_han: d.sao_han,
+        chot: Object.fromEntries((d.nam?.tung_thang ?? []).map((t) => [t.label, t.chot])) });
       setReportNum(await api.numerology(birth, y).catch(() => null));
     } catch {
       setReportYear(null);

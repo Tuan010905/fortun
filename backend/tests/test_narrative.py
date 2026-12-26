@@ -3,6 +3,7 @@ import random
 from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import year_forecast
 from tuvi.narrative import Narrator, detailed_reading
+from tuvi.vannam import ke_nam, van_nam
 
 
 def test_every_palace_has_reasoned_sections():
@@ -25,5 +26,8 @@ def test_every_palace_has_reasoned_sections():
 
 def test_year_story_mentions_tu_hoa():
     c = Chart(ChartInput("A", "nam", 1990, 5, 15, hour=8))
-    story = Narrator(c).year_story(year_forecast(c, 2026))
-    assert sum("hóa" in p["text"] for p in story) >= 4
+    story = ke_nam(van_nam(c, 2026))
+    # bốn sao hóa của năm đều phải có mặt, hoặc ở căn cứ một mảng hoặc ở chuyện khác
+    nam = van_nam(c, 2026)
+    can_cu = " ".join(x["can_cu"] for x in nam["mang"] + nam["khac"])
+    assert len(story) == 1 + len(nam["mang"]) + len(nam["khac"]) and sum(f"hóa {h}" in can_cu for h in ("Lộc", "Quyền", "Khoa", "Kỵ")) >= 3

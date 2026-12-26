@@ -1,0 +1,204 @@
+# Vận năm. ForTun tự viết theo nghĩa truyền thống của sao và cung, nói thẳng điều dễ xảy ra và việc nên làm trong năm.
+# Chọn câu theo hoàn cảnh: hoc_sinh, nhan_vien, quan_ly, kinh_doanh, tu_do, chua_di_lam, nghi_huu; doc_than, dang_yeu, da_ket_hon, ly_hon; không rõ thì lấy «chung».
+# Khám bệnh không bao giờ gắn với tháng tốt, tháng xấu.
+
+# điều dễ xảy ra khi sao ấy đi vào mảng này; sao không có ở đây thì lấy câu của van_thang.yaml
+sao:
+  Hóa Lộc:
+    cong_viec: {chung: việc trôi hơn và có thêm cơ hội, nhan_vien: "dễ có tăng lương, thưởng hoặc lời mời chỗ mới", quan_ly: "nhóm của bạn dễ được thêm người, thêm ngân sách", kinh_doanh: "khách mới tìm tới, đơn về đều hơn", tu_do: khách cũ giới thiệu thêm khách mới, chua_di_lam: dễ có nơi gọi đi làm, nghi_huu: có người mời làm lại nghề cũ hoặc lo việc chung}
+    hoc: {chung: học vào hơn và dễ gặp thầy hợp}
+    tien: {chung: có thêm một nguồn thu hoặc khoản chờ lâu về tới tay, kinh_doanh: "tiền hàng về nhanh, công nợ dễ thu", nghi_huu: "có khoản được biếu, được chia hoặc được trả lại"}
+    tinh_cam: {chung: hai bên dễ chiều nhau và dễ mở lời, doc_than: dễ gặp người hợp qua bạn bè hoặc công việc, ly_hon: có người mới quan tâm thật lòng, dang_yeu: "hai người hợp ý, dễ tính chuyện xa hơn", da_ket_hon: "vợ chồng thuận, nhà dễ có tin vui"}
+    suc_khoe: {chung: "ăn ngủ khá, người có sức"}
+    nha: {chung: "nhà thêm đồ, thêm người hoặc có tin vui"}
+  Hóa Quyền:
+    cong_viec: {chung: tiếng nói của bạn nặng hơn, nhan_vien: dễ được giao quyền hoặc dẫn một nhóm nhỏ, quan_ly: "được giao thêm quyền, kèm thêm người phải lo", kinh_doanh: bạn nắm được giá và điều kiện với đối tác, tu_do: "bạn được quyền chọn khách, chọn việc", chua_di_lam: đi phỏng vấn nói chắc và dễ được nhớ, nghi_huu: được mời đứng ra lo một việc chung}
+    hoc: {chung: "ý chí mạnh, chịu được áp lực thi cử"}
+    tien: {chung: "mặc cả được lương, giá hoặc điều khoản", nghi_huu: tiền trong nhà do bạn quyết}
+    tinh_cam: {chung: "hai bên dám nói rõ mình muốn gì, nhưng dễ giành phần quyết", doc_than: "bạn chủ động thì dễ thành, ngồi chờ thì dễ lỡ", ly_hon: "bạn tự quyết được chuyện của mình, ít bị ai kéo lại"}
+    suc_khoe: {chung: sức bật tốt nhưng dễ gắng quá}
+    nha: {chung: việc nhà có người đứng ra quyết}
+  Hóa Khoa:
+    cong_viec: {chung: được ghi nhận và giấy tờ đi thuận, nhan_vien: "được ghi nhận, hợp thi chứng chỉ hoặc nộp hồ sơ lên bậc", quan_ly: "được ghi nhận, tiếng tốt lan sang phòng khác", kinh_doanh: "tên tuổi được biết tới, giấy phép và thủ tục đi thuận", tu_do: người trong nghề nhắc tới bạn nhiều hơn, chua_di_lam: "hồ sơ được đọc kỹ, hợp nơi xét bằng cấp", nghi_huu: được hỏi ý kiến và được nể}
+    hoc: {chung: "thi cử sáng sủa, bài vở gọn"}
+    tien: {chung: tiền tới qua giấy tờ rõ ràng và uy tín}
+    tinh_cam: {chung: chuyện cũ dễ gỡ bằng một lời tử tế, doc_than: dễ gặp người tử tế qua thầy cô hoặc người quen}
+    suc_khoe: {chung: "dễ gặp đúng thầy, đúng thuốc"}
+    nha: {chung: giấy tờ nhà cửa dễ xong}
+  Hóa Kỵ:
+    cong_viec: {chung: "dễ bị hiểu sai, việc phải làm lại hoặc vướng thủ tục", quan_ly: "người dưới làm sót, bạn phải đứng ra chịu", kinh_doanh: "dễ có đơn bị trả lại, khách nợ hoặc vướng giấy phép", tu_do: khách dễ đổi ý giữa chừng hoặc chậm trả tiền, chua_di_lam: hồ sơ dễ thiếu giấy hoặc chờ lâu không hồi âm, nghi_huu: dễ mệt vì ôm việc của người khác}
+    hoc: {chung: dễ rối và mất tập trung vì chuyện ngoài lề}
+    tien: {chung: tiền dễ kẹt hoặc phải chi vì chuyện ngoài dự tính, kinh_doanh: vốn dễ kẹt ở hàng tồn hoặc công nợ, nghi_huu: dễ mất tiền vì tin lời người quen}
+    tinh_cam: {chung: dễ suy diễn rồi giận nhau lâu, doc_than: dễ thích người chưa sẵn sàng hoặc hiểu sai ý nhau, ly_hon: chuyện cũ dễ quay lại làm phiền}
+    suc_khoe: {chung: "bệnh cũ dễ tái lại, ngủ kém"}
+    nha: {chung: việc nhà dây dưa hoặc phát sinh hỏng hóc}
+  Lộc Tồn:
+    cong_viec: {chung: việc đều và chắc chỗ, kinh_doanh: khách quen giữ doanh thu đều, tu_do: khách quen giữ thu nhập đều, chua_di_lam: dễ có việc ổn định hơn là việc lương cao, nghi_huu: "nhịp sống đều, ít việc bất ngờ"}
+    tinh_cam: {chung: tình cảm ổn nhưng ít lời, doc_than: "người hợp là người tới chậm, ít nói"}
+  Kình Dương:
+    cong_viec: {chung: có người cạnh tranh thẳng mặt, nhan_vien: có người tranh vị trí hoặc bắt lỗi bạn trước mặt người khác, kinh_doanh: đối thủ hạ giá hoặc chen khách, tu_do: dễ bị ép giá hoặc bị giành khách, chua_di_lam: một chỗ làm nhiều người giành, nghi_huu: dễ cãi nhau vì nguyên tắc}
+    hoc: {chung: dễ bị so sánh với bạn khác}
+    tinh_cam: {chung: lời qua tiếng lại dễ thành tổn thương, doc_than: dễ dính vào người hiếu thắng hoặc người đã có đôi}
+  Đà La:
+    cong_viec: {chung: "việc chậm, hay bị hẹn lại", kinh_doanh: "giao hàng, thủ tục chậm hơn hẹn", tu_do: khách duyệt lâu và sửa nhiều lần, chua_di_lam: "phải nộp nhiều nơi, qua nhiều vòng", nghi_huu: việc nhờ người khác hay bị trễ}
+    tinh_cam: {chung: "chuyện khó nói để lâu thành nặng", doc_than: quen lâu mà chưa rõ là gì của nhau}
+  Tả Hữu:
+    tinh_cam: {chung: bạn bè hai bên đỡ cho chuyện tình cảm, doc_than: "bạn bè dễ mai mối, dẫn người mới tới"}
+  Thiên Mã:
+    tinh_cam: {chung: dễ xa nhau một thời gian hoặc gặp nhau ở nơi mới, doc_than: dễ quen người ở xa hoặc ở nơi mới}
+  Đào Hồng:
+    cong_viec: {chung: được lòng khách và đồng nghiệp, nghi_huu: "được lòng mọi người, hay được rủ đi chơi", chua_di_lam: dễ được lòng người phỏng vấn}
+
+# việc của năm. lam: chọn theo mức của mảng; tranh: điều không nên, nhất là ở tháng yếu
+viec:
+  cong_viec:
+    lam:
+      chung: {thuan: Xin một việc lớn hơn hoặc mức thù lao cao hơn, binh: Chốt một mục tiêu đo được cho nửa năm, giu: "Giữ việc đang có, xin chốt phạm vi và hạn bằng văn bản"}
+      hoc_sinh: {thuan: "Đăng ký một kỳ thi, chứng chỉ hoặc cuộc thi trong trường", binh: "Chọn một môn yếu, học lại từ đầu trong một tháng", giu: Bớt một hoạt động phụ để giữ điểm các môn chính}
+      nhan_vien: {thuan: "Hẹn riêng sếp nói chuyện lương hoặc vị trí, mang theo ba kết quả có số", binh: Nhận một việc vừa sức mà cấp trên của sếp nhìn thấy, giu: "Giữ chỗ đang làm, xin chốt phạm vi và hạn việc bằng email"}
+      quan_ly: {thuan: Xin thêm người hoặc ngân sách cho một mục tiêu đo được, binh: "Giao hẳn một việc cho người dưới, chỉ kiểm tra theo mốc", giu: Gỡ xong một chỗ nghẽn trong nhóm rồi hãy nhận thêm việc}
+      kinh_doanh: {thuan: "Mở thêm một kênh bán hoặc một mặt hàng, chạy thử với số vốn nhỏ", binh: "Gọi lại khách cũ, hỏi họ đang cần thêm gì", giu: "Cắt món bán chậm, giữ tiền mặt đủ ba tháng chi phí"}
+      tu_do: {thuan: "Báo giá cao hơn cho khách mới, xin khách cũ giới thiệu", binh: Làm lại hồ sơ năng lực với ba việc tốt nhất gần đây, giu: "Giữ hai khách trả tiền đúng hẹn nhất, bớt khách hay đổi ý"}
+      chua_di_lam: {thuan: "Dồn một đợt nộp hồ sơ, mỗi tuần năm nơi, nhờ người quen giới thiệu", binh: Học xong một kỹ năng mà ba tin tuyển dụng gần đây cùng đòi, giu: Nhận việc tạm hoặc học nghề để không trống lâu}
+      nghi_huu: {thuan: Nhận dạy nghề hoặc lo một việc chung của hội, binh: Giữ một việc đều mỗi tuần để có nhịp, giu: "Từ chối bớt việc nhờ vả, giữ sức cho nhà mình"}
+    tranh:
+      chung: bỏ việc đang làm khi chưa có chỗ mới
+      hoc_sinh: "đổi ngành, đổi lớp hoặc bỏ thi vì một phút chán"
+      quan_ly: thay người hàng loạt hoặc hứa hạn quá gấp với cấp trên
+      kinh_doanh: ký thuê mặt bằng dài hạn hoặc gom hàng lớn
+      tu_do: bắt tay làm khi chưa nhận cọc
+      chua_di_lam: nộp tiền cho nơi hứa có việc ngay
+      nghi_huu: đứng tên giúp hoặc giữ tiền chung cho người khác
+  tien:
+    lam:
+      chung: {thuan: "Chốt một nguồn thu thêm, tiền về thì để dành ngay một phần mười", binh: Cắt một khoản chi hằng tháng không còn dùng, giu: Để dành đủ ba tháng chi tiêu rồi hãy mua món lớn}
+      hoc_sinh: {thuan: Nhận một việc làm thêm không đụng giờ học, binh: "Ghi lại mọi khoản chi trong một tháng", giu: "Không vay để mua đồ, không góp vốn theo bạn"}
+      kinh_doanh: {thuan: "Thu hết công nợ cũ, báo giá mới cho đơn sắp tới", binh: Tách tiền nhà và tiền hàng thành hai tài khoản, giu: "Bớt bán chịu, đơn lớn thì nhận cọc trước"}
+      tu_do: {thuan: "Tăng giá cho hợp đồng mới, xin trả trước một nửa", binh: "Để riêng tiền thuế và tiền dự phòng ngay khi nhận tiền", giu: Để dành đủ ba tháng chi tiêu rồi hãy mua đồ nghề mới}
+      nghi_huu: {thuan: "Rà lại sổ tiết kiệm, gom các khoản lẻ về một chỗ", binh: Lập một trang giấy ghi hết tiền gửi và giấy tờ, giu: Khoản chuyển lớn thì để người nhà cùng xem trước}
+    tranh:
+      chung: "cho vay, bảo lãnh, góp vốn theo lời kể"
+      kinh_doanh: vay thêm để gom hàng hoặc bán chịu cho khách mới
+      nghi_huu: đưa tiền tiết kiệm cho người lạ gọi điện mời
+  tinh_cam:
+    lam:
+      chung: {thuan: Nói ra điều mình muốn ở mối quan hệ này, binh: "Giữ một buổi tối mỗi tuần cho người mình thương", giu: Nói cho xong một chuyện còn né}
+      doc_than: {thuan: "Nhờ hai người quen giới thiệu, mỗi tháng đi gặp thật ít nhất một người", binh: Vào một lớp học hoặc một nhóm có lịch gặp đều, giu: Dọn xong chuyện cũ rồi hãy bắt đầu chuyện mới}
+      ly_hon: {thuan: "Nhận lời giới thiệu khi đã thấy sẵn sàng", binh: Vào một lớp học hoặc một nhóm có lịch gặp đều, giu: Chốt cho xong giấy tờ hoặc lịch thăm con còn dở}
+      dang_yeu: {thuan: "Đưa nhau về ra mắt, bàn chuyện cưới bằng ngày tháng cụ thể", binh: Đi một chuyến ngắn hai người để hiểu nếp của nhau, giu: "Nói thẳng một chuyện còn né, rồi hãy bàn xa hơn"}
+      da_ket_hon: {thuan: "Cùng chốt một kế hoạch chung: chuyến đi, khoản tiết kiệm hoặc chuyện con", binh: Giữ một buổi tối mỗi tuần chỉ có hai người, giu: "Chia lại việc nhà và tiền nhà cho rõ, đừng để thành chuyện giận"}
+    tranh:
+      chung: quyết chuyện lớn lúc đang giận
+      doc_than: hứa hẹn nghiêm túc khi mới quen dưới ba tháng
+      ly_hon: quay lại vì buồn khi chuyện cũ chưa gỡ
+      dang_yeu: chốt cưới hoặc chia tay lúc đang giận
+      da_ket_hon: giấu nhau một khoản tiền hoặc một cuộc hẹn
+  suc_khoe:
+    lam:
+      chung: {thuan: "Bắt đầu một môn vận động ngay lúc đang có sức, ba buổi mỗi tuần", binh: "Giữ giờ ngủ cố định, khám tổng quát một lần trong năm", giu: "Khám tổng quát sớm. Có triệu chứng thì đi ngay, không chờ tháng tốt"}
+      hoc_sinh: {thuan: "Chọn một môn thể thao, tập đều ba buổi mỗi tuần", binh: "Ngủ trước 23h và ăn sáng đủ", giu: Đau hoặc mất ngủ kéo dài thì nói với bố mẹ để đi khám ngay}
+      nghi_huu: {thuan: "Đi bộ mỗi sáng, rủ thêm một người đi cùng", binh: "Khám đúng hẹn, uống thuốc đúng đơn", giu: "Khám sớm. Có triệu chứng thì đi ngay, không chờ tháng tốt"}
+    tranh:
+      chung: thức khuya nhiều đêm liền hoặc lái xe đường dài lúc mệt
+      hoc_sinh: thức khuya chơi game hoặc học dồn sát kỳ thi
+      nghi_huu: "leo trèo, bê nặng hoặc tự đổi thuốc"
+  nha:
+    lam:
+      chung: {thuan: "Làm việc nhà lớn đã tính sẵn: mua đồ lớn, sửa nhà hoặc đổi chỗ ở", binh: "Rà lại giấy tờ nhà hoặc hợp đồng thuê, sửa chỗ hỏng nhỏ", giu: "Kiểm tra điện nước và giấy tờ nhà, việc xây sửa lớn thì hỏi thêm người có nghề"}
+      hoc_sinh: {thuan: "Dọn lại góc học, xin sắm thứ đang thiếu", binh: Nhận cố định một việc nhà, giu: "Giữ gìn đồ đạc, ra khỏi nhà thì khóa cửa"}
+    tranh:
+      chung: đặt cọc nhà đất khi chưa xem sổ gốc và quy hoạch
+      hoc_sinh: cho người lạ vào nhà khi ở một mình
+
+# bảy cung còn lại. loc: Hóa Lộc, Lộc Tồn; quyen, khoa, ky; va: Kình Dương; cham: Đà La; dong: Thiên Mã. Mỗi ô: [điều dễ xảy ra, việc nên làm]
+cung_khac:
+  Mệnh:
+    ten: Bản thân
+    loc: [có người tìm tới mời việc hoặc mời hợp tác, Nói rõ điều mình muốn với ba người có thể giúp]
+    quyen: [bạn có thế tự quyết nhiều việc, "Chọn một việc của riêng mình và quyết cho xong"]
+    khoa: ["tên bạn được nhắc tới, gặp khó dễ có người gỡ", "Làm lại hồ sơ cá nhân, bằng cấp cho đầy đủ"]
+    ky: [dễ bực bội và tự làm khó mình, Việc lớn thì để qua một đêm rồi hãy trả lời]
+    va: ["dễ nóng tính, dễ va quệt tay chân", "Bớt hơn thua, cẩn thận xe cộ và dao kéo"]
+    cham: ["hay do dự, việc của mình bị kéo dài", Mỗi tháng chốt đúng một việc của mình]
+    dong: ["có dịp đổi chỗ, đổi việc hoặc đi xa", Kiểm tra giấy tờ cá nhân còn hạn]
+  Phụ Mẫu:
+    ten: "Cha mẹ, người trên, giấy tờ"
+    loc: [cha mẹ hoặc người trên giúp được việc thật, Mở lời nhờ người trên đúng một việc cụ thể]
+    quyen: [người trên muốn quyết thay bạn, "Hỏi ý trước khi làm, đừng để tới lúc cãi nhau"]
+    khoa: ["hồ sơ, bằng cấp, giấy xin phép dễ được duyệt", Nộp cho xong giấy tờ còn treo]
+    ky: [dễ vướng giấy tờ hoặc mất lòng người trên, "Giữ bản sao mọi giấy tờ, về thăm cha mẹ đều hơn"]
+    va: [dễ cãi với cha mẹ hoặc cấp trên, Nghe hết rồi xin trả lời vào hôm sau]
+    cham: [giấy tờ bị trả về hoặc phải chờ lâu, Nộp sớm hơn hạn ít nhất hai tuần]
+    dong: [phải đi lại nhiều vì cha mẹ hoặc vì giấy tờ, "Gom các lần về quê, lên cơ quan vào một đợt"]
+    tre:
+      khoa: ["thầy cô, bố mẹ dễ đồng ý điều bạn xin", Viết ra giấy điều muốn xin rồi hãy nói]
+      ky: [dễ bị hiểu lầm với bố mẹ hoặc thầy cô, "Nói thật sớm, đừng giấu điểm kém"]
+      cham: [giấy tờ ở trường dễ nộp trễ, Ghi hạn nộp lên lịch treo tường]
+      dong: ["bố mẹ hay đi vắng, nếp nhà thay đổi", "Tự lo giờ ăn, giờ học cho đều"]
+  Phúc Đức:
+    ten: "Tinh thần, họ hàng"
+    loc: ["lòng nhẹ, họ hàng có tin vui", "Dành một chuyến nghỉ thật sự, không mang việc theo"]
+    quyen: [hay phải đứng ra lo việc họ, "Nhận đúng một phần, nói rõ mình làm tới đâu"]
+    khoa: ["đầu óc sáng, hợp học một thứ mới", Đăng ký một khóa học ngắn]
+    ky: ["hay lo nghĩ, ngủ không sâu", "Cất điện thoại trước giờ ngủ một tiếng, mất ngủ kéo dài thì đi khám"]
+    va: [dễ bực vì chuyện họ hàng, "Chuyện thừa kế, giỗ chạp thì bàn khi có mặt đủ người"]
+    cham: ["chuyện buồn cũ hay quay lại, người ì", Đặt một việc vui cố định mỗi tuần]
+    dong: ["hay bồn chồn, muốn đi đâu đó", "Đi một chuyến ngắn, đừng vội đổi hẳn chỗ"]
+    tre:
+      quyen: [được giao một việc trong nhà hoặc trong họ, Nhận một phần vừa sức và làm tới cùng]
+      va: [dễ cáu mà không rõ vì sao, Chơi một môn thể thao cho xả bớt]
+  Nô Bộc:
+    ten: "Bạn bè, đồng nghiệp, đối tác"
+    loc: ["bạn bè, người quen mang việc tới", Nhờ hai người quen cũ giới thiệu thêm người mới]
+    quyen: [trong nhóm dễ có người lấn phần, Chia việc và chia tiền bằng giấy rồi hãy làm chung]
+    khoa: [gặp được người giỏi chịu chỉ dạy, Xin một người giỏi xem giúp việc của mình]
+    ky: [dễ mất tiền hoặc mất lòng vì bạn bè, "Không đứng tên hộ, không cho vay khoản mình không chịu mất được"]
+    va: [dễ cãi với đồng nghiệp hoặc người làm chung, "Góp ý riêng, đừng nói trước cả nhóm"]
+    cham: [người hứa giúp hay trễ hẹn, "Nhờ ai việc gì thì hỏi lại trước hạn ba ngày"]
+    dong: [người quanh bạn đến rồi đi, Ghi lại việc của từng người để ai nghỉ cũng không đứt]
+    tre:
+      loc: [có thêm bạn tốt, Rủ một bạn học giỏi học chung]
+      quyen: [trong nhóm có bạn thích quyết hết, Chia việc nhóm ra giấy ngay buổi đầu]
+      khoa: [gặp bạn hoặc anh chị chịu chỉ bài, Mang câu khó tới hỏi mỗi tuần một lần]
+      ky: [dễ giận bạn vì lời đồn, "Hỏi thẳng bạn ấy, đừng nghe kể lại"]
+      va: [dễ cãi nhau hoặc bị rủ gây gổ, "Tránh ra chỗ khác, có người đe dọa thì báo người lớn"]
+      cham: [bạn trong nhóm hay làm trễ, Hẹn nộp phần của nhau sớm hơn hai ngày]
+  Thiên Di:
+    ten: "Đi xa, ra ngoài"
+    loc: [ra ngoài gặp may hơn ngồi nhà, Nhận chuyến đi hoặc buổi gặp ở nơi khác]
+    quyen: [người ngoài nể và nghe bạn, Cần thương lượng thì đi gặp trực tiếp]
+    khoa: ["được người lạ giúp, giấy tờ đi xa thuận", "Làm hộ chiếu, visa hoặc giấy tờ đi xa còn thiếu"]
+    ky: ["đi xa dễ trục trặc, dễ bị hiểu lầm", "Mua vé đổi được, mang theo bản sao giấy tờ"]
+    va: [dễ va quệt trên đường hoặc to tiếng với người lạ, "Đi chậm lại, bị chen thì nhường"]
+    cham: [chuyến đi hay bị hoãn hoặc trễ, Để dư một ngày ở hai đầu chuyến đi]
+    dong: ["đi lại nhiều, có dịp đổi chỗ", Lên lịch đi sớm để giữ sức và giữ tiền]
+  Tử Tức:
+    ten: "Con cái, việc riêng gây dựng"
+    loc: [con cái có tin vui hoặc việc riêng sinh lời, Dành một buổi cố định mỗi tuần cho con hoặc cho việc riêng]
+    quyen: ["con có chính kiến, hay cãi", Cho con tự quyết một việc nhỏ và tự chịu kết quả]
+    khoa: ["con học hành, thi cử khá", "Khen đúng việc con làm, nộp hồ sơ học hành cho con"]
+    ky: [hay lo vì con hoặc vì việc riêng dở dang, "Hỏi con trước khi trách, việc riêng thì làm nhỏ lại"]
+    va: [dễ gắt với con, "Đang bực thì ra chỗ khác, nói với con sau"]
+    cham: [chuyện của con hoặc việc riêng tiến chậm, "Chia thành mốc từng tháng, đừng so với nhà khác"]
+    dong: ["con đi học xa, đổi trường hoặc hay đi lại", Thống nhất lịch gọi và lịch đón]
+    khong_con:
+      loc: [việc riêng bạn gây dựng bắt đầu có kết quả, Dành một buổi cố định mỗi tuần cho việc riêng]
+      quyen: [bạn muốn làm việc riêng theo ý mình, "Chọn một việc riêng và làm tới bản đầu tiên"]
+      khoa: [việc riêng của bạn được khen, "Đưa ra cho mười người xem, hỏi họ thiếu gì"]
+      ky: [việc riêng dễ dở dang, Làm nhỏ lại và đặt một ngày xong]
+      va: [dễ cãi với người cùng làm việc riêng, "Ghi rõ ai quyết phần nào"]
+      cham: [việc riêng tiến chậm, Chia thành mốc từng tháng]
+      dong: ["việc riêng phải đổi hướng hoặc đổi chỗ", Giữ lại phần đã làm được trước khi đổi]
+  Huynh Đệ:
+    ten: "Anh chị em, bạn thân"
+    loc: [anh chị em giúp được nhau về tiền hoặc việc, Rủ anh chị em làm chung một việc nhỏ]
+    quyen: [anh chị em có người muốn quyết hết, Việc chung thì chia phần trước]
+    khoa: [anh chị em có người chỉ dẫn tốt, Hỏi người đi trước trong nhà một việc bạn đang vướng]
+    ky: [dễ giận nhau vì tiền hoặc vì một lời nói, "Vay mượn với người nhà thì viết rõ số tiền, ngày trả"]
+    va: [dễ to tiếng với anh chị em, Đừng đứng giữa phân xử]
+    cham: [việc chung với anh chị em bị kéo dài, "Hẹn một mốc, tới đó chưa xong thì dừng"]
+    dong: [anh chị em đi xa hoặc ít gặp, Đặt lịch gọi nhau mỗi tháng một lần]
+    tre:
+      loc: [anh chị em chịu chia sẻ và giúp nhau, Rủ nhau học hoặc chơi thể thao mỗi tuần]
+      ky: [dễ giận nhau vì đồ dùng hoặc lời trêu, Hỏi trước khi lấy đồ của nhau]
+      cham: [chuyện giận nhau để lâu không ai nói, "Xin lỗi trước, dù chỉ sai một phần"]

@@ -51,7 +51,7 @@ def test_can_cu_that():
         for m, mo in zip(d["months"], luu_nguyet(c, 2027)):
             assert m["chot"] and m["cach"] and len(m["mang"]) == 5
             for x in m["mang"]:
-                ten, cung, _ = MANG[x["key"]]
+                _, cung = MANG[x["key"]]
                 goc = c.pos_of_cung(cung)
                 xoay = next(p for p in range(12) if m12(p - m["pos"]) == {"cong_viec": 4, "tien": 8, "tinh_cam": 10, "suc_khoe": 7, "nha": 3}[x["key"]])
                 co = {s["chu"] for p in (goc, xoay) for s in _cac_sao(c, p, nam, mo["stars"])} | {"sao gốc"}

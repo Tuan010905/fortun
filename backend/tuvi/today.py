@@ -9,10 +9,10 @@ from .cattoc import haircut_today
 from .chonngay import CAN_XUNG, HY_THAN, TAI_THAN, THU, good_hours, ngay_am, personal_day_score
 from .constants import CAN, CHI, CUNG, m12, tam_hop_group
 from .combos import Context
-from .forecast import LUC_HOP, LUC_XUNG, DiemNgay, _label, month_forecast
+from .forecast import LUC_HOP, LUC_XUNG, DiemNgay, _label
 from .interpret import kb
 from .ngaynghi import BUON_BAN, mua_tet, ngay_nghi, ten_le, ten_ngay
-from .vanthang import MANG
+from .vanthang import MANG, van_thang
 from .viecngay import THU_NGAN, HoanCanh, ViecNgay, tu_gio
 
 MUC = {1: "Nhẹ", 2: "Vừa", 3: "Đáng chú ý"}
@@ -162,7 +162,7 @@ def _luan(chart: Chart, d: date, t: dict, day: dict, dn: DiemNgay, hc: HoanCanh,
 def _mang_ngay(chart: Chart, dn: DiemNgay, can: int, p0: int, hc: HoanCanh) -> list[dict]:
     """Điểm từng mảng trong ngày: cung xoay theo vận ngày và cung gốc cùng tên, như cách xem vận tháng."""
     out = []
-    for key, (ten, cung, _) in MANG.items():
+    for key, (ten, cung) in MANG.items():
         if hc.tre and key in ("tien", "tinh_cam"):
             continue
         xoay, goc = m12(p0 + CUNG.index(cung)), chart.pos_of_cung(cung)
@@ -252,8 +252,7 @@ def today_report(chart: Chart, d: date, now_hour: int | None = None, ctx: Contex
     cur_chi = ((now_hour + 1) // 2) % 12 if now_hour is not None else None
     for h in hours:
         h["now"] = cur_chi is not None and h["chi"] == CHI[cur_chi]
-    months = month_forecast(chart, lun.year)
-    month = next((m for m in months if m["month"] == lun.month and m["leap"] == lun.leap), None)
+    month = next((m for m in van_thang(chart, lun.year, ctx)["months"] if m["month"] == lun.month and m["leap"] == lun.leap), None)
     week = []
     for i in range(7):
         dd = d + timedelta(days=i)
@@ -275,7 +274,7 @@ def today_report(chart: Chart, d: date, now_hour: int | None = None, ctx: Contex
                  "hy_than": HY_THAN[t["can"]], "tai_than": TAI_THAN[t["can"]]},
         "hours": hours, "gio": gio, "hoi": vn.hoan_canh(d).con_thieu(),
         "month": {"label": month["label"], "score": month["score"], "rating": month["rating"],
-                  "focus": month["focus_domain"]} if month else None,
+                  "chot": month["chot"].split(". ", 1)[-1]} if month else None,
         "week": week, "best_next": best, "tuan_viec": vn.tuan(d),
         "cat_toc": haircut_today(chart, d),
     }

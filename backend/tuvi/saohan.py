@@ -127,25 +127,46 @@ def _summary(f: dict) -> tuple[str, int, list[str]]:
     return ["Ít điều phải kiêng", "Cần lưu ý vừa phải", "Cần lưu ý nhiều"][lvl], lvl, why
 
 
-def _compare(f: dict, lvl: int, year_score: int | None, year_label: str | None) -> str:
-    base = (f"Sao hạn dân gian chỉ dựa vào tuổi mụ và giới tính — mọi {'nam' if f['male'] else 'nữ'} "
-            f"cùng {f['tuoi']} tuổi năm {f['year']} đều gặp sao {f['sao']}"
-            + (f", hạn {f['han']}" if f["han"] else "") + ". Lá số Tử Vi thì riêng cho ngày giờ sinh của bạn.")
-    if year_score is None:
-        return base
-    ts = f" Lá số của bạn chấm năm này {year_score} điểm ({year_label})."
-    if lvl >= 1 and year_score >= 58:
-        return base + ts + (" Vì vận năm trên lá số riêng khá thuận, nên coi sao hạn là lời nhắc giữ gìn, "
-                            "không cần quá lo lắng.")
-    if lvl == 0 and year_score < 45:
-        return base + ts + (" Dù sao hạn dân gian nhẹ, lá số riêng năm nay chưa thuận — nên dựa vào phần "
-                            "luận giải năm ở trên để biết cần giữ gìn mặt nào.")
-    if lvl >= 1 and year_score < 45:
-        return base + ts + " Cả hai hệ thống cùng báo năm cần thận trọng, nên chậm lại với các quyết định lớn."
-    return base + ts + " Hai hệ thống không báo điều gì trái nhau."
+def _doi_chieu(f: dict, sao: dict, han: dict | None, nam: dict | None) -> dict:
+    """So từng mảng: sao hạn nhắc gì, lá số chấm bao nhiêu. Chỉ nói khớp hay trái khi thật sự có cả hai bên."""
+    nhom = f"mọi {'nam' if f['male'] else 'nữ'} {f['tuoi']} tuổi mụ năm {f['year']}"
+    ra = {"mo_dau": f"Sao hạn chỉ dựa vào tuổi mụ và giới tính, nên {nhom} đều gặp sao {f['sao']}"
+                    + (f", hạn {f['han']}" if f["han"] else "") + ". Lá số thì riêng theo ngày giờ sinh của bạn.", "dong": [], "ket": ""}
+    if not nam:
+        return ra
+    noi: dict[str, list[tuple[int, str]]] = {}
+    mang_sao = sao["mang_nu"] if not f["male"] and "mang_nu" in sao else sao.get("mang", {})
+    for k, v in mang_sao.items():
+        noi.setdefault(k, []).append((v, f"sao {sao['ten']}"))
+    for k, v in (han or {}).get("mang", {}).items():
+        noi.setdefault(k, []).append((v, f"hạn {han['ten']}"))
+    dem = {"cung": 0, "nguoc": 0}
+    for m in nam["mang"]:
+        ds = noi.get(m["key"])
+        if not ds:
+            continue
+        tot, xau = [t for v, t in ds if v > 0], [t for v, t in ds if v < 0]
+        la_so = {"thuan": 1, "giu": -1}.get(m["muc"], 0)
+        dan = 0 if tot and xau else 1 if tot else -1
+        loi = (f"{tot[0]} nói tốt, {xau[0]} lại dặn giữ" if tot and xau else f"{' và '.join(tot)} nói tốt" if tot else f"{' và '.join(xau)} dặn giữ")
+        khop = "cung" if la_so and la_so == dan else "nguoc" if la_so and dan and la_so != dan else "binh"
+        dem[khop] = dem.get(khop, 0) + 1
+        ket = {"cung": "Hai bên cùng một ý.", "nguoc": "Hai bên trái nhau.", "binh": "Lá số không nghiêng hẳn bên nào." if not la_so else "Dân gian tự nói hai ngả."}[khop]
+        ra["dong"].append({"key": m["key"], "ten": m["ten"], "score": m["score"], "rating": m["rating"], "khop": khop,
+                           "text": f"{loi[:1].upper() + loi[1:]}. Lá số chấm {m['score']} ({m['rating'].lower()}). {ket}"})
+    if not ra["dong"]:
+        ra["ket"] = "Sao và hạn năm này không nhắc riêng mảng nào nên không có gì để so."
+    elif dem["nguoc"]:
+        ra["ket"] = "Mảng hai bên trái nhau thì đừng coi bên nào là chắc: việc vẫn làm được, nhưng kiểm tra kỹ hơn một lượt."
+    elif dem["cung"]:
+        ra["ket"] = "Mảng hai bên cùng ý là chỗ đáng để tâm nhất trong năm."
+    else:
+        ra["ket"] = "Không có mảng nào hai bên cùng khẳng định, nên sao hạn năm này chỉ đáng coi là lời nhắc giữ gìn."
+    return ra
 
 
-def sao_han_year(chart: Chart, year: int, year_score: int | None = None, year_label: str | None = None) -> dict:
+def sao_han_year(chart: Chart, year: int, nam: dict | None = None) -> dict:
+    """nam: kết quả vannam.van_nam của đúng năm này, để đối chiếu từng mảng với lá số."""
     d = _d()
     if tuoi_mu(chart, year) < 1:
         return {"chua_sinh": True, "year": year, "can_chi": can_chi_name(*year_can_chi(year)), "tuoi": 0,
@@ -217,7 +238,7 @@ def sao_han_year(chart: Chart, year: int, year_score: int | None = None, year_la
         "thai_tue": thai_tue, "year_chi": CHI[ychi],
         "tong": {"label": label, "level": lvl, "why": why}, "nguoi_lon": adult, "chua_sinh": False,
         "loi_khuyen": advice,
-        "doi_chieu": _compare(f, lvl, year_score, year_label),
+        "doi_chieu": _doi_chieu(f, sao, han, nam),
         "dang_sao": d["dang_sao"],
         "nguon": d["nguon"],
         "outlook": [year_flags(chart, y) for y in range(year, year + 12)],

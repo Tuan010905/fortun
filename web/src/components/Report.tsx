@@ -3,7 +3,7 @@
 import { MonthForecast, NarrParagraph, ChartResponse, Numerology, SaoHan, SaoHanChuaSinh } from "@/lib/api";
 import { RichText } from "./Narrative";
 
-export type ReportYear = { year: number; can_chi: string; score: number; label: string; story: NarrParagraph[]; months: MonthForecast[]; sao_han?: SaoHan | SaoHanChuaSinh };
+export type ReportYear = { year: number; can_chi: string; score: number; label: string; story: NarrParagraph[]; months: MonthForecast[]; chot: Record<string, string>; sao_han?: SaoHan | SaoHanChuaSinh };
 
 /** Báo cáo trọn bộ để in hoặc lưu PDF (dùng hộp thoại in của trình duyệt). Chỉ hiện khi in. */
 export default function Report({ chart, year, num = null }: { chart: ChartResponse; year: ReportYear | null; num?: Numerology | null }) {
@@ -73,7 +73,7 @@ export default function Report({ chart, year, num = null }: { chart: ChartRespon
                 <tr key={m.label} className="border-b border-gray-300 align-top">
                   <td className="py-0.5 pr-2 font-semibold whitespace-nowrap">{m.label}</td>
                   <td className="pr-2 whitespace-nowrap">{m.score} · {m.rating}</td>
-                  <td>{[...m.actions.nen.map((a) => `Nên: ${a.text}`), ...m.actions.tranh.map((a) => `Lưu ý: ${a.text}`)].join(" — ") || m.focus_domain}</td>
+                  <td>{year.chot[m.label]}</td>
                 </tr>
               ))}
             </tbody>
@@ -86,7 +86,7 @@ export default function Report({ chart, year, num = null }: { chart: ChartRespon
               <p>Tam Tai: {year.sao_han.tam_tai.pham ? `phạm (${year.sao_han.tam_tai.nam_thu})` : "không phạm"} ·
                 {year.sao_han.nguoi_lon ? <>Kim Lâu: {year.sao_han.kim_lau.pham ? year.sao_han.kim_lau.ten : "không phạm"} ·
                 Hoang Ốc: {year.sao_han.hoang_oc.ten}</> : "Kim Lâu, Hoang Ốc: chưa xét (dưới 18 tuổi)"}{year.sao_han.thai_tue.length ? " · có phạm Thái Tuế" : ""}</p>
-              <p>{year.sao_han.doi_chieu}</p>
+              <p>{year.sao_han.doi_chieu.dong.map((x) => `${x.ten}: ${x.text}`).join(" ")} {year.sao_han.doi_chieu.ket}</p>
             </div>
           )}
         </section>

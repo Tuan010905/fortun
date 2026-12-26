@@ -14,6 +14,26 @@ cung:
   Phu Thê: {chu_de: chuyện hai người và người cộng tác gần nhất, dung: "Hẹn một buổi nói chuyện riêng, không điện thoại, không bàn việc khác"}
   Huynh Đệ: {chu_de: "anh chị em, bạn thân và việc chung vốn, chung sức", dung: "Hỏi thăm anh chị em, việc chung thì chia phần rõ trước khi bắt tay"}
 
+# cùng cung ấy nhưng nói theo hoàn cảnh
+cung_rieng:
+  Quan Lộc:
+    hoc_sinh: {chu_de: "việc học, điểm số và cách thầy cô nhìn bạn", dung: Chọn một môn cần kéo điểm và học đều mỗi ngày nửa giờ}
+    chua_di_lam: {chu_de: chuyện tìm việc và cách nơi tuyển nhìn năng lực của bạn, dung: Đặt số hồ sơ nộp mỗi tuần và giữ đúng số ấy}
+    kinh_doanh: {chu_de: "việc làm ăn, vị thế và cách khách nhìn năng lực của bạn", dung: Đặt một mục tiêu doanh thu rõ cho tháng và xem lại mỗi tuần}
+    tu_do: {chu_de: "nghề của bạn, giá của bạn và cách khách đánh giá", dung: Đặt một mục tiêu thu nhập rõ cho tháng và xem lại mỗi tuần}
+    nghi_huu: {chu_de: "việc chung, vai trò của bạn và cách mọi người nhìn bạn", dung: Nhận một việc vừa sức và làm cho xong}
+  Tài Bạch:
+    hoc_sinh: {chu_de: "tiền tiêu vặt, đồ dùng và cách bạn giữ tiền", dung: "Ghi lại khoản đã tiêu, muốn mua gì thì để dành dần"}
+  Phu Thê:
+    hoc_sinh: {chu_de: bạn thân nhất và chuyện cảm mến, dung: "Giữ lời với bạn, chuyện tình cảm thì đi chậm và kể với người lớn mình tin"}
+    doc_than: {chu_de: chuyện tình cảm và người cộng tác gần nhất, dung: "Nhận lời gặp một người mới, việc làm chung thì nói rõ phần ai"}
+    ly_hon: {chu_de: chuyện tình cảm và người cộng tác gần nhất, dung: "Gỡ xong một chuyện cũ, việc làm chung thì nói rõ phần ai"}
+  Tử Tức:
+    hoc_sinh: {chu_de: "em nhỏ, vật nuôi và thứ bạn đang tự làm", dung: Dành giờ cố định cho việc bạn đang tự làm}
+    khong_con: {chu_de: thứ bạn đang gây dựng và người nhỏ tuổi hơn, dung: Dành giờ cố định mỗi tuần cho dự án riêng của mình}
+  Nô Bộc:
+    hoc_sinh: {chu_de: "bạn bè, nhóm chơi và nhóm học", dung: "Xem ai làm mình học tốt hơn thì chơi gần, mượn gì thì trả đúng hẹn"}
+
 # chính tinh thủ cung tháng: cách làm việc hợp nhất trong tháng
 chinh_tinh:
   Tử Vi: Đứng ra cầm trịch được, miễn là chịu nghe một ý trái chiều
@@ -86,7 +106,7 @@ sao:
     cong_viec: {y: "phải đi lại, đổi chỗ hoặc đổi nhịp làm việc", lam: "Gom việc cần đi vào cùng một tuần, giữ giấy tờ gọn"}
     hoc: {y: lịch học xáo trộn hoặc phải di chuyển, lam: Chuẩn bị tài liệu học được trên đường}
     tien: {y: "tiền ra vào nhanh, tốn cho đi lại", lam: Đặt trước hạn mức cho việc đi lại}
-    tinh_cam: {y: xa nhau hoặc gặp nhau ở nơi mới, lam: Hẹn trước lịch gọi và lịch gặp}
+    tinh_cam: {y: dễ xa nhau một thời gian hoặc gặp nhau ở nơi mới, lam: Hẹn trước lịch gọi và lịch gặp}
     suc_khoe: {y: di chuyển nhiều nên dễ đuối, lam: Để một ngày trống sau mỗi chuyến đi}
     nha: {y: có dịp dời chỗ hoặc sắp xếp lại nhà, lam: Chuyển đồ hay sửa nhỏ thì làm gọn một đợt}
   Không Kiếp:
@@ -138,3 +158,72 @@ sao:
     tinh_cam: {y: chuyện buồn cũ hay quay lại, lam: "Nghe nhau nói hết, đừng vội khuyên"}
     suc_khoe: {y: tinh thần xuống kéo cơ thể xuống theo, lam: "Ra ngoài đi bộ mỗi ngày, buồn kéo dài thì tìm người giúp"}
     nha: {y: lo cho người lớn tuổi trong nhà, lam: "Về thăm, đưa người lớn đi khám nếu cần"}
+
+# việc nên làm trong tháng viết riêng theo hoàn cảnh; không có ở đây thì dùng câu chung phía trên
+rieng:
+  cong_viec:
+    kinh_doanh: &ban_hang
+      Hóa Lộc: Chạy thêm một đợt bán hoặc mở thêm một kênh và đo doanh thu từng tuần
+      Hóa Quyền: Thương lượng lại giá và điều kiện với nơi cung cấp hoặc khách lớn
+      Hóa Khoa: "Làm xong giấy phép, hóa đơn, xin khách cũ một lời nhận xét"
+      Hóa Kỵ: "Đơn lớn thì ghi hợp đồng và nhận cọc, chưa ôm thêm hàng"
+      Lộc Tồn: Giữ khách quen và món đang bán chạy
+      Kình Dương: "Đừng đua hạ giá, nói rõ món của mình hơn ở đâu"
+      Đà La: Cộng thêm một phần ba thời gian vào mọi hẹn giao hàng
+      Thiên Mã: "Gom việc cần đi vào cùng một tuần, gặp khách trực tiếp"
+      Không Kiếp: "Chuẩn bị phương án hai, đơn chưa có cọc thì chưa tính là đơn"
+      Hỏa Linh: Để trống một buổi mỗi tuần cho đơn gấp
+      Khôi Việt: Nhờ khách quen hoặc người trong nghề giới thiệu thêm khách
+      Xương Khúc: "Viết lại phần giới thiệu và báo giá, đọc kỹ hợp đồng rồi ký"
+      Tả Hữu: "Giao bớt việc cho người làm cùng, đừng ôm một mình"
+      Đào Hồng: "Hợp bán hàng, mở gian, gặp khách mới"
+    tu_do: *ban_hang
+    chua_di_lam:
+      Hóa Lộc: "Dồn hồ sơ vào tháng này, mỗi tuần nộp năm nơi"
+      Hóa Quyền: "Xin gặp phỏng vấn thẳng, nói rõ mức lương mong muốn"
+      Hóa Khoa: "Làm lại hồ sơ, bổ sung bằng cấp và người giới thiệu"
+      Hóa Kỵ: "Soát lại hồ sơ, nơi nào đòi đóng tiền trước thì bỏ qua"
+      Lộc Tồn: "Ưu tiên chỗ ổn định, đừng chê việc nhỏ"
+      Kình Dương: Chuẩn bị hai ví dụ việc đã làm để hơn người cùng nộp
+      Đà La: "Nộp xong một tuần thì hỏi lại, trong lúc chờ nộp tiếp nơi khác"
+      Thiên Mã: Xét cả chỗ xa hoặc việc phải đi lại
+      Không Kiếp: "Được hứa miệng thì vẫn nộp tiếp, có giấy nhận việc mới dừng"
+      Hỏa Linh: "Để sẵn hồ sơ, nơi gọi gấp là đi được ngay"
+      Khôi Việt: "Nhờ người quen giới thiệu, nhắn thẳng người đang làm ở đó"
+      Xương Khúc: Viết lại thư xin việc cho từng nơi
+      Tả Hữu: Rủ một người cùng tìm việc để nhắc nhau
+      Đào Hồng: "Hợp nộp việc bán hàng, lễ tân, chăm khách"
+    nghi_huu:
+      Hóa Lộc: "Nhận một việc vừa sức, nói rõ giờ giấc và thù lao"
+      Hóa Quyền: "Nhận lo một việc chung, có người phụ mới nhận"
+      Hóa Khoa: "Làm xong giấy tờ hưu trí, bảo hiểm còn thiếu"
+      Hóa Kỵ: "Không đứng tên giúp, ai nhờ thì nói rõ mình làm tới đâu"
+      Lộc Tồn: Giữ nếp sinh hoạt đang có
+      Kình Dương: "Chuyện hội, chuyện xóm thì góp ý riêng, đừng tranh thắng"
+      Đà La: Việc nhờ người khác thì hỏi lại sớm
+      Thiên Mã: "Đi thăm người quen ở xa, đi ngắn ngày"
+      Không Kiếp: "Việc ai hứa thì coi như chưa chắc, tính sẵn cách khác"
+      Hỏa Linh: "Đừng nhận việc gấp, hẹn lại hôm sau"
+      Khôi Việt: Cần việc gì thì nhờ người cũ trong cơ quan
+      Xương Khúc: Viết lại chuyện nghề hoặc chuyện nhà cho con cháu
+      Tả Hữu: Rủ bạn cũ cùng làm một việc chung
+      Đào Hồng: "Tham gia câu lạc bộ, hội nhóm gần nhà"
+  tinh_cam:
+    doc_than: &mot_minh
+      Hóa Lộc: Nhận lời gặp người được giới thiệu trong tháng
+      Hóa Quyền: Chủ động nhắn trước và chọn sẵn chỗ hẹn
+      Hóa Khoa: Nhờ người quen đáng tin giới thiệu
+      Hóa Kỵ: "Chưa hứa hẹn gì, hỏi thẳng người ấy đang muốn gì"
+      Lộc Tồn: Để ý người quen đã lâu mà ít nói
+      Kình Dương: "Tránh người đang có đôi, thấy hơn thua thì dừng"
+      Đà La: Quen lâu chưa rõ thì hỏi cho rõ một lần
+      Thiên Mã: Đi một chuyến ngắn hoặc dự một buổi gặp ở chỗ mới
+      Không Kiếp: "Đừng vội tin lời hứa, ai hỏi vay tiền thì dừng"
+      Hỏa Linh: "Thích nhanh thì chậm lại một nhịp, gặp ba lần rồi hãy tính"
+      Xương Khúc: Nhắn một tin tử tế cho người bạn đang để ý
+      Tả Hữu: Nhờ bạn bè rủ vào một nhóm có người mới
+      Đào Hồng: "Nhận lời gặp, đi chỗ đông vui hơn mọi khi"
+      Tang Hổ: "Buồn chuyện cũ thì kể với bạn thân, đừng nhắn lại người cũ"
+    ly_hon: *mot_minh
+    dang_yeu: {Đào Hồng: "Làm mới một buổi hẹn, chọn chỗ hai người chưa từng tới"}
+    da_ket_hon: {Đào Hồng: "Làm mới một buổi hẹn, chỉ có hai người", Tả Hữu: Rủ một nhà bạn bè cùng ăn bữa cơm}

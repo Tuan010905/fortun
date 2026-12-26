@@ -88,7 +88,17 @@ export default function SaoHan({ d: data }: { d: SaoHanData | SaoHanChuaSinh }) 
 
       <div className="rounded-lg border border-gold p-3 text-sm leading-relaxed">
         <div className="font-semibold mb-1">Đối chiếu với lá số riêng của bạn</div>
-        {d.doi_chieu}
+        <p>{d.doi_chieu.mo_dau}</p>
+        {d.doi_chieu.dong.length > 0 && (
+          <ul className="grid gap-1.5 my-2">
+            {d.doi_chieu.dong.map((x) => (
+              <li key={x.key} className="border-l-2 pl-3" style={{ borderColor: x.khop === "nguoc" ? "var(--bad)" : x.khop === "cung" ? "var(--good)" : "var(--gold)" }}>
+                <b>{x.ten}:</b> {x.text}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p>{d.doi_chieu.ket}</p>
       </div>
 
       <details className="group">

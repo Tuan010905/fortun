@@ -344,7 +344,7 @@ export default function Today({
           {r.month && (
             <div className="rounded-lg border border-line p-2.5">
               <div className="text-muted text-xs">{r.month.label} âm lịch</div>
-              <div><b style={{ color: tone(r.month.score) }}>{r.month.score}</b> · {r.month.rating} · trọng tâm {r.month.focus.toLowerCase()}</div>
+              <div><b style={{ color: tone(r.month.score) }}>{r.month.score}</b> · {r.month.rating}. {r.month.chot}</div>
               {onMonth && <button type="button" className="mt-1 text-sm underline underline-offset-4 text-accent text-left"
                 onClick={() => onMonth(r.lunar.year, r.month!.label)}>Xem kỹ tháng này</button>}
             </div>

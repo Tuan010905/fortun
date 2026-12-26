@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 from api.main import app
 from tuvi.chart import Chart, ChartInput
 from tuvi.saohan import han_of, hoang_oc_of, kim_lau_of, sao_han_year, star_of, tam_tai_of
+from tuvi.vannam import van_nam
 
 # Bảng sao hạn năm 2027 Đinh Mùi (ngaydep.com): năm sinh, sao nam, hạn nam, sao nữ, hạn nữ
 TABLE_2027 = [
@@ -132,11 +133,17 @@ def test_kim_lau_hoang_oc_tam_tai():
 
 def test_year_report_and_api():
     c = Chart(ChartInput("A", "nu", 1991, 3, 10, hour=9))  # Tân Mùi → 2027 Đinh Mùi: năm tuổi + Tam Tai năm cuối
-    r = sao_han_year(c, 2027, 40, "Cần thận trọng")
+    r = sao_han_year(c, 2027, van_nam(c, 2027))
     assert r["tuoi"] == 37 and r["sao"]["ten"] == "Kế Đô" and r["han"]["ten"] == "Thiên Tinh"
     assert r["tam_tai"]["pham"] and r["tam_tai"]["years"] == [2025, 2026, 2027]
     assert r["thai_tue"] and r["tong"]["level"] == 2
-    assert "Cả hai hệ thống" in r["doi_chieu"]
+    # sao Kế Đô nhắc tiền, hạn Thiên Tinh nhắc việc và sức khỏe: đúng ba mảng ấy được so, mức chấm là mức ở «Vận năm»
+    mang = {m["key"]: m for m in van_nam(c, 2027)["mang"]}
+    dc = r["doi_chieu"]
+    assert {x["key"] for x in dc["dong"]} == {"tien", "cong_viec", "suc_khoe"} and dc["ket"]
+    for x in dc["dong"]:
+        assert x["score"] == mang[x["key"]]["score"]
+        assert x["khop"] == {"thuan": "nguoc", "giu": "cung", "binh": "binh"}[mang[x["key"]]["muc"]]
     assert len(r["outlook"]) == 12 and not r["outlook"][0]["lam_nha_ok"]
     assert any(o["lam_nha_ok"] for o in r["outlook"])
     cl = TestClient(app)
@@ -148,7 +155,7 @@ def test_year_report_and_api():
 def test_children_and_before_birth():
     c = Chart(ChartInput("Bé", "nam", 2020, 5, 15, hour=8))
     assert sao_han_year(c, 2019)["chua_sinh"]
-    r = sao_han_year(c, 2023, 50, "Bình")
+    r = sao_han_year(c, 2023, van_nam(c, 2023))
     assert not r["nguoi_lon"] and r["outlook"][0]["lam_nha_ok"] is None
     assert not any("làm nhà khi" in t or "vay mượn" in t for t in r["loi_khuyen"])
     j = TestClient(app).post("/api/year", json={"birth": {"gender": "nam", "year": 2020, "month": 5, "day": 15},

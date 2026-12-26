@@ -12,17 +12,17 @@ from .analysis import Analyzer
 from .chart import Chart
 from .combos import Context
 from .constants import CUNG, m12
-from .forecast import TIPS, _label, _merge, _overlay, year_forecast
+from .forecast import _label, _merge, _overlay, diem_mang, year_forecast
 from .interpret import kb
 from .lunar import lunar_to_solar
 from .stars import CHINH_TINH
 from .vanhan import luu_nguyet, luu_nien, thang_gieng_tieu_han
+from .viecngay import HoanCanh
 
-# mảng: (tên hiện ra, cung, khóa mẹo chung)
+# mảng: (tên hiện ra, cung)
 MANG = {
-    "cong_viec": ("Công việc", "Quan Lộc", "su_nghiep"), "tien": ("Tiền bạc", "Tài Bạch", "tai_chinh"),
-    "tinh_cam": ("Tình cảm", "Phu Thê", "tinh_cam"), "suc_khoe": ("Sức khỏe", "Tật Ách", "suc_khoe"),
-    "nha": ("Nhà cửa, gia đình", "Điền Trạch", "tai_san"),
+    "cong_viec": ("Công việc", "Quan Lộc"), "tien": ("Tiền bạc", "Tài Bạch"), "tinh_cam": ("Tình cảm", "Phu Thê"),
+    "suc_khoe": ("Sức khỏe", "Tật Ách"), "nha": ("Nhà cửa, gia đình", "Điền Trạch"),
 }
 NHOM = {"Địa Không": "Không Kiếp", "Địa Kiếp": "Không Kiếp", "Hỏa Tinh": "Hỏa Linh", "Linh Tinh": "Hỏa Linh",
         "Thiên Khôi": "Khôi Việt", "Thiên Việt": "Khôi Việt", "Văn Xương": "Xương Khúc", "Văn Khúc": "Xương Khúc",
@@ -78,51 +78,79 @@ def _hoa(s: str) -> str:
     return s[:1].upper() + s[1:]
 
 
-def _mang(chart: Chart, a: Analyzer, key: str, cung_thang: int, nam: list[dict], thang: list[dict], hoc_sinh: bool) -> dict:
-    ten, cung, meo = MANG[key]
-    khoa = key
-    if key == "cong_viec" and hoc_sinh:
-        ten, khoa = "Học hành", "hoc"
-    xoay, goc = m12(cung_thang + CUNG.index(cung)), chart.pos_of_cung(cung)
-    diem = round((a.score(xoay) + a.score(goc)) / 2)
+def can_mang(chart: Chart, a: Analyzer, key: str, khoa: str, cung_dau: int, nam: list[dict], thang: list[dict]) -> dict:
+    """Điểm của một mảng và các sao làm căn cứ. cung_dau: cung đọc như Mệnh của tháng (hoặc của năm)."""
+    cung = MANG[key][1]
+    xoay, goc = m12(cung_dau + CUNG.index(cung)), chart.pos_of_cung(cung)
+    diem = diem_mang(chart, a, cung_dau, cung)
     muc = _muc(diem)
     sao = _gop([s for p in dict.fromkeys((xoay, goc)) for s in _cac_sao(chart, p, nam, thang)])
     ma = next((s for s in sao if s["nhom"] == "Thiên Mã"), None)      # Thiên Mã là động, không tốt không xấu
     sao = [s for s in sao if s is not ma]
     la_xau = lambda s: s["xau"] or (s["nhom"], khoa) in XAU_RIENG
     tot, xau = [s for s in sao if not la_xau(s)], [s for s in sao if la_xau(s)]
-    kn = kb()["van_thang"]["sao"]
-    y = lambda x: kn[x["nhom"]][khoa]["y"]
-    lam = lambda x: kn[x["nhom"]][khoa]["lam"]
     chinh, phu = (xau, tot) if muc == "giu" else (tot, xau)
     if muc == "binh" and xau and (not tot or xau[0]["nang"] > tot[0]["nang"]):
         chinh, phu = xau, tot
-    cau, nen, can_cu = [], [], []
+    return {"score": diem, "muc": muc, "xoay": xoay, "goc": goc, "chinh": chinh, "phu": phu, "phu_xau": phu is xau, "ma": ma}
+
+
+def cau(hc: HoanCanh, nhom: str, khoa: str) -> str:
+    """Điều dễ xảy ra khi nhóm sao này vào mảng, chọn theo hoàn cảnh; không có câu riêng thì lấy câu chung."""
+    bang = kb()["van_nam"]["sao"].get(nhom, {}).get(khoa)
+    return hc.cua_bang(bang) if bang else kb()["van_thang"]["sao"][nhom][khoa]["y"]
+
+
+def chuyen_cua_cung(hc: HoanCanh, cung: str) -> dict:
+    """Tháng (hoặc năm) đi vào cung này thì chuyện gì được đặt lên bàn, nói theo hoàn cảnh."""
+    kn = kb()["van_thang"]
+    rieng = kn["cung_rieng"].get(cung, {})
+    if cung == "Tử Tức" and not hc.hoc:
+        return rieng["khong_con"] if hc.con is False else kn["cung"][cung]
+    return hc.cua_bang({"chung": kn["cung"][cung], **rieng})
+
+
+def viec_nen(hc: HoanCanh, nhom: str, khoa: str) -> str:
+    """Việc nên làm trong tháng, ưu tiên câu viết riêng cho người kinh doanh, đang tìm việc, nghỉ hưu, độc thân."""
+    chung = kb()["van_thang"]["sao"][nhom][khoa]["lam"]
+    return hc.cua_bang({"chung": chung, **{k: v[nhom] for k, v in kb()["van_thang"]["rieng"].get(khoa, {}).items() if nhom in v}})
+
+
+def _mang(chart: Chart, a: Analyzer, key: str, cung_thang: int, nam: list[dict], thang: list[dict], hc: HoanCanh) -> dict:
+    ten, cung = MANG[key]
+    khoa = key
+    if key == "cong_viec" and hc.hoc:
+        ten, khoa = "Học hành", "hoc"
+    can = can_mang(chart, a, key, khoa, cung_thang, nam, thang)
+    diem, muc, xoay, goc, chinh, phu, ma = (can[k] for k in ("score", "muc", "xoay", "goc", "chinh", "phu", "ma"))
+    y = lambda x: cau(hc, x["nhom"], khoa)
+    lam = lambda x: viec_nen(hc, x["nhom"], khoa)
+    loi, nen, can_cu = [], [], []
     if chinh:
-        cau.append(_hoa(y(chinh[0])) + ".")
+        loi.append(_hoa(y(chinh[0])) + ".")
         nen.append(lam(chinh[0]))
         can_cu += chinh[0]["chu"][:2]
         if len(chinh) > 1 and muc != "binh":
-            cau.append(f"Thêm nữa, {y(chinh[1])}.")
+            loi.append(f"Thêm nữa, {y(chinh[1])}.")
             nen.append(lam(chinh[1]))
             can_cu += chinh[1]["chu"][:1]
     if phu:
-        cau.append(f"{'Mặt trái' if phu is xau else 'Bù lại'}: {y(phu[0])}." if chinh else _hoa(y(phu[0])) + ".")
+        loi.append(f"{'Mặt trái' if can['phu_xau'] else 'Bù lại'}: {y(phu[0])}." if chinh else _hoa(y(phu[0])) + ".")
         nen.append(lam(phu[0]))
         can_cu += phu[0]["chu"][:2]
     if ma and ma["nang"] >= 1.4:        # chỉ nói khi là Mã của năm hoặc của tháng
-        cau.append(f"Tháng này {y(ma)}.")
+        loi.append(f"Tháng này {y(ma)}.")
         nen.append(lam(ma))
         can_cu += ma["chu"][:1]
-    if not cau:
-        cau.append("Không có sao nào nổi lên ở mảng này, tháng trôi như thường lệ.")
-        nen.append(TIPS["su_nghiep" if khoa == "hoc" else meo]["bad" if muc == "giu" else "good"] if khoa != "hoc" else "Giữ đều nhịp học")
-    return {"key": key, "ten": ten, "score": diem, "rating": _label(diem), "muc": muc, "text": " ".join(cau), "nen": nen[:2],
+    if not loi:
+        loi.append("Không có sao nào nổi lên ở mảng này, tháng trôi như thường lệ.")
+        nen.append(hc.cua_bang(kb()["van_nam"]["viec"][key]["lam"])[muc])
+    return {"key": key, "ten": ten, "score": diem, "rating": _label(diem), "muc": muc, "text": " ".join(loi), "nen": nen[:2],
             "can_cu": f"{', '.join(can_cu) or 'sao gốc'}; cung {cung} của tháng nằm ở cung {chart.palaces[xoay].name} gốc"
                       + (f", xét cùng cung {cung} gốc" if xoay != goc else "")}
 
 
-def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict]) -> list[dict]:
+def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict], hc: HoanCanh) -> list[dict]:
     """Chỗ Tứ Hóa của tháng chạm Tứ Hóa của năm hoặc của lá số gốc: chuyện của năm dễ bật ra vào tháng này."""
     nen: dict[int, list[tuple[str, str]]] = {}
     for hoa, v in chart.tu_hoa.items():
@@ -137,7 +165,7 @@ def _diem_nong(chart: Chart, nam: list[dict], thang: list[dict]) -> list[dict]:
         if s["base"] not in ("Hóa Lộc", "Hóa Kỵ"):
             continue
         p, cung = s["pos"], chart.palaces[s["pos"]].name
-        chu_de = kb()["van_thang"]["cung"][cung]["chu_de"].removeprefix("chuyện ")
+        chu_de = chuyen_cua_cung(hc, cung)["chu_de"].removeprefix("chuyện ")
         o = nen.get(p, [])
         ky, loc = [t for h, t in o if h == "Hóa Kỵ"], [t for h, t in o if h in ("Hóa Lộc", "Lộc Tồn")]
         doi = [t for h, t in nen.get(m12(p + 6), []) if h == "Hóa Kỵ" and t == "năm"]
@@ -169,7 +197,7 @@ def van_thang(chart: Chart, year: int, ctx: Context | None = None) -> dict:
     fc = year_forecast(chart, year)
     if fc["tuoi"] < 1:
         return {"year": year, "can_chi": fc["can_chi"], "tuoi": fc["tuoi"], "months": [], "viec": []}
-    hoc_sinh = fc["tuoi"] < 19 or (ctx is not None and ctx.cong_viec == "hoc_sinh")
+    hc = HoanCanh.cua(chart, year, ctx)
     # trẻ nhỏ: không luận tiền bạc và tình cảm đôi lứa
     keys = [k for k in MANG if fc["tuoi"] >= 19 or k not in ("tien", "tinh_cam")]
     kn = kb()["van_thang"]
@@ -183,7 +211,7 @@ def van_thang(chart: Chart, year: int, ctx: Context | None = None) -> dict:
         diem, diem2 = a.score(pos), a.score(pos2)
         ket = (date.fromisoformat(cac[i + 1]["solar_start"]) if i + 1 < len(cac) else _ngay(1, 1, year + 1)) - timedelta(days=1)
         cung, cung2 = chart.palaces[pos].name, chart.palaces[pos2].name
-        mang = [_mang(chart, a, k, pos, nam, mo["stars"], hoc_sinh) for k in keys]
+        mang = [_mang(chart, a, k, pos, nam, mo["stars"], hc) for k in keys]
         chinh = [s for s in a.names(pos) if s in CHINH_TINH]
         muon = not chinh
         chinh = chinh or [s for s in a.names(m12(pos + 6)) if s in CHINH_TINH]
@@ -192,9 +220,9 @@ def van_thang(chart: Chart, year: int, ctx: Context | None = None) -> dict:
             "month": mo["month"], "leap": mo["leap"], "label": mo["label"], "can_chi": mo["can_chi"],
             "solar_start": mo["solar_start"], "solar_end": ket.isoformat(), "pos": pos, "cung": cung,
             "score": diem, "rating": _label(diem), "muc": _muc(diem),
-            "chu_de": f"Tháng này đặt lên bàn {kn['cung'][cung]['chu_de']}.", "dung": kn["cung"][cung]["dung"],
+            "chu_de": f"Tháng này đặt lên bàn {chuyen_cua_cung(hc, cung)['chu_de']}.", "dung": chuyen_cua_cung(hc, cung)["dung"],
             "cach": kn["chinh_tinh"][chinh[0]] if chinh else "", "chinh_tinh": chinh, "muon": muon,
-            "mang": mang, "nong": _diem_nong(chart, nam, mo["stars"]),
+            "mang": mang, "nong": _diem_nong(chart, nam, mo["stars"], hc),
             "tu_hoa": [{"hoa": s["base"], "star": s["target"], "cung": chart.palaces[s["pos"]].name}
                        for s in mo["stars"] if s["base"].startswith("Hóa")],
             "doi_chieu": {"cung": cung2, "score": diem2, "rating": _label(diem2), "khop": khop},

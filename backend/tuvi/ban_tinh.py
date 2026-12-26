@@ -16,11 +16,12 @@ from .combos import Context
 from .forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from .hopdoi import KINDS, compatibility
 from .interpret import full_reading, kb
-from .narrative import Narrator, detailed_reading
+from .narrative import detailed_reading
 from .nhac import nhieu_ngay
 from .saohan import sao_han_year
 from .schools import SCHOOLS
 from .today import today_report
+from .vannam import ke_nam, van_nam
 from .vanthang import van_thang
 from .verify import EVENT_KINDS, build_questions, rectify, score_answers
 from .viecngay import chon_ngay
@@ -84,9 +85,9 @@ def _nam(b, today):
     c, y = _chart(b["birth"]), b.get("year") or today.year
     fc = year_forecast(c, y)
     if fc["tuoi"] < 1:
-        return {"year": fc, "year_story": [], "months": [], "sao_han": sao_han_year(c, y), "chua_sinh": True}
-    return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y),
-            "sao_han": sao_han_year(c, y, fc["score"], fc["label"])}
+        return {"year": fc, "nam": None, "year_story": [], "months": [], "sao_han": sao_han_year(c, y), "chua_sinh": True}
+    nam = van_nam(c, y, _ctx(b["birth"]), today, fc)
+    return {"year": fc, "nam": nam, "year_story": ke_nam(nam), "months": month_forecast(c, y), "sao_han": sao_han_year(c, y, nam)}
 
 
 def _van_thang(b, today):

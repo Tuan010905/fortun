@@ -13,10 +13,14 @@ from . import halac
 from .analysis import Analyzer, tam_phuong
 from .chart import Chart
 from .combos import Context, key_years
-from .forecast import month_forecast, year_forecast
+from .forecast import _merge, _overlay, diem_mang, month_forecast, year_forecast
 from .interpret import kb
-from .narrative import Narrator, detailed_reading
+from .narrative import detailed_reading
 from .stars import STAR_INFO
+from .vanhan import luu_nguyet, luu_nien
+from .vannam import ke_nam, ten_thang, van_nam
+from .vanthang import MANG, van_thang
+from .viecngay import HoanCanh
 
 
 def _cfg() -> dict:
@@ -221,41 +225,31 @@ def _palace_texts(det: dict, cung: str, full: bool) -> list[str]:
     return out
 
 
-_COUPLE_ONLY = ("chia tay", "vợ chồng", "bạn đời", "gia đình đôi bên", "người ấy")
-
-
-def _fits(text: str, ctx: Context | None) -> bool:
-    """Bỏ gợi ý chỉ dành cho người đang có đôi khi người hỏi độc thân (và ngược lại không cần lọc)."""
-    if ctx and ctx.hon_nhan in ("doc_than", "ly_hon"):
-        return not any(w in text.lower() for w in _COUPLE_ONLY)
-    return True
-
-
 def _months(chart: Chart, year: int, today: date, domains: list[str], cungs: list[str],
             ctx: Context | None = None) -> list[dict]:
-    """12 tháng âm lịch sắp tới, chấm theo đúng lĩnh vực được hỏi."""
-    rows = []
+    """12 tháng âm lịch sắp tới, chấm đúng chuyện được hỏi. Điểm chủ đề (0–100) là điểm mảng ở «Vận tháng», nên AI và app không nói ngược nhau."""
+    out = []
     for y in (year, year + 1):
         try:
-            cc = year_forecast(chart, y)["can_chi"]
-            rows += [{**m, "nam_am": f"{cc} {y}"} for m in month_forecast(chart, y)]
+            vt, nen_nam = van_thang(chart, y, ctx), _overlay(luu_nien(chart, y)["stars"])
         except (StopIteration, ValueError):
-            pass
-    rows = [m for m in rows if date.fromisoformat(m["solar_start"]) >= today - timedelta(days=29)][:12]
-    out = []
-    for m in rows:
-        sig = [s for s in m["signals"] if s["domain"] in domains]
-        pts = sum(s["polarity"] * s["strength"] for s in sig)
-        if m["cung"] in cungs:                      # lưu nguyệt đóng ngay cung được hỏi
-            pts += (m["score"] - 50) / 10
-        acts = m["actions"]
-        out.append({
-            "thang": f"{m['label']} âm lịch năm {m['nam_am']} (tháng {m['can_chi']})", "tu_ngay": date.fromisoformat(m["solar_start"]).strftime("%d/%m/%Y"),
-            "diem_chung": m["score"], "diem_chu_de": round(pts, 1),
-            "tin_hieu": [f"{'+' if s['polarity'] > 0 else '−'} {', '.join(s['stars'])} tại {s['cung']}" for s in sig],
-            "nen": [a["text"] for a in acts["nen"] if a["domain"] in domains and _fits(a["text"], ctx)],
-            "tranh": [a["text"] for a in acts["tranh"] if a["domain"] in domains and _fits(a["text"], ctx)],
-        })
+            continue
+        hc = HoanCanh.cua(chart, y, ctx)
+        for m, mo, mf in zip(vt["months"], luu_nguyet(chart, y), month_forecast(chart, y)):
+            if m["solar_end"] < today.isoformat() or len(out) >= 12:
+                continue
+            a = Analyzer(chart, _merge(nen_nam, _overlay(mo["stars"])))
+            diem = round(sum(diem_mang(chart, a, mo["pos"], c) for c in cungs) / len(cungs)) if cungs else m["score"]
+            mang = [g for g in m["mang"] if MANG[g["key"]][1] in cungs]
+            out.append({
+                "thang": f"{m['label']} âm lịch năm {vt['can_chi']} {y} (tháng {m['can_chi']})",
+                "tu_ngay": date.fromisoformat(m["solar_start"]).strftime("%d/%m/%Y"),
+                "diem_chung": m["score"], "diem_chu_de": diem,
+                "tin_hieu": [f"{'+' if s['polarity'] > 0 else '−'} {', '.join(s['stars'])} tại {s['cung']}"
+                             for s in mf["signals"] if s["domain"] in domains],
+                "nen": [g["nen"][0] for g in mang],
+                "tranh": [hc.cua_bang(kb()["van_nam"]["viec"][g["key"]]["tranh"]) for g in mang if g["muc"] == "giu"],
+            })
     return out
 
 
@@ -416,14 +410,16 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
 
     # vận năm, chỉ phần liên quan
     dom_scores = {fc["domains"][x]["label"]: fc["domains"][x]["score"] for x in domains if x in fc["domains"]}
+    nam = van_nam(chart, year, ctx, today, fc)
+    trung = [g for g in nam["mang"] if not cung_chinh or MANG[g["key"]][1] in cung_chinh] if nam else []
     pack["van_nam"] = {
         "diem_tong": fc["score"], "xep_loai": fc["label"], "diem_linh_vuc_duoc_hoi": dom_scores,
         "dai_van_cung": fc["dai_van_cung"], "thai_tue_cung": fc["thai_tue_cung"], "tieu_van_cung": fc["tieu_van_cung"],
         "tin_hieu": [f"{'tốt' if s['polarity'] > 0 else 'xấu'}: {', '.join(s['stars'])} tại {s['cung']}"
                      for s in fc["signals"] if not domains or s["domain"] in domains],
-        "nen": [f"{a['text']} [{a['reason']}]" for a in fc["actions"]["nen"] if not domains or a["domain"] in domains],
-        "tranh": [f"{a['text']} [{a['reason']}]" for a in fc["actions"]["tranh"] if not domains or a["domain"] in domains],
-        "luan_nam": [p["text"] for p in Narrator(chart).year_story(fc)][:5],
+        "nen": [g["nen"]["viec"] + (f" ({ten_thang(g['nen']['thang'])})" if g["nen"]["thang"] else "") for g in trung],
+        "tranh": [g["tranh"]["viec"] + (f" ({ten_thang(g['tranh']['thang'])})" if g["tranh"]["thang"] else "") for g in trung],
+        "luan_nam": [p["text"] for p in ke_nam({**nam, "mang": trung, "khac": [x for x in nam["khac"] if not cung_chinh or x["cung"] in cung_chinh][:2]})] if nam else [],
     }
     dv = [x for x in det["dai_van"] if x["current"]]
     nxt = [x for x in det["dai_van"] if x["from"] > tuoi][:1]
@@ -434,8 +430,8 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
     if topics:
         months = _months(chart, year, today, domains, cung_chinh, ctx)
         pack["12_thang_toi"] = months
-        good = sorted([m for m in months if m["diem_chu_de"] > 0], key=lambda m: -m["diem_chu_de"])[:3]
-        bad = sorted([m for m in months if m["diem_chu_de"] < 0], key=lambda m: m["diem_chu_de"])[:2]
+        good = sorted([m for m in months if m["diem_chu_de"] >= 55], key=lambda m: -m["diem_chu_de"])[:3]
+        bad = sorted([m for m in months if m["diem_chu_de"] < 45], key=lambda m: m["diem_chu_de"])[:2]
         ky = key_years(chart, cung_chinh, year, 8, sao_tot, sao_xau, sao_duyen)
         pack["nam_then_chot_8_nam"] = {
             "thuan": [f"{r['year']} ({'; '.join(r['why'][:2])})" for r in ky["good"]],
@@ -457,8 +453,8 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
             "can_cu_diem": f"lĩnh vực được hỏi năm {year}: {dom}/100 ({_label(dom)}); "
                            + (f"đại vận hiện tại cung {dv[0]['cung']}: {dv_score}/100 ({_label(dv_score)}); " if dv else "")
                            + f"gốc lá số cung {', '.join(cung_chinh)}: {goc}/100 ({_label(goc)}).",
-            "thang_thuan_nhat": [f"{m['thang']} — từ {m['tu_ngay']}" for m in good] or ["không có tháng nổi bật"],
-            "thang_nen_tranh": [f"{m['thang']} — từ {m['tu_ngay']}" for m in bad] or ["không có tháng xấu rõ"],
+            "thang_thuan_nhat": [f"{m['thang']} — từ {m['tu_ngay']}, {m['diem_chu_de']}/100" for m in good] or ["không có tháng nổi bật"],
+            "thang_nen_tranh": [f"{m['thang']} — từ {m['tu_ngay']}, {m['diem_chu_de']}/100" for m in bad] or ["không có tháng xấu rõ"],
             "nam_thuan_sap_toi": pack["nam_then_chot_8_nam"]["thuan"][:2],
         }
         if when and "ngay" in when:

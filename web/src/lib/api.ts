@@ -76,7 +76,6 @@ export type PalaceReading = {
 export type LuuStar = { name: string; pos: number; base: string; target?: string };
 
 export type Signal = { domain: string; cung: string; pos: number; polarity: number; stars: string[]; strength: number };
-export type Action = { text: string; reason: string; domain: string };
 
 export type YearForecast = {
   year: number;
@@ -93,7 +92,6 @@ export type YearForecast = {
   label: string;
   domains: Record<string, { label: string; score: number }>;
   signals: Signal[];
-  actions: { nen: Action[]; tranh: Action[] };
   luu_stars: LuuStar[];
 };
 
@@ -107,9 +105,7 @@ export type MonthForecast = {
   cung: string;
   score: number;
   rating: string;
-  focus_domain: string;
   signals: Signal[];
-  actions: { nen: Action[]; tranh: Action[] };
   tu_hoa: { hoa: string; star: string; pos: number; cung: string }[];
 };
 
@@ -121,7 +117,20 @@ export type ThangChiTiet = {
   tu_hoa: { hoa: string; star: string; cung: string }[];
   doi_chieu: { cung: string; score: number; rating: string; khop: "cung" | "lech" | "nguoc" };
 };
-type MocThang = { label: string; score: number; solar_start: string; solar_end: string };
+export type MocThang = { label: string; score: number; solar_start: string; solar_end: string };
+/** Vận năm theo từng mảng: điều dễ xảy ra, việc nên làm và tháng hợp, điều nên tránh và tháng yếu. */
+export type MangNam = {
+  key: string; ten: string; score: number; rating: string; muc: "thuan" | "binh" | "giu"; text: string;
+  nen: { viec: string; thang: MocThang[] }; tranh: { viec: string; thang: MocThang[] };
+  dan_gian: string | null; pos: number[]; can_cu: string;
+};
+export type VanNam = {
+  year: number; can_chi: string; tuoi: number; score: number; label: string; chot: string; de_tai: string; mang: MangNam[];
+  khac: { cung: string; ten: string; tone: number; text: string; lam: string; pos: number; can_cu: string }[];
+  con_lai: boolean;                                            // năm đang sống: chỉ xét những tháng còn lại
+  thang: { tot: MocThang | null; kho: MocThang | null };
+  tung_thang: { label: string; chot: string }[];
+};
 export type VanThang = { year: number; can_chi: string; tuoi: number; score?: number; months: ThangChiTiet[];
   viec: { key: string; ten: string; tot: MocThang[]; giu: MocThang[] }[] };
 
@@ -191,7 +200,7 @@ export type SaoHan = {
   year_chi: string;
   tong: { label: string; level: number; why: string[] }; nguoi_lon: boolean; chua_sinh: false;
   loi_khuyen: string[];
-  doi_chieu: string;
+  doi_chieu: { mo_dau: string; dong: { key: string; ten: string; score: number; rating: string; khop: "cung" | "nguoc" | "binh"; text: string }[]; ket: string };
   dang_sao: { y: string; ghi_chu: string };
   nguon: Record<string, string>;
   outlook: SaoHanYearFlags[];
@@ -378,7 +387,7 @@ export type TodayReport = {
   cung: string | null; pos: number | null;
   lich: { than: string; hoang_dao: boolean; truc: string; tam_nuong: boolean; nguyet_ky: boolean; hy_than: string; tai_than: string };
   hours: { chi: string; khung: string; than: string; now: boolean }[];
-  month: { label: string; score: number; rating: string; focus: string } | null;
+  month: { label: string; score: number; rating: string; chot: string } | null;
   week: { date: string; weekday: string; lunar: string; score: number; rating: string }[];
   best_next: { date: string; weekday: string; lunar: string; score: number; rating: string };
   cat_toc: { score: number; rating: string; avoid: boolean; reason: string };
@@ -463,7 +472,7 @@ export const profiles = {
   remove: (id: number) => send<{ ok: boolean }>("DELETE", `/api/profiles/${id}`),
 };
 
-export type YearResponse = { year: YearForecast; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan | SaoHanChuaSinh };
+export type YearResponse = { year: YearForecast; nam: VanNam | null; year_story: NarrParagraph[]; months: MonthForecast[]; sao_han: SaoHan | SaoHanChuaSinh };
 
 // Bản không máy chủ: lịch sử rút Tarot nằm trên máy người dùng, giữ 100 lần gần nhất như bản có tài khoản
 const TAROT_KEY = "tuvi.tarot";

@@ -28,7 +28,7 @@ from tuvi.chart import Chart, ChartInput
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
 from tuvi.combos import Context
-from tuvi.narrative import Narrator, detailed_reading
+from tuvi.narrative import detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
 from tuvi.chonngay import PURPOSES, VIEC_NHO
 from tuvi.nhac import nhieu_ngay
@@ -38,6 +38,7 @@ from tuvi.saohan import sao_han_year
 from tuvi import canluong, halac, tarot, thansohoc
 from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
+from tuvi.vannam import ke_nam, van_nam
 from tuvi.vanthang import van_thang
 from tuvi.verify import EVENT_KINDS, build_questions, rectify, score_answers
 from tuvi.viecngay import chon_ngay as chon_ngay_viec
@@ -241,9 +242,9 @@ def year(req: YearReq):
     y = req.year or _this_year()
     fc = year_forecast(c, y)
     if fc["tuoi"] < 1:  # năm trước khi sinh: không luận vận
-        return {"year": fc, "year_story": [], "months": [], "sao_han": sao_han_year(c, y), "chua_sinh": True}
-    return {"year": fc, "year_story": Narrator(c).year_story(fc), "months": month_forecast(c, y),
-            "sao_han": sao_han_year(c, y, fc["score"], fc["label"])}
+        return {"year": fc, "nam": None, "year_story": [], "months": [], "sao_han": sao_han_year(c, y), "chua_sinh": True}
+    nam = van_nam(c, y, req.birth.user_context(), date.today(), fc)
+    return {"year": fc, "nam": nam, "year_story": ke_nam(nam), "months": month_forecast(c, y), "sao_han": sao_han_year(c, y, nam)}
 
 
 @app.post("/api/thang")
@@ -460,7 +461,7 @@ def _ai_context(c: Chart, ctx: Context | None = None) -> dict:
         "hoan_canh_nguoi_dung": ctx.__dict__ if ctx and not ctx.empty() else "chưa cung cấp",
         "dai_van": [{k: d[k] for k in ("from", "to", "cung", "score", "current", "text")} for d in det["dai_van"]],
         "nam_hien_tai": {"year": fc["year"], "score": fc["score"], "label": fc["label"],
-                         "luan": [p["text"] for p in Narrator(c).year_story(fc)]},
+                         "luan": [p["text"] for p in ke_nam(van_nam(c, y, ctx, date.today(), fc))]},
         "_det": det,
     }
 
@@ -478,13 +479,13 @@ def _ai_payload(c: Chart, req: AIReadingReq) -> dict:
     if req.task in ("nam", "thang"):
         y = req.year or _this_year()
         fc = year_forecast(c, y)
-        months = month_forecast(c, y)
+        months, nam = month_forecast(c, y), van_nam(c, y, req.birth.user_context(), date.today(), fc)
+        chot = {t["label"]: t["chot"] for t in nam["tung_thang"]} if nam else {}
         return {"info": ctx["info"], "dai_van": ctx["dai_van"],
-                "nam": {k: fc[k] for k in ("year", "can_chi", "tuoi", "score", "label", "domains", "actions",
+                "nam": {k: fc[k] for k in ("year", "can_chi", "tuoi", "score", "label", "domains",
                                            "thai_tue_cung", "tieu_van_cung", "dai_van_cung")},
-                "luan_nam": [p["text"] for p in Narrator(c).year_story(fc)],
-                "thang": [{k: m[k] for k in ("label", "can_chi", "cung", "score", "rating", "focus_domain",
-                                             "actions", "tu_hoa")}
+                "luan_nam": [p["text"] for p in ke_nam(nam)],
+                "thang": [{**{k: m[k] for k in ("label", "can_chi", "cung", "score", "rating", "tu_hoa")}, "chot": chot.get(m["label"], "")}
                           for m in months if req.task == "nam" or m["month"] == req.month],
                 **({"luan_thang": [{k: m[k] for k in ("label", "solar_start", "solar_end", "chot", "chu_de", "dung", "cach", "mang", "nong")}
                                    for m in van_thang(c, y, req.birth.user_context())["months"] if m["month"] == req.month]}

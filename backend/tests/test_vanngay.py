@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from tuvi.analysis import Analyzer
 from tuvi.chart import Chart, ChartInput
 from tuvi.constants import CUNG
-from tuvi.forecast import DiemNgay, _merge, _overlay, meo
+from tuvi.forecast import DiemNgay, _merge, _overlay
 from tuvi.interpret import kb
 from tuvi.ngaynghi import ngay_nghi
 from tuvi.nhac import nhieu_ngay
@@ -93,7 +93,3 @@ def test_nguoi_con_di_hoc():
             assert not {x["cung"] for x in s["luan"]} & {"Tài Bạch", "Phu Thê", "Tử Tức"}
             assert not any("sếp" in (x["lam"] + x["ten"]).lower() or "nghỉ việc" in x["lam"] for x in s["luan"])
             assert {m["key"] for m in s["mang"]} == {"cong_viec", "suc_khoe", "nha"}
-
-
-def test_meo_nam_thang_tach_theo_cung():
-    assert len({meo(c, "bad") for c in ("Phụ Mẫu", "Huynh Đệ", "Tử Tức", "Nô Bộc", "Thiên Di")}) == 5

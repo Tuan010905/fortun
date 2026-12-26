@@ -16,63 +16,8 @@ from .schools import HOA_NAMES
 from .stars import STAR_INFO
 from .vanhan import luu_nguyet, luu_nhat, luu_nien, year_can_chi
 
-TIPS = {
-    "su_nghiep": {
-        "good": "Đẩy mạnh dự án quan trọng, đề xuất ý tưởng, ứng tuyển hoặc xin thăng tiến",
-        "bad": "Tránh quyết định nghỉ việc vội vàng; giữ quan hệ tốt với cấp trên, kiểm tra kỹ giấy tờ công việc",
-    },
-    "tai_chinh": {
-        "good": "Thuận lợi chốt các khoản thu, đàm phán giá, mở nguồn thu mới",
-        "bad": "Tránh cho vay, góp vốn, đầu tư theo phong trào; giữ quỹ dự phòng",
-    },
-    "tinh_cam": {
-        "good": "Thời điểm tốt để hẹn hò, gặp gỡ gia đình đôi bên, bàn chuyện hệ trọng",
-        "bad": "Dễ hiểu lầm, nên lắng nghe nhiều hơn tranh luận; tránh quyết định chia tay lúc nóng giận",
-    },
-    "suc_khoe": {
-        "good": "Thể lực tốt, hợp bắt đầu thói quen luyện tập",
-        "bad": "Chú ý nghỉ ngơi, đi lại cẩn thận, khám sức khỏe định kỳ nếu thấy bất thường",
-    },
-    "gia_dinh": {
-        "good": "Gia đạo êm ấm, hợp sum họp, chăm lo người thân",
-        "bad": "Dành thời gian quan tâm cha mẹ, anh em; tránh tranh chấp tài sản trong nhà",
-    },
-    "quan_he": {
-        "good": "Thuận đi xa, mở rộng quan hệ, gặp đối tác, quý nhân",
-        "bad": "Cẩn thận khi đi xa, chọn bạn mà chơi, tránh đứng ra bảo lãnh",
-    },
-    "tinh_than": {
-        "good": "Tinh thần an vui, hợp học hỏi, tu dưỡng, làm việc thiện",
-        "bad": "Dễ lo âu, suy nghĩ nhiều — nên thiền, vận động, chia sẻ với người tin cậy",
-    },
-    "tai_san": {
-        "good": "Thuận mua sắm tài sản lớn, sửa nhà, chuyển nhà",
-        "bad": "Thận trọng giao dịch nhà đất, kiểm tra pháp lý kỹ",
-    },
-    "ban_than": {
-        "good": "Năng lượng tốt, tự tin thể hiện bản thân",
-        "bad": "Giữ bình tĩnh, tránh nóng vội, ưu tiên việc chắc chắn",
-    },
-}
-
-# Một mảng gồm nhiều cung thì nói đúng cung đang động, không dùng câu chung của cả mảng
-TIPS_CUNG = {
-    "Phụ Mẫu": {"good": "Xin ý kiến cha mẹ, cấp trên; nộp hồ sơ, làm thủ tục còn treo",
-                "bad": "Giữ hòa khí với cha mẹ, cấp trên; đọc kỹ giấy tờ trước khi ký"},
-    "Huynh Đệ": {"good": "Hợp tác, nhờ vả anh chị em và bạn thân đều dễ",
-                 "bad": "Việc chung, chuyện vay mượn với anh chị em, bạn thân cần nói rõ từ đầu"},
-    "Tử Tức": {"good": "Dành sức cho con cháu hoặc việc bạn đang gây dựng, dễ có kết quả",
-               "bad": "Kiên nhẫn với con cháu, người nhỏ tuổi; dự án riêng nên đi chậm mà chắc"},
-    "Nô Bộc": {"good": "Mở rộng quan hệ, tìm người làm cùng, giao bớt việc",
-               "bad": "Chọn bạn mà chơi, tránh đứng ra bảo lãnh, chuyện riêng nên giữ kín"},
-    "Thiên Di": {"good": "Thuận đi xa, ra ngoài gặp đối tác và quý nhân",
-                 "bad": "Cẩn thận khi đi xa, chuẩn bị kỹ giấy tờ và lịch trình"},
-}
-
-
-def meo(cung: str, loai: str) -> str:
-    return (TIPS_CUNG.get(cung) or TIPS[DOMAIN_OF_CUNG[cung]])[loai]
-
+# mảng → cung: điểm năm của các mảng này là điểm ở «Vận năm», để Hợp đôi, Hỏi AI và Vận năm cùng một con số
+CUNG_CUA_MANG = {"su_nghiep": "Quan Lộc", "tai_chinh": "Tài Bạch", "tinh_cam": "Phu Thê", "suc_khoe": "Tật Ách", "tai_san": "Điền Trạch"}
 
 TAM_NUONG = {3, 7, 13, 18, 22, 27}
 NGUYET_KY = {5, 14, 23}
@@ -139,20 +84,9 @@ def signals(chart: Chart, luu_stars: list[dict], focus_positions: list[int]) -> 
     return sorted(out, key=lambda x: -x["strength"])
 
 
-def _actions(sigs: list[dict], limit: int = 3) -> dict:
-    do, avoid = [], []
-    seen = set()
-    for s in sigs:
-        key = (s["cung"], s["polarity"])
-        if key in seen or s["polarity"] == 0:
-            continue
-        seen.add(key)
-        reason = f"{', '.join(s['stars'])} — tại cung {s['cung']}"
-        if s["polarity"] > 0 and len(do) < limit:
-            do.append({"text": meo(s["cung"], "good"), "reason": reason, "domain": s["domain"]})
-        elif s["polarity"] < 0 and len(avoid) < limit:
-            avoid.append({"text": meo(s["cung"], "bad"), "reason": reason, "domain": s["domain"]})
-    return {"nen": do, "tranh": avoid}
+def diem_mang(chart: Chart, a: Analyzer, cung_dau: int, cung: str) -> int:
+    """Điểm một mảng: trung bình của cung xoay theo năm (hoặc tháng) và cung gốc cùng tên. cung_dau: cung đọc như Mệnh của năm, của tháng."""
+    return round((a.score(m12(cung_dau + CUNG.index(cung))) + a.score(chart.pos_of_cung(cung))) / 2)
 
 
 def year_forecast(chart: Chart, year: int) -> dict:
@@ -176,6 +110,8 @@ def year_forecast(chart: Chart, year: int) -> dict:
         pos = chart.pos_of_cung(cung)
         dom_scores.setdefault(dom, []).append(a.score(pos))
     domains = {k: {"label": DOMAINS[k], "score": round(sum(v) / len(v))} for k, v in dom_scores.items()}
+    for k, cung in CUNG_CUA_MANG.items():
+        domains[k]["score"] = diem_mang(chart, a, ln["thai_tue_pos"], cung)
     return {
         **{k: ln[k] for k in ("year", "can_chi", "tuoi", "thai_tue_pos", "tieu_van_pos", "dai_van_pos", "dai_van")},
         "thai_tue_cung": chart.palaces[ln["thai_tue_pos"]].name,
@@ -184,7 +120,6 @@ def year_forecast(chart: Chart, year: int) -> dict:
         "score": score, "label": _label(score),
         "domains": domains,
         "signals": sigs[:8],
-        "actions": _actions(sigs),
         "luu_stars": ln["stars"],
     }
 
@@ -203,8 +138,7 @@ def month_forecast(chart: Chart, year: int) -> list[dict]:
             "month": mo["month"], "leap": mo["leap"], "label": mo["label"], "can_chi": mo["can_chi"],
             "solar_start": mo["solar_start"], "pos": mo["pos"], "cung": chart.palaces[mo["pos"]].name,
             "score": score, "rating": _label(score),
-            "focus_domain": DOMAINS[DOMAIN_OF_CUNG[chart.palaces[mo["pos"]].name]],
-            "signals": sigs[:5], "actions": _actions(sigs, 2),
+            "signals": sigs[:5],
             "tu_hoa": [{"hoa": s["base"], "star": s.get("target"), "pos": s["pos"],
                         "cung": chart.palaces[s["pos"]].name} for s in month_hoa],
         })
