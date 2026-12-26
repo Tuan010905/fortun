@@ -49,8 +49,9 @@ function CardDetail({ c, pos }: { c: TarotCard; pos?: Pos }) {
         )}
         {pos
           ? <p><b>Ý nghĩa chung của lá{c.nguoc_la ? " khi ra ngược" : ""}:</b> {c.nghia}</p>
-          : <><p><b>Khi ra xuôi:</b> {c.xuoi}</p><p><b>Khi ra ngược:</b> {c.nguoc}</p></>}
-        <p><b>Lời khuyên:</b> {c.khuyen}</p>
+          : <><p><b>Khi ra xuôi:</b> {c.xuoi} <span className="text-gold" aria-hidden="true">→</span> {c.khuyen_hai_chieu[0]}</p>
+              <p><b>Khi ra ngược:</b> {c.nguoc} <span className="text-gold" aria-hidden="true">→</span> {c.khuyen_hai_chieu[1]}</p></>}
+        {pos && <p><b>Nên làm:</b> {c.khuyen}</p>}
         <p className="text-muted">Trên lá vẽ: {c.hinh}</p>
         <details className="rounded-md border border-line p-2">
           <summary className="cursor-pointer text-sm">Tìm hiểu sâu (dành cho người muốn đọc nguồn gốc)</summary>

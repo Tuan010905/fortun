@@ -69,3 +69,22 @@ def test_tre_em_va_chua_sinh():
 def test_ngay_kieng():
     kieng = {d["lunar_day"]: d["kieng"] for d in day_forecast(C, 2026, 11)}
     assert kieng[3] == "Tam Nương" and kieng[14] == "Nguyệt Kỵ" and kieng[1] == ""
+
+
+def test_diem_chung_trai_diem_mang_thi_noi_ro():
+    """Tháng 85 điểm mà mảng cao nhất chỉ 52: câu kết phải giải thích, không để người đọc thấy hai con số cãi nhau."""
+    import random
+    from datetime import date, timedelta
+    r, gap = random.Random(5), 0
+    for _ in range(40):
+        d = date(1960, 1, 1) + timedelta(days=r.randrange(17000))
+        c = Chart(ChartInput("A", r.choice(("nam", "nu")), d.year, d.month, d.day, hour=r.randrange(24)))
+        for m in van_thang(c, 2026)["months"]:
+            ds = [g["score"] for g in m["mang"]]
+            if m["score"] >= 58 and max(ds) < 55:
+                assert "tốt nhưng chưa mảng nào nổi hẳn" in m["chot"]
+                gap += 1
+            elif 45 <= m["score"] < 58:
+                assert "Sức chung" not in m["chot"]
+            assert m["chot"].endswith(m["chot_mang"])
+    assert gap > 5

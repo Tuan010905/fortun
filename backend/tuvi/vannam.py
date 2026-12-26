@@ -14,7 +14,7 @@ from .analysis import Analyzer
 from .chart import Chart
 from .combos import Context
 from .constants import m12
-from .forecast import _label, _overlay, year_forecast
+from .forecast import _label, _overlay, loi_trai, year_forecast
 from .interpret import kb
 from .saohan import year_flags
 from .vanhan import luu_nien
@@ -121,9 +121,10 @@ def van_nam(chart: Chart, year: int, ctx: Context | None = None, today: date | N
     chot = (f"{'Nên dồn sức cho' if tot['score'] >= 55 else 'Đỡ nhất là'} {tot['ten'].lower()} ({tot['score']}), "
             f"{'cần giữ nhất là' if kem['score'] < 45 else 'yếu hơn cả là'} {kem['ten'].lower()} ({kem['score']})."
             if tot["score"] - kem["score"] >= 8 else "Các mảng khá đều nhau, không có mảng nào vượt hẳn.")
+    chot = loi_trai(fc["score"], [x["score"] for x in mang], "của năm") + chot
     xep = sorted(con, key=lambda m: -m["score"])
     cung = chart.palaces[dau].name
-    return {"year": year, "can_chi": fc["can_chi"], "tuoi": fc["tuoi"], "score": fc["score"], "label": fc["label"], "chot": chot,
+    return {"year": year, "can_chi": fc["can_chi"], "tuoi": fc["tuoi"], "tu": vt["months"][0]["solar_start"], "den": vt["months"][-1]["solar_end"], "score": fc["score"], "label": fc["label"], "chot": chot,
             "de_tai": f"Năm {year} đặt lên bàn {chuyen_cua_cung(hc, cung)['chu_de']}, vì Thái Tuế đóng ở cung {cung}.",
             "mang": mang, "khac": _chuyen_khac(chart, nam, hc), "con_lai": con_lai,
             "thang": {"tot": _rut(xep[0], xep[0]["score"]) if xep[0]["score"] >= 50 else None,

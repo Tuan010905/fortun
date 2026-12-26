@@ -1,0 +1,58 @@
+# Hợp đôi: nghĩa đời thường khi Mệnh hoặc Tứ Hóa của người này rơi vào một cung của người kia.
+# {x} = người mang tới, {y} = người có cung đó. Mỗi mục: [vợ chồng / người yêu, hợp tác làm ăn].
+# Phép xét (Hóa theo can năm sinh của người này, đọc trên lá số người kia) là phép hợp hôn phổ biến của Tử Vi;
+# câu chữ và việc nên làm do ForTun viết, cần người am hiểu duyệt.
+loc:
+  Mệnh: ["Ở cạnh {x}, {y} tự tin hơn. Việc {y} còn ngại thì rủ {x} đi cùng.", "Có {x}, {y} dám quyết hơn. Cuộc gặp quan trọng của {y} nên có {x} ngồi cùng."]
+  Phụ Mẫu: ["{x} dễ được lòng cha mẹ {y}. Việc cần nói với người lớn thì để {x} mở lời.", "{x} hợp lo giấy tờ, thủ tục cho việc chung."]
+  Phúc Đức: ["{x} làm {y} nhẹ lòng. Lúc lo nghĩ, {y} nên kể với {x} trước.", "Làm cùng {x}, {y} đỡ lo. Lúc rối thì {y} nên hỏi {x} trước khi quyết."]
+  Điền Trạch: ["{x} có duyên với nhà cửa của {y}. Mua sắm, sửa nhà nên để {x} chọn.", "{x} hợp lo mặt bằng, kho và đồ đạc cho việc chung."]
+  Quan Lộc: ["{x} mở đường công việc cho {y}. Trước khi đổi việc, {y} nên hỏi ý {x}.", "{x} dễ đem việc về cho {y}. Phần tìm khách, nhận việc nên giao {x}."]
+  Nô Bộc: ["{x} đem bạn tốt tới cho {y}. Nên rủ bạn hai bên gặp nhau.", "{x} hợp tuyển người và giữ người cho việc chung."]
+  Thiên Di: ["Ra ngoài cùng {x}, {y} gặp thuận hơn. Chuyến đi quan trọng nên đi hai người.", "{x} hợp đi gặp khách ở xa thay {y}."]
+  Tật Ách: ["{x} biết giữ sức cho {y}. Lịch khám, bữa ăn nên để {x} nhắc.", "{x} giúp {y} đỡ quá sức. Lịch làm việc nên để {x} xếp."]
+  Tài Bạch: ["{x} giúp tiền của {y} vào đều hơn. Kế hoạch thu chi nên bàn với {x}.", "{x} giúp việc chung có thêm tiền vào. Phần báo giá, thu tiền nên giao {x}."]
+  Tử Tức: ["{x} hợp chuyện con cái và việc gây dựng chung với {y}. Kế hoạch dài hạn nên để {x} khởi xướng.", "{x} hợp mở món mới cùng {y}. Ý tưởng mới nên để {x} làm bản thử."]
+  Phu Thê: ["{x} làm {y} thấy được yêu. Nên giữ một buổi hẹn riêng mỗi tuần.", "{x} hợp làm người cộng tác gần nhất của {y}. Việc lớn hai người nên bàn riêng trước."]
+  Huynh Đệ: ["{x} dễ hòa với anh chị em, bạn thân của {y}. Nhà có việc thì nên để {x} đứng giữa.", "{x} giúp {y} giữ hòa với những người cùng góp sức."]
+ky:
+  Mệnh: ["{x} dễ làm {y} thấy bị soi. Góp ý thì nói riêng, mỗi lần một chuyện.", "{x} dễ làm {y} thấy bị soi. Góp ý bằng số liệu, đừng nói trước mặt người khác."]
+  Phụ Mẫu: ["{x} và cha mẹ {y} dễ hiểu sai ý nhau. Chuyện nhà bên nào thì con bên ấy nói.", "Giấy tờ giữa hai người dễ sót. Thỏa thuận nào cũng viết ra và cùng ký."]
+  Phúc Đức: ["{x} dễ làm {y} lo nghĩ. Đừng bàn chuyện căng vào buổi tối.", "Làm cùng {x}, {y} dễ căng đầu. Hẹn một khung giờ để bàn việc, ngoài giờ thì thôi."]
+  Điền Trạch: ["Hai người dễ căng vì nhà cửa của {y}. Chốt trước ai đứng tên, ai trả khoản nào.", "Dễ vướng vì mặt bằng, đồ dùng chung. Ghi rõ món nào của ai."]
+  Quan Lộc: ["{x} dễ làm {y} vướng việc. Trong giờ làm thì để {y} yên, và đừng quyết thay.", "{x} dễ làm việc của {y} chậm lại. Chia hẳn phần ai nấy làm, mỗi phần có hạn riêng."]
+  Nô Bộc: ["Dễ giận nhau vì bạn bè của {y}. Nói trước hôm nào đi với bạn.", "Dễ lệch nhau vì người làm hoặc đối tác của {y}. Thống nhất ai là người giao việc."]
+  Thiên Di: ["Đi xa cùng nhau dễ trễ, dễ cãi dọc đường. Chia sẵn ai lo vé, ai lo đường.", "{x} dễ nói sai ý {y} với bên ngoài. Thống nhất lời trước khi gặp khách."]
+  Tật Ách: ["Ở gần lâu, {y} dễ mệt vì {x}. Giữ giờ nghỉ riêng, lúc ốm thì hoãn chuyện cần bàn.", "{y} dễ kiệt sức vì chạy theo {x}. Đặt giờ dừng việc mỗi ngày."]
+  Tài Bạch: ["Dễ căng vì tiền của {y}. Ghi rõ khoản chung, khoản riêng, và không vay nhau bằng miệng.", "Dễ căng vì tiền. Mỗi tháng đối sổ một lần, ai rút tiền cũng phải ghi."]
+  Tử Tức: ["Dễ bất đồng chuyện sinh con, dạy con. Thống nhất riêng với nhau rồi mới nói với người nhà.", "Món mới làm chung dễ dở dang. Làm xong món đang có rồi mới mở món khác."]
+  Phu Thê: ["{x} dễ chạm chỗ {y} hay tủi. Trước khi khuyên, hỏi {y} cần nghe hay cần giúp.", "Dễ hiểu sai vai của nhau. Viết ra ai quyết việc gì."]
+  Huynh Đệ: ["Dễ vướng anh chị em, bạn thân của {y}. Cho mượn tiền thì cả hai cùng biết.", "Dễ vướng người góp vốn cùng {y}. Thêm người thì phải cả hai đồng ý."]
+# {x} hay quyết thay {y} ở chuyện …
+quyen:
+  Mệnh: ["riêng của {y}", "riêng của {y}"]
+  Phụ Mẫu: ["cha mẹ, giấy tờ", "giấy tờ, thủ tục"]
+  Phúc Đức: ["họ hàng, giỗ chạp", "nếp làm việc"]
+  Điền Trạch: ["nhà cửa", "mặt bằng, kho"]
+  Quan Lộc: ["công việc", "công việc"]
+  Nô Bộc: ["bạn bè", "người làm, đối tác"]
+  Thiên Di: ["đi lại", "gặp khách, đi xa"]
+  Tật Ách: ["ăn uống, sức khỏe", "giờ giấc làm việc"]
+  Tài Bạch: ["tiền bạc", "tiền bạc"]
+  Tử Tức: ["con cái", "món mới"]
+  Phu Thê: ["hẹn hò, lễ Tết", "chia vai"]
+  Huynh Đệ: ["anh chị em, bạn thân", "người góp vốn"]
+# Mệnh của {x} rơi vào cung nào của {y}: [điểm, câu] cho từng kiểu xem. Điểm là quy ước của ForTun.
+vi_tri:
+  Mệnh: [[8, "hai người như soi gương nhau, rất dễ đồng cảm"], [6, "hai người giống nhau, dễ hiểu ý mà cũng dễ cùng bỏ sót một chỗ"]]
+  Phu Thê: [[12, "đúng cung vợ chồng, hai người dễ thấy hợp ngay từ đầu"], [6, "{x} hợp làm người cộng tác gần nhất của {y}"]]
+  Phúc Đức: [[8, "ở cạnh {x}, {y} thấy yên lòng"], [6, "ở cạnh {x}, {y} thấy yên lòng để làm việc"]]
+  Tài Bạch: [[6, "{x} giúp {y} về tiền bạc"], [10, "{x} giúp {y} về tiền bạc"]]
+  Quan Lộc: [[6, "{x} đỡ cho công việc của {y}"], [10, "{x} đỡ cho công việc của {y}"]]
+  Điền Trạch: [[6, "{x} giúp {y} gây dựng nhà cửa"], [5, "{x} giúp {y} giữ được của"]]
+  Thiên Di: [[3, "{x} kéo {y} ra ngoài, đi nhiều hơn"], [4, "{x} mở thêm mối bên ngoài cho {y}"]]
+  Tử Tức: [[4, "hai người hợp chuyện con cái, gây dựng gia đình"], [3, "hai người hợp mở món mới"]]
+  Phụ Mẫu: [[3, "{x} hay lo và nhắc {y} như người lớn trong nhà"], [3, "{x} như người đi trước chỉ việc cho {y}"]]
+  Huynh Đệ: [[3, "hai người thoải mái như anh em, bạn thân"], [8, "hai người dễ góp sức như anh em"]]
+  Nô Bộc: [[0, "hai người giống bạn bè hơn là người yêu, muốn gần hơn thì phải có giờ riêng"], [10, "đúng cung bạn bè, cộng sự, hợp làm chung việc"]]
+  Tật Ách: [[-4, "{y} dễ mệt vì {x}, nên có giờ nghỉ riêng"], [-4, "{y} dễ mệt vì nhịp làm của {x}, nên chia phần rõ"]]

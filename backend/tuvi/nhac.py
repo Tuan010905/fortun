@@ -81,7 +81,7 @@ def loi_nhac(chart: Chart, d: date, thang: dict | None = None, vn: ViecNgay | No
     # mỗi mục: (thứ tự hiện, câu); xếp theo mức cần thiết rồi lấy dần cho tới khi hết chỗ
     muc: list[tuple[int, list[str]]] = []
     if thang and t["lunar"].day == 1 and (m := next((x for x in thang["months"] if x["month"] == t["lunar"].month and x["leap"] == t["lunar"].leap), None)):
-        muc.append((0, [f"Sang {m['label'].lower()} âm, cả tháng: {_thuong(m['chot'].split('. ', 1)[1])}"]))
+        muc.append((0, [f"Sang {m['label'].lower()} âm, cả tháng: {_thuong(m['chot_mang'])}"]))
     con = [x for x in nen if x is not dau]
     if dau is None and con:
         ds = [f"{x['goi']}" + (f" {_gio(x)}" if _gio(x) else "") for x in con]

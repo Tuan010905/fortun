@@ -45,10 +45,10 @@ def dignity(key: str, sign: int) -> str | None:
 
 
 DIGNITY_TEXT = {
-    "nha": "ở cung mình làm chủ — năng lượng được phát huy trọn vẹn, tự nhiên",
-    "vuong": "ở cung vượng — được tôn lên, thể hiện ở mức tốt đẹp",
-    "ham": "ở cung đối diện cung chủ (hãm) — phải nỗ lực hơn mới phát huy được",
-    "tu": "ở cung tù (đối diện cung vượng) — dễ bị yếu, cần ý thức rèn luyện",
+    "nha": "đứng ở cung của chính nó, nên các nét này rõ và tự nhiên nhất",
+    "vuong": "đứng ở cung nâng nó lên, nên các nét này thường lộ ra mặt tốt",
+    "ham": "đứng ở cung ngược với cung của nó, nên các nét này phải tập mới thành thói quen",
+    "tu": "đứng ở cung làm nó yếu đi, nên các nét này lúc có lúc không, cần để ý rèn",
 }
 
 
@@ -84,18 +84,35 @@ def aspects(bodies: list[dict], points: dict) -> list[dict]:
     return sorted(out, key=lambda x: x["lech"])
 
 
-ASPECT_SENT = {
-    "hop": "{A} và {B} hòa làm một — hai mặt này luôn đi cùng nhau trong con người bạn, rất nổi bật.",
-    "tam_hop": "{A} và {B} hỗ trợ nhau tự nhiên — đây là một tài năng sẵn có, dễ phát huy.",
-    "luc_hop": "{A} và {B} phối hợp tốt khi bạn chủ động tạo cơ hội.",
-    "vuong": "{A} và {B} va chạm, tạo áp lực bên trong — khó chịu, nhưng vượt qua được sẽ thành động lực lớn.",
-    "doi": "{A} và {B} kéo bạn về hai phía — cần học cách cân bằng; điều này thường lộ ra qua quan hệ với người khác.",
-}
-POINT_KW = {"asc": "cách bạn thể hiện ra bên ngoài", "mc": "định hướng sự nghiệp"}
+LON = ("uranus", "neptune", "pluto")        # sao chậm: góc giữa chúng kéo dài nhiều năm, cả lứa đều có
+VUA = ("jupiter", "saturn")
 
 
-def _kw(key: str) -> str:
-    return POINT_KW.get(key) or _k()["bando_sao"]["hanh_tinh"][key]["kw"]
+def _thuong(t: str) -> str:
+    return t[0].lower() + t[1:]
+
+
+def loi_goc(a: dict) -> tuple[str, str]:
+    """(lời luận riêng cho cặp này, nhóm: rieng | cham | the_he)."""
+    g = _k()["bando_sao_goc"]
+    x, y, loai = a["a"], a["b"], a["loai"]
+    kieu = "hop" if loai == "hop" else "thuan" if loai in ("tam_hop", "luc_hop") else "cang"
+    if x in LON and y in LON:
+        return g["the_he"], "the_he"
+    if y == "asc":
+        t = g["asc"][x]
+        return {"hop": f"Người mới gặp thấy bạn {t['net']}.", "tam_hop": f"Nét này lộ ra rất tự nhiên: {t['net']}.", "luc_hop": f"Khi thấy thoải mái, bạn {t['net']}.",
+                "vuong": f"{t['lech']}.", "doi": f"Bạn hay gặp, và dễ bị hút tới, {t['nguoi']}."}[loai], "rieng"
+    if y == "mc":
+        t = g["mc"][x]
+        return {"hop": f"Người ta dễ biết tới bạn qua {t['nghe']}.", "tam_hop": f"Hướng nghề thuận tay: {t['nghe']}.", "luc_hop": f"Hướng nghề nên thử khi có người rủ: {t['nghe']}.",
+                "vuong": f"{t['vuong']}.", "doi": f"{t['nha']}."}[loai], "rieng"
+    if y == "node":
+        t = g["node"][x]
+        return (f"Điều nên tập nhiều hơn trong đời này: {t}." if loai == "hop"
+                else f"Bạn quen {t} từ sớm nên dễ dựa mãi vào đó. Bí thì thử một cách khác."), "rieng"
+    t = g["cap"][f"{x}_{y}"][kieu]
+    return (f"{t} {g['cham']}", "cham") if {x, y} <= {*LON, *VUA} else (t, "rieng")
 
 
 def _phase(angle: float) -> str:
@@ -155,13 +172,14 @@ def analyze(c: dict) -> dict:
             "nha": h, "nha_ten": k["nha"][h - 1]["ten"], "nghich_hanh": b["nghich_hanh"] and key not in ("sun", "moon", "node"),
             "pham_chat": dg, "pham_chat_txt": DIGNITY_TEXT.get(dg) if dg else None,
             "y_hanh_tinh": info["y"],
-            "vi": f"Vì {b['ten']} — {info['kw']} — nằm ở {SIGNS[s]}, nên: {sign_txt}",
-            "nen": f"Vì nằm ở {k['nha'][h - 1]['ten'].split(' — ')[0]} ({k['nha'][h - 1]['y']}), nên: {house_txt}",
+            "vi": f"Ở {SIGNS[s]}: {_thuong(sign_txt)}",
+            "nen": f"Ở nhà {h} ({k['nha'][h - 1]['y']}): {_thuong(house_txt)}",
         })
 
     asp = aspects(c["bodies"], c["points"])
     for a in asp:
-        a["y"] = ASPECT_SENT[a["loai"]].format(A=f"{a['a_ten']} ({_kw(a['a'])})", B=f"{a['b_ten']} ({_kw(a['b'])})")
+        a["y"], a["nhom"] = loi_goc(a)
+    asp.sort(key=lambda a: (("rieng", "cham", "the_he").index(a["nhom"]), a["lech"]))      # nét của riêng bạn trước, góc chung của cả lứa sau cùng
 
     # cụm hành tinh (stellium): ≥ 3 hành tinh trong cùng cung hoặc cùng nhà
     stell = []
@@ -170,8 +188,8 @@ def analyze(c: dict) -> dict:
         for v, n in cnt.items():
             if n >= 3:
                 who = [B[p]["ten"] for p in PERSONAL if B[p][field] == v]
-                where = f"cung {SIGNS[v]}" if field == "cung" else f"nhà {v} ({k['nha'][v - 1]['y']})"
-                stell.append(f"{n} hành tinh tụ ở {where}: {', '.join(who)} — vùng năng lượng tập trung của bản đồ.")
+                stell.append(f"{n} hành tinh tụ ở {SIGNS[v]} ({', '.join(who)}), nên nét {k['cung'][v]['tu_khoa']} của cung này rất đậm ở bạn." if field == "cung"
+                             else f"{n} hành tinh tụ ở nhà {v} ({', '.join(who)}), nên bạn dành nhiều thì giờ và tâm sức cho {_k()['bando_sao_goc']['nha'][v - 1]}.")
 
     above = sum(1 for p in PERSONAL if B[p]["nha"] >= 7)
     east = sum(1 for p in PERSONAL if B[p]["nha"] in (10, 11, 12, 1, 2, 3))
@@ -198,15 +216,11 @@ def analyze(c: dict) -> dict:
         f"Thể thức nổi trội: {top_mo['ten']} — {k['the_thuc'][top_mo['key']]['y']}.",
         f"Chủ tinh bản đồ (chủ của Cung Mọc {SIGNS[asc_sign]}) là {ruler_b['ten']}"
         + (f" (hiện đại: {B[ruler_modern]['ten']})" if ruler_modern else "")
-        + f", nằm ở {SIGNS[ruler_b['cung']]}, nhà {ruler_b['nha']} — lĩnh vực {k['nha'][ruler_b['nha'] - 1]['y']} "
-          "là nơi cuộc đời bạn dồn sức nhiều nhất.",
+        + f", nằm ở {SIGNS[ruler_b['cung']]}, nhà {ruler_b['nha']}. Chuyện lớn trong đời bạn hay xoay quanh {_k()['bando_sao_goc']['nha'][ruler_b['nha'] - 1]}.",
         f"Sinh vào {'ban ngày' if c['ban_ngay'] else 'ban đêm'}, Mặt Trăng ở pha {_phase(c['pha_trang']).lower()}.",
         *stell, *hemis,
     ]
-    retro = [p["ten"] for p in planets if p["nghich_hanh"] and p["key"] in ("mercury", "venus", "mars", "jupiter", "saturn")]
-    if retro:
-        overview.append(f"Nghịch hành lúc sinh: {', '.join(retro)} — năng lượng của các hành tinh này hướng vào trong, "
-                        "thường cần thời gian suy ngẫm, làm lại trước khi thể hiện ra ngoài.")
+    overview += [_k()["bando_sao_goc"]["nghich"][p["key"]] for p in planets if p["nghich_hanh"] and p["key"] in _k()["bando_sao_goc"]["nghich"]]
     return {"big3": big3, "planets": planets, "aspects": asp, "elements": elements, "modes": modes,
             "overview": overview, "chu_tinh": ruler}
 

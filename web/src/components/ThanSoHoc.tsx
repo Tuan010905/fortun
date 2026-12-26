@@ -197,14 +197,13 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
             );
           })}
         </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(70px,1fr))] gap-1.5 text-center text-sm">
+        <ol className="grid sm:grid-cols-2 gap-x-6 text-sm" aria-label={`Từng tháng dương lịch năm ${year}`}>
           {d.nam_ca_nhan.thang.map((m) => (
-            <div key={m.thang} className="rounded-md border border-line p-1.5">
-              <div className="text-[11px] text-muted">Tháng {m.thang}</div>
-              <div className="font-bold">{m.so}</div>
-            </div>
+            <li key={m.thang} className="grid grid-cols-[4.75rem_1.5rem_1fr] items-baseline border-t border-line py-1.5">
+              <span className="text-muted">Tháng {m.thang}</span><b className="font-serif tabular-nums">{m.so}</b><span>{m.y}</span>
+            </li>
           ))}
-        </div>
+        </ol>
         <p className="text-xs text-muted">Tháng cá nhân = năm cá nhân + tháng dương lịch (cách tính phổ biến; sách Phillips mô tả từng tháng trong năm cá nhân).</p>
       </div>
 
@@ -237,7 +236,9 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
           <p><b>Số thái độ: {d.decoz.thai_do.so}</b> — ấn tượng đầu tiên: {d.decoz.thai_do.y}</p>
           <div className="grid gap-1.5">
             <b>Bốn thử thách</b>
-            {d.decoz.thu_thach.map((c) => <div key={c.thu}>Thử thách {c.thu} ({c.giai_doan}): <b>{c.so}</b> — {c.y}</div>)}
+            {d.decoz.thu_thach.filter((c, i, ds) => ds.findIndex((x) => x.so === c.so) === i).map((c) => (
+              <div key={c.so}><b>Số {c.so}</b> ({d.decoz.thu_thach.filter((x) => x.so === c.so).map((x) => x.giai_doan).join("; ")}): {c.y}</div>
+            ))}
           </div>
           {d.decoz.no_nghiep.length > 0 && (
             <div className="grid gap-1"><b>Nợ nghiệp</b>{d.decoz.no_nghiep.map((k) => <div key={k.so}>{k.y}</div>)}</div>

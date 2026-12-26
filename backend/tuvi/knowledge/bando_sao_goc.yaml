@@ -1,0 +1,226 @@
+# Góc chiếu giữa hai hành tinh, viết riêng cho từng cặp thành nét thấy được trong đời thường.
+# hop = cùng chỗ (0°); thuan = lục hợp, tam hợp (60°, 120°); cang = vuông, đối (90°, 180°).
+# Ý nghĩa đối chiếu: Max Heindel, The Message of the Stars (1918, hết bản quyền) và cách hiểu hiện đại phổ biến
+# (các trang góc chiếu của Café Astrology). Câu chữ do ForTun viết, không dịch nguyên văn nguồn nào.
+cap:
+  sun_moon:
+    hop: "Điều bạn muốn và điều bạn cần là một, nên quyết nhanh, ít giằng co. Dễ chỉ nhìn một phía, nên hỏi thêm một người nghĩ khác."
+    thuan: "Muốn gì và cần gì ít khi ngược nhau, nên bạn dễ yên lòng và dễ sống chung. Hay né va chạm, có chuyện cần nói thì nói sớm."
+    cang: "Điều bạn muốn làm và điều bạn cần để yên lòng hay kéo ngược nhau, ví dụ ham việc lớn mà nhớ nhà. Quyết gì cũng chừa chỗ cho cả hai."
+  sun_mercury:
+    hop: "Nghĩ gì nói nấy, bị chê ý kiến là thấy như bị chê cả người. Lúc bàn việc, tách ý kiến ra khỏi con người mình."
+  sun_venus:
+    hop: "Dễ mến, biết làm vừa lòng người khác. Cẩn thận chỗ gật đầu rồi mới thấy mình không muốn."
+  sun_mars:
+    hop: "Xông xáo, thích tự làm và thích thắng, ngồi yên lâu là bứt rứt. Có môn vận động đều thì bớt nóng."
+    thuan: "Muốn là bắt tay làm được ngay, hợp việc phải ra tay trước và kéo người khác làm theo."
+    cang: "Dễ nổi nóng khi bị cản, hay biến việc nhỏ thành hơn thua. Tin nhắn lúc giận thì để qua một đêm rồi hãy gửi."
+  sun_jupiter:
+    hop: "Lạc quan, rộng rãi, dám nhận việc lớn. Dễ hứa quá sức, nên trừ hao một phần ba."
+    thuan: "Hay gặp người mở cửa cho mình và thấy cơ hội sớm hơn người khác. Dễ ỷ vào may mắn mà làm chưa hết sức."
+    cang: "Dễ đánh giá mình hoặc công việc cao hơn thực tế, tiêu trước khi có. Viết con số ra giấy trước khi nhận lời."
+  sun_saturn:
+    hop: "Nghiêm với mình, nhận trách nhiệm từ sớm. Thành quả tới chậm mà bền, nên tập nhận lời khen."
+    thuan: "Có kỷ luật, làm được việc dài hơi, người lớn tuổi hay tin và giao việc."
+    cang: "Hay thấy mình làm chưa đủ, dễ bị người có quyền đè nặng. Đặt mốc nhỏ và ghi lại việc đã xong để thấy mình có tiến."
+  sun_uranus:
+    hop: "Khác người và không ngại khác người, khó chịu khi bị sai bảo từng li. Hợp việc được tự chọn cách làm."
+    thuan: "Nghĩ ra cách mới và đổi hướng nhanh mà không hoảng, hợp công nghệ, ngành mới, việc tự do."
+    cang: "Thấy gò bó là muốn bỏ ngang, đời có vài lần rẽ gấp. Trước khi bỏ việc hay dứt một mối quan hệ, chờ đủ ba tuần."
+  sun_neptune:
+    hop: "Giàu tưởng tượng, dễ thương người, nhưng lúc trẻ khó trả lời mình muốn gì. Viết mục tiêu kèm ngày tháng thì đỡ trôi."
+    thuan: "Cảm được điều người khác không nói ra, hợp nghệ thuật, chăm sóc, việc cần tưởng tượng."
+    cang: "Dễ vẽ ra hình ảnh đẹp rồi vỡ mộng, hoặc tin nhầm người. Việc quan trọng thì xin xem chứng cứ."
+  sun_pluto:
+    hop: "Ý chí rất mạnh, đã muốn là theo tới cùng, người khác thấy bạn có uy. Cẩn thận tính muốn nắm hết mọi việc."
+    thuan: "Qua khó khăn lại mạnh hơn, giỏi tìm ra gốc của vấn đề và làm lại từ đầu."
+    cang: "Hay đụng người thích kiểm soát, hoặc chính bạn khó buông tay. Chọn một việc để giao hẳn cho người khác."
+  moon_mercury:
+    hop: "Nói được điều mình cảm thấy, nhớ rất lâu lời người khác nói. Lúc xúc động thì khoan quyết."
+    thuan: "Nói chuyện khéo, hiểu ý nhanh, người thân hay tìm tới để tâm sự."
+    cang: "Miệng nói một đằng, lòng nghĩ một nẻo, dễ lỡ lời lúc buồn. Viết ra trước rồi hãy nói."
+  moon_venus:
+    hop: "Dịu dàng, thích nhà đẹp, bữa ngon và được ở gần người thương. Hay mua sắm cho đỡ buồn."
+    thuan: "Dễ gần, biết chăm người khác đúng cách, được lòng người nhà và phụ nữ."
+    cang: "Hay chiều người khác rồi tủi vì không được chiều lại, hoặc tiêu tiền lúc buồn. Cần gì thì nói ra, đừng chờ người ta đoán."
+  moon_mars:
+    hop: "Cảm xúc tới nhanh và mạnh, bảo vệ người thân hết mình, giận nhanh mà nguôi cũng nhanh."
+    thuan: "Dám nói ra điều mình thấy, phản ứng nhanh lúc gấp, người nhà dựa được vào bạn."
+    cang: "Dễ cáu với chính người thân nhất, nhất là lúc đói hoặc thiếu ngủ. Thấy nóng thì ra khỏi phòng mười phút."
+  moon_jupiter:
+    hop: "Rộng lòng, hay cười, dễ tha thứ, thích lo cho người khác. Ăn uống và hứa hẹn dễ quá tay."
+    thuan: "Buồn không lâu, tin là rồi sẽ ổn, hay được giúp vì người ta quý bạn."
+    cang: "Cảm xúc hay bị phóng to, cho đi nhiều hơn mình có. Đặt sẵn mức trần cho khoản giúp và khoản đãi."
+  moon_saturn:
+    hop: "Kín đáo, tự lo từ sớm, ít khi nói mình cần gì. Nên có một người để nói thật."
+    thuan: "Vững, chịu được việc dài và buồn tẻ, người khác yên tâm giao việc nhà cho bạn."
+    cang: "Dễ thấy cô đơn, hay giấu buồn vì sợ làm phiền. Nói ra với người tin được; buồn kéo dài quá hai tuần thì tìm người có chuyên môn."
+  moon_uranus:
+    hop: "Tâm trạng đổi nhanh, chán nếp nhà lặp lại, cần khoảng riêng ngay cả với người thân."
+    thuan: "Quen với thay đổi nhanh, sống theo kiểu của mình mà người nhà vẫn chịu được."
+    cang: "Lúc muốn gần, lúc muốn đi, người thân khó đoán. Cần ở một mình thì báo trước."
+  moon_neptune:
+    hop: "Rất nhạy, dễ nhiễm tâm trạng của người quanh mình, giàu tưởng tượng. Mỗi ngày cần một lúc yên tĩnh."
+    thuan: "Thấu cảm, hợp âm nhạc, hình ảnh, việc chăm sóc người khác."
+    cang: "Dễ ôm nỗi buồn của người khác và tô đẹp người mình thương. Trước khi hy sinh, hỏi một người ngoài cuộc."
+  moon_pluto:
+    hop: "Cảm xúc sâu, thương ai thì giữ chặt, bị phụ thì nhớ rất lâu."
+    thuan: "Hiểu lòng người, vượt cú sốc tốt, người gặp chuyện hay tìm tới bạn."
+    cang: "Hay sợ mất nên dễ ghen hoặc dò xét. Thấy muốn dò thì hỏi thẳng."
+  mercury_venus:
+    hop: "Nói năng dễ nghe, có duyên, hợp viết, bán hàng, đối ngoại. Đôi khi né điều khó nói."
+    thuan: "Nói khéo, có mắt thẩm mỹ, đứng giữa hòa giải được hai bên."
+  mercury_mars:
+    hop: "Nghĩ nhanh, nói thẳng, tranh luận giỏi, một câu có thể làm người khác đau. Đọc lại một lần trước khi gửi."
+    thuan: "Quyết nhanh, nói gọn, nghĩ ra là làm được ngay."
+    cang: "Dễ cãi, dễ cắt lời, vội thì hay nhầm số. Con số và chữ ký phải xem hai lần."
+  mercury_jupiter:
+    hop: "Ham học, nhìn được chuyện lớn, kể chuyện hay, thỉnh thoảng nói quá lên một chút."
+    thuan: "Học nhanh, giảng lại dễ hiểu, hợp học lên, viết, ngoại ngữ, tư vấn."
+    cang: "Thấy việc to mà bỏ sót chi tiết, hứa nhiều hơn làm được. Đọc kỹ dòng chữ nhỏ trước khi ký."
+  mercury_saturn:
+    hop: "Nghĩ kỹ, nói ít mà chắc, giỏi việc cần chính xác. Hay lo mình nói sai."
+    thuan: "Tập trung lâu được, sắp xếp gọn, hợp kế toán, kỹ thuật, nghiên cứu, luật."
+    cang: "Hay nghĩ tới điều xấu nhất, ngại phát biểu vì sợ bị chê. Chuẩn bị sẵn ba ý rồi xin nói trước."
+  mercury_uranus:
+    hop: "Đầu óc nhảy nhanh, nghĩ ra cách lạ, khó ngồi yên nghe chuyện dài."
+    thuan: "Nắm công nghệ và ý mới nhanh, hay có cách giải người khác chưa nghĩ tới."
+    cang: "Ý tới dồn dập, dễ nói gây sốc hoặc đổi ý giữa chừng. Ghi lại, hôm sau đọc lại rồi mới làm."
+  mercury_neptune:
+    hop: "Nghĩ bằng hình ảnh, hợp viết, nhạc, kể chuyện, dễ nhớ nhầm chi tiết. Việc quan trọng thì ghi ra giấy."
+    thuan: "Nói được điều khó nói thành lời, hợp viết và thiết kế."
+    cang: "Dễ hiểu nhầm ý, dễ bị người nói hay thuyết phục. Thỏa thuận gì cũng xin bằng chữ."
+  mercury_pluto:
+    hop: "Đào tới gốc, hỏi trúng chỗ, hợp điều tra, phân tích, tâm lý. Dễ nghĩ mãi một chuyện."
+    thuan: "Nói có sức thuyết phục, giữ kín chuyện được, tập trung sâu."
+    cang: "Hay nghi ý người khác, tranh luận tới cùng để thắng. Tự hỏi mình cần đúng hay cần xong việc."
+  venus_mars:
+    hop: "Cuốn hút, yêu là chủ động, hay làm ra tiền từ chính sở thích."
+    thuan: "Cho và nhận cân nhau, dễ làm quen, hợp việc cần cả khéo lẫn nhanh."
+    cang: "Thích thì thích mạnh mà cãi cũng nhiều, dễ mua theo hứng. Nói rõ mình muốn gì ngay từ đầu."
+  venus_jupiter:
+    hop: "Rộng rãi, có duyên, được quý mến, tiền vào khá mà ra cũng dễ."
+    thuan: "Có duyên với người tốt và cái đẹp, hay được mời, được tặng."
+    cang: "Thích đồ đẹp, tiệc vui, cho quá tay, kỳ vọng vào tình yêu hơi cao. Đặt mức chi cho niềm vui mỗi tháng."
+  venus_saturn:
+    hop: "Yêu chậm mà nghiêm túc, kỹ tính chuyện tiền, hợp người chững chạc."
+    thuan: "Chung thủy, biết giữ tiền, tình cảm càng lâu càng bền."
+    cang: "Sợ bị từ chối nên giữ khoảng cách, hoặc thấy phải thật giỏi mới đáng được yêu. Nói lời quan tâm trước, đừng chờ."
+  venus_uranus:
+    hop: "Dễ rung động vì người khác lạ, thích yêu mà vẫn có khoảng riêng."
+    thuan: "Tình cảm cởi mở, nhiều kiểu bạn, gu riêng và hay đi trước người khác."
+    cang: "Thích nhanh, chán nhanh, hay gặp người chưa sẵn sàng gắn bó. Qua ba tháng rồi hãy tính chuyện lớn."
+  venus_neptune:
+    hop: "Lãng mạn, có khiếu nghệ thuật, hay yêu hình ảnh mình vẽ ra về người ta."
+    thuan: "Dịu dàng, bao dung, hợp âm nhạc, hội họa, làm đẹp, việc thiện."
+    cang: "Dễ tô hồng người mình thương, hoặc cho mượn tiền vì mủi lòng. Nhìn việc người ta làm, đừng chỉ nghe lời nói."
+  venus_pluto:
+    hop: "Yêu sâu và giữ chặt, sức hút mạnh, chuyện tiền cũng thích nắm toàn quyền."
+    thuan: "Tình cảm qua khó khăn lại bền hơn, nhìn ra giá trị thật của người và đồ vật."
+    cang: "Dễ ghen, dễ vướng mối quan hệ lấn át nhau, tiền chung hay căng. Tiền bạc với người yêu nên ghi rõ."
+  mars_jupiter:
+    hop: "Dám làm lớn, nhiệt tình, thích thi đua, hay lao vào rồi mới tính."
+    thuan: "Ra tay đúng lúc, làm ăn có đà, rủ được người khác làm theo."
+    cang: "Hăng quá sức, nhận nhiều việc một lúc, dễ liều chuyện tiền. Xong một việc cũ rồi mới mở việc mới."
+  mars_saturn:
+    hop: "Làm việc lì và bền, chịu khổ giỏi, hay kìm giận tới lúc bùng. Vận động đều giúp xả bớt."
+    thuan: "Kiên trì, làm có kế hoạch, hợp việc nặng và việc cần tay nghề."
+    cang: "Lúc muốn lao tới, lúc lại phanh, dễ nản khi bị cản. Chia việc thành chặng ngắn, làm việc nặng thì chậm lại."
+  mars_uranus:
+    hop: "Phản ứng rất nhanh, thích tự do và cái mới, ghét bị giục. Lái xe, dùng máy thì chậm lại một nhịp."
+    thuan: "Nhanh nhạy, dám thử, xử lý việc bất ngờ tốt, hợp kỹ thuật và thể thao."
+    cang: "Bốc đồng, dễ bỏ ngang hoặc va quệt vì vội. Đang bực thì đừng làm việc nguy hiểm."
+  mars_neptune:
+    hop: "Làm theo cảm hứng, hết mình vì điều mình tin, sức lực lên xuống thất thường."
+    thuan: "Làm việc khéo và êm, hợp biểu diễn, bơi, múa, việc giúp người."
+    cang: "Sức làm lúc có lúc không, giận mà không nói, dễ bị lợi dụng lòng tốt. Ngủ đủ, và nói thẳng việc mình không làm được."
+  mars_pluto:
+    hop: "Sức làm việc rất lớn, đã quyết là không lùi. Cẩn thận kiểu hơn thua tới cùng."
+    thuan: "Bền sức, tập trung cao, việc khó kéo dài lại là sở trường."
+    cang: "Không chịu bị ép, dễ vào cuộc đấu quyền lực hoặc giận dai. Chọn một việc đáng tranh, bỏ bớt việc còn lại."
+  jupiter_saturn:
+    hop: "Vừa mơ lớn vừa tính kỹ, tiến chậm mà chắc, hay nghi mình chưa đủ sức."
+    thuan: "Biết lúc nào nên mở rộng, lúc nào nên dừng, hợp quản lý và làm ăn dài hạn."
+    cang: "Lúc tự tin quá, lúc rụt lại, dễ mở rộng sai lúc. Kiểm tiền mặt trước mỗi lần mở rộng."
+  jupiter_uranus:
+    hop: "Thích điều mới, dám thử lớn, hay gặp cơ hội bất ngờ."
+    thuan: "Cơ hội hay tới từ chỗ không ngờ: bạn mới, công nghệ mới."
+    cang: "Dễ đổi hướng vì một ý mới nghe hay. Thử nhỏ trước khi bỏ cái đang có."
+  jupiter_neptune:
+    hop: "Nhiều lý tưởng, rộng lòng, tin người. Quyên góp hay góp vốn thì kiểm tra trước."
+    thuan: "Có niềm tin nâng đỡ lúc khó, hợp việc thiện, nghệ thuật."
+    cang: "Dễ tin lời hứa lớn, mơ nhiều hơn làm. Thấy điều gì quá tốt thì hỏi ai được lợi."
+  jupiter_pluto:
+    hop: "Tham vọng lớn, giỏi xoay nguồn lực, hợp việc quy mô."
+    thuan: "Biết dùng người và tiền đúng chỗ, gây dựng lại tốt sau khi mất."
+    cang: "Muốn được ăn cả, dễ căng với người có quyền. Thỏa thuận nào cũng chừa một đường lui."
+  saturn_uranus:
+    hop: "Vừa giữ nếp cũ vừa muốn phá, hợp việc cải tiến từng bước."
+    thuan: "Đổi mới có kế hoạch, biến ý lạ thành thứ dùng được."
+    cang: "Giằng co giữa ổn định và tự do, ví dụ muốn nghỉ việc mà sợ. Có chỗ mới rồi hãy rời chỗ cũ."
+  saturn_neptune:
+    hop: "Mơ gì cũng muốn làm cho ra, hay lo mà không rõ vì sao."
+    thuan: "Kiên nhẫn biến điều tưởng tượng thành việc làm thật."
+    cang: "Dễ chán khi thực tế không như mơ. Đặt mục tiêu đo được bằng con số."
+  saturn_pluto:
+    hop: "Chịu áp lực rất giỏi, nghiêm và bền, khó buông chuyện cũ."
+    thuan: "Kỷ luật cao, làm được việc dài và nặng."
+    cang: "Hay gặp quãng phải gồng hoặc bị người có quyền ép. Đừng gánh một mình, chia việc sớm."
+
+# Sao chậm với sao chậm: góc kéo dài nhiều năm, cả lứa sinh cùng thời đều có.
+the_he: "Góc này kéo dài nhiều năm, gần như cả lứa sinh cùng thời đều có, nên không nói riêng điều gì về bạn."
+# Sao Mộc, Sao Thổ đi chậm: người sinh trong cùng vài tháng cũng có góc này.
+cham: "Người sinh cùng khoảng vài tháng cũng có góc này."
+
+# Cung Mọc: net = người mới gặp thấy gì; lech = khi vuông góc; nguoi = kiểu người hay gặp khi đối (hành tinh nằm ở cửa hôn nhân, đối tác)
+asc:
+  sun: {net: "tự tin, đi đâu cũng có người để ý", lech: "Bạn muốn được chú ý nên người mới gặp dễ thấy bạn hơi lấn át", nguoi: "người nổi bật, có chính kiến"}
+  moon: {net: "dễ gần, vui buồn hiện lên mặt", lech: "Tâm trạng lên xuống lộ ra ngoài, người mới gặp dễ hiểu lầm", nguoi: "người tình cảm, hay chăm lo"}
+  mercury: {net: "nhanh miệng, hay hỏi, trẻ hơn tuổi", lech: "Lúc hồi hộp bạn nói nhanh hoặc nói nhiều, dễ gây hiểu nhầm", nguoi: "người lanh lợi, nói chuyện hợp"}
+  venus: {net: "dễ mến, ăn mặc có gu", lech: "Bạn chiều lòng người mới gặp quá, sau khó giữ được như vậy", nguoi: "người duyên dáng, biết chiều"}
+  mars: {net: "nhanh, thẳng, nhìn là thấy có lực", lech: "Mới gặp, bạn dễ bị cho là nóng hoặc hay cãi", nguoi: "người mạnh mẽ, nóng tính, hay thúc bạn làm"}
+  jupiter: {net: "cởi mở, vui vẻ, được tin ngay", lech: "Lúc đầu bạn hay hứa hoặc nói hơi quá", nguoi: "người rộng rãi, lạc quan, hay mở đường cho bạn"}
+  saturn: {net: "điềm đạm, chững chạc hơn tuổi", lech: "Mới gặp, bạn dễ bị cho là lạnh hoặc khó gần", nguoi: "người lớn tuổi hơn hoặc nghiêm túc, gắn bó chậm mà lâu"}
+  uranus: {net: "khác lạ, khó đoán, theo ý mình", lech: "Người ta dễ thấy bạn lúc gần lúc xa", nguoi: "người tự do, gặp bất ngờ mà xa cũng nhanh"}
+  neptune: {net: "dịu, hơi mơ màng, mỗi người thấy bạn một kiểu", lech: "Người khác hay hiểu sai về bạn, nên nói rõ mình muốn gì", nguoi: "người nghệ sĩ hoặc người cần được giúp"}
+  pluto: {net: "ít nói mà có uy, ánh nhìn mạnh", lech: "Người mới gặp dễ thấy như bị dò xét", nguoi: "người có sức ảnh hưởng mạnh"}
+
+# Thiên đỉnh: nghe = hướng nghề; vuong = chỗ vướng trong nghề; nha = khi đối (hành tinh nằm ở gốc gia đình)
+mc:
+  sun: {nghe: "vai trò có tên tuổi, đứng ra chịu trách nhiệm", vuong: "Bạn muốn được công nhận mà cấp trên hoặc gia đình lại muốn khác", nha: "Gia đình và gốc gác là chỗ bạn lấy sức, việc làm hay gắn với nhà"}
+  moon: {nghe: "chăm sóc, ăn uống, nhà cửa, trẻ em, việc gặp nhiều người", vuong: "Việc nhà và việc làm hay giành giờ của nhau", nha: "Nhà là chỗ dựa lớn nhất, đi xa lâu là thấy thiếu"}
+  mercury: {nghe: "viết, nói, dạy, buôn bán, xử lý thông tin", vuong: "Lời nói hoặc giấy tờ ở chỗ làm dễ gây rắc rối, nên xác nhận bằng chữ", nha: "Trong nhà hay bàn luận, chuyện học được coi trọng"}
+  venus: {nghe: "làm đẹp, nghệ thuật, đối ngoại, dịch vụ", vuong: "Hay phải chọn giữa tình cảm và công việc", nha: "Bạn thích nhà đẹp và êm, về nhà là để nghỉ"}
+  mars: {nghe: "việc cần tốc độ, kỹ thuật, thi đua, tự làm chủ", vuong: "Dễ va với cấp trên khi bị thúc", nha: "Trong nhà dễ to tiếng, hoặc bạn là người gánh việc nặng"}
+  jupiter: {nghe: "giáo dục, luật, kinh doanh, việc với nước ngoài", vuong: "Dễ nhận chức hoặc dự án to hơn sức mình", nha: "Gia đình cho bạn chỗ dựa rộng"}
+  saturn: {nghe: "việc cần bằng cấp và thâm niên, lên chậm mà chắc", vuong: "Trách nhiệm ở chỗ làm nặng, thành quả tới muộn", nha: "Bạn gánh trách nhiệm với gia đình từ sớm"}
+  uranus: {nghe: "công nghệ, việc tự do, ngành mới", vuong: "Đường nghề có vài lần rẽ gấp, nên giữ sẵn một nghề tay trái", nha: "Chỗ ở hoặc nếp nhà từng đổi đột ngột"}
+  neptune: {nghe: "nghệ thuật, y tế, hình ảnh, việc thiện", vuong: "Khó trả lời mình muốn làm nghề gì, dễ nghe vẽ vời về công việc", nha: "Chuyện gia đình có điều chưa được nói rõ"}
+  pluto: {nghe: "tài chính, quản trị, điều tra, y khoa, việc cần sức ảnh hưởng", vuong: "Dễ vướng đấu đá quyền lực ở chỗ làm", nha: "Gia đình có chuyện sâu kín ảnh hưởng lâu tới bạn"}
+
+# Nút Mặt Trăng: hợp Nút Bắc = điều nên tập; đối Nút Bắc = điều quen tay từ sớm
+node:
+  sun: "dám đứng ra nhận vai chính"
+  moon: "chăm sóc người khác và chính mình"
+  mercury: "học, viết và nói ra ý mình"
+  venus: "giữ hòa khí và biết quý bản thân"
+  mars: "chủ động ra tay, dám tranh"
+  jupiter: "học rộng, đi xa, nghĩ lớn"
+  saturn: "giữ kỷ luật và chịu trách nhiệm"
+  uranus: "sống theo cách riêng"
+  neptune: "tin trực giác, làm nghệ thuật hoặc việc thiện"
+  pluto: "đối diện chuyện khó và buông cái cũ"
+
+# 12 nhà nói bằng chuyện đời thường, dùng khi nhiều hành tinh tụ lại hoặc khi chủ tinh nằm ở đó
+nha: ["bản thân: hình ảnh, sức khỏe và cách bạn bắt đầu mọi việc", "chuyện kiếm tiền, giữ tiền và món đồ bạn quý", "chuyện nói, viết, học, anh chị em và đi lại gần",
+      "gia đình, cha mẹ và nhà cửa", "chuyện yêu, con cái, sở thích và việc sáng tạo", "công việc hằng ngày, nếp sống và sức khỏe",
+      "người bạn đời, đối tác và việc ký kết", "tiền chung, vay nợ, thừa kế và những lần thay đổi lớn", "việc học lên, đi xa, nước ngoài và niềm tin",
+      "sự nghiệp và tiếng tăm", "bạn bè, hội nhóm và kế hoạch dài hạn", "những lúc ở một mình, việc làm âm thầm và chuyện ít kể với ai"]
+
+# Nghịch hành lúc sinh, chỉ xét năm hành tinh gần
+nghich:
+  mercury: "Sao Thủy nghịch hành: hay nghĩ lại, sửa lại trước khi nói; hợp việc biên tập, kiểm tra."
+  venus: "Sao Kim nghịch hành: chậm nói lời yêu, dễ gặp lại người cũ, kỹ tính chuyện tiền."
+  mars: "Sao Hỏa nghịch hành: khởi động chậm, hay nén giận rồi mới bùng; nên có chỗ xả sức."
+  jupiter: "Sao Mộc nghịch hành: tự tìm niềm tin của mình, ít trông vào may mắn từ ngoài."
+  saturn: "Sao Thổ nghịch hành: tự khắt khe với mình hơn cả người khác đòi hỏi."

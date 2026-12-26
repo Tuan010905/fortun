@@ -89,6 +89,15 @@ def diem_mang(chart: Chart, a: Analyzer, cung_dau: int, cung: str) -> int:
     return round((a.score(m12(cung_dau + CUNG.index(cung))) + a.score(chart.pos_of_cung(cung))) / 2)
 
 
+def loi_trai(score: int, mang: list[int], luc: str) -> str:
+    """Điểm chung xét cung Mệnh của năm, tháng, ngày; điểm mảng xét cung riêng của từng việc. Hai thứ có lúc trái nhau thì phải nói ra."""
+    if score >= 58 and max(mang) < 55:
+        return f"Sức chung {luc} tốt nhưng chưa mảng nào nổi hẳn, nên giữ nhịp đều hơn là làm lớn. "
+    if score < 45 and sum(mang) / len(mang) >= 52:
+        return f"Sức chung {luc} yếu nhưng từng mảng vẫn làm được, nên đi chậm và nghỉ đủ. "
+    return ""
+
+
 def diem_nam(chart: Chart, cung: str, year: int) -> int:
     """Điểm chuyện của một cung trong một năm, chấm y như từng mảng ở «Vận năm» (nên hai nơi không nói ngược nhau)."""
     nho = chart.__dict__.setdefault("_nam", {})

@@ -392,8 +392,9 @@ def natal_chart(req: NatalReq):
 @app.post("/api/hop-doi")
 def hop_doi(req: CompatReq):
     ca, cb = req.a.chart(), req.b.chart()
-    res = compatibility(ca, cb, req.kind, _this_year())
-    res["than_so_hoc"] = thansohoc.compatibility(req.a.name, ca.solar, req.b.name, cb.solar, _this_year())
+    nay = date.today()
+    res = compatibility(ca, cb, req.kind, nam_am(nay)[1])
+    res["than_so_hoc"] = thansohoc.compatibility(req.a.name, ca.solar, req.b.name, cb.solar, nay.year + (nay.month == 12))
     return res
 
 

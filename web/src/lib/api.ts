@@ -125,7 +125,8 @@ export type MangNam = {
   dan_gian: string | null; pos: number[]; can_cu: string;
 };
 export type VanNam = {
-  year: number; can_chi: string; tuoi: number; score: number; label: string; chot: string; de_tai: string; mang: MangNam[];
+  year: number; can_chi: string; tuoi: number; tu: string; den: string;      // tu, den: ngày dương của mùng 1 Tết và ngày cuối năm âm
+  score: number; label: string; chot: string; de_tai: string; mang: MangNam[];
   khac: { cung: string; ten: string; tone: number; text: string; lam: string; pos: number; can_cu: string }[];
   con_lai: boolean;                                            // năm đang sống: chỉ xét những tháng còn lại
   thang: { tot: MocThang | null; kho: MocThang | null };
@@ -266,7 +267,9 @@ export type RectifyResult = {
 export type CompatParagraph = { text: string; tone: number; basis: string };
 export type TarotCard = {
   id: string; ten: string; ten_vi: string; bo: string; bo_ten: string; so: number; nhan: string;
-  an_chinh: boolean; hoang_gia: boolean; anh: string; hinh: string; xuoi: string; nguoc: string; khuyen: string;
+  an_chinh: boolean; hoang_gia: boolean; anh: string; hinh: string; xuoi: string; nguoc: string;
+  khuyen: string; khuyen_hai_chieu: [string, string];            // việc nên làm theo chiều lá ra; [xuôi, ngược]
+ 
   waite: { xuoi: string; nguoc: string | null; xuoi_en: string; nguoc_en: string | null; hinh_en?: string };
   nguyen_to: string | null; nguoc_la: boolean; nghia: string; ngan: string;
 };
@@ -288,7 +291,8 @@ export type NatalBody = { key: string; ten: string; ky_hieu: string; lon: number
   cung: number; cung_ten: string; do: string; nha: number };
 export type NatalPoint = { ten: string; lon: number; cung: number; cung_ten: string; do: string };
 export type NatalAspect = { a: string; b: string; a_ten: string; b_ten: string; a_kh: string; b_kh: string; loai: string; ten: string;
-  ky_hieu: string; tinh: number; lech: number; lech_txt: string; chinh_xac: boolean; y: string };
+  ky_hieu: string; tinh: number; lech: number; lech_txt: string; chinh_xac: boolean; y: string;
+  nhom: "rieng" | "cham" | "the_he" };                          // nét riêng · sao chậm · góc chung của cả lứa sinh cùng thời
 export type Natal = {
   utc: string; offset: number; lat: number; lon: number; tz: string; he_nha: string; ghi_chu_nha: string | null;
   bodies: NatalBody[]; points: Record<"asc" | "mc" | "dsc" | "ic", NatalPoint>;
@@ -317,7 +321,7 @@ export type Numerology = {
   khong_mui_ten?: string;
   co_lap: { so: number; y: string }[];
   kim_tu_thap: { thu: number; so: number; tuoi: number; nam: number; cach_tinh: string; y: string }[];
-  nam_ca_nhan: { nam: number; so: number; ten: string; y: string; thang: { thang: number; so: number }[];
+  nam_ca_nhan: { nam: number; so: number; ten: string; y: string; thang: { thang: number; so: number; y: string }[];
     chu_ky: { nam: number; so: number }[] };
   ngay_ca_nhan?: { ngay: string; so: number };
   decoz: { duong_doi: number; cach_tinh: string; no_nghiep: { so: number; y: string }[];

@@ -144,3 +144,12 @@ def test_thuy_dieu_khong_hua_tien_cho_nu():
         r = sao_han_year(c, 2027, van_nam(c, 2027))
         assert r["sao"]["ten"] == "Thủy Diệu"
         assert any("Thủy Diệu nói tốt" in x["text"] for x in r["doi_chieu"]["dong"]) == (gioi == "nam")
+
+
+def test_nam_am_co_ngay_bat_dau_va_ket_thuc():
+    """Năm trong Tử Vi tính từ Tết, nên màn hình phải nói rõ từ ngày nào tới ngày nào."""
+    from datetime import date, timedelta
+    c = Chart(ChartInput("A", "nam", 1998, 3, 14, hour=22))
+    a, b = van_nam(c, 2026), van_nam(c, 2027)
+    assert (a["tu"], a["den"]) == ("2026-02-17", "2027-02-05") and b["tu"] == "2027-02-06"
+    assert date.fromisoformat(a["den"]) + timedelta(days=1) == date.fromisoformat(b["tu"])

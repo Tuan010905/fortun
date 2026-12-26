@@ -150,63 +150,63 @@ ngay_sinh:
 bieu_do:
   1:
     y: "cách thể hiện bản thân bằng lời nói, cái tôi"
-    0: "Thiếu số 1 (chỉ gặp ở người sinh từ năm 2000): cần chủ động học cách khẳng định bản thân và nói ra suy nghĩ của mình."
+    0: "Thiếu số 1 (chỉ gặp ở người sinh từ năm 2000): hay giữ ý mình trong lòng. Tập: mỗi ngày nói ra một ý kiến của mình."
     1: "Khó diễn đạt cảm xúc bên trong thành lời dù có thể nói rất hay về chủ đề khác; khi bị chạm tự ái dễ nói ngược ý mình. Viết nhật ký mỗi tối giúp cải thiện rõ."
     2: "Diễn đạt cân bằng — nhìn được cả hai mặt vấn đề, hiểu người, hợp với vai trò công chúng."
     3: "Thường là người hoạt ngôn, vui vẻ; nếu không có số nào ở hàng Tâm hồn thì lại trầm, dễ ngại người lạ và diễn đạt tốt hơn qua chữ viết."
     4: "Khó nói ra cảm xúc nên hay bị hiểu lầm, thường che giấu bằng nụ cười; cần học cách giải tỏa thay vì dồn nén."
   2:
     y: "trực giác, sự nhạy cảm"
-    0: "Trực giác và sự nhạy cảm chưa phát triển sẵn — cần chủ động rèn luyện, nhất là khả năng lắng nghe cảm xúc người khác."
+    0: "Thiếu số 2: khó đoán người khác đang nghĩ gì. Tập: nghe người ta nói hết rồi mới trả lời."
     1: "Có nền tảng trực giác tốt; cần thời gian thư giãn, gần thiên nhiên để giữ cân bằng giữa môi trường cạnh tranh."
     2: "Trực giác cân bằng — đánh giá người khá chuẩn từ ấn tượng đầu, dễ nhận ra ai thật lòng. Đừng ôm quá nhiều việc của người khác."
     3: "Quá nhạy cảm: dễ để cảm xúc người khác đè lên mình, hay thu mình để tự vệ; có năng khiếu nhập vai, biểu diễn."
     4: "Rất dễ bị tác động, dễ hiểu sai và phản ứng thái quá; cần rèn tính kiên nhẫn và kiểm soát cảm xúc."
   3:
     y: "trí nhớ, tư duy"
-    0: "Không có số 3 không có nghĩa là kém thông minh — chỉ là cần nỗ lực hơn trong học tập, ghi nhớ và tránh lười suy nghĩ."
+    0: "Thiếu số 3: không phải kém thông minh, chỉ là học và nhớ tốn công hơn. Tập: ghi lại ba điều mới mỗi ngày."
     1: "Trí nhớ và đầu óc tỉnh táo, học hành thuận, thường lạc quan và tự tin."
     2: "Trí tưởng tượng phong phú, có khả năng viết lách; cần kỷ luật để tưởng tượng không lấn át thực tế."
     3: "Trí tưởng tượng rất mạnh, dễ sống trong thế giới riêng, khó tập trung vào hiện tại; nên làm việc tay chân, nghệ thuật để cân bằng."
     4: "Đầu óc quá hoạt động, dễ lo xa, sợ hãi vô cớ; rất cần hoạt động thực hành để đưa suy nghĩ về thực tế."
   4:
     y: "tính thực tế, trật tự, kiên nhẫn"
-    0: "Thiếu số 4 thường thiếu kiên nhẫn; có thể khắc phục bằng cách chú ý chi tiết và quan tâm nhu cầu người khác."
+    0: "Thiếu số 4: hay sốt ruột, ngại việc tỉ mỉ. Tập: làm xong hẳn một việc nhỏ rồi mới sang việc khác."
     1: "Thực tế, ngăn nắp, giỏi tổ chức và làm việc cụ thể; thích làm hơn nói, dễ sốt ruột khi việc bị trì hoãn."
     2: "Thiên nhiều về vật chất và thể chất — cần cân bằng với đời sống tinh thần, chọn bạn bè có chiều sâu."
     3: "Rất nặng về làm việc tay chân, dễ làm tới kiệt sức; bài học là làm chủ công việc chứ không làm nô lệ cho nó. Nên giữ gìn đôi chân."
     4: "Kéo mạnh về thể chất — cần đặc biệt cẩn trọng trong mọi hoạt động và mở lòng với những điều phi vật chất."
   5:
     y: "cảm xúc, tình yêu, tự do"
-    0: "Thiếu số 5 ở trung tâm: cần chủ động học cách bày tỏ yêu thương và cảm xúc tích cực; các số ở góc dễ bị cô lập."
+    0: "Thiếu số 5: khó nói lời thương nên dễ bị xem là lạnh. Tập: mỗi tuần nói một lời cảm ơn hoặc lời thương với người nhà."
     1: "Số 5 đơn ở trung tâm là cơ hội tốt nhất cho một tính cách cân bằng: kiểm soát cảm xúc tốt, giàu lòng trắc ẩn, bản lĩnh."
     2: "Rất quyết liệt và nhiệt huyết, ánh mắt mạnh; dễ làm quá mọi chuyện, nên chú ý hệ tiêu hóa và giữ bình tĩnh trước bữa ăn."
     3: "Cường độ cảm xúc rất lớn, cần rèn kỷ luật bản thân từ nhỏ; nghĩ trước khi nói và làm."
     4: "Cảm xúc dồn nén mạnh, dễ gặp va vấp; rất cần người dẫn dắt khôn ngoan."
   6:
     y: "sáng tạo, gia đình"
-    0: "Thiếu số 6: cần chủ động nuôi dưỡng khả năng sáng tạo; nếu có số 3 thì việc này dễ hơn."
+    0: "Thiếu số 6: ít khi dành giờ cho việc sáng tạo. Tập: mỗi tuần một buổi nấu ăn, vẽ, trồng cây hoặc tự làm một món đồ."
     1: "Yêu gia đình, có trách nhiệm; sáng tạo thật sự nằm ở nghệ thuật — đến tuổi trưởng thành nên dành chỗ cho âm nhạc, hội họa…"
     2: "Hoặc là thử thách lớn hoặc là gánh nặng: dễ lo âu, cáu bẳn quanh chuyện nhà; nên hướng sự quan tâm ra các hoạt động sáng tạo và nghỉ ngơi đủ."
     3: "Lo lắng quá mức cho gia đình, dễ bao bọc con cái thái quá; cần cân bằng bằng sáng tạo, nghỉ ngơi và ăn uống điều độ."
     4: "Tiềm năng sáng tạo rất lớn nhưng dễ thành người lo âu triền miên; cần được yêu thương, dẫn dắt kiên nhẫn."
   7:
     y: "học qua trải nghiệm và hy sinh"
-    0: "Thiếu số 7: hoặc đã qua dạng bài học này, hoặc cần chủ động tìm hiểu triết lý của sự cho đi."
-    1: "Sẽ gặp những mất mát (sức khỏe, tình cảm hoặc tiền bạc) như một phần của bài học — buông bớt sự chiếm hữu để trưởng thành."
-    2: "Bài học đến mạnh hơn, thường ở hai trong ba mặt sức khỏe – tình cảm – tiền bạc; nếu tích cực sẽ có chiều sâu triết lý và khả năng chữa lành, nâng đỡ người khác."
-    3: "Nhiều thử thách ở cả ba mặt; người hiểu được ý nghĩa của chúng sẽ có bản lĩnh và sự thông thái hiếm có."
-    4: "Bài học dồn dập — cần kỷ luật bản thân và thay đổi thái độ: nhìn nửa ly đầy thay vì nửa ly vơi."
+    0: "Thiếu số 7: sách coi là ít phải học qua mất mát. Tập: mỗi tháng giúp ai đó một việc mà không chờ trả lại."
+    1: "Theo sách, người có một số 7 hay phải trả giá một lần (sức khỏe, tình cảm hoặc tiền bạc) mới rút ra bài học. Có khoản phòng thân, khám sức khỏe đều và đừng giữ người thương quá chặt."
+    2: "Theo sách, bài học hay tới ở hai trong ba mặt sức khỏe, tình cảm, tiền bạc; người đi qua được thường giỏi nâng đỡ người khác. Đừng dồn hết tiền vào một chỗ."
+    3: "Theo sách, cả ba mặt sức khỏe, tình cảm, tiền bạc đều có lúc bị thử; người hiểu ra thì bản lĩnh hiếm có. Nên có người lớn tuổi để hỏi."
+    4: "Theo sách, bài học tới dồn dập. Giữ nếp sinh hoạt đều và mỗi tối ghi một điều còn tốt."
   8:
     y: "sự khôn ngoan, tính độc lập"
-    0: "Thiếu số 8: cần chủ động rèn sự độc lập và trí khôn thực tế."
+    0: "Thiếu số 8: hay chờ người khác quyết giúp. Tập: mỗi tuần tự quyết một việc nhỏ, nhất là chuyện chi tiêu."
     1: "Ngăn nắp, tỉ mỉ, hiệu quả khi sống tích cực; khi tiêu cực thì bất ổn, hay thay đổi."
     2: "Óc đánh giá sắc bén, xuất sắc ở việc đòi hỏi chi tiết; cần đi xa để thỏa nhu cầu khám phá, tránh độc đoán."
     3: "Hoặc rất bồn chồn bi quan, hoặc (nếu tích cực) rất khôn ngoan, độc lập và vui sống."
     4: "Rất hiếu động, bồn chồn; cần được vận động, đi lại nhiều và có định hướng rõ."
   9:
     y: "tham vọng, trách nhiệm, lý tưởng"
-    0: "Thiếu số 9 (thường gặp ở người sinh từ năm 2000): cần chủ động nuôi dưỡng tham vọng và tinh thần trách nhiệm với cộng đồng."
+    0: "Thiếu số 9 (thường gặp ở người sinh từ năm 2000): ít nghĩ tới mục tiêu xa. Tập: viết một mục tiêu cho năm nay và dán chỗ dễ thấy."
     1: "Tham vọng, trách nhiệm và lý tưởng ở mức cân bằng nếu biết điều độ."
     2: "Lý tưởng mạnh, suy nghĩ sâu, muốn giúp ích; cần giữ thực tế và tránh phê phán người khác."
     3: "Lý tưởng và tham vọng rất mạnh, dễ xé nhỏ ra to; cần nhìn sự việc đúng tỷ lệ."
@@ -240,38 +240,39 @@ mui_ten:
     trong: {ten: "Mũi tên Thụ động", y: "Thiên về suy nghĩ, lập kế hoạch, hướng dẫn từ phía sau; muốn đạt thành tựu cần rèn tính bền bỉ."}
 
 co_lap:
-  1: {can: [2, 4, 5], y: "Số 1 bị cô lập: dễ thấy mình bị hiểu lầm khi bày tỏ cảm xúc; nên phát triển trực giác (số 2), sự kiên nhẫn thực tế (số 4) và nhất là bày tỏ yêu thương (số 5)."}
-  3: {can: [2, 5, 6], y: "Số 3 bị cô lập: trí tuệ mạnh nhưng khó đưa vào thực tế, dễ tưởng tượng quá đà; nên phát triển số 5, rồi số 2 và số 6 (sáng tạo)."}
-  7: {can: [4, 5, 8], y: "Số 7 bị cô lập: một bài học có thể lặp lại nhiều lần mới thấm; phát triển số 4, 5, 8 giúp rút kinh nghiệm nhanh hơn."}
-  9: {can: [5, 6, 8], y: "Số 9 bị cô lập: tham vọng chưa thành hoặc lý tưởng xa thực tế; nên phát triển số 5, rồi 6 và 8."}
+  1: {can: [2, 4, 5], y: "Số 1 bị cô lập: nói ra cảm xúc hay bị hiểu lầm. Gỡ bằng cách nói chậm, hỏi lại người kia hiểu ý gì, và tập nói lời thương."}
+  3: {can: [2, 5, 6], y: "Số 3 bị cô lập: nghĩ nhiều mà khó đưa vào việc thật. Gỡ bằng cách chọn một ý, làm bản thử trong một tuần rồi cho người khác xem."}
+  7: {can: [4, 5, 8], y: "Số 7 bị cô lập: cùng một bài học hay lặp lại mấy lần. Gỡ bằng cách ghi lại chuyện đã xảy ra và một điều sẽ làm khác đi."}
+  9: {can: [5, 6, 8], y: "Số 9 bị cô lập: mục tiêu lớn mà chưa thành. Gỡ bằng cách chia mục tiêu thành việc của tháng này, tuần này."}
 
 khong_mui_ten: "Biểu đồ không có mũi tên nào: dễ hòa nhập với nhiều môi trường, nhưng cần kiên trì phát triển điểm mạnh và học cách quyết đoán đúng lúc."
 
 # Năm cá nhân (chu kỳ 9 năm). Phillips: đỉnh lớn ở năm 9 và 1, đỉnh nhỏ ở năm 6, đáy ở năm 4 và 7.
 nam_ca_nhan:
-  1: {ten: "Khởi đầu mới", y: "Tiếp nối đỉnh năm 9: gieo hạt cho chu kỳ mới — bắt đầu dự án, công việc, mối quan hệ mới. Hãy chủ động và độc lập."}
-  2: {ten: "Năm của sự sẻ chia", y: "Nhịp chậm lại, thiên về cảm xúc, trực giác và các mối quan hệ; năm để rèn kiên nhẫn và kiểm soát cảm xúc hơn là thay đổi lớn."}
-  3: {ten: "Năm mở mang trí tuệ", y: "Đầu óc tỉnh táo, khát khao học hỏi — hợp để học thêm, nghiên cứu, viết, lên kế hoạch."}
-  4: {ten: "Năm củng cố (đáy)", y: "Năm của làm việc chăm chỉ, ổn định, sắp xếp lại; loại bỏ cái không cần như tỉa cành mùa đông. Tránh thay đổi lớn, chú ý nghỉ ngơi."}
-  5: {ten: "Năm tự do", y: "Cảm xúc và nhu cầu tự do dâng lên; hợp để thay đổi, phát triển tài năng, nghệ thuật, đi lại."}
-  6: {ten: "Năm sáng tạo (đỉnh nhỏ)", y: "Năng lượng sáng tạo dồi dào; thuận cho dự án mới mang tính sáng tạo, việc gia đình, nhà cửa và trách nhiệm."}
-  7: {ten: "Năm tập trung (đáy)", y: "Năm học qua trải nghiệm, nhìn lại để hiểu mình; không nên làm thay đổi lớn. Chú ý sức khỏe, tình cảm, tiền bạc."}
-  8: {ten: "Năm độc lập và khôn ngoan", y: "Đi lên từ đáy với nhiều cơ hội mới; khẳng định sự độc lập, tài chính thường cải thiện."}
-  9: {ten: "Năm thay đổi (đỉnh lớn)", y: "Đỉnh của chu kỳ: đổi việc, đổi nhà, đi xa, kết bạn mới và khép lại những gì đã cũ; tốt để giải quyết nợ nần, hòa giải."}
+  1: {ten: "Khởi đầu mới", y: "Năm gieo hạt cho chu kỳ chín năm mới, hợp mở việc mới và tự đứng ra làm. Nên chọn một việc mới và làm xong bước đầu trong ba tháng đầu năm."}
+  2: {ten: "Năm của sự sẻ chia", y: "Nhịp chậm lại, hợp chăm các mối quan hệ hơn là thay đổi lớn. Nên giữ việc đang có và vá lại một mối quan hệ đang nguội."}
+  3: {ten: "Năm mở mang trí tuệ", y: "Đầu óc nhanh, học vào. Nên đăng ký một khóa học, viết, hoặc lập kế hoạch vài năm ra giấy."}
+  4: {ten: "Năm củng cố (đáy)", y: "Năm làm chăm và sắp xếp lại, không hợp thay đổi lớn. Nên lập sổ chi tiêu, dọn nhà, bỏ bớt việc không cần và nghỉ cho đủ."}
+  5: {ten: "Năm tự do", y: "Muốn được tự do hơn, hợp đổi nếp và phát triển tài riêng. Nên đi một chuyến xa hoặc thử một nghề tay trái."}
+  6: {ten: "Năm sáng tạo (đỉnh nhỏ)", y: "Sức sáng tạo cao, thuận việc nhà cửa và gia đình. Nên làm món việc mang tên mình, hoặc sửa sang chỗ ở."}
+  7: {ten: "Năm tập trung (đáy)", y: "Năm học qua trải nghiệm, không hợp thay đổi lớn. Nên để dành một khoản phòng thân, khám sức khỏe và khoan đổi việc."}
+  8: {ten: "Năm độc lập và khôn ngoan", y: "Đi lên sau năm khó, hợp tự đứng vững về tiền bạc. Nên xin tăng lương, gom tiền trả nợ hoặc nhận một việc lớn hơn."}
+  9: {ten: "Năm thay đổi (đỉnh lớn)", y: "Đỉnh của chu kỳ chín năm, hợp đổi việc, đổi nhà, đi xa và khép lại chuyện cũ. Nên trả nợ, làm hòa và kết thúc việc dở."}
 
 # Đỉnh kim tự tháp
 dinh_cao:
-  1: "Giai đoạn nỗ lực cá nhân, tự khẳng định; có thể tách khỏi những mối quan hệ, công việc không còn phù hợp."
-  2: "Giai đoạn đề cao giá trị tinh thần, trực giác và cảm xúc; hợp tác và lắng nghe nhiều hơn."
-  3: "Giai đoạn học hỏi, nghiên cứu, phân tích; nhu cầu đi xa để mở mang hiểu biết tăng lên."
-  4: "Giai đoạn sức mạnh vật chất: làm việc chăm chỉ sẽ có thành quả cụ thể, xây dựng nền móng."
-  5: "Giai đoạn thay đổi về cảm xúc, tự do cá nhân nhiều hơn, kiểm soát cảm xúc tốt hơn."
-  6: "Giai đoạn sáng tạo mạnh mẽ, gắn với gia đình, trách nhiệm và cái đẹp."
-  7: "Giai đoạn nhiều thay đổi bất ngờ, được thử thách và được kêu gọi chia sẻ những gì đã học — dạy lại người khác."
-  8: "Giai đoạn độc lập mạnh mẽ; thành công tài chính (nếu số chủ đạo chẵn) hoặc nghệ thuật, học thuật (nếu lẻ)."
-  9: "Giai đoạn hoạt động vì cộng đồng, nhiều cơ hội phục vụ; xem lại nghề nghiệp và các mối quan hệ lâu năm."
-  10: "Giai đoạn chín chắn, có khả năng đặc biệt trong việc giúp người khác vượt qua những lúc thay đổi."
-  11: "Giai đoạn trực giác rất cao, đòi hỏi trách nhiệm tinh thần lớn; hợp với vai trò dẫn dắt, truyền cảm hứng."
+  1: "Chặng tự đứng bằng sức mình, dễ rời những công việc hoặc mối quan hệ không còn hợp. Nên chọn một nghề để làm cho sâu."
+  2: "Chặng nghe theo trực giác và làm cùng người khác. Nên tìm một người đồng hành lâu dài trong việc."
+  3: "Chặng học và nghiên cứu, hay muốn đi xa. Nên lấy thêm một bằng cấp hoặc một ngoại ngữ."
+  4: "Chặng gây dựng của cải, chăm thì thấy thành quả rõ. Nên lo nhà cửa, tay nghề và khoản để dành."
+  5: "Chặng được tự do hơn và giữ cảm xúc vững hơn. Nên tìm việc cho mình tự chọn giờ giấc."
+  6: "Chặng sáng tạo mạnh, gắn với gia đình và cái đẹp. Nên làm một sản phẩm mang tên mình."
+  7: "Chặng nhiều thay đổi bất ngờ, học được gì thì dạy lại. Nên có khoản phòng thân đủ sống nửa năm."
+  8_chan: "Chặng độc lập, dễ thành công về tiền bạc (sách xét theo số chủ đạo chẵn của bạn). Nên tự đứng ra quản một việc lớn."
+  8_le: "Chặng độc lập, dễ thành công về nghệ thuật hoặc học thuật (sách xét theo số chủ đạo lẻ của bạn). Nên làm một công trình của riêng mình."
+  9: "Chặng làm việc cho cộng đồng, xem lại nghề và các mối quan hệ lâu năm. Nên nhận một vai trong hội nhóm."
+  10: "Chặng chín chắn, giỏi giúp người khác qua lúc thay đổi. Nên làm việc hướng dẫn, tư vấn."
+  11: "Chặng trực giác rất cao, trách nhiệm tinh thần lớn. Nên nhận vai trò dẫn dắt khi được mời."
 
 # Số linh hồn (nguyên âm) — mong muốn bên trong
 linh_hon:

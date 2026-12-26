@@ -9,7 +9,7 @@ from .cattoc import haircut_today
 from .chonngay import CAN_XUNG, HY_THAN, TAI_THAN, THU, good_hours, ngay_am, personal_day_score
 from .constants import CAN, CHI, CUNG, m12, tam_hop_group
 from .combos import Context
-from .forecast import LUC_HOP, LUC_XUNG, DiemNgay, _label
+from .forecast import LUC_HOP, LUC_XUNG, DiemNgay, _label, loi_trai
 from .interpret import kb
 from .ngaynghi import BUON_BAN, mua_tet, ngay_nghi, ten_le, ten_ngay
 from .vanthang import MANG, van_thang
@@ -197,13 +197,14 @@ def _chot(score: int, viec: dict, co: list[str], nep: str) -> str:
     return f"{dau}. Không có việc nào thật nổi, {nep}."
 
 
-def _tom_mang(mang: list[dict]) -> str:
+def _tom_mang(mang: list[dict], score: int) -> str:
     if not mang:
         return ""
+    trai = loi_trai(score, [x["score"] for x in mang], "hôm nay")
     tot, kem = max(mang, key=lambda x: x["score"]), min(mang, key=lambda x: x["score"])
     if tot["score"] - kem["score"] < 8:
-        return "Các mảng hôm nay khá đều nhau."
-    return (f"{'Mạnh nhất là' if tot['score'] >= 55 else 'Đỡ nhất là'} {tot['ten'].lower()} ({tot['score']}), "
+        return trai + "Các mảng hôm nay khá đều nhau."
+    return (f"{trai}{'Mạnh nhất là' if tot['score'] >= 55 else 'Đỡ nhất là'} {tot['ten'].lower()} ({tot['score']}), "
             f"{'cần giữ nhất là' if kem['score'] < 45 else 'yếu hơn cả là'} {kem['ten'].lower()} ({kem['score']}).")
 
 
@@ -225,8 +226,7 @@ def day_summary(chart: Chart, d: date, vn: ViecNgay | None = None, ctx: Context 
                                 f"{CAN[chart.year_can]} {CHI[chart.year_chi]} của bạn, nên dễ gặp trục trặc, va chạm.", "tone": -1})
         avoid.append("Tránh khởi sự việc lớn, ký kết quan trọng hay tranh luận gay gắt")
     elif tam_hop_group(t["chi"]) == tam_hop_group(chart.year_chi) or LUC_HOP[t["chi"]] == chart.year_chi:
-        reasons.append({"text": f"Ngày {CHI[t['chi']]} hợp tuổi {CHI[chart.year_chi]} của bạn, nên làm việc gì cũng dễ "
-                                f"được thuận lợi, gặp người hợp ý.", "tone": 1})
+        reasons.append({"text": f"Ngày {CHI[t['chi']]} hợp tuổi {CHI[chart.year_chi]} của bạn, nên việc nào xét cho ngày này cũng được cộng điểm.", "tone": 1})
     reasons += [{"text": f"**{x['ten']}**: {x['y']} ({x['can_cu']}.)", "tone": x["tone"], "pos": x["pos"]} for x in luan]
     nang = sorted(luan, key=lambda x: -x["muc"])
     do = [x["lam"] for x in nang if x["tone"] >= 0]
@@ -237,7 +237,7 @@ def day_summary(chart: Chart, d: date, vn: ViecNgay | None = None, ctx: Context 
     mang = _mang_ngay(chart, dn, t["can"], day["pos"], hc) if day else []
     co = [x for x, on in (("xung tuổi bạn", xung), ("Tam Nương", t["tam_nuong"]), ("Nguyệt Kỵ", t["nguyet_ky"])) if on]
     return {"date": d.isoformat(), "score": score, "rating": _label(score), "t": t, "co": co,
-            "le": ten_ngay(d), "chot": _chot(score, viec, co, hc.nep(d)), "tom_mang": _tom_mang(mang), "viec": viec, "luan": luan, "mang": mang,
+            "le": ten_ngay(d), "chot": _chot(score, viec, co, hc.nep(d)), "tom_mang": _tom_mang(mang, score), "viec": viec, "luan": luan, "mang": mang,
             "reasons": reasons, "do": list(dict.fromkeys(do))[:3], "avoid": list(dict.fromkeys(avoid))[:3],
             "cung": day["cung"] if day else None, "pos": day["pos"] if day else None}
 

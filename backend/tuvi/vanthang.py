@@ -12,7 +12,7 @@ from .analysis import Analyzer
 from .chart import Chart
 from .combos import Context
 from .constants import CUNG, m12
-from .forecast import _label, _merge, _overlay, diem_mang, year_forecast
+from .forecast import _label, _merge, _overlay, diem_mang, loi_trai, year_forecast
 from .interpret import kb
 from .lunar import lunar_to_solar
 from .stars import CHINH_TINH
@@ -233,10 +233,11 @@ def van_thang(chart: Chart, year: int, ctx: Context | None = None) -> dict:
         m["hang"] = hang
         tot, kem = max(m["mang"], key=lambda x: x["score"]), min(m["mang"], key=lambda x: x["score"])
         vi = (f"thuận thứ {hang}" if hang <= len(months) / 2 else f"khó thứ {len(months) + 1 - hang}") + f" trong {len(months)} tháng"
-        m["chot"] = f"{m['rating']}, {vi}. " + (
+        m["chot_mang"] = (
             f"{'Nên dồn sức cho' if tot['score'] >= 55 else 'Đỡ nhất là'} {tot['ten'].lower()} ({tot['score']}), "
             f"{'cần giữ nhất là' if kem['score'] < 45 else 'yếu hơn cả là'} {kem['ten'].lower()} ({kem['score']})."
             if tot["score"] - kem["score"] >= 8 else "Các mảng khá đều nhau, không có mảng nào vượt hẳn.")
+        m["chot"] = f"{m['rating']} ({vi}). {loi_trai(m['score'], [g['score'] for g in m['mang']], 'tháng này')}{m['chot_mang']}"
     viec = []
     for j, k in enumerate(keys):
         xep = sorted(months, key=lambda m: -m["mang"][j]["score"])

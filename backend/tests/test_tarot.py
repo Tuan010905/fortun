@@ -97,3 +97,19 @@ def test_plain_language_reading():
     for key, n in (("mot_la", 1), ("lua_chon", 3), ("celtic", 10)):
         rr = reading(key, [(c, i % 2 == 1) for i, c in enumerate(DECK[:n])])
         assert rr["tom_tat"] and all("{" not in p["cau"] for p in rr["positions"])
+
+
+def test_loi_khuyen_theo_chieu_la():
+    """Lá ra ngược phải có lời khuyên riêng: trước đây «kiệt sức, bị áp đảo» vẫn khuyên «bạn đang có lợi thế»."""
+    from tuvi.interpret import kb
+    from tuvi.tarot import DECK, card, reading
+    k = kb()["tarot_khuyen"]
+    assert set(k) == set(DECK) and len({t for v in k.values() for t in v}) == 156
+    cham_ngon = ("quả nào", "đôi chân", "tiếng gọi", "vòng quay", "mảnh đất")
+    for cid in DECK:
+        x, n = card(cid), card(cid, True)
+        assert (x["khuyen"], n["khuyen"]) == tuple(k[cid]) and x["khuyen"] != n["khuyen"]
+        for t in k[cid]:
+            assert t[0].isupper() and t.endswith(".") and 25 <= len(t) <= 110 and not any(c in t for c in cham_ngon), (cid, t)
+    r = reading("lua_chon", [("w07", True), ("m00", False), ("p10", True)], "")
+    assert k["p10"][1] in r["tom_tat"] and k["p10"][0] not in r["tom_tat"]

@@ -102,3 +102,28 @@ def test_names_without_vowels_or_consonants():
         r = report(nm, date(1990, 5, 15), 2026)
         assert r["ten"]["linh_hon"]["y"] and r["ten"]["bieu_dat"]["y"]
     assert report("A", date(1990, 5, 15), 2026)["ten"]["bieu_dat"]["label"] == "—"
+
+
+def test_dinh_so_8_noi_dung_so_chu_dao():
+    """Sách tách đỉnh số 8 theo số chủ đạo chẵn hay lẻ: app phải tự chọn vế, không để người đọc tự suy."""
+    from datetime import date, timedelta
+    thay = set()
+    for i in range(0, 9000, 7):
+        d = date(1980, 1, 1) + timedelta(days=i)
+        rn = ruling_number(d)[1]
+        for p in pyramid(d, rn):
+            assert "nếu" not in p["y"]
+            if p["so"] == 8:
+                assert ("tiền bạc" in p["y"]) == (rn % 2 == 0)
+                thay.add(rn % 2)
+    assert thay == {0, 1}
+
+
+def test_cau_chu_noi_viec_lam():
+    """Số thiếu, năm và chặng đỉnh phải kèm một việc làm được; tháng cá nhân phải nói hợp việc gì, không chỉ hiện con số."""
+    from tuvi.interpret import kb
+    k = kb()["than_so_hoc"]
+    assert all("Tập:" in k["bieu_do"][n][0] for n in range(1, 10))
+    assert all("Nên " in v["y"] for v in k["nam_ca_nhan"].values()) and all("Nên " in v for v in k["dinh_cao"].values())
+    r = report("Nguyễn Văn A", date(1998, 3, 14), 2026)
+    assert all(m["y"].startswith("hợp để ") for m in r["nam_ca_nhan"]["thang"])

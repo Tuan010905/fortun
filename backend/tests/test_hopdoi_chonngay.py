@@ -31,6 +31,47 @@ def test_luc_xung_lowers_score():
     assert any("Lục xung" in p["text"] for s in res["sections"] for p in s["paragraphs"])
 
 
+def test_hop_doi_luon_ra_mot_ket_qua():
+    """Cùng một cặp phải ra cùng điểm, cùng câu ở mọi lần mở app (bản trước lệch tới 12 điểm vì lấy phần tử đầu của một tập không thứ tự)."""
+    import os
+    import subprocess
+    import sys
+    ma = ("import random, hashlib, json\nfrom tuvi.chart import Chart, ChartInput\nfrom tuvi.hopdoi import compatibility\n"
+          "r = random.Random(9); c = lambda: Chart(ChartInput('x', r.choice(('nam','nu')), r.randint(1955,2005), r.randint(1,12), r.randint(1,28), hour=r.randrange(24)))\n"
+          "print(hashlib.md5(json.dumps([compatibility(c(), c(), k, 2027) for _ in range(12) for k in ('tinh_cam','lam_an')], ensure_ascii=False).encode()).hexdigest())")
+    chay = [subprocess.Popen([sys.executable, "-c", ma], stdout=subprocess.PIPE, env={**os.environ, "PYTHONHASHSEED": str(h)}) for h in (0, 1, 2)]
+    ra = [p.communicate()[0] for p in chay]
+    assert ra[0] and ra[0] == ra[1] == ra[2]
+
+
+def test_hop_doi_noi_dung_chuyen_cua_cung():
+    """Mỗi cung một chuyện riêng (con cái không gộp với cha mẹ), làm ăn không nói chuyện yêu, và lời khuyên khớp các mục khác."""
+    from tuvi.constants import CUNG
+    from tuvi.interpret import kb
+    from tuvi.saohan import sao_han_year
+    from tuvi.vannam import van_nam
+    k = kb()["hop_doi"]
+    for nhom in ("loc", "ky", "quyen", "vi_tri"):
+        assert set(k[nhom]) == set(CUNG) and all(len(v) == 2 for v in k[nhom].values())
+    for t in [v[1] for n in ("loc", "ky") for v in k[n].values()] + [v[1][1] for v in k["vi_tri"].values()]:
+        assert not any(x in t for x in ("yêu", "vợ", "chồng", "hẹn hò", "cha mẹ")), t
+    r = random.Random(12)
+    for i in range(14):
+        a, b = _rand(r), _rand(r)
+        res = compatibility(a, b, ("tinh_cam", "lam_an")[i % 2], 2027)
+        chu = " ".join(p["text"] for s in res["sections"] for p in s["paragraphs"]) + " ".join(res["advice"])
+        assert not any(x in chu for x in ("cha mẹ, anh em, con cái", "hình mẫu", "tôn trọng không gian", "sinh con trong năm", "{", "None"))
+        for y in res["years"][:2]:                                  # điểm từng năm đúng bằng điểm mảng ấy ở Vận năm
+            for c, d in ((a, y["a"]), (b, y["b"])):
+                mang = {g["key"]: g["score"] for g in van_nam(c, y["year"])["mang"]}
+                assert mang["tinh_cam" if i % 2 == 0 else "tien"] == d
+        kl = [x for x in res["advice"] if "Kim Lâu" in x]
+        assert bool(kl) == (i % 2 == 0 and a.is_male != b.is_male)
+        if kl:
+            nam = max(res["years"], key=lambda y: y["both"])["year"]
+            assert ("không phạm" in kl[0]) == (not sao_han_year(a if not a.is_male else b, nam)["kim_lau"]["pham"])
+
+
 def test_tiet_and_hoang_dao_rules():
     assert tiet_month_chi(date(2026, 2, 3)) == 1 and tiet_month_chi(date(2026, 2, 5)) == 2  # Lập Xuân
     # tháng Dần: Thanh Long khởi ngày Tý; giờ hoàng đạo ngày Dần/Thân: Tý Sửu Thìn Tị Mùi Tuất

@@ -1,6 +1,6 @@
 # 78 lá Rider–Waite–Smith — phần tiếng Việt (nguyên văn tiếng Anh ở tarot_waite.yaml).
 # ten_vi: tên tiếng Việt thông dụng · hinh: mô tả hình · waite_xuoi/waite_nguoc: dịch sát Waite 1910
-# xuoi/nguoc: nghĩa hiện đại phổ biến · khuyen: lời khuyên ngắn. ForTun biên soạn — cần chuyên gia duyệt.
+# xuoi/nguoc: nghĩa hiện đại phổ biến (lời khuyên ở tarot_khuyen.yaml). ForTun biên soạn — cần chuyên gia duyệt.
 
 m00:
   ten_vi: "Chàng Khờ"
@@ -9,7 +9,6 @@ m00:
   waite_nguoc: "Cẩu thả, vắng mặt, phân phát, bất cẩn, thờ ơ, hư không, phù phiếm."
   xuoi: "Khởi đầu mới, tự do, hồn nhiên, dám bước vào điều chưa biết với tâm thế cởi mở."
   nguoc: "Liều lĩnh thiếu suy tính, hoặc ngược lại — chần chừ không dám bắt đầu; ngây thơ dễ bị lợi dụng."
-  khuyen: "Cứ bắt đầu, nhưng nhìn đường dưới chân."
 m01:
   ten_vi: "Nhà Ảo Thuật"
   hinh: "Người áo đỏ một tay giơ gậy lên trời, tay chỉ xuống đất; trên đầu là dấu vô cực; trên bàn có cốc, kiếm, đồng tiền, gậy."
@@ -17,7 +16,6 @@ m01:
   waite_nguoc: "Thầy thuốc, pháp sư, bệnh tâm trí, ô nhục, bất an."
   xuoi: "Ý chí và kỹ năng; có đủ nguồn lực để biến ý tưởng thành hiện thực; tập trung, chủ động."
   nguoc: "Thao túng, mánh khóe; tài năng bị bỏ phí; phân tán, thiếu tập trung."
-  khuyen: "Bạn đã có đủ công cụ — hãy dùng chúng một cách ngay thẳng."
 m02:
   ten_vi: "Nữ Tư Tế"
   hinh: "Người nữ ngồi giữa hai cột đen trắng (B và J), tay cầm cuộn kinh Tora, dưới chân là vầng trăng, sau lưng tấm màn thêu quả lựu."
@@ -25,7 +23,6 @@ m02:
   waite_nguoc: "Đam mê, nhiệt thành về tinh thần hay thể xác, tự phụ, hiểu biết hời hợt."
   xuoi: "Trực giác, tiềm thức, sự im lặng để lắng nghe; có những điều chưa đến lúc lộ ra."
   nguoc: "Phớt lờ trực giác; bí mật bị che giấu; hiểu biết hời hợt; mất kết nối với nội tâm."
-  khuyen: "Lắng lại và nghe tiếng nói bên trong trước khi hành động."
 m03:
   ten_vi: "Hoàng Hậu"
   hinh: "Người phụ nữ ngồi giữa cánh đồng lúa chín và rừng cây, đội vương miện mười hai sao, khiên có biểu tượng sao Kim."
@@ -33,7 +30,6 @@ m03:
   waite_nguoc: "Ánh sáng, sự thật, gỡ rối những việc phức tạp, niềm vui chung; theo cách đọc khác: dao động."
   xuoi: "Sinh sôi, nuôi dưỡng, sung túc; sáng tạo, gần gũi thiên nhiên; một dự án hay mối quan hệ đang lớn lên."
   nguoc: "Bao bọc quá mức hoặc phụ thuộc; bỏ bê bản thân; sáng tạo bị tắc."
-  khuyen: "Chăm sóc điều bạn muốn lớn lên — kể cả chính mình."
 m04:
   ten_vi: "Hoàng Đế"
   hinh: "Người đàn ông râu bạc ngồi trên ngai đá chạm đầu cừu, tay cầm quyền trượng, sau lưng là núi non trơ trọi."
@@ -41,7 +37,6 @@ m04:
   waite_nguoc: "Nhân từ, lòng trắc ẩn, tín nhiệm; cũng là làm kẻ thù bối rối, cản trở, non nớt."
   xuoi: "Cấu trúc, kỷ luật, quyền lực, sự ổn định; người cha, cấp trên, người bảo hộ."
   nguoc: "Độc đoán, cứng nhắc, lạm quyền — hoặc thiếu kỷ luật, thiếu chỗ dựa."
-  khuyen: "Đặt ra trật tự và giữ lời — nhưng đừng cai trị bằng sự cứng nhắc."
 m05:
   ten_vi: "Giáo Hoàng"
   hinh: "Vị giáo sĩ ngồi giữa hai cột, tay giơ dấu ban phép, dưới chân là hai chìa khóa bắt chéo và hai thầy tu."
@@ -49,7 +44,6 @@ m05:
   waite_nguoc: "Xã hội, sự hiểu nhau, hòa hợp, tốt bụng quá mức, yếu đuối."
   xuoi: "Truyền thống, khuôn phép, tổ chức, người thầy; nghi lễ, hôn nhân, niềm tin chung."
   nguoc: "Phá lệ, đi con đường riêng; nghi ngờ khuôn khổ — hoặc giáo điều, cứng nhắc."
-  khuyen: "Học từ người đi trước, rồi tự hỏi điều gì thật sự đúng với bạn."
 m06:
   ten_vi: "Tình Nhân"
   hinh: "Một người nam và một người nữ đứng dưới thiên thần lớn; sau người nữ là cây có rắn quấn, sau người nam là cây lửa."
@@ -57,7 +51,6 @@ m06:
   waite_nguoc: "Thất bại, những dự tính dại dột. Cách khác nói tới hôn nhân bị ngăn trở và mọi điều trái ngược."
   xuoi: "Tình yêu, sự hòa hợp; một lựa chọn quan trọng dựa trên giá trị của bạn."
   nguoc: "Bất hòa, mất cân bằng; lựa chọn sai vì giá trị lệch nhau."
-  khuyen: "Chọn điều thống nhất với giá trị sâu nhất của bạn."
 m07:
   ten_vi: "Cỗ Xe"
   hinh: "Người chiến binh đứng trên cỗ xe đá, kéo bởi hai con nhân sư một đen một trắng, không có dây cương."
@@ -65,7 +58,6 @@ m07:
   waite_nguoc: "Bạo loạn, cãi vã, tranh chấp, kiện tụng, thất bại."
   xuoi: "Ý chí chiến thắng, quyết tâm, làm chủ hướng đi; tiến lên, di chuyển."
   nguoc: "Mất phương hướng, mất kiểm soát; bị cản trở; hung hăng."
-  khuyen: "Giữ hai lực trái chiều trong tay và lái về một hướng."
 m08:
   ten_vi: "Sức Mạnh"
   hinh: "Người phụ nữ áo trắng nhẹ nhàng khép miệng sư tử, trên đầu có dấu vô cực, vòng hoa quấn quanh người."
@@ -73,7 +65,6 @@ m08:
   waite_nguoc: "Chuyên quyền, lạm quyền, yếu đuối, bất hòa, đôi khi cả ô nhục."
   xuoi: "Sức mạnh nội tâm, can đảm, kiên nhẫn; chế ngự bằng sự dịu dàng chứ không bằng vũ lực."
   nguoc: "Tự ti, mất kiểm soát cảm xúc, yếu lòng."
-  khuyen: "Mềm mà bền thắng cứng mà gãy."
 m09:
   ten_vi: "Ẩn Sĩ"
   hinh: "Ông lão áo choàng xám đứng trên đỉnh núi tuyết, tay cầm đèn lồng có ngôi sao sáu cánh, tay chống gậy."
@@ -81,7 +72,6 @@ m09:
   waite_nguoc: "Che giấu, ngụy trang, mưu tính, sợ hãi, thận trọng vô cớ."
   xuoi: "Tự vấn, tìm sự thật bên trong; rút lui có chủ đích; người dẫn đường từng trải."
   nguoc: "Cô lập, xa lánh mọi người; hoặc trốn tránh việc nhìn lại mình."
-  khuyen: "Dành thời gian một mình để tìm câu trả lời."
 m10:
   ten_vi: "Bánh Xe Số Phận"
   hinh: "Bánh xe lớn khắc chữ TARO và chữ Hebrew, nhân sư ngồi trên, rắn trườn xuống, Anubis đi lên; bốn góc là bốn sinh vật có cánh."
@@ -89,7 +79,6 @@ m10:
   waite_nguoc: "Gia tăng, dồi dào, thừa thãi."
   xuoi: "Chu kỳ xoay vần, bước ngoặt; vận may đến; điều nằm ngoài tầm kiểm soát."
   nguoc: "Vận xui tạm thời; chống lại thay đổi; cảm giác mất kiểm soát."
-  khuyen: "Thuận theo vòng quay, chuẩn bị cho lúc lên và lúc xuống."
 m11:
   ten_vi: "Công Lý"
   hinh: "Người ngồi giữa hai cột, tay phải cầm kiếm dựng thẳng, tay trái cầm cân."
@@ -97,7 +86,6 @@ m11:
   waite_nguoc: "Pháp luật trên mọi phương diện, rắc rối pháp lý, cố chấp, thiên vị, nghiêm khắc quá mức."
   xuoi: "Công bằng, sự thật, nhân quả; quyết định rõ ràng; việc giấy tờ, pháp lý."
   nguoc: "Bất công, thiếu trung thực, né trách nhiệm; vướng mắc pháp lý."
-  khuyen: "Hành xử sao cho bạn chịu được hậu quả của nó."
 m12:
   ten_vi: "Người Treo Ngược"
   hinh: "Một người treo ngược một chân trên cây hình chữ T, chân kia gập chéo, đầu có vầng hào quang, nét mặt bình thản."
@@ -105,7 +93,6 @@ m12:
   waite_nguoc: "Ích kỷ, đám đông, cơ thể chính trị (xã hội)."
   xuoi: "Tạm dừng, buông bỏ; nhìn vấn đề từ góc khác; hy sinh có ý nghĩa."
   nguoc: "Trì hoãn vô ích, kháng cự; hy sinh không đáng."
-  khuyen: "Đứng yên một chút — góc nhìn mới sẽ đến."
 m13:
   ten_vi: "Cái Chết"
   hinh: "Bộ xương mặc giáp cưỡi ngựa trắng, cầm cờ đen có hoa hồng trắng; vua ngã, giáo sĩ, phụ nữ và trẻ em trước mặt; mặt trời mọc giữa hai tháp."
@@ -113,7 +100,6 @@ m13:
   waite_nguoc: "Trì trệ, ngủ mê, uể oải, hóa đá, mộng du; hy vọng tan vỡ."
   xuoi: "Kết thúc để bắt đầu, chuyển hóa sâu sắc; khép lại một giai đoạn (rất hiếm khi chỉ cái chết thể xác)."
   nguoc: "Sợ thay đổi, níu kéo cái đã hết; trì trệ."
-  khuyen: "Để cái cũ ra đi để có chỗ cho cái mới."
 m14:
   ten_vi: "Tiết Chế"
   hinh: "Thiên thần một chân trên đất, một chân dưới nước, rót nước qua lại giữa hai chiếc cốc; xa xa là con đường dẫn tới vầng sáng."
@@ -121,7 +107,6 @@ m14:
   waite_nguoc: "Những điều liên quan tới nhà thờ, tôn giáo, giáo phái, giới tu sĩ, đôi khi cả vị tu sĩ sẽ làm lễ cưới cho người hỏi; cũng là chia rẽ, kết hợp không may, lợi ích tranh chấp."
   xuoi: "Cân bằng, điều độ, kiên nhẫn; hòa trộn các mặt đối lập; chữa lành."
   nguoc: "Mất cân bằng, thái quá, nóng vội."
-  khuyen: "Từ từ pha cho vừa — không thiếu, không thừa."
 m15:
   ten_vi: "Ác Quỷ"
   hinh: "Quỷ sừng dê ngồi trên bệ, dưới chân là người nam và người nữ bị xích cổ — nhưng vòng xích lỏng, có thể tự tháo."
@@ -129,7 +114,6 @@ m15:
   waite_nguoc: "Định mệnh xấu, yếu đuối, nhỏ nhen, mù quáng."
   xuoi: "Ràng buộc, cám dỗ, nghiện; bị vật chất hay mối quan hệ độc hại trói buộc."
   nguoc: "Nhận ra xiềng xích và bắt đầu thoát ra; giải phóng."
-  khuyen: "Hỏi xem điều gì đang trói bạn — và bạn có thật sự không thể tháo nó."
 m16:
   ten_vi: "Tòa Tháp"
   hinh: "Tòa tháp trên đỉnh núi bị sét đánh, vương miện văng ra, lửa bốc, hai người rơi xuống."
@@ -137,7 +121,6 @@ m16:
   waite_nguoc: "Theo một cách đọc: như trên nhưng nhẹ hơn; cũng là áp bức, tù đày, chuyên chế."
   xuoi: "Đổ vỡ bất ngờ, sự thật phơi bày; biến cố phá bỏ cái nền đã mục."
   nguoc: "Tránh được tai họa trong gang tấc; sợ thay đổi; đổ vỡ âm thầm từ bên trong."
-  khuyen: "Điều sụp được là điều vốn không vững — xây lại cho chắc hơn."
 m17:
   ten_vi: "Ngôi Sao"
   hinh: "Người nữ quỳ bên hồ, một bình rót xuống nước, một bình rót lên đất; trên trời một ngôi sao lớn và bảy sao nhỏ."
@@ -145,7 +128,6 @@ m17:
   waite_nguoc: "Kiêu ngạo, ngạo mạn, bất lực."
   xuoi: "Hy vọng, chữa lành, cảm hứng; niềm tin trở lại sau giông bão."
   nguoc: "Mất niềm tin, chán nản; mất kết nối với điều mình mong."
-  khuyen: "Giữ hy vọng và tiếp tục nuôi dưỡng nó bằng việc nhỏ mỗi ngày."
 m18:
   ten_vi: "Mặt Trăng"
   hinh: "Vầng trăng giữa hai tháp; một con chó và một con sói tru lên trăng; con tôm bò lên từ hồ nước; con đường dẫn vào núi."
@@ -153,7 +135,6 @@ m18:
   waite_nguoc: "Bất ổn, hay thay đổi, im lặng, lừa dối và sai lầm ở mức nhẹ hơn."
   xuoi: "Mơ hồ, ảo tưởng, lo âu; tiềm thức; mọi việc chưa rõ ràng như vẻ ngoài."
   nguoc: "Sự thật dần lộ ra; vượt qua nỗi sợ; bớt mơ hồ."
-  khuyen: "Đừng quyết định lớn khi chưa nhìn rõ — kiểm chứng trước đã."
 m19:
   ten_vi: "Mặt Trời"
   hinh: "Đứa trẻ cưỡi ngựa trắng, cầm cờ đỏ, phía sau là bức tường và hoa hướng dương, mặt trời rực rỡ trên cao."
@@ -161,7 +142,6 @@ m19:
   waite_nguoc: "Như trên nhưng ở mức nhẹ hơn."
   xuoi: "Niềm vui, thành công, sức sống; mọi việc rõ ràng, lạc quan."
   nguoc: "Niềm vui tạm bị che; lạc quan quá đà; thành công đến chậm."
-  khuyen: "Sống thật và chia sẻ niềm vui."
 m20:
   ten_vi: "Phán Xét"
   hinh: "Thiên thần thổi kèn từ mây; người lớn, trẻ em đứng dậy từ những chiếc quan tài, giang tay đón."
@@ -169,7 +149,6 @@ m20:
   waite_nguoc: "Yếu đuối, nhút nhát, chất phác; cũng là cân nhắc, quyết định, phán quyết."
   xuoi: "Thức tỉnh, nhìn lại và đánh giá; tiếng gọi bên trong; tha thứ và làm lại."
   nguoc: "Tự trách, nghi ngờ bản thân; làm ngơ trước tiếng gọi."
-  khuyen: "Nhìn lại thẳng thắn, tha thứ, rồi trả lời tiếng gọi của mình."
 m21:
   ten_vi: "Thế Giới"
   hinh: "Người múa trong vòng nguyệt quế, tay cầm hai gậy; bốn góc là thiên thần, đại bàng, bò và sư tử."
@@ -177,7 +156,6 @@ m21:
   waite_nguoc: "Trì trệ, cố định, đình đốn, bất biến."
   xuoi: "Hoàn thành, viên mãn, một chu kỳ khép lại trọn vẹn; đi xa, mở rộng."
   nguoc: "Chưa trọn vẹn, chưa khép lại được; trì hoãn bước cuối."
-  khuyen: "Ghi nhận điều đã hoàn thành trước khi bước sang chương mới."
 
 # ---------------- GẬY (Wands · Lửa) ----------------
 w01:
@@ -187,7 +165,6 @@ w01:
   waite_nguoc: "Sa sút, suy đồi, đổ nát, hư hỏng, tiêu vong; cũng là niềm vui bị che mờ."
   xuoi: "Cảm hứng, khởi đầu mới đầy nhiệt huyết; tiềm năng, ý tưởng muốn bật ra thành hành động."
   nguoc: "Trì hoãn, thiếu động lực; khởi đầu chệch hướng, năng lượng bị tắc."
-  khuyen: "Nắm lấy cảm hứng và bắt tay làm ngay."
 w02:
   ten_vi: "Hai Gậy"
   hinh: "Người đàn ông đứng trên tường thành nhìn ra biển, tay cầm quả địa cầu, một cây gậy trong tay, một cây cố định bên cạnh."
@@ -195,7 +172,6 @@ w02:
   waite_nguoc: "Bất ngờ, kinh ngạc, say mê, xúc động, phiền muộn, sợ hãi."
   xuoi: "Lập kế hoạch, nhìn về tương lai; đứng trước lựa chọn mở rộng hay ở yên."
   nguoc: "Sợ điều mới, kế hoạch thiếu chu đáo; chần chừ."
-  khuyen: "Quyết định hướng đi rồi lập kế hoạch cụ thể."
 w03:
   ten_vi: "Ba Gậy"
   hinh: "Người đàn ông quay lưng, đứng trên vách đá nhìn những con thuyền đi ngoài biển, tựa nhẹ vào một trong ba cây gậy."
@@ -203,7 +179,6 @@ w03:
   waite_nguoc: "Hết khó khăn; nghịch cảnh, vất vả và thất vọng tạm ngưng hoặc chấm dứt."
   xuoi: "Mở rộng, tầm nhìn xa; kế hoạch bắt đầu có kết quả; cơ hội từ phương xa."
   nguoc: "Trở ngại, chậm trễ; thiếu tầm nhìn."
-  khuyen: "Nhìn xa hơn chỗ đang đứng — cơ hội đang đến."
 w04:
   ten_vi: "Bốn Gậy"
   hinh: "Bốn cây gậy treo vòng hoa; hai người nữ giơ bó hoa; phía sau là cây cầu dẫn tới tòa nhà cổ."
@@ -211,7 +186,6 @@ w04:
   waite_nguoc: "Nghĩa không đổi: thịnh vượng, tăng trưởng, hạnh phúc, cái đẹp, sự tô điểm."
   xuoi: "Ăn mừng, hòa hợp, mái ấm; một cột mốc đáng ghi nhận."
   nguoc: "Thiếu hòa hợp trong nhà; giai đoạn chuyển tiếp, niềm vui chưa trọn."
-  khuyen: "Dừng lại ăn mừng cùng người thân."
 w05:
   ten_vi: "Năm Gậy"
   hinh: "Năm chàng trai vung gậy như đùa như đánh nhau."
@@ -219,7 +193,6 @@ w05:
   waite_nguoc: "Kiện tụng, tranh chấp, mánh lới, mâu thuẫn."
   xuoi: "Cạnh tranh, bất đồng, va chạm ý kiến."
   nguoc: "Tránh né xung đột; mâu thuẫn nội tâm; dần đi tới hòa giải."
-  khuyen: "Biến cạnh tranh thành động lực, đừng thành thù hằn."
 w06:
   ten_vi: "Sáu Gậy"
   hinh: "Người cưỡi ngựa đội vòng nguyệt quế, cây gậy có vòng nguyệt quế, người đi bộ cầm gậy hai bên."
@@ -227,7 +200,6 @@ w06:
   waite_nguoc: "Lo âu, sợ hãi như có kẻ thù thắng thế đứng trước cổng; phản bội, bất trung như cổng thành mở cho giặc; cũng là trì hoãn không hạn định."
   xuoi: "Chiến thắng, được công nhận, tin vui; thành công trước mắt mọi người."
   nguoc: "Tự cao; không được ghi nhận; thất bại hoặc chậm thành công."
-  khuyen: "Nhận lời khen nhưng giữ khiêm tốn."
 w07:
   ten_vi: "Bảy Gậy"
   hinh: "Chàng trai đứng trên mỏm cao vung gậy chống lại sáu cây gậy từ bên dưới."
@@ -235,7 +207,6 @@ w07:
   waite_nguoc: "Bối rối, lúng túng, lo âu; lời cảnh báo chớ do dự."
   xuoi: "Giữ vững lập trường, bảo vệ thành quả trước cạnh tranh."
   nguoc: "Kiệt sức, bị áp đảo, muốn bỏ cuộc."
-  khuyen: "Đứng vững ở vị trí của mình — bạn đang có lợi thế."
 w08:
   ten_vi: "Tám Gậy"
   hinh: "Tám cây gậy bay song song qua vùng đồng quê, sắp chạm đích."
@@ -243,7 +214,6 @@ w08:
   waite_nguoc: "Mũi tên ghen tuông, tranh chấp nội bộ, lương tâm cắn rứt, cãi vã; với người đã kết hôn là bất hòa trong nhà."
   xuoi: "Tốc độ, tin tức đến nhanh; mọi việc chuyển động dồn dập; đi lại."
   nguoc: "Chậm trễ, vội vàng hỏng việc; ghen tuông, bực bội."
-  khuyen: "Nắm bắt nhịp nhanh nhưng đừng hấp tấp."
 w09:
   ten_vi: "Chín Gậy"
   hinh: "Người đàn ông băng đầu tựa vào gậy, dáng chờ đợi, phía sau tám cây gậy dựng như hàng rào."
@@ -251,7 +221,6 @@ w09:
   waite_nguoc: "Trở ngại, nghịch cảnh, tai họa."
   xuoi: "Kiên cường, bền bỉ, cảnh giác; đã gần tới đích."
   nguoc: "Kiệt sức, đa nghi, phòng thủ quá mức."
-  khuyen: "Cố thêm một chút — chỉ còn chặng cuối."
 w10:
   ten_vi: "Mười Gậy"
   hinh: "Người đàn ông còng lưng ôm mười cây gậy nặng, đi về phía ngôi làng."
@@ -259,7 +228,6 @@ w10:
   waite_nguoc: "Trái ngược, khó khăn, mưu mô và những điều tương tự."
   xuoi: "Gánh nặng, ôm đồm quá nhiều trách nhiệm, căng thẳng."
   nguoc: "Buông bớt, ủy thác — hoặc gục vì quá tải."
-  khuyen: "Đặt bớt gánh xuống; không phải việc gì cũng của bạn."
 w11:
   ten_vi: "Tiểu Đồng Gậy"
   hinh: "Chàng trai đứng giữa sa mạc như đang tuyên cáo, nhìn ngắm cây gậy đâm chồi."
@@ -267,7 +235,6 @@ w11:
   waite_nguoc: "Giai thoại, thông báo, tin xấu; cũng là do dự và sự bất ổn đi kèm."
   xuoi: "Nhiệt tình, ham khám phá; tin vui, ý tưởng mới mẻ."
   nguoc: "Thiếu định hướng, bốc đồng; tin không vui."
-  khuyen: "Thử điều mới với sự tò mò của người mới bắt đầu."
 w12:
   ten_vi: "Hiệp Sĩ Gậy"
   hinh: "Hiệp sĩ cưỡi ngựa phi qua vùng gò (hay kim tự tháp), tay cầm gậy ngắn, dáng vội vàng."
@@ -275,7 +242,6 @@ w12:
   waite_nguoc: "Đổ vỡ, chia rẽ, gián đoạn, bất hòa."
   xuoi: "Hăng hái, phiêu lưu, hành động nhanh; chuyển chỗ ở, đi xa."
   nguoc: "Nóng nảy, liều lĩnh; bắt đầu hăng rồi bỏ dở."
-  khuyen: "Đi nhanh nhưng biết mình đi đâu."
 w13:
   ten_vi: "Hoàng Hậu Gậy"
   hinh: "Hoàng hậu ngồi ngai chạm sư tử, tay cầm gậy và hoa hướng dương, dưới chân là con mèo đen."
@@ -283,7 +249,6 @@ w13:
   waite_nguoc: "Tốt, tiết kiệm, nhiệt tình, hữu ích. Ở một số vị trí và gần những lá có xu hướng ấy: chống đối, ghen tuông, thậm chí lừa dối và không chung thủy."
   xuoi: "Tự tin, ấm áp, quyết đoán, cuốn hút; người phụ nữ năng động."
   nguoc: "Ghen tị, đòi hỏi; mất tự tin."
-  khuyen: "Tỏa sáng bằng sự tự tin và lòng tốt."
 w14:
   ten_vi: "Vua Gậy"
   hinh: "Nhà vua ngồi trên ngai chạm sư tử và kỳ nhông, tay cầm cây gậy đâm hoa."
@@ -291,7 +256,6 @@ w14:
   waite_nguoc: "Tốt nhưng nghiêm khắc; khắt khe nhưng bao dung."
   xuoi: "Lãnh đạo có tầm nhìn, truyền cảm hứng; người làm doanh nghiệp, dám nghĩ dám làm."
   nguoc: "Độc đoán, nóng nảy; kỳ vọng phi thực tế."
-  khuyen: "Dẫn dắt bằng tầm nhìn và làm gương."
 
 # ---------------- CỐC (Cups · Nước) ----------------
 c01:
@@ -301,7 +265,6 @@ c01:
   waite_nguoc: "Ngôi nhà của trái tim giả dối, biến đổi, bất ổn, đảo lộn."
   xuoi: "Tình cảm mới, yêu thương tràn đầy; khởi đầu về cảm xúc, sáng tạo, tâm linh."
   nguoc: "Cảm xúc bị dồn nén, trống rỗng; tình cảm không được đáp lại."
-  khuyen: "Mở lòng đón nhận và cho đi yêu thương."
 c02:
   ten_vi: "Hai Cốc"
   hinh: "Chàng trai và cô gái trao cốc cho nhau; phía trên là gậy Caduceus của Hermes với đầu sư tử có cánh."
@@ -309,7 +272,6 @@ c02:
   waite_nguoc: ""   # Waite không ghi nghĩa ngược cho lá này
   xuoi: "Gắn kết đôi lứa, thu hút lẫn nhau; hợp tác bình đẳng."
   nguoc: "Rạn nứt, mất cân bằng trong quan hệ; hiểu lầm."
-  khuyen: "Gặp nhau ở giữa — tôn trọng và cho nhận ngang nhau."
 c03:
   ten_vi: "Ba Cốc"
   hinh: "Ba thiếu nữ nâng cốc nhảy múa giữa vườn quả."
@@ -317,7 +279,6 @@ c03:
   waite_nguoc: "Nhanh chóng, xong xuôi, thành tựu, kết thúc; cũng là mặt thái quá của hưởng lạc thể xác, thú vui giác quan."
   xuoi: "Tình bạn, ăn mừng, cộng đồng; niềm vui chung."
   nguoc: "Tiệc tùng quá đà; người thứ ba; xa cách bạn bè."
-  khuyen: "Chia vui cùng những người đã đồng hành."
 c04:
   ten_vi: "Bốn Cốc"
   hinh: "Chàng trai ngồi dưới gốc cây khoanh tay nhìn ba chiếc cốc; một bàn tay từ mây đưa thêm chiếc cốc thứ tư mà anh không để ý."
@@ -325,7 +286,6 @@ c04:
   waite_nguoc: "Điều mới mẻ, điềm báo, chỉ dẫn mới, mối quan hệ mới."
   xuoi: "Thờ ơ, chán nản, khép mình nên bỏ lỡ cơ hội đang đưa tới."
   nguoc: "Thức tỉnh, sẵn sàng đón nhận điều mới."
-  khuyen: "Ngẩng lên — có điều đang được trao cho bạn."
 c05:
   ten_vi: "Năm Cốc"
   hinh: "Người mặc áo choàng đen cúi nhìn ba chiếc cốc đổ, sau lưng vẫn còn hai chiếc đứng; xa xa là cây cầu dẫn tới ngôi nhà."
@@ -333,7 +293,6 @@ c05:
   waite_nguoc: "Tin tức, liên minh, quan hệ họ hàng, huyết thống, tổ tiên, sự trở về, dự định sai lầm."
   xuoi: "Mất mát, tiếc nuối, buồn — nhưng vẫn còn điều quý giá chưa mất."
   nguoc: "Chấp nhận, tha thứ, bước tiếp."
-  khuyen: "Khóc cho điều đã mất, rồi quay lại nhìn điều còn lại."
 c06:
   ten_vi: "Sáu Cốc"
   hinh: "Hai đứa trẻ trong khu vườn cổ, cậu bé trao chiếc cốc cắm hoa cho cô bé."
@@ -341,7 +300,6 @@ c06:
   waite_nguoc: "Tương lai, sự đổi mới, điều sắp xảy ra."
   xuoi: "Kỷ niệm, hoài niệm, tuổi thơ; lòng tốt giản dị, người cũ quay lại."
   nguoc: "Kẹt trong quá khứ; cần trưởng thành và nhìn về phía trước."
-  khuyen: "Giữ điều đẹp của quá khứ nhưng sống cho hiện tại."
 c07:
   ten_vi: "Bảy Cốc"
   hinh: "Một người đứng trước bảy chiếc cốc lơ lửng trong mây, mỗi cốc chứa một ảo ảnh: lâu đài, châu báu, rắn, rồng, vòng nguyệt quế…"
@@ -349,7 +307,6 @@ c07:
   waite_nguoc: "Khát vọng, ý chí, quyết tâm, dự án."
   xuoi: "Nhiều lựa chọn, mơ mộng, ảo tưởng; khó phân biệt thật và ảo."
   nguoc: "Tỉnh táo, nhìn rõ, chọn được một hướng."
-  khuyen: "Chọn một điều có thật và tập trung vào nó."
 c08:
   ten_vi: "Tám Cốc"
   hinh: "Người đàn ông quay lưng bỏ lại tám chiếc cốc xếp chồng, chống gậy đi về phía núi dưới vầng trăng."
@@ -357,7 +314,6 @@ c08:
   waite_nguoc: "Niềm vui lớn, hạnh phúc, yến tiệc."
   xuoi: "Rời bỏ điều không còn ý nghĩa để đi tìm điều sâu sắc hơn."
   nguoc: "Lưỡng lự, sợ ra đi; quay lại chỗ cũ."
-  khuyen: "Dám bỏ lại điều đã cạn để tìm điều mình thật sự cần."
 c09:
   ten_vi: "Chín Cốc"
   hinh: "Người đàn ông mãn nguyện khoanh tay ngồi trước dãy chín chiếc cốc xếp vòng cung."
@@ -365,7 +321,6 @@ c09:
   waite_nguoc: "Chân thật, trung thành, tự do; nhưng các cách đọc khác nhau, có cả sai lầm, khiếm khuyết."
   xuoi: "Ước muốn thành hiện thực («lá ước nguyện»), mãn nguyện, đủ đầy."
   nguoc: "Tự mãn, hưởng thụ quá đà; điều ước chưa thành."
-  khuyen: "Tận hưởng điều mình có và biết đủ."
 c10:
   ten_vi: "Mười Cốc"
   hinh: "Đôi vợ chồng giang tay dưới cầu vồng mười chiếc cốc, hai đứa trẻ nhảy múa bên cạnh, ngôi nhà yên bình phía xa."
@@ -373,7 +328,6 @@ c10:
   waite_nguoc: "Sự yên nghỉ của trái tim giả dối, phẫn nộ, bạo lực."
   xuoi: "Hạnh phúc gia đình, hòa hợp, viên mãn về tình cảm."
   nguoc: "Gia đình bất hòa; kỳ vọng về hạnh phúc lệch nhau."
-  khuyen: "Vun đắp những mối gắn bó làm nên mái nhà."
 c11:
   ten_vi: "Tiểu Đồng Cốc"
   hinh: "Chàng trai dáng mềm mại, chăm chú nhìn con cá nhô lên từ chiếc cốc — hình ảnh của tâm trí đang thành hình."
@@ -381,7 +335,6 @@ c11:
   waite_nguoc: "Sở thích, khuynh hướng, gắn bó, quyến rũ, lừa dối, mánh khóe."
   xuoi: "Tin vui về tình cảm; trực giác, sáng tạo, tâm hồn nhạy cảm."
   nguoc: "Non nớt về cảm xúc, thất vọng; mơ mộng viển vông."
-  khuyen: "Để trí tưởng tượng dẫn đường, nhưng giữ chân trên đất."
 c12:
   ten_vi: "Hiệp Sĩ Cốc"
   hinh: "Hiệp sĩ đội mũ có cánh, cưỡi ngựa chậm rãi, nâng chiếc cốc như dâng lời mời."
@@ -389,7 +342,6 @@ c12:
   waite_nguoc: "Mánh khóe, xảo trá, tinh ranh, lừa đảo, hai mặt, gian lận."
   xuoi: "Lãng mạn, lời đề nghị, theo đuổi lý tưởng; người mang tới lời mời."
   nguoc: "Cả thèm chóng chán, thất thường; hứa suông."
-  khuyen: "Theo trái tim nhưng giữ lời hứa."
 c13:
   ten_vi: "Hoàng Hậu Cốc"
   hinh: "Hoàng hậu ngồi bên bờ biển, chăm chú ngắm chiếc cốc có nắp chạm khắc tinh xảo."
@@ -397,7 +349,6 @@ c13:
   waite_nguoc: "Các nguồn khác nhau: người phụ nữ tốt; hoặc người phụ nữ xuất chúng nhưng không đáng tin; người phụ nữ ngang trái; thói xấu, ô nhục, sa đọa."
   xuoi: "Thấu cảm, dịu dàng, trực giác mạnh; người chăm sóc giàu lòng trắc ẩn."
   nguoc: "Cảm xúc bất ổn, phụ thuộc; hy sinh quá mức."
-  khuyen: "Lắng nghe cảm xúc của mình như lắng nghe người khác."
 c14:
   ten_vi: "Vua Cốc"
   hinh: "Nhà vua ngồi trên ngai đặt giữa biển động, tay cầm cốc và quyền trượng; một bên có thuyền, một bên cá heo nhảy."
@@ -405,7 +356,6 @@ c14:
   waite_nguoc: "Người đàn ông bất lương, hai mặt; gian manh, bóc lột, bất công, thói xấu, bê bối, cướp bóc, thiệt hại đáng kể."
   xuoi: "Cân bằng cảm xúc, bao dung, điềm tĩnh giữa sóng gió."
   nguoc: "Kìm nén hoặc thao túng cảm xúc; lạnh lùng."
-  khuyen: "Giữ đầu lạnh và trái tim ấm."
 
 # ---------------- KIẾM (Swords · Khí) ----------------
 s01:
@@ -415,7 +365,6 @@ s01:
   waite_nguoc: "Như trên nhưng kết quả tai hại; theo cách khác: thụ thai, sinh nở, gia tăng, nhân lên."
   xuoi: "Đột phá trong suy nghĩ, sáng suốt, sự thật được nói ra; quyết định dứt khoát."
   nguoc: "Rối trí, hiểu lầm; dùng lý lẽ làm tổn thương; quyết định sai."
-  khuyen: "Nói thật, nghĩ rõ, cắt đứt điều mập mờ."
 s02:
   ten_vi: "Hai Kiếm"
   hinh: "Người nữ bịt mắt ngồi trước biển đêm, hai tay bắt chéo giữ hai thanh kiếm trên vai."
@@ -423,7 +372,6 @@ s02:
   waite_nguoc: "Lừa bịp, dối trá, hai mặt, bất trung."
   xuoi: "Bế tắc, khó quyết định, né tránh nhìn thẳng vấn đề; thế cân bằng mong manh."
   nguoc: "Quá tải thông tin, do dự kéo dài; sự thật buộc phải đối diện."
-  khuyen: "Gỡ dải băng che mắt và chọn."
 s03:
   ten_vi: "Ba Kiếm"
   hinh: "Ba thanh kiếm xuyên qua trái tim; mây đen và mưa phía sau."
@@ -431,7 +379,6 @@ s03:
   waite_nguoc: "Tâm trí lạc lối, sai lầm, mất mát, xao lãng, rối loạn, hỗn độn."
   xuoi: "Đau lòng, tổn thương, chia ly; sự thật làm đau."
   nguoc: "Hồi phục, tha thứ, dần buông bỏ nỗi đau."
-  khuyen: "Cho phép mình buồn — đó là bước đầu của lành lại."
 s04:
   ten_vi: "Bốn Kiếm"
   hinh: "Tượng hiệp sĩ nằm chắp tay cầu nguyện trên nắp mộ; ba thanh kiếm treo trên tường, một thanh khắc dưới thân."
@@ -439,7 +386,6 @@ s04:
   waite_nguoc: "Quản lý khôn ngoan, thận trọng, tiết kiệm, keo kiệt, đề phòng, di chúc."
   xuoi: "Nghỉ ngơi, hồi sức, tĩnh dưỡng sau căng thẳng."
   nguoc: "Kiệt sức vì không chịu nghỉ; bồn chồn; trở lại hoạt động."
-  khuyen: "Nghỉ ngơi cũng là một phần của công việc."
 s05:
   ten_vi: "Năm Kiếm"
   hinh: "Người đàn ông nhếch mép ôm ba thanh kiếm, nhìn theo hai người cúi đầu bỏ đi; hai thanh kiếm nằm trên đất."
@@ -447,7 +393,6 @@ s05:
   waite_nguoc: "Như trên; chôn cất và tang lễ."
   xuoi: "Xung đột, thắng bằng mọi giá nhưng mất lòng người; hơn thua vô ích."
   nguoc: "Hòa giải, rút lui khỏi cuộc chiến; hối tiếc."
-  khuyen: "Hỏi xem chiến thắng này có đáng cái giá phải trả."
 s06:
   ten_vi: "Sáu Kiếm"
   hinh: "Người lái đò chở một người phụ nữ và đứa trẻ qua sông, sáu thanh kiếm cắm trên thuyền."
@@ -455,7 +400,6 @@ s06:
   waite_nguoc: "Tuyên bố, thú nhận, công khai; một cách đọc nói đó là lời tỏ tình."
   xuoi: "Chuyển tiếp, rời khỏi khó khăn hướng về nơi yên bình; đi xa."
   nguoc: "Kẹt lại, chưa dứt được hành trang cũ; chuyến đi trắc trở."
-  khuyen: "Rời đi nhẹ nhàng, mang theo bài học chứ không mang nỗi đau."
 s07:
   ten_vi: "Bảy Kiếm"
   hinh: "Người đàn ông rón rén ôm năm thanh kiếm rời khỏi trại, ngoái nhìn lại; hai thanh còn cắm dưới đất."
@@ -463,7 +407,6 @@ s07:
   waite_nguoc: "Lời khuyên tốt, chỉ dẫn, dạy bảo, vu khống, nói xàm."
   xuoi: "Mưu mẹo, chiến lược riêng; lén lút, có điều không minh bạch."
   nguoc: "Bị lộ, thú nhận; nhận lời khuyên, đổi cách làm."
-  khuyen: "Kiểm tra lại sự minh bạch — của mình và của người khác."
 s08:
   ten_vi: "Tám Kiếm"
   hinh: "Người phụ nữ bị trói và bịt mắt đứng giữa tám thanh kiếm cắm quanh, dưới chân là bãi lầy."
@@ -471,7 +414,6 @@ s08:
   waite_nguoc: "Bất an, khó khăn, chống đối, tai nạn, phản bội; điều không lường trước; định mệnh."
   xuoi: "Cảm thấy bị mắc kẹt, tự giới hạn mình; lối ra có nhưng chưa thấy."
   nguoc: "Thoát ra, nhìn thấy lối đi; lấy lại quyền tự quyết."
-  khuyen: "Sợi dây trói lỏng hơn bạn nghĩ — bước thử một bước."
 s09:
   ten_vi: "Chín Kiếm"
   hinh: "Người ngồi trên giường ôm mặt khóc trong đêm, chín thanh kiếm treo ngang trên tường tối."
@@ -479,7 +421,6 @@ s09:
   waite_nguoc: "Giam cầm, nghi ngờ, ngờ vực, nỗi sợ có cơ sở, xấu hổ."
   xuoi: "Lo âu, mất ngủ, sợ hãi — thường nỗi sợ lớn hơn thực tế."
   nguoc: "Dần vượt qua lo âu; hoặc cần tìm người giúp vì đã quá sức."
-  khuyen: "Nói ra nỗi lo với người tin cậy — nó sẽ nhỏ lại."
 s10:
   ten_vi: "Mười Kiếm"
   hinh: "Người nằm sấp, lưng cắm mười thanh kiếm; trời đen nhưng phía xa đã hửng sáng."
@@ -487,7 +428,6 @@ s10:
   waite_nguoc: "Lợi thế, lợi lộc, thành công, ân huệ — nhưng không bền; cũng là quyền lực và uy thế."
   xuoi: "Kết thúc đau đớn, chạm đáy; bị phản bội; không thể tệ hơn nữa."
   nguoc: "Tệ nhất đã qua, bắt đầu hồi phục."
-  khuyen: "Khi đã chạm đáy, mọi hướng đều là đi lên."
 s11:
   ten_vi: "Tiểu Đồng Kiếm"
   hinh: "Chàng trai nhanh nhẹn cầm kiếm dựng thẳng bằng hai tay, bước nhanh trên đồi gió, mây cuộn."
@@ -495,7 +435,6 @@ s11:
   waite_nguoc: "Mặt xấu hơn của những phẩm chất ấy; điều không lường, tình trạng thiếu chuẩn bị; cũng gợi tới bệnh tật."
   xuoi: "Tò mò, ham học, lời nói thẳng; cảnh giác, quan sát."
   nguoc: "Nói nhiều làm ít, nhiều chuyện; thiếu chuẩn bị."
-  khuyen: "Hỏi thật nhiều, nhưng kiểm chứng trước khi nói."
 s12:
   ten_vi: "Hiệp Sĩ Kiếm"
   hinh: "Hiệp sĩ phi ngựa hết tốc lực, giương kiếm như đang xông vào quân thù."
@@ -503,7 +442,6 @@ s12:
   waite_nguoc: "Thiếu thận trọng, bất tài, phung phí."
   xuoi: "Hành động nhanh, quyết liệt, thẳng thắn, tham vọng."
   nguoc: "Hấp tấp, gây hấn; nói mà không nghĩ."
-  khuyen: "Nhanh là tốt — nếu hướng đúng."
 s13:
   ten_vi: "Hoàng Hậu Kiếm"
   hinh: "Hoàng hậu ngồi nghiêng, tay phải giơ kiếm dựng đứng, tay trái đưa ra; nét mặt nghiêm nghị mà điềm tĩnh."
@@ -511,7 +449,6 @@ s13:
   waite_nguoc: "Ác ý, cố chấp, xảo trá, đoan trang giả tạo, tai ương, dối lừa."
   xuoi: "Sắc sảo, độc lập, rõ ràng; người từng trải nói thẳng và công bằng."
   nguoc: "Lạnh lùng, cay nghiệt; dùng lời làm đau."
-  khuyen: "Thẳng thắn nhưng giữ lòng trắc ẩn."
 s14:
   ten_vi: "Vua Kiếm"
   hinh: "Nhà vua ngồi phán xử, tay cầm thanh kiếm tuốt trần dựng thẳng."
@@ -519,7 +456,6 @@ s14:
   waite_nguoc: "Tàn nhẫn, ngang ngược, dã man, phản trắc, ác ý."
   xuoi: "Trí tuệ, công tâm, lý lẽ chặt chẽ; người có thẩm quyền chuyên môn."
   nguoc: "Lạm quyền, thao túng; lạnh lùng tính toán."
-  khuyen: "Quyết định dựa trên lẽ phải chứ không dựa trên cảm xúc nhất thời."
 
 # ---------------- TIỀN (Pentacles · Đất) ----------------
 p01:
@@ -529,7 +465,6 @@ p01:
   waite_nguoc: "Mặt xấu của giàu có, tin xấu; cũng là giàu lớn. Dù sao lá vẫn chỉ sự thịnh vượng, điều kiện vật chất thoải mái — nhưng có lợi cho người sở hữu hay không tùy lá xuôi hay ngược."
   xuoi: "Cơ hội mới về tiền bạc, công việc; nền tảng vật chất vững vàng."
   nguoc: "Lỡ cơ hội; kế hoạch tài chính thiếu chắc chắn."
-  khuyen: "Gieo hạt tốt vào mảnh đất thực tế."
 p02:
   ten_vi: "Hai Tiền"
   hinh: "Chàng trai vừa nhảy múa vừa tung hứng hai đồng tiền nối bằng dải vô cực; phía sau sóng lớn, thuyền nhấp nhô."
@@ -537,7 +472,6 @@ p02:
   waite_nguoc: "Vui gượng, giả vờ vui; nghĩa đen, chữ viết, văn bản, hối phiếu."
   xuoi: "Xoay xở, cân bằng nhiều việc; linh hoạt trước thay đổi."
   nguoc: "Quá tải, mất cân bằng; chi tiêu lộn xộn."
-  khuyen: "Ưu tiên rõ ràng để không đánh rơi quả nào."
 p03:
   ten_vi: "Ba Tiền"
   hinh: "Người thợ đá làm việc trong tu viện, trao đổi với một tu sĩ và một người cầm bản vẽ."
@@ -545,7 +479,6 @@ p03:
   waite_nguoc: "Tầm thường trong công việc và mọi mặt, trẻ con, nhỏ nhen, yếu kém."
   xuoi: "Làm việc nhóm, tay nghề được ghi nhận; hợp tác để xây dựng."
   nguoc: "Thiếu phối hợp, làm ẩu; chất lượng tầm thường."
-  khuyen: "Kết hợp tay nghề của mình với người khác."
 p04:
   ten_vi: "Bốn Tiền"
   hinh: "Người đội vương miện ôm chặt một đồng tiền trước ngực, một đồng trên đầu, hai đồng dưới chân; thành phố phía sau."
@@ -553,7 +486,6 @@ p04:
   waite_nguoc: "Lấp lửng, trì hoãn, chống đối."
   xuoi: "Giữ của, tiết kiệm, an toàn; muốn kiểm soát."
   nguoc: "Keo kiệt — hoặc ngược lại chi tiêu quá tay; buông bớt kiểm soát."
-  khuyen: "Giữ vừa đủ, đừng để nỗi sợ thiếu làm bạn khép kín."
 p05:
   ten_vi: "Năm Tiền"
   hinh: "Hai người ăn xin đi trong bão tuyết ngang qua khung cửa sổ nhà thờ sáng đèn."
@@ -561,7 +493,6 @@ p05:
   waite_nguoc: "Rối loạn, hỗn loạn, đổ nát, bất hòa, phóng đãng."
   xuoi: "Khó khăn tài chính, thiếu thốn; cảm giác bị bỏ rơi — trong khi sự giúp đỡ ở rất gần."
   nguoc: "Hồi phục dần, nhận được giúp đỡ."
-  khuyen: "Đừng ngại gõ cửa xin giúp đỡ."
 p06:
   ten_vi: "Sáu Tiền"
   hinh: "Người lái buôn cầm cân, phát tiền cho những người nghèo quỳ dưới chân."
@@ -569,7 +500,6 @@ p06:
   waite_nguoc: "Ham muốn, tham lam, ganh tị, ghen tuông, ảo tưởng."
   xuoi: "Hào phóng, cho và nhận; chia sẻ, giúp đỡ."
   nguoc: "Nợ nần; cho có điều kiện; quan hệ cho–nhận mất cân bằng."
-  khuyen: "Cho đi công bằng, nhận về biết ơn."
 p07:
   ten_vi: "Bảy Tiền"
   hinh: "Chàng trai tựa cuốc, chăm chú nhìn bảy đồng tiền mọc trên bụi cây."
@@ -577,7 +507,6 @@ p07:
   waite_nguoc: "Lý do để lo lắng về khoản tiền có ý định cho vay."
   xuoi: "Kiên nhẫn chờ thành quả; đánh giá lại khoản đầu tư dài hạn."
   nguoc: "Nôn nóng; công sức bỏ ra chưa tương xứng; cẩn thận khi cho vay."
-  khuyen: "Thành quả cần thời gian — nhưng hãy đánh giá xem có nên tiếp tục."
 p08:
   ten_vi: "Tám Tiền"
   hinh: "Người thợ ngồi chăm chú khắc đồng tiền, những đồng đã xong treo thành hàng như chiến lợi phẩm."
@@ -585,7 +514,6 @@ p08:
   waite_nguoc: "Tham vọng hão huyền, phù phiếm, tham lam, bóc lột, cho vay nặng lãi; cũng có thể là tay nghề nhưng theo nghĩa đầu óc khéo léo dùng vào mánh khóe, mưu mô."
   xuoi: "Chăm chỉ rèn nghề, tỉ mỉ, học việc; tiến bộ đều đặn."
   nguoc: "Cầu toàn quá mức hoặc làm qua loa; dùng tài vào việc không chính đáng."
-  khuyen: "Làm cho tốt từng việc nhỏ — tay nghề sẽ thành tài sản."
 p09:
   ten_vi: "Chín Tiền"
   hinh: "Người phụ nữ sang trọng đứng giữa vườn nho trĩu quả, chim ưng đậu trên cổ tay."
@@ -593,7 +521,6 @@ p09:
   waite_nguoc: "Gian manh, lừa dối, dự định đổ bể, bội tín."
   xuoi: "Tự chủ tài chính, sung túc; tận hưởng thành quả do chính mình làm ra."
   nguoc: "Phụ thuộc người khác; khoe khoang; làm quá sức để giữ vẻ ngoài."
-  khuyen: "Tận hưởng thành quả và giữ sự độc lập."
 p10:
   ten_vi: "Mười Tiền"
   hinh: "Ông lão ngồi dưới cổng vòm vuốt hai con chó; đôi vợ chồng và đứa trẻ trong khuôn viên gia trang."
@@ -601,7 +528,6 @@ p10:
   waite_nguoc: "May rủi, định mệnh, mất mát, trộm cắp, cờ bạc; đôi khi là quà tặng, của hồi môn, lương hưu."
   xuoi: "Tài sản, gia sản, sự ổn định lâu dài; gia đình nhiều thế hệ."
   nguoc: "Tranh chấp tài sản, thừa kế; mất ổn định tài chính."
-  khuyen: "Xây dựng điều sẽ còn lại cho thế hệ sau."
 p11:
   ten_vi: "Tiểu Đồng Tiền"
   hinh: "Chàng trai đứng giữa đồng cỏ, chăm chú ngắm đồng tiền lơ lửng trên hai tay."
@@ -609,7 +535,6 @@ p11:
   waite_nguoc: "Hoang phí, phóng túng, rộng rãi, xa hoa; tin không thuận."
   xuoi: "Cơ hội học tập, công việc mới; tinh thần thực tế, ham học."
   nguoc: "Thiếu tiến bộ, lười; mơ nhiều làm ít."
-  khuyen: "Học một kỹ năng thực tế và kiên trì với nó."
 p12:
   ten_vi: "Hiệp Sĩ Tiền"
   hinh: "Hiệp sĩ ngồi trên con ngựa đen nặng nề đứng yên, tay cầm đồng tiền, nhìn ra cánh đồng đã cày."
@@ -617,7 +542,6 @@ p12:
   waite_nguoc: "Trì trệ, lười nhác, kiểu nghỉ ngơi ấy, đình đốn; cũng là điềm nhiên, nản lòng, cẩu thả."
   xuoi: "Chăm chỉ, đáng tin, bền bỉ, đều đặn; làm chắc từng bước."
   nguoc: "Trì trệ, cứng nhắc, nhàm chán; cẩu thả."
-  khuyen: "Chậm mà chắc — nhưng đừng đứng yên."
 p13:
   ten_vi: "Hoàng Hậu Tiền"
   hinh: "Hoàng hậu ngồi giữa vườn hoa trái sum suê, ôm đồng tiền trong lòng, chú thỏ ở góc."
@@ -625,7 +549,6 @@ p13:
   waite_nguoc: "Điều xấu, nghi ngờ, lấp lửng, sợ hãi, ngờ vực."
   xuoi: "Chu đáo, thực tế, nuôi dưỡng; quán xuyến việc nhà lẫn việc tiền."
   nguoc: "Lo toan quá mức; mất cân bằng giữa công việc và gia đình."
-  khuyen: "Chăm lo thực tế cho người thân — và cho chính mình."
 p14:
   ten_vi: "Vua Tiền"
   hinh: "Nhà vua mặc áo thêu nho ngồi trên ngai chạm đầu bò, tay cầm đồng tiền và quyền trượng, lâu đài phía sau."
@@ -633,4 +556,3 @@ p14:
   waite_nguoc: "Thói xấu, yếu đuối, xấu xa, ngang trái, sa đọa, hiểm nguy."
   xuoi: "Giàu có, thành đạt, vững vàng; người kinh doanh giỏi, đáng tin."
   nguoc: "Tham lam, cố chấp, quá coi trọng vật chất."
-  khuyen: "Dùng của cải để xây dựng, không để nó cai trị bạn."

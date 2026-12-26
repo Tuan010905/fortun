@@ -107,3 +107,30 @@ def test_ai_chat_gets_natal_summary(monkeypatch):
                                                    "natal_place": {"id": "ha_noi"}})
     assert r.status_code == 200
     assert captured["ban_do_sao"]["bo_ba"][2].startswith("Cung Mọc Cự Giải")
+
+
+def test_goc_chieu_noi_rieng_tung_cap():
+    """Mỗi cặp hành tinh có câu riêng, không còn một khuôn cho mọi góc; góc của cả lứa sinh cùng thời xếp sau và nói rõ là chung."""
+    import random
+    from datetime import timedelta
+
+    from tuvi.bandosao_luan import LON, loi_goc
+    r, khuon = random.Random(3), ("tài năng sẵn có", "thành động lực lớn", "năng lượng tập trung")
+    for _ in range(60):
+        n = natal(datetime(1950, 1, 1) + timedelta(minutes=r.randrange(60 * 525960)), r.uniform(9, 23), r.uniform(103, 109), "Asia/Ho_Chi_Minh")
+        rieng = [a["y"] for a in n["aspects"] if a["nhom"] == "rieng"]
+        assert rieng and len(rieng) == len(set(rieng))                            # không câu nào lặp trong một lá
+        assert not [t for t in rieng + n["overview"] if any(k in t for k in khuon)]
+        thu = [("rieng", "cham", "the_he").index(a["nhom"]) for a in n["aspects"]]
+        assert thu == sorted(thu)
+        assert all((a["a"] in LON and a["b"] in LON) == (a["nhom"] == "the_he") for a in n["aspects"])
+    # mọi cặp có thể gặp đều có câu, kể cả cặp hiếm
+    hanh_tinh = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"]
+    khong_the = {("sun", "mercury"), ("sun", "venus")}                            # Thủy, Kim không bao giờ xa Mặt Trời tới 60°
+    for i, x in enumerate(hanh_tinh):
+        for y in hanh_tinh[i + 1:] + ["asc", "mc", "node"]:
+            loai = ["hop"] if (x, y) in khong_the else ["hop", "luc_hop"] if (x, y) == ("mercury", "venus") else \
+                ["hop", "doi"] if y == "node" else ["hop", "luc_hop", "vuong", "tam_hop", "doi"]
+            for k in loai:
+                t, _nhom = loi_goc({"a": x, "b": y, "loai": k})
+                assert t[0].isupper() and t.endswith(".") and ".." not in t, (x, y, k, t)

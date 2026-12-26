@@ -123,8 +123,8 @@ def _cat_toc(b, _today):
 
 def _hop_doi(b, today):
     x, y = _chart(b["a"]), _chart(b["b"])
-    return {**compatibility(x, y, b.get("kind") or "tinh_cam", today.year),
-            "than_so_hoc": thansohoc.compatibility(x.inp.name, x.solar, y.inp.name, y.solar, today.year)}
+    return {**compatibility(x, y, b.get("kind") or "tinh_cam", nam_am(today)[1]),
+            "than_so_hoc": thansohoc.compatibility(x.inp.name, x.solar, y.inp.name, y.solar, today.year + (today.month == 12))}
 
 
 def _chon_ngay(b, _today):

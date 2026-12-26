@@ -129,6 +129,8 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
   }, [birth, place, houses]);
 
   const choose = (p: Partial<NatalPlace>) => { setPlace(p); savePlace(p); };
+  const goc = d?.aspects.filter((a) => a.nhom !== "the_he") ?? [];      // góc nói được điều riêng về người xem
+  const chung = d?.aspects.filter((a) => a.nhom === "the_he") ?? [];    // góc cả lứa sinh cùng thời đều có
   const offTxt = (o: number) => `UTC${o >= 0 ? "+" : "−"}${Math.floor(Math.abs(o))}${Math.abs(o) % 1 ? ":" + String(Math.round((Math.abs(o) % 1) * 60)).padStart(2, "0") : ""}`;
 
   return (
@@ -277,9 +279,9 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
 
           <div className="card p-5 grid gap-3">
             <h3 className="font-serif font-bold text-lg">Góc chiếu giữa các hành tinh</h3>
-            <p className="text-xs text-muted">Hai hành tinh cách nhau một góc đặc biệt (0°, 60°, 90°, 120°, 180°) thì năng lượng của chúng tác động lẫn nhau.
-              Góc càng sát (lệch ít) càng mạnh.</p>
-            {(allAsp ? d.aspects : d.aspects.slice(0, 10)).map((a, i) => (
+            <p className="text-xs text-muted">Hai hành tinh cách nhau 0°, 60°, 90°, 120° hoặc 180° thì sách coi là ảnh hưởng lẫn nhau, lệch càng ít càng rõ.
+              Những góc riêng của bạn đứng trước.</p>
+            {(allAsp ? goc : goc.slice(0, 8)).map((a, i) => (
               <div key={i} className="text-sm border-l-2 pl-3 leading-relaxed"
                 style={{ borderColor: a.tinh > 0 ? "var(--good)" : a.tinh < 0 ? "var(--bad)" : "var(--gold)" }}>
                 <div className="font-semibold">{a.a_kh + T} {a.a_ten} {a.ky_hieu + T} {a.ten} {a.b_kh + T} {a.b_ten}
@@ -287,11 +289,12 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
                 <div>{a.y}</div>
               </div>
             ))}
-            {d.aspects.length > 10 && (
+            {goc.length > 8 && (
               <button type="button" className="btn-ghost justify-self-start" onClick={() => setAllAsp(!allAsp)}>
-                {allAsp ? "Thu gọn" : `Xem đủ ${d.aspects.length} góc chiếu`}
+                {allAsp ? "Thu gọn" : `Xem đủ ${goc.length} góc chiếu`}
               </button>
             )}
+            {chung.length > 0 && <p className="text-xs text-muted">Không kể {chung.map((a) => `${a.a_ten} – ${a.b_ten}`).join(", ")}: góc giữa các sao chậm này kéo dài nhiều năm, gần như cả lứa sinh cùng thời đều có nên không nói riêng điều gì về bạn.</p>}
           </div>
 
           <details className="card p-5">

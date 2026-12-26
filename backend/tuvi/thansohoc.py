@@ -95,7 +95,7 @@ def pyramid(d: date, ruling: int) -> list[dict]:
                                    (p4, "tháng + năm"))):
         age = start + 9 * i
         peaks.append({"thu": i + 1, "so": p, "tuoi": age, "nam": d.year + age, "cach_tinh": base,
-                      "y": _d()["dinh_cao"][p]})
+                      "y": _d()["dinh_cao"]["8_chan" if ruling % 2 == 0 else "8_le"] if p == 8 else _d()["dinh_cao"][p]})
     return peaks
 
 
@@ -226,7 +226,7 @@ def report(name: str, d: date, year: int, today: date | None = None) -> dict:
         "co_lap": isolated(counts),
         "kim_tu_thap": pyramid(d, rn),
         "nam_ca_nhan": {"nam": year, "so": py, **data["nam_ca_nhan"][py],
-                        "thang": [{"thang": m, "so": personal_month(d, year, m)} for m in range(1, 13)],
+                        "thang": [{"thang": m, "so": personal_month(d, year, m), "y": data["ngay_ca_nhan"][personal_month(d, year, m)]} for m in range(1, 13)],
                         "chu_ky": [{"nam": y, "so": personal_year(d, y)} for y in range(year - 1, year + 8)]},
         "decoz": decoz(d),
         "nguon": data["nguon"],
@@ -279,31 +279,32 @@ def compatibility(name_a: str, da: date, name_b: str, db: date, year: int) -> di
     na = name_a.split()[-1] if name_a.strip() else "Người thứ nhất"   # giữ nguyên dấu tiếng Việt
     nb = name_b.split()[-1] if name_b.strip() else "Người thứ hai"
     pya, pyb = personal_year(da, year), personal_year(db, year)
+    bd, nam_y = _d()["bieu_do"], _d()["nam_ca_nhan"]
+    co = lambda ds: ", ".join(f"số {n} ({bd[n]['y']})" for n in ds[:3])
     paras = [
         {"text": f"Số chủ đạo {label(ra)} và {label(rb)}: " + (
-            f"cùng thuộc mặt phẳng {mp[pa]['ten']} — dễ hiểu nhau vì cùng một «ngôn ngữ» ({mp[pa]['y']})."
+            f"cùng thuộc mặt phẳng {mp[pa]['ten']} ({mp[pa]['y']}), nên dễ hiểu cách nghĩ của nhau."
             if pa == pb else
-            f"một người thiên về {mp[pa]['ten']}, người kia thiên về {mp[pb]['ten']} — khác cách giao tiếp, "
-            "cần chủ động tìm hiểu cách người kia cảm nhận và suy nghĩ."), "tone": 1 if pa == pb else 0},
-        {"text": ("Kiểu quan hệ BỔ SUNG: điểm mạnh của người này lấp chỗ trống của người kia, hai bên học được nhiều "
-                  "từ nhau và thường bền lâu nếu tôn trọng sự khác biệt."
+            f"{na} thiên về {mp[pa]['ten'].lower()} ({mp[pa]['y']}), {nb} thiên về {mp[pb]['ten'].lower()} ({mp[pb]['y']}). "
+            "Khi bàn việc, nói ra mình đang nói chuyện cảm xúc hay chuyện phải làm."), "tone": 1 if pa == pb else 0},
+        {"text": ("Kiểu quan hệ bổ sung: người này mạnh ở chỗ người kia thiếu, nên chia việc theo sở trường."
                   if kind == "bo_sung" else
-                  "Kiểu quan hệ TƯƠNG ĐỒNG: hai người giống nhau nhiều, dễ hợp nhau lúc đầu nhưng cần chủ động làm mới "
-                  "để tránh nhàm chán."), "tone": 1},
+                  "Kiểu quan hệ tương đồng: hai người giống nhau nhiều, dễ hợp lúc đầu mà cũng dễ chán. Mỗi tháng nên làm chung một việc mới."),
+         "tone": 1},
     ]
     if a_fill or b_fill:
         paras.append({"text": "Bù cho nhau: " + "; ".join(filter(None, [
-            f"{na} có số {', '.join(map(str, a_fill))} mà {nb} thiếu" if a_fill else "",
-            f"{nb} có số {', '.join(map(str, b_fill))} mà {na} thiếu" if b_fill else ""])) + ".",
+            f"{na} có {co(a_fill)} mà {nb} thiếu" if a_fill else "",
+            f"{nb} có {co(b_fill)} mà {na} thiếu" if b_fill else ""])) + ".",
             "tone": 1})
     if both_missing:
-        bd = _d()["bieu_do"]
-        paras.append({"text": "Cả hai cùng thiếu số " + ", ".join(f"{n} ({bd[n]['y']})" for n in both_missing)
-                      + " — đây là mặt hai người cần cùng nhau rèn luyện.", "tone": -1})
-    paras.append({"text": f"Năm {year}: năm cá nhân {pya} và {pyb}"
-                  + (" — cùng nhịp, dễ đồng lòng với các kế hoạch chung." if pya == pyb else
-                     " — khác nhịp, nên thông cảm khi một người muốn tiến còn người kia muốn chậm lại."),
-                  "tone": 1 if pya == pyb else 0})
+        n = 5 if 5 in both_missing else both_missing[0]              # số 5 ở giữa biểu đồ, sách coi là quan trọng nhất
+        paras.append({"text": f"Cả hai cùng thiếu số {', '.join(map(str, both_missing))}. Nên bắt đầu từ số {n} ({bd[n]['y']}): "
+                      + bd[n][0].split("Tập: ", 1)[1], "tone": -1})
+    paras.append({"text": f"Năm {year}: " + (
+        f"cả hai cùng ở năm cá nhân {pya} («{nam_y[pya]['ten']}»), nên dễ đồng lòng." if pya == pyb else
+        f"{na} ở năm {pya} («{nam_y[pya]['ten']}»), {nb} ở năm {pyb} («{nam_y[pyb]['ten']}»). Kế hoạch chung nên hỏi trước ai đang muốn đổi, ai đang muốn giữ."),
+        "tone": 1 if pya == pyb else 0})
     return {"a": label(ra), "b": label(rb), "kieu": kind, "paragraphs": paras,
             "nguon": "Phillips, chương 14 — so sánh biểu đồ ngày sinh (bổ sung / tương đồng)"}
 

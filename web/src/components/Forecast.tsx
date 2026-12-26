@@ -49,6 +49,7 @@ function Lifetime({ data, stories, birthYear, year, onPick, onHighlight }: {
   );
 }
 
+const ngay = (s: string) => `${Number(s.slice(8, 10))}/${Number(s.slice(5, 7))}/${s.slice(0, 4)}`;
 const dm = (s: string) => `${Number(s.slice(8, 10))}/${Number(s.slice(5, 7))}`;
 
 /** Tên tháng bấm được, mở thẳng sang Vận tháng. */
@@ -196,7 +197,7 @@ export default function Forecast({
               <div className="grid gap-1.5">
                 <p className="leading-relaxed font-semibold">{nam.chot}</p>
                 <p className="leading-relaxed">{nam.de_tai}</p>
-                {nam.con_lai && <p className="text-sm text-muted">Năm {year} đang trôi, nên phần dưới chỉ nói những tháng còn lại.</p>}
+                <p className="text-sm text-muted">Năm {nam.can_chi} tính từ mùng 1 Tết {ngay(nam.tu)} tới hết {ngay(nam.den)}.{nam.con_lai && " Năm đang trôi nên phần dưới chỉ nói những tháng còn lại."}</p>
               </div>
             )}
             {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled} onClick={() => onAskAI("nam", year)}>
