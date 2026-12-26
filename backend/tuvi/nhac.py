@@ -10,7 +10,7 @@ from .chart import Chart
 from .chonngay import PERSONAL_FLOOR, VIEC_NHO
 from .combos import Context
 from .ngaynghi import mua_tet, ten_ngay
-from .today import day_summary, trai_lich
+from .today import day_summary, trai_lich, viec_chinh
 from .vanthang import van_thang
 from .viecngay import THU_NGAN, ViecNgay
 
@@ -30,11 +30,6 @@ def _thuong(s: str) -> str:
 
 def _gio(x: dict) -> str:
     return x["gio"]["khung"] if x["gio"] and not x["gio"]["qua"] and not x["gio"]["kem"] else ""
-
-
-def _chinh_yeu(viec: dict) -> list[dict]:
-    """Việc hợp hôm nay, đáng nói nhất trước: tới hẹn, rồi đúng ngày hợp nhất của đợt, rồi việc chính, rồi điểm."""
-    return sorted(viec["nen"], key=lambda x: (not x["hen"], not (x["dinh"] and x["chinh"]), not x["chinh"], -x["diem"])) if viec["noi"] else []
 
 
 def _ngay_nay(s: dict, trai: str | None, hoc: bool) -> str:
@@ -64,7 +59,7 @@ def loi_nhac(chart: Chart, d: date, thang: dict | None = None, vn: ViecNgay | No
     vn = vn or ViecNgay(chart, ctx)
     s = day_summary(chart, d, vn, ctx, gio)
     t, viec, trai = s["t"], s["viec"], trai_lich(s["score"], s["viec"], s["co"])
-    nen, xh, cho, can = _chinh_yeu(viec), viec["xuat_hanh"], [x for x in viec["cho"] if x["ngay"]], viec["can_than"]
+    nen, xh, cho, can = viec_chinh(viec) if viec["noi"] else [], viec["xuat_hanh"], [x for x in viec["cho"] if x["ngay"]], viec["can_than"]
     # ngày xung tuổi hoặc vận riêng thấp thì tiêu đề phải nói điều ấy trước, việc hợp để trong thân tin
     giao_thua = mua_tet(d) == "giao_thua"
     dau = nen[0] if nen and (nen[0]["chinh"] or nen[0]["key"] not in VIEC_NHO or giao_thua) and "xung tuổi bạn" not in s["co"] and s["score"] >= PERSONAL_FLOOR and not xh else None

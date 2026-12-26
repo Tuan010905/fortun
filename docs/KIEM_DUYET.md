@@ -48,8 +48,10 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
   nạp âm sinh khắc; ý nghĩa "Mệnh A rơi vào cung X của B"; nhóm chính tinh bổ trợ nhau; Tứ Hóa giao thoa.
 - `backend/tuvi/chonngay.py`: 12 thần Hoàng đạo/Hắc đạo theo tháng âm; 12 Trực theo tiết khí; Tam Nương
   (3, 7, 13, 18, 22, 27), Nguyệt Kỵ (5, 14, 23); bảng Trực tốt/xấu cho từng việc (`PURPOSES`);
-  trọng số giữa lịch truyền thống và lá số riêng. Ngày giao tiết được tính lúc 12h trưa nên có thể lệch 1 ngày
-  khi tiết rơi vào buổi chiều tối.
+  trọng số giữa lịch truyền thống và lá số riêng. Ngày giao tiết tính trọn vào tháng mới, nên lặp lại trực hôm trước
+  (Hiệp Kỷ quyển 4; sửa 26/12/2026, trước đó sai trực ở 17 trên 1.096 ngày của ba năm 2026–2028).
+- `knowledge/hop_doi.yaml`: câu cho từng vị trí Mệnh và Tứ Hóa trên lá số của nhau, do ForTun viết. Mức chung một năm = (A + B + người thấp hơn) / 3;
+  chỉ gọi là «thuận nhất cho cả hai» khi mức chung từ 55 và cả hai từ 45. Đây là quy ước của dự án.
 
 - `backend/tuvi/today.py`: hướng Hỷ thần / Tài thần theo can ngày (`HY_THAN`, `TAI_THAN`) lấy theo lịch vạn niên
   phổ biến — các nguồn có chỗ khác nhau, cần đối chiếu.
@@ -65,7 +67,9 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 ## 5. Trọng số điểm số và tín hiệu vận hạn
 - `STAR_INFO` (trọng số từng sao) trong `stars.py`
 - `forecast.py`: cách cộng điểm năm (Đại vận 35%, Thái Tuế 35%, Tiểu vận 30%)
-- `verify.py`: quy tắc "sao lưu vào cung → sự kiện" dùng cho Kiểm chứng quá khứ và Định giờ sinh
+- `verify.py`: Kiểm chứng hỏi «năm nào trong hai năm», so tỉ lệ đúng với đoán bừa (một nửa). Định giờ sinh xếp hạng năm của từng việc trong lá số
+  từng giờ, rồi thử đặt các việc vào năm bất kỳ xem có ra ngang thế không; không phân biệt được thì nói rõ.
+  Thử với người trả lời bừa: chỉ 2% ra «khớp rõ»; với việc bịa: 42/50 và 38/50 lần ra «chưa phân biệt được».
 
 Cách tốt nhất để hiệu chỉnh: thu thập 100–300 người dùng thật đồng ý chia sẻ sự kiện đời
 (qua tính năng Kiểm chứng), rồi tinh chỉnh trọng số để tăng độ khớp.
@@ -107,7 +111,8 @@ File `backend/tuvi/knowledge/than_so_hoc.yaml` + `backend/tuvi/thansohoc.py`, ta
   - Chữ Y theo quy tắc Phillips (nguyên âm chỉ khi từ không có A, E, I, O, U). Một số trang VN dùng quy tắc
     "Y giữa hai phụ âm" — kết quả thường giống nhau với tên Việt.
   - Tháng cá nhân = năm cá nhân + tháng; ngày cá nhân = tháng cá nhân + ngày (công thức phổ biến, sách không nêu).
-- **Lời luận do hệ thống viết lại bằng tiếng Việt** theo ý sách (không chép nguyên văn, tránh vi phạm bản quyền);
+- **Lời luận do hệ thống viết lại bằng tiếng Việt** theo ý sách (không chép nguyên văn, tránh vi phạm bản quyền); viết lại toàn bộ ngày 26/12/2026:
+  mỗi câu gồm một điều hay gặp và một việc nên làm. Tháng cá nhân (`thang_ca_nhan`) và ngày cá nhân có hai bộ câu riêng;
   đã lược bỏ các khẳng định nặng về bệnh tật/tâm thần sách nêu với một số tổ hợp hiếm.
 - Phần phụ **trường phái Hans Decoz** (đường đời rút gọn riêng từng phần, giữ 11/22/33; 4 thử thách; nợ nghiệp 13/14/16/19;
   số thái độ) — kiểm bằng ví dụ của Decoz (12/8/1990 → 3; 22/11/1983 → 9; 15/10/1998 → nợ 16). Lời luận thử thách,
@@ -124,6 +129,9 @@ File `backend/tuvi/tarot.py`; kho: `tarot_waite.yaml` (nguyên văn), `tarot_la.
 - Thứ tự lá theo Waite: Sức Mạnh = VIII, Công Lý = XI. Nguyên tố 4 bộ theo Golden Dawn (Gậy Lửa, Cốc Nước, Kiếm Khí, Tiền Đất).
 - Trải Celtic Cross 10 lá và bảng "lá cùng bậc xuất hiện nhiều lần" (III §5) dịch sát sách. Hệ thống tự quy ước:
   bảng lặp lại đếm riêng lá xuôi / lá ngược (sách không nói rõ khi lẫn lộn). Bỏ bước chọn "lá chủ" (Significator) như cách đọc hiện đại.
+- Lời khuyên (`tarot_khuyen.yaml`) riêng cho lá xuôi và lá ngược. Lá tốt ở vị trí «cản» đọc là cản nhẹ (Waite III §7, lá 2). Trải ba lá khuyên cho cả hiện tại lẫn sắp tới.
+- `tarot.yaml` › `sac_thai`: ForTun xếp 156 mặt lá thành thuận (53), lưng chừng (26), khó (77) để nói trải bài nghiêng về đâu. **Cần chuyên gia duyệt.**
+- Câu hỏi có chữ về tiền lớn, sức khỏe, pháp lý thì kèm lời nhắc đừng quyết theo lá bài (`tarot._NHAY`).
 - **Cần chuyên gia duyệt:** bản dịch nghĩa gốc; **nghĩa hiện đại, lời khuyên, cụm ý lời thường do hệ thống soạn**
   theo đồng thuận cách đọc RWS ngày nay; các mẫu câu ghép theo vị trí; nhận xét tổng thể (nhiều Ẩn chính, nhiều lá ngược…)
   là quy ước hiện đại, không có trong sách Waite.
@@ -148,6 +156,12 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
   nút 4°, góc tới ASC/MC tối đa 5°); cân bằng nguyên tố (Mặt Trời, Mặt Trăng, Cung Mọc tính 2 điểm); mặc định nhà Placidus và nút «thật»;
   vùng cực tự chuyển Porphyry.
 - **Lời luận** (hành tinh trong 12 cung, trong 12 nhà, góc chiếu, nét thế hệ của 3 hành tinh ngoài) là cách hiểu hiện đại do ForTun biên soạn.
+- **Góc chiếu** (`bando_sao_goc.yaml`): câu riêng cho từng cặp hành tinh, đối chiếu Max Heindel, *The Message of the Stars* (1918) và Café Astrology.
+  Góc giữa các sao đi chậm xếp sau và ghi rõ là cả lứa tuổi cùng có.
+- **Cụm hành tinh:** từ 3 sao cùng cung hoặc cùng nhà, trong đó ít nhất 2 sao từ Mặt Trời tới Sao Thổ (quy ước của dự án).
+  Trước đó 72 trên 417 câu về cụm chỉ dựa vào các sao mà cả lứa tuổi cùng có.
+- **Nơi sinh phải tự chọn** (27/12/2026), không điền sẵn Hà Nội. Đo 250 người ngẫu nhiên: sinh ở TP.HCM mà tính theo Hà Nội thì 22% sai Cung Mọc,
+  60% có ít nhất một hành tinh nằm sai nhà; Đà Nẵng 20% và 68%, Cần Thơ 24% và 60%, Nghệ An 2% và 14%.
 
 ## 10. Hỏi AI — định tuyến câu hỏi
 `backend/tuvi/knowledge/hoi_dap.yaml` + `backend/tuvi/hoidap.py`.
@@ -249,3 +263,13 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - **Giờ gợi ý:** chỉ nêu giờ làm được việc đó (`chonngay.khung_gio`), không nêu giờ hoàng đạo lúc nửa đêm. Khung giờ là quy ước của dự án.
 - **Cắt tóc:** ngày cả bốn bảng dân gian đều kiêng mà Ngọc Hạp Ký không khen thì xếp «nên tránh» (mùng 1, 2, 12, 21, 28).
 - **Cần chuyên gia duyệt:** câu khuyên dịp Tết và ngày nghỉ (`van_ngay.yaml`: `tet`, `nghi`, `rieng.ket_hon`; `viec_ngay.yaml`: `tet`, `cuoi_nam`, `khai_xuan`, `nghi`).
+
+## Rà độ chính xác và câu chữ (26–27/12/2026)
+
+- **Lịch:** ngày âm, can chi, trực, giờ hoàng đạo, Hỷ thần khớp thư viện độc lập lunar-javascript ở cả 1.096 ngày 2026–2028. Riêng tên 12 thần hoàng đạo lệch 413 ngày, vì app xét theo tháng âm như lịch Việt phổ biến còn thư viện xét theo tháng tiết khí. **Cần chuyên gia xác nhận.**
+- **Năm âm:** từ 1/1 tới trước Tết vẫn tính là năm âm cũ (`nam_am`).
+- **Cách cục:** 45 cách trong `patterns.py` và `cach_cuc.yaml`, điều kiện đối chiếu Tử Vi Đẩu Số Toàn Thư quyển 1 và 3 (zh.wikisource.org), Tử Vi Sơn Khiêm, sonchu.vn và một bảng cách cục tiếng Trung. Đã sửa «Kình Đà giáp Mệnh», trước đó khoảng 8% số người bị báo nhầm. Nghĩa và việc nên làm do ForTun viết.
+- **Lời khen, cảnh báo khớp điểm:** mảng dưới 45 thì không khen, từ 55 thì không dọa (`forecast.loi_trai`). Trước khi sửa, khoảng 1 trên 5 câu ở «Hôm nay» trái với điểm của chính mảng đó. Hai ngưỡng này là quy ước của dự án.
+- **Câu đầu «Hôm nay»:** nêu tên việc và giờ, cùng việc với thông báo sáng (`today.viec_chinh`). Giờ của từng việc giữ nguyên suốt ngày, chỉ việc lỡ giờ mới xếp lại.
+- **Câu mơ hồ:** quét bằng danh sách từ sáo tự lập trên 10 người ngẫu nhiên. Tỉ lệ câu dính từ sáo: Thần số học 14% còn 1%, Bản đồ sao 8% còn 2%, Tarot 7,5%, Lá số 8,7% (hơn nửa là chữ «vượng», một thuật ngữ). Đây là đo câu chữ, không phải đo độ đúng.
+- **Chưa chứng minh được:** lời đoán đúng ngoài đời hay không. Toàn bộ câu chữ và cách chấm điểm vẫn cần người am hiểu duyệt.

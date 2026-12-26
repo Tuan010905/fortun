@@ -227,7 +227,7 @@ def report(name: str, d: date, year: int, today: date | None = None) -> dict:
         "co_lap": isolated(counts),
         "kim_tu_thap": pyramid(d, rn),
         "nam_ca_nhan": {"nam": year, "so": py, **data["nam_ca_nhan"][py],
-                        "thang": [{"thang": m, "so": personal_month(d, year, m), "y": data["ngay_ca_nhan"][personal_month(d, year, m)]} for m in range(1, 13)],
+                        "thang": [{"thang": m, "so": personal_month(d, year, m), "y": data["thang_ca_nhan"][personal_month(d, year, m)]} for m in range(1, 13)],
                         "chu_ky": [{"nam": y, "so": personal_year(d, y)} for y in range(year - 1, year + 8)]},
         "decoz": decoz(d),
         "nguon": data["nguon"],

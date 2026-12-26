@@ -68,6 +68,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
   if (!d) return <div className="card p-5 text-sm text-muted">Đang tính…</div>;
   const r = d.so_chu_dao;
   const t = d.ten;
+  const chiTenGoi = !!t && t.chu.trim().split(/\s+/).length < 2;      // hồ sơ mới có tên gọi, chưa có họ và đệm
   const age = year - Number(d.ngay_sinh.slice(0, 4));
   const curPeak = [...d.kim_tu_thap].reverse().find((p) => age >= p.tuoi);
 
@@ -83,16 +84,18 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
         <div>
           <h3 className="font-serif font-bold text-lg">Các con số của bạn</h3>
           <p className="text-xs text-muted">Theo ngày sinh dương lịch {d.ngay_sinh.split("-").reverse().join("/")}
-            {t ? ` và họ tên ${t.chu}` : ""}.</p>
+            {t ? ` và ${chiTenGoi ? "tên gọi" : "họ tên"} ${t.chu}` : ""}.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
           <Big n={r.label} label="Số chủ đạo" sub={r.ten} />
           <Big n={d.so_ngay_sinh.label} label="Số ngày sinh" />
-          {t && <Big n={t.so_ten.label} label="Số tên" sub="cả họ tên" />}
+          {t && <Big n={t.so_ten.label} label="Số tên" sub={chiTenGoi ? "mới có tên gọi" : "cả họ tên"} />}
           {t && <Big n={t.linh_hon.label} label="Số linh hồn" sub="nguyên âm" />}
           {t && <Big n={t.bieu_dat.label} label="Số biểu đạt" sub="phụ âm" />}
           <Big n={String(d.nam_ca_nhan.so)} label={`Năm cá nhân ${year}`} sub={d.nam_ca_nhan.ten} />
         </div>
+        {chiTenGoi && <p className="text-sm rounded-lg bg-gold-soft p-3">Hồ sơ mới có tên gọi <b>{t.chu}</b>, nên số tên, số linh hồn và số biểu đạt
+          đang là của tên gọi. Muốn xem theo cả họ tên thì bấm «Đổi» ở đầu trang và nhập đủ như giấy khai sinh.</p>}
         {!t && <p className="text-sm rounded-lg bg-gold-soft p-3">Nhập <b>họ và tên khai sinh</b> ở ô «Họ và tên» (bấm «Đổi» ở đầu trang)
           để xem thêm số tên, số linh hồn, số biểu đạt và biểu đồ tên.</p>}
       </div>
@@ -197,6 +200,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
             );
           })}
         </div>
+        <h4 className="font-semibold text-sm">Mỗi tháng dương lịch năm {year} hợp làm gì</h4>
         <ol className="grid sm:grid-cols-2 gap-x-6 text-sm" aria-label={`Từng tháng dương lịch năm ${year}`}>
           {d.nam_ca_nhan.thang.map((m) => (
             <li key={m.thang} className="grid grid-cols-[4.75rem_1.5rem_1fr] items-baseline border-t border-line py-1.5">
@@ -209,7 +213,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
 
       {t && (
         <div className="card p-5 grid gap-3">
-          <h3 className="font-serif font-bold text-lg">Họ tên {t.chu}</h3>
+          <h3 className="font-serif font-bold text-lg">{chiTenGoi ? "Tên gọi" : "Họ tên"} {t.chu}</h3>
           <div className="grid sm:grid-cols-3 gap-2 text-sm">
             <div className="rounded-lg border border-line p-3"><b>Linh hồn {t.linh_hon.label}</b> <span className="text-muted text-xs">(nguyên âm, tổng {t.linh_hon.tong})</span><div>{t.linh_hon.y}</div></div>
             <div className="rounded-lg border border-line p-3"><b>Biểu đạt {t.bieu_dat.label}</b> <span className="text-muted text-xs">(phụ âm, tổng {t.bieu_dat.tong})</span><div>{t.bieu_dat.y}</div></div>

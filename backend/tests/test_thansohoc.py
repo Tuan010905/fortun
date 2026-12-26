@@ -126,7 +126,8 @@ def test_cau_chu_noi_viec_lam():
     assert all("Tập:" in k["bieu_do"][n][0] for n in range(1, 10))
     assert all("Nên " in v["y"] for v in k["nam_ca_nhan"].values()) and all("Nên " in v for v in k["dinh_cao"].values())
     r = report("Nguyễn Văn A", date(1998, 3, 14), 2026)
-    assert all(m["y"].startswith("hợp để ") for m in r["nam_ca_nhan"]["thang"])
+    thang = [m["y"] for m in r["nam_ca_nhan"]["thang"]]
+    assert len(set(thang)) == 9 and all("," in y for y in thang)             # mỗi tháng vài việc làm được
 
 
 def test_khong_con_cau_hieu_sao_cung_duoc():

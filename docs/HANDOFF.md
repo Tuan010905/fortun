@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — ForTun (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 11/10/2026 · 93/93 test đạt (thêm sao hạn, thần số học, Tarot, bản đồ sao, Hỏi AI đúng trọng tâm, Hỏi AI theo ngày cụ thể / chọn ngày).
+> Cập nhật: 27/12/2026 · 246/246 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -10,7 +10,7 @@
 - Khi thêm kiến thức truyền thống: **nghiên cứu nguồn gốc thật** (ưu tiên sách cổ, chép nguyên văn), đối chiếu nhiều nguồn,
   ghi điểm chưa chắc vào `docs/KIEM_DUYET.md`. Không bịa.
 - Luôn chạy test, kiểm tra trên trình duyệt (Browser pane) sau khi sửa giao diện, rồi commit với lời nhắn tiếng Việt.
-- Commit kết thúc bằng dòng: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
+- Commit kết thúc bằng dòng: `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
 
 ## 2. Sản phẩm
 - Tên: **ForTun** — khẩu hiệu "Tử vi có căn cứ." Định vị: *tử vi kiểm chứng được, mỗi lời luận đều có căn cứ*.
@@ -20,7 +20,7 @@
 - Lộ trình chung: Tử vi trước → Thần số học (ĐÃ CÓ, sách Phillips) → Tarot (ĐÃ CÓ, sách Waite 1910) → Bản đồ sao (ĐÃ CÓ, NASA JPL + Ptolemy).
 
 ## 3. Chạy hệ thống (macOS, máy M1 Pro 16GB)
-- Thư mục: `/Users/macbook/Documents/AI Tử Vi` (git, nhánh main, chưa có remote).
+- Thư mục: `/Users/macbook/Documents/AI Tử Vi` (git, nhánh main; kho riêng tư https://github.com/Tuan010905/fortun).
 - Browser pane: `.claude/launch.json` có `api` (8000) + `web` (3000), và bản phụ `api-2` (8001, tự nạp lại) + `web-2`
   (3001, thư mục build `.next-2`) để chạy song song khi một phiên chat khác đang giữ cổng 3000/8000.
 - Tay:
@@ -93,7 +93,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Kho kiến thức, 159 luật, bảng Miếu/Hãm, trọng số điểm, bảng tra truyền thống (hướng xuất hành, Trực hợp việc, cắt tóc)
   đều là **bản nháp** → danh sách đầy đủ trong `docs/KIEM_DUYET.md`, cần chuyên gia tử vi duyệt.
 - AI cục bộ qwen2.5:7b: ~1 phút/câu trả lời, đôi khi nói lệch điểm số của engine. Muốn tốt hơn: Gemini (miễn phí có hạn mức) / Claude (trả phí).
-- Chưa triển khai lên mạng: SQLite, chưa tên miền/HTTPS, chưa thông báo đẩy, chưa quên mật khẩu qua email.
+- Bản Cloudflare chưa có Hỏi AI, tài khoản, trang Admin, Góp ý (chỉ có ở bản chạy trên máy Mac). Chưa có tên miền riêng, chưa quên mật khẩu qua email.
 - Tên "ForTun" mới tra cứu nhanh, chưa tra cứu nhãn hiệu chính thức; điều khoản/bảo mật cần luật sư.
 
 ## 7. Việc tiếp theo đã đề xuất (chưa làm)
@@ -208,8 +208,10 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Bài kiểm thử: `tests/test_ngaynghi.py`.
 
 ### Bổ sung 26/12/2026 — rà lại độ chính xác và câu chữ mơ hồ
-- Đã lưu trên GitHub, **chưa đưa lên Cloudflare** (bản trên mạng vẫn là commit `986c12a`). Nên đăng trước 1/1/2027, vì bản cũ coi 1/1 dương lịch là đã sang năm âm mới.
+- Đã lưu trên GitHub và đưa lên Cloudflare ngày 27/12/2026.
 - Lời khen và cảnh báo ở Hôm nay, Vận tháng, thông báo giờ khớp điểm của chính mảng đó (`loi_trai`; ngưỡng 45 và 55 là quy ước của dự án).
 - `knowledge/cach_cuc.yaml` + `patterns.py`: 45 cách cục, điều kiện đối chiếu Tử Vi Đẩu Số Toàn Thư; mỗi cách có nghĩa, việc nên làm, căn cứ.
 - Viết lại: `than_so_hoc.yaml`, `bando_sao_cung.yaml`, `bando_sao_nha.yaml`, một phần `to_hop_sau.yaml`, `chinh_tinh.yaml`. Tất cả vẫn cần người am hiểu duyệt.
-- Còn lại: dựng bản tĩnh, xem thử ở cỡ 375 px (Hợp đôi, Lá số, Kinh Dịch, Bản đồ sao, Thần số học, Tarot, Sao hạn), đăng, so bản trên mạng; cập nhật `KIEM_DUYET.md` mục 4, 5, 7, 8, 9.
+- Bản đồ sao: nơi sinh phải tự chọn, không điền sẵn Hà Nội. Tarot: nói trải bài nghiêng về đâu, khuyên cho cả lá sắp tới. Thần số học: báo khi hồ sơ mới có tên gọi.
+- Câu đầu «Hôm nay» nêu tên việc và giờ, khớp thông báo sáng; giờ của từng việc giữ nguyên suốt ngày.
+- Chưa làm, đang chờ chủ dự án: nút Đúng / Sai ở «Hôm nay» (lưu trên điện thoại); Hỏi AI trên bản Cloudflare. Chưa thử trên iPhone thật.

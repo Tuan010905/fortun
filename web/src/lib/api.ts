@@ -268,7 +268,7 @@ export type RectifyResult = {
 
 export type CompatParagraph = { text: string; tone: number; basis: string };
 export type TarotCard = {
-  id: string; ten: string; ten_vi: string; bo: string; bo_ten: string; so: number; nhan: string;
+  id: string; ten: string; ten_vi: string; sac: "thuan" | "giua" | "kho"; bo: string; bo_ten: string; so: number; nhan: string;
   an_chinh: boolean; hoang_gia: boolean; anh: string; hinh: string; xuoi: string; nguoc: string;
   khuyen: string; khuyen_hai_chieu: [string, string];            // việc nên làm theo chiều lá ra; [xuôi, ngược]
  
@@ -279,7 +279,8 @@ export type TarotSpread = { ten: string; mo_ta: string; so_la: number; vi_tri: {
 export type TarotReading = {
   spread: string; ten: string; cau_hoi: string;
   positions: { vi_tri: string; vi_tri_sach: string; vi_tri_en?: string; y_vi_tri: string; card: TarotCard; cau: string; doc: string }[];
-  tom_tat: string; nguoc_giai_thich: string | null; history_id?: number; created_at?: string;
+  tom_tat: string; nghieng: { nhan: string; muc: string; ten: string; cau: string; vi: string }; luu_y: string | null;
+  nguoc_giai_thich: string | null; history_id?: number; created_at?: string;
   tong_the: string[]; lap_lai: { bac: string; so_la: number; chieu: string; y: string; en: string }[];
   ghi_chu?: string; nguon: Record<string, string>;
 };

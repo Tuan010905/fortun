@@ -11,8 +11,9 @@ const EL_COLOR = ["var(--el-0)", "var(--el-1)", "var(--el-2)", "var(--el-3)"]; /
 const PLACE_KEY = "tuvi.noi_sinh";
 const DIGNITY: Record<string, string> = { nha: "Cung nhà", vuong: "Vượng", ham: "Hãm", tu: "Tù" };
 
-function loadPlace(): Partial<NatalPlace> {
-  try { return JSON.parse(localStorage.getItem(PLACE_KEY) || "") || { id: "ha_noi" }; } catch { return { id: "ha_noi" }; }
+/** Nơi sinh đã chọn trên máy này; null = chưa chọn. Không tự điền Hà Nội: người sinh nơi khác sẽ nhận sai Cung Mọc và 12 nhà mà không biết. */
+function loadPlace(): Partial<NatalPlace> | null {
+  try { return JSON.parse(localStorage.getItem(PLACE_KEY) || "null"); } catch { return null; }
 }
 function savePlace(p: Partial<NatalPlace>) {
   try { localStorage.setItem(PLACE_KEY, JSON.stringify(p)); } catch { /* bỏ qua */ }
@@ -108,7 +109,7 @@ function Wheel({ d }: { d: Natal }) {
 
 export default function BanDoSao({ birth }: { birth: Birth }) {
   const [places, setPlaces] = useState<NatalPlace[]>([]);
-  const [place, setPlace] = useState<Partial<NatalPlace>>({ id: "ha_noi" });
+  const [place, setPlace] = useState<Partial<NatalPlace> | null | undefined>(undefined);   // undefined: chưa đọc máy, null: chưa chọn
   const [houses, setHouses] = useState("placidus");
   const [d, setD] = useState<Natal | null>(null);
   const [err, setErr] = useState("");
@@ -119,9 +120,10 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
     api.natalPlaces().then((r) => setPlaces(r.places)).catch(() => {});
     const p = loadPlace();
     setPlace(p);
-    setManual(!p.id);
+    setManual(!!p && !p.id);
   }, []);
   useEffect(() => {
+    if (!place) return;
     let alive = true;
     setErr("");
     api.natal(birth, place, houses).then((r) => { if (alive) setD(r); }).catch((e) => alive && setErr(e.message));
@@ -140,15 +142,20 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
           <h3 className="font-serif font-bold text-lg">Nơi sinh</h3>
           <p className="text-xs text-muted">Bản đồ sao cần đúng <b>giờ phút</b> và <b>nơi sinh</b> — sai 4 phút giờ sinh có thể đổi Cung Mọc khoảng 1°.</p>
         </div>
+        {place === null && !manual && (
+          <p className="rounded-lg bg-gold-soft p-3 text-sm" role="status"><b>Chọn nơi sinh để xem bản đồ sao của bạn.</b> Cung Mọc và 12 nhà
+            tính theo nơi sinh. Sinh ở TP.HCM mà tính theo Hà Nội thì cứ 5 người có 1 người sai Cung Mọc.</p>
+        )}
         <div className="grid sm:grid-cols-[1fr_auto] gap-2 items-end">
           <label className="grid gap-1 text-sm">
             <span className="text-muted text-xs">Nơi sinh</span>
-            <select className="input" value={manual ? "__manual" : place.id ?? ""}
+            <select className="input" value={manual ? "__manual" : place?.id ?? ""}
               onChange={(e) => {
                 if (e.target.value === "__manual") { setManual(true); return; }
                 setManual(false);
                 choose({ id: e.target.value });
               }}>
+              {!place?.id && <option value="" disabled>Chọn tỉnh, thành nơi bạn sinh…</option>}
               {["Việt Nam", "Nước ngoài"].map((g) => (
                 <optgroup key={g} label={g}>
                   {places.filter((p) => p.nhom === g).map((p) => <option key={p.id!} value={p.id!}>{p.ten}</option>)}
@@ -173,10 +180,10 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
             choose({ id: null, ten: String(f.get("ten") || "Tọa độ tự nhập"), lat: Number(f.get("lat")), lon: Number(f.get("lon")),
               tz: String(f.get("tz") || "Asia/Ho_Chi_Minh") });
           }}>
-            <input className="input" name="ten" placeholder="Tên nơi sinh" defaultValue={place.ten ?? ""} />
-            <input className="input" name="lat" type="number" step="0.001" min={-89.9} max={89.9} required placeholder="Vĩ độ (Bắc +)" defaultValue={place.lat ?? ""} />
-            <input className="input" name="lon" type="number" step="0.001" min={-180} max={180} required placeholder="Kinh độ (Đông +)" defaultValue={place.lon ?? ""} />
-            <input className="input" name="tz" placeholder="Múi giờ, vd Asia/Ho_Chi_Minh hoặc +07:00" defaultValue={place.tz ?? "Asia/Ho_Chi_Minh"} />
+            <input className="input" name="ten" placeholder="Tên nơi sinh" defaultValue={place?.ten ?? ""} />
+            <input className="input" name="lat" type="number" step="0.001" min={-89.9} max={89.9} required placeholder="Vĩ độ (Bắc +)" defaultValue={place?.lat ?? ""} />
+            <input className="input" name="lon" type="number" step="0.001" min={-180} max={180} required placeholder="Kinh độ (Đông +)" defaultValue={place?.lon ?? ""} />
+            <input className="input" name="tz" placeholder="Múi giờ, vd Asia/Ho_Chi_Minh hoặc +07:00" defaultValue={place?.tz ?? "Asia/Ho_Chi_Minh"} />
             <button className="btn col-span-2 sm:col-span-4 justify-self-start" type="submit">Tính theo tọa độ này</button>
           </form>
         )}
@@ -188,7 +195,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
             {" "}«Nơi khác — tự nhập tọa độ» và nhập múi giờ dạng +07:00.
           </p>
         )}
-        {!d && !err && <p className="text-sm text-muted" role="status">Đang tính…{BAN_TINH && " Lần đầu cần tải thêm hơn 1 MB dữ liệu thiên văn."}</p>}
+        {place && !d && !err && <p className="text-sm text-muted" role="status">Đang tính…{BAN_TINH && " Lần đầu cần tải thêm hơn 1 MB dữ liệu thiên văn."}</p>}
         {err && <p className="text-bad text-sm">{err}</p>}
       </div>
 

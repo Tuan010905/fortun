@@ -95,7 +95,7 @@ so_chu_dao:
     ban_chat: "Thích tự đứng một mình, kỹ, đáng tin, có đầu óc tiền bạc."
     muc_dich: "Tập nói lời cảm ơn và lời thương. Nói ra không làm bạn yếu đi, người ta còn nể hơn."
     the_manh: "Tự tin, tỉ mỉ, biết kinh doanh, thương người yếu thế."
-    luu_y: "Khó nói lời thương nên hay bị tưởng là lạnh; chán thì bỏ việc, đổi chỗ. Mỗi tuần nói một câu cảm ơn với người nhà hoặc người làm cùng."
+    luu_y: "Khó nói lời thương nên hay bị tưởng là lạnh; chán thì bỏ việc, đổi chỗ. Muốn nghỉ việc thì đợi qua hết tháng rồi hãy nộp đơn."
     nghe: "điều hành doanh nghiệp, ngân hàng, tài chính, chứng khoán, hàng không, hàng hải, chăm sóc trẻ em và người già"
     mat_phang: tam_hon
   9:
@@ -151,7 +151,7 @@ ngay_sinh:
 bieu_do:
   1:
     y: "cách nói ra ý mình"
-    0: "Thiếu số 1 (chỉ gặp ở người sinh từ năm 2000): hay giữ ý mình trong lòng. Tập: mỗi ngày nói ra một ý kiến của mình."
+    0: "Chỉ gặp ở người sinh từ năm 2000: hay giữ ý mình trong lòng. Tập: mỗi ngày nói ra một ý kiến của mình."
     1: "Nói hay về chuyện khác nhưng khó nói ra lòng mình; lúc tự ái dễ nói ngược ý. Mỗi tối viết vài dòng về điều mình thật sự muốn nói."
     2: "Nói rõ ràng, nhìn được cả hai phía, hợp việc trước đám đông. Hay được nhờ phân xử, chỉ nhận khi cả hai bên cùng muốn."
     3: "Hoạt ngôn, vui, kể chuyện cuốn. Đang nói nhiều thì dừng lại hỏi người kia một câu."
@@ -159,56 +159,56 @@ bieu_do:
     4: "Khó nói ra cảm xúc nên hay bị hiểu lầm, thường cười cho qua. Chọn một người tin được và mỗi tuần kể thật một chuyện."
   2:
     y: "đoán ý người khác"
-    0: "Thiếu số 2: khó đoán người khác đang nghĩ gì. Tập: nghe người ta nói hết rồi mới trả lời."
+    0: "Khó đoán người khác đang nghĩ gì. Tập: nghe người ta nói hết rồi mới trả lời."
     1: "Đoán ý người khác khá tốt, nhưng chỗ ồn và tranh giành làm bạn mệt. Mỗi tuần có một buổi yên tĩnh hoặc ra chỗ có cây xanh."
     2: "Đánh giá người khá chuẩn từ lần gặp đầu, dễ nhận ra ai thật lòng. Đừng ôm quá nhiều việc của người khác."
     3: "Quá nhạy: buồn vui của người khác đè lên mình nên hay thu mình lại; có khiếu diễn, nhập vai. Mệt thì xin về sớm, không cần giải thích dài."
     4: "Dễ hiểu sai ý và phản ứng mạnh hơn mức cần. Nghe câu khó chịu thì hỏi lại «ý bạn là gì» trước khi đáp."
   3:
     y: "trí nhớ, tư duy"
-    0: "Thiếu số 3: không phải kém thông minh, chỉ là học và nhớ tốn công hơn. Tập: ghi lại ba điều mới mỗi ngày."
+    0: "Không phải kém thông minh, chỉ là học và nhớ tốn công hơn. Tập: ghi lại ba điều mới mỗi ngày."
     1: "Nhớ tốt, học thuận, nghĩ lạc quan. Nhận phần ghi chép hoặc tổng hợp trong nhóm là hợp."
     2: "Giàu tưởng tượng, viết được. Đặt mỗi ngày một khung giờ viết cố định để ý tưởng thành bài."
     3: "Tưởng tượng rất mạnh, dễ sống trong đầu mình hơn ngoài đời. Mỗi ngày làm một việc bằng tay như nấu ăn, sửa đồ, trồng cây."
     4: "Đầu óc chạy không nghỉ, hay lo xa. Viết nỗi lo ra giấy rồi đứng dậy làm một việc tay chân nửa giờ."
   4:
     y: "ngăn nắp, kiên nhẫn"
-    0: "Thiếu số 4: hay sốt ruột, ngại việc tỉ mỉ. Tập: làm xong hẳn một việc nhỏ rồi mới sang việc khác."
+    0: "Hay sốt ruột, ngại việc tỉ mỉ. Tập: làm xong hẳn một việc nhỏ rồi mới sang việc khác."
     1: "Thực tế, ngăn nắp, thích làm hơn nói, sốt ruột khi việc chậm. Hẹn rõ ngày với người làm cùng để khỏi bực."
     2: "Nghiêng nhiều về tiền và việc tay chân. Mỗi tuần giữ một buổi cho bạn bè hoặc sách, không bàn chuyện làm ăn."
     3: "Làm khỏe và làm tới kiệt sức. Đặt giờ nghỉ cố định, và giữ đôi chân khi phải đứng lâu, mang nặng."
     4: "Rất nặng về việc tay chân nên dễ va chạm, trầy xước. Dùng đồ bảo hộ, và mỗi tuần dành một buổi cho chuyện không phải công việc."
   5:
     y: "nói ra tình cảm"
-    0: "Thiếu số 5: khó nói lời thương nên dễ bị xem là lạnh. Tập: mỗi tuần nói một lời cảm ơn hoặc lời thương với người nhà."
+    0: "Khó nói lời thương nên dễ bị xem là lạnh. Tập: mỗi tuần nói một lời cảm ơn hoặc lời thương với người nhà."
     1: "Giữ được cảm xúc, thương người mà không bị cuốn theo. Bạn bè hay tìm tới, nhớ giữ một buổi mỗi tuần cho riêng mình."
     2: "Rất hăng, nhìn là thấy quyết liệt, dễ làm quá tay. Đang căng thì đừng ăn vội, và chờ mười phút rồi hãy trả lời."
     3: "Cảm xúc rất mạnh, nói xong hay hối. Viết tin nhắn xong để đó một giờ rồi mới gửi."
     4: "Cảm xúc dồn lại rồi bùng ra, dễ va vấp. Có một người lớn tuổi bình tĩnh để gọi khi nóng."
   6:
     y: "sáng tạo, gia đình"
-    0: "Thiếu số 6: ít khi dành giờ cho việc sáng tạo. Tập: mỗi tuần một buổi nấu ăn, vẽ, trồng cây hoặc tự làm một món đồ."
+    0: "Ít khi dành giờ cho việc sáng tạo. Tập: mỗi tuần một buổi nấu ăn, vẽ, trồng cây hoặc tự làm một món đồ."
     1: "Thương gia đình, có trách nhiệm. Đừng chỉ lo việc nhà: học một môn như nhạc, vẽ, nấu ăn để có chỗ cho riêng mình."
     2: "Hay lo và cáu quanh chuyện nhà. Mỗi tuần ra khỏi nhà một buổi để làm thứ mình thích."
     3: "Lo cho người nhà quá mức, dễ giữ con chặt. Mỗi tháng để họ tự quyết một việc mà mình không góp ý."
     4: "Rất có khiếu nhưng lo triền miên. Nói nỗi lo với một người kiên nhẫn, và mỗi tuần làm ra một món đồ cho đầu óc được nghỉ."
   7:
     y: "học từ chuyện đã qua"
-    0: "Thiếu số 7: sách coi là ít phải học qua mất mát. Tập: mỗi tháng giúp ai đó một việc mà không chờ trả lại."
+    0: "Sách coi là ít phải học qua mất mát. Tập: mỗi tháng giúp ai đó một việc mà không chờ trả lại."
     1: "Theo sách, hay phải mất một lần (sức khỏe, tình cảm hoặc tiền bạc) rồi mới đổi. Có khoản phòng thân, khám sức khỏe đều và đừng giữ người thương quá chặt."
     2: "Theo sách, mất mát hay tới ở hai trong ba mặt sức khỏe, tình cảm, tiền bạc; người đi qua được thường giỏi nâng đỡ người khác. Đừng dồn hết tiền vào một chỗ."
     3: "Theo sách, cả ba mặt sức khỏe, tình cảm, tiền bạc đều có lúc bị thử. Nên có người lớn tuổi để hỏi và một khoản phòng thân."
     4: "Theo sách, chuyện phải học tới dồn dập. Giữ nếp sinh hoạt đều và mỗi tối ghi một điều còn tốt."
   8:
     y: "tự quyết, kỹ tính"
-    0: "Thiếu số 8: hay chờ người khác quyết giúp. Tập: mỗi tuần tự quyết một việc nhỏ, nhất là chuyện chi tiêu."
+    0: "Hay chờ người khác quyết giúp. Tập: mỗi tuần tự quyết một việc nhỏ, nhất là chuyện chi tiêu."
     1: "Ngăn nắp, kỹ, làm được việc; lúc chán thì hay bỏ ngang. Muốn đổi việc thì làm xong việc đang dở đã."
     2: "Soi chi tiết rất giỏi, phán đoán sắc, dễ áp ý mình. Mỗi năm đi xa một chuyến, và hỏi ý người khác trước khi chốt."
     3: "Bồn chồn, lúc rất sáng suốt, lúc rất chán nản. Việc lớn chỉ quyết vào ngày thấy mình bình thường."
     4: "Không ngồi yên được. Chọn việc phải đi lại, và mỗi tuần viết ra một đích phải tới."
   9:
     y: "mục tiêu xa"
-    0: "Thiếu số 9 (thường gặp ở người sinh từ năm 2000): ít nghĩ tới mục tiêu xa. Tập: viết một mục tiêu cho năm nay và dán chỗ dễ thấy."
+    0: "Thường gặp ở người sinh từ năm 2000: ít nghĩ tới mục tiêu xa. Tập: viết một mục tiêu cho năm nay và dán chỗ dễ thấy."
     1: "Có mục tiêu và trách nhiệm vừa đủ. Mỗi năm chọn một mục tiêu chính, xong rồi mới thêm cái thứ hai."
     2: "Nghĩ sâu, muốn giúp người, dễ chê ai nghĩ khác. Trước khi góp ý, hỏi họ đang cần gì."
     3: "Tham vọng lớn, chuyện nhỏ dễ thành to. Trước khi làm căng, hỏi mình một năm nữa chuyện này còn quan trọng không."
@@ -330,14 +330,26 @@ no_nghiep:
 
 thai_do: "Số thái độ (ngày + tháng sinh) cho biết ấn tượng đầu tiên bạn tạo ra và cách bạn phản ứng tự nhiên trước tình huống mới."
 
-# Ngày cá nhân = tháng cá nhân + ngày (cách tính phổ biến; Phillips không nêu công thức ngày) — gợi ý ngắn
+# Tháng cá nhân = năm cá nhân + tháng dương lịch (cách tính phổ biến): việc hợp làm trong tháng
+thang_ca_nhan:
+  1: "mở việc mới: nộp đơn, đăng ký lớp, ra món mới"
+  2: "làm chung với người khác, chờ trả lời thì đừng giục"
+  3: "học, viết, đăng bài, gặp lại bạn bè"
+  4: "xếp lại giấy tờ, sửa chỗ hỏng, làm việc tỉ mỉ"
+  5: "đi xa, đổi cách làm, gặp người mới"
+  6: "lo việc nhà, chăm người thân, làm đồ đẹp"
+  7: "nghỉ, đọc sách, khám sức khỏe, khoan mở việc lớn"
+  8: "tính sổ, đòi nợ, chốt giá, tự quyết"
+  9: "làm xong việc dở, trả nợ, cho bớt đồ cũ"
+
+# Ngày cá nhân = tháng cá nhân + ngày (cách tính phổ biến; Phillips không nêu công thức ngày): một việc nhỏ trong ngày
 ngay_ca_nhan:
-  1: "hợp để bắt đầu việc mới, chủ động"
-  2: "hợp để hợp tác, lắng nghe, kiên nhẫn"
-  3: "hợp để học, viết, trao đổi ý tưởng"
-  4: "hợp để làm việc tỉ mỉ, sắp xếp, dọn dẹp"
-  5: "hợp để thay đổi, đi lại, gặp gỡ"
-  6: "hợp để lo việc nhà, chăm sóc, sáng tạo"
-  7: "hợp để suy ngẫm, nghỉ ngơi, tự học"
-  8: "hợp để giải quyết việc tiền bạc, quyết định độc lập"
-  9: "hợp để hoàn tất, khép lại việc cũ, giúp đỡ người khác"
+  1: "hợp để mở đầu: gọi cuộc đầu tiên, viết trang đầu tiên"
+  2: "hợp để nghe và làm chung, đừng giục ai trả lời"
+  3: "hợp để học, viết, kể một ý tưởng cho người khác"
+  4: "hợp để dọn dẹp, xếp giấy tờ, làm việc tỉ mỉ"
+  5: "hợp để đổi đường đi, gặp người mới"
+  6: "hợp để nấu ăn, lo việc nhà, hỏi thăm người thân"
+  7: "hợp để nghỉ, đọc sách, đi bộ một mình"
+  8: "hợp để ghi sổ thu chi và tự quyết một việc nhỏ"
+  9: "hợp để làm xong việc dở, cho bớt đồ cũ"

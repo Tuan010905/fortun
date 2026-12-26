@@ -547,7 +547,15 @@ async def ai_chat(req: ChatReq):
     c = req.birth.chart()
     y = hoidap.asked_year(req.message, date.today()) or _this_year()
     extra = _extra_ai_context(c, req.birth.name, y)
-    if req.natal_place:
+    if not req.natal_place:        # chưa chọn nơi sinh: chỉ nói phần không phụ thuộc nơi sinh
+        try:
+            nr = _natal_for(req.birth, NatalPlace(id="ha_noi"), "placidus")
+            extra["ban_do_sao"] = {"bo_ba": [b["tieu_de"] + ": " + b["y"] for b in nr["big3"][:2]] + [
+                "Người hỏi chưa chọn nơi sinh nên chưa tính được Cung Mọc và 12 nhà. Mời họ vào mục Bản đồ sao chọn nơi sinh."],
+                "tong_quan": [], "theo_chu_de": []}
+        except HTTPException:
+            pass
+    else:
         try:
             nr = _natal_for(req.birth, req.natal_place, "placidus")
             extra["ban_do_sao"] = {

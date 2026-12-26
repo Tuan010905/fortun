@@ -246,11 +246,11 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
       <div ref={ketQua} className="scroll-mt-20 -mb-4" />
       {res && (
         <KeyFacts title="Tóm tắt lần rút" facts={[
-          { label: "Kiểu trải", value: res.ten },
-          { label: "Số lá", value: String(res.positions.length) },
+          { label: res.nghieng.nhan, value: res.nghieng.ten, note: res.nghieng.vi },
+          { label: "Số lá", value: String(res.positions.length), note: res.ten.split(" — ")[0] },
           { label: "Ẩn chính", value: String(res.positions.filter((p) => p.card.an_chinh).length),
-            note: "lá «bước ngoặt lớn»" },
-          { label: "Lá ngược", value: String(res.positions.filter((p) => p.card.nguoc_la).length), note: "năng lượng bị chặn/hướng vào trong" },
+            note: "lá nói chuyện lớn" },
+          { label: "Lá ngược", value: String(res.positions.filter((p) => p.card.nguoc_la).length), note: "ý của lá yếu đi hoặc tới chậm" },
         ]} />
       )}
 
@@ -277,6 +277,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
           <div className="rounded-lg border-2 border-gold p-3 text-sm leading-relaxed">
             <div className="font-serif font-bold mb-1">Tóm lại</div>
             {res.tom_tat}
+            {res.luu_y && <p className="mt-2 text-xs text-muted">{res.luu_y}</p>}
           </div>
           {res.nguoc_giai_thich && <p className="text-xs text-muted">↻ {res.nguoc_giai_thich}</p>}
           <div className="grid gap-2 text-sm">
@@ -284,7 +285,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
             {res.positions.map((p, i) => (
               <button key={i} type="button" onClick={() => setFocus(i)}
                 className={`text-left rounded-md border-l-4 p-2 leading-relaxed ${focus === i ? "bg-gold-soft" : "hover:bg-surface-2"}`}
-                style={{ borderColor: p.card.nguoc_la ? "var(--bad)" : "var(--good)" }}>
+                style={{ borderColor: { thuan: "var(--good)", kho: "var(--bad)", giua: "var(--line)" }[p.card.sac] }}>
                 <div className="text-xs text-muted">{res.positions.length > 1 ? `${i + 1}. ` : ""}{p.vi_tri} · {p.card.ten_vi}{p.card.nguoc_la ? " (ngược)" : ""}</div>
                 <div>{p.cau}</div>
               </button>

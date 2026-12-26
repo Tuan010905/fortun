@@ -6,6 +6,7 @@ Dữ liệu: knowledge/tarot.yaml (trải bài, bảng lặp lại của Waite),
 from __future__ import annotations
 
 import random
+import re
 from collections import Counter
 
 from .interpret import kb
@@ -40,6 +41,7 @@ def card(cid: str, reversed_: bool = False) -> dict:
     c["nguoc_la"] = reversed_
     c["nghia"] = c["nguoc"] if reversed_ else c["xuoi"]
     c["ngan"] = k["tarot_de_hieu"][cid][1 if reversed_ else 0]
+    c["sac"] = next((s for s in ("thuan", "giua") if cid + "r" * reversed_ in k["tarot"]["sac_thai"][s]), "kho")
     return c
 
 
@@ -105,25 +107,39 @@ def _overview(cards: list[dict]) -> list[str]:
     return out
 
 
+_NHAY = re.compile(r"(?<!\w)(?:đầu tư|dau tu|chứng khoán|chung khoan|cổ phiếu|co phieu|coin|crypto|forex|vay|nợ|hùn vốn|góp vốn|mua nhà|mua đất|bán nhà|"
+                   r"bán đất|bệnh|benh|ung thư|phẫu thuật|mổ|thuốc|thai|kiện|ra tòa|ly hôn|ly hon)(?!\w)", re.I)
+
+
+def _nghieng(key: str, ps: list[dict]) -> dict:
+    """Trải bài nghiêng về đâu, theo lá quyết định của kiểu trải (vd lá «Sắp tới»)."""
+    n = _k()["tarot"]["nghieng"][key]
+    p = ps[n["la"]]
+    ten, cau = n[p["card"]["sac"]]
+    return {"nhan": n["nhan"], "muc": p["card"]["sac"], "ten": ten, "cau": cau,
+            "vi": f"theo lá {p['card']['ten_vi']}{' ra ngược' if p['card']['nguoc_la'] else ''}"}
+
+
 def _summary(key: str, ps: list[dict], question: str) -> str:
     """Đoạn tóm tắt bằng lời thường, ghép từ các vị trí then chốt (không cần AI)."""
     y = [p["card"]["ngan"] for p in ps]
     k = [p["card"]["khuyen"] for p in ps]
-    lead = f"Với câu hỏi «{question}»: " if question else ""
-    out = _summary_body(key, ps, y, k, lead)
+    lead = f"Với câu hỏi «{question.rstrip('.')}»: " if question else ""
+    out = _summary_body(key, ps, y, k, lead, _nghieng(key, ps)["cau"])
     return out[0].upper() + out[1:]
 
 
-def _summary_body(key: str, ps: list[dict], y: list[str], k: list[str], lead: str) -> str:
+def _summary_body(key: str, ps: list[dict], y: list[str], k: list[str], lead: str, ket: str) -> str:
     if key == "mot_la":
-        return f"{lead}lá {ps[0]['card']['ten_vi']} nhắc bạn tới {y[0]}. Lời khuyên: {k[0]}"
+        return f"{lead}lá {ps[0]['card']['ten_vi']} nhắc bạn tới {y[0]}. {ket} Nên làm: {k[0]}"
     if key == "ba_la":
         return (f"{lead}trước đây là {y[0]}; hiện tại là {y[1]}; nếu giữ hướng như bây giờ thì sắp tới sẽ là {y[2]}. "
-                f"Lời khuyên: {k[1]}")
+                f"{ket} Việc nên làm lúc này: {k[1]} Cho điều sắp tới: {k[2]}")
     if key == "lua_chon":
-        return f"{lead}cốt lõi là {y[0]}; điều đang cản là {y[1]}. Hướng nên đi: {k[2]}"
-    return (f"{lead}chuyện chính là {y[0]}, bị cản bởi {y[1]}. Gốc rễ nằm ở {y[3]}; điều bạn hướng tới là {y[2]}. "
-            f"Sắp tới là {y[5]}. Kết cục có khả năng: {y[9]}. Lời khuyên từ lá kết quả: {k[9]}")
+        go = "" if ps[1]["card"]["sac"] == "thuan" else f"Gỡ chỗ ấy trước: {k[1]} "
+        return f"{lead}cốt lõi là {y[0]}. {ps[1]['cau']} {go}Hướng nên đi: {k[2]}"
+    return (f"{lead}chuyện chính là {y[0]}. {ps[1]['cau']} Gốc rễ nằm ở {y[3]}. {ps[2]['cau']} "
+            f"Sắp tới là {y[5]}. Kết cục có khả năng: {y[9]}. {ket} Nên làm: {k[9]}")
 
 
 def reading(spread_key: str, picks: list[tuple[str, bool]], question: str = "") -> dict:
@@ -138,7 +154,7 @@ def reading(spread_key: str, picks: list[tuple[str, bool]], question: str = "") 
     for pos, c in zip(sp["vi_tri"], cards):
         phrase = c["ngan"]
         khuyen = c["khuyen"][0].lower() + c["khuyen"][1:]
-        cau = pos["mau"].format(y=phrase, khuyen_thuong=khuyen)
+        cau = pos.get(f"mau_{c['sac']}", pos["mau"]).format(y=phrase, khuyen_thuong=khuyen)
         positions.append({
             "vi_tri": pos["de_hieu"], "vi_tri_sach": pos["ten"], "vi_tri_en": pos.get("en"), "y_vi_tri": pos["y"],
             "card": c, "cau": cau,
@@ -148,6 +164,8 @@ def reading(spread_key: str, picks: list[tuple[str, bool]], question: str = "") 
         "spread": spread_key, "ten": sp["ten"], "cau_hoi": question.strip(),
         "positions": positions,
         "tom_tat": _summary(spread_key, positions, question.strip()),
+        "nghieng": _nghieng(spread_key, positions),
+        "luu_y": _k()["tarot"]["luu_y"] if _NHAY.search(question) else None,
         "nguoc_giai_thich": _k()["tarot"]["nguoc_giai_thich"] if any(c["nguoc_la"] for c in cards) else None,
         "tong_the": _overview(cards),
         "lap_lai": _recurrence(cards),

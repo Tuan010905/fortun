@@ -197,12 +197,13 @@ def analyze(c: dict) -> dict:
         a["y"], a["nhom"] = loi_goc(a)
     asp.sort(key=lambda a: (("rieng", "cham", "the_he").index(a["nhom"]), a["lech"]))      # nét của riêng bạn trước, góc chung của cả lứa sau cùng
 
-    # cụm hành tinh (stellium): ≥ 3 hành tinh trong cùng cung hoặc cùng nhà
+    # cụm hành tinh (stellium): ≥ 3 hành tinh trong cùng cung hoặc cùng nhà, trong đó ≥ 2 sao từ Mặt Trời tới Sao Thổ
+    # (Thiên Vương, Hải Vương, Diêm Vương đi chậm nên cả lứa tuổi cùng có, không nói gì riêng)
     stell = []
     for field in ("cung", "nha"):
         cnt = Counter(B[p][field] for p in PERSONAL)
         for v, n in cnt.items():
-            if n >= 3:
+            if n >= 3 and sum(B[p][field] == v for p in PERSONAL[:7]) >= 2:
                 who = [B[p]["ten"] for p in PERSONAL if B[p][field] == v]
                 stell.append(f"{n} hành tinh tụ ở {SIGNS[v]} ({', '.join(who)}), nên nét {k['cung'][v]['tu_khoa']} của cung này rất đậm ở bạn." if field == "cung"
                              else f"{n} hành tinh tụ ở nhà {v} ({', '.join(who)}), nên bạn dành nhiều thì giờ và tâm sức cho {_k()['bando_sao_goc']['nha'][v - 1]}.")

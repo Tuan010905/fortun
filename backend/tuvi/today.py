@@ -198,22 +198,46 @@ def trai_lich(score: int, viec: dict, co: list[str]) -> str | None:
     return next((f"ngày {x}" for x in co if x != "xung tuổi bạn"), viec["can"])
 
 
+def viec_chinh(viec: dict) -> list[dict]:
+    """Việc hợp trong ngày, đáng nói nhất trước: tới hẹn, rồi đúng ngày hợp nhất của đợt, rồi việc chính, rồi điểm.
+    Câu đầu trang và thông báo sáng dùng chung thứ tự này để cùng nêu một việc."""
+    return sorted(viec["nen"], key=lambda x: (not x["hen"], not (x["dinh"] and x["chinh"]), not x["chinh"], -x["diem"]))
+
+
 def _chot(score: int, viec: dict, co: list[str], nep: str) -> str:
-    """Một câu cho cả ngày: mức chung và có gì đáng làm."""
-    if (trai := trai_lich(score, viec, co)) is not None:
-        cho = len(viec["cho"])
-        return ("Vận riêng của bạn hôm nay tốt, nhưng " + (f"theo lịch thì vướng {trai} nên chưa việc nào thật hợp. " if trai else "chưa việc nào nổi hẳn lên. ")
-                + (f"{cho} việc nên để ngày khác." if cho else f"{nep[:1].upper()}{nep[1:]}."))
-    dau = {"Rất thuận": "Ngày rất thuận", "Thuận": "Ngày thuận", "Bình": "Ngày bình thường", "Cần thận trọng": "Ngày nên đi chậm",
-           "Khó": "Ngày khó, giữ là chính"}[_label(score)] + (f" ({' và '.join(co)})" if co else "")
-    nen, cho = len(viec["nen"]) if viec["noi"] else 0, len(viec["cho"])
-    if nen and score < 45:
-        return f"{dau}, nhưng vẫn có {nen} việc hợp làm" + (f". {cho} việc nên để ngày khác." if cho else ".")
+    """Câu đầu trang: ngày thế nào, rồi nêu thẳng việc đáng làm nhất, giờ làm, và việc chưa nên làm."""
+    trai, muc = trai_lich(score, viec, co), _label(score)
+    if trai is not None:
+        cau = ["Vận riêng của bạn tốt, nhưng " + (f"theo lịch thì vướng {trai} nên chưa việc nào thật hợp" if trai else "chưa việc nào nổi hẳn lên")]
+    else:
+        kieng = " và ".join(x if x == "xung tuổi bạn" else f"là ngày {x}" for x in co)
+        cau = [{"Rất thuận": "Vận riêng của bạn rất tốt", "Thuận": "Vận riêng của bạn tốt", "Bình": "Ngày bình thường",
+                "Cần thận trọng": "Ngày nên đi chậm", "Khó": "Ngày khó, giữ là chính"}[muc]
+               + (f", {'lại' if score < 45 else 'nhưng'} {kieng} nên kiêng việc lớn" if co else "")]
+    nen = viec_chinh(viec)
     if nen:
-        return f"{dau}. Có {nen} việc hợp làm hôm nay" + (f", {cho} việc nên để ngày khác." if cho else ".")
-    if cho:
-        return f"{dau}. Không có việc nào thật nổi, {cho} việc nên để ngày khác."
-    return f"{dau}. Không có việc nào thật nổi, {nep}."
+        x = next((v for v in nen if not (v["gio"] and v["gio"]["qua"])), nen[0])        # giờ tốt của việc đầu đã qua thì nêu việc còn kịp
+        gio = x["gio"] if x["gio"] and not x["gio"]["kem"] else None
+        nhan = "Khá nhất" if not viec["noi"] else "Còn kịp" if x is not nen[0] else "Vẫn hợp" if score < 45 else "Hợp nhất"
+        cau.append(f"{nhan}: {x['goi']}" + (f" ({gio['khung']}{', đã qua' if gio['qua'] else ''})" if gio else ""))
+    elif trai is None:
+        cau.append("Không có việc nào thật nổi")
+    if viec["cho"]:
+        cau.append("Chưa nên: " + "; ".join(x["goi"] for x in viec["cho"][:2]))
+    elif not nen:
+        cau.append(nep[:1].upper() + nep[1:])
+    return ". ".join(cau) + "."
+
+
+def _thang_hom_nay(thang: list[dict], mang: list[dict]) -> str:
+    """Mảng mạnh nhất tháng mà hôm nay lại yếu (hoặc ngược lại) thì nói rõ, để hai con số không đọc thành trái nhau."""
+    nay = {x["key"]: x for x in mang}
+    tot, kem = max(thang, key=lambda x: x["score"]), min(thang, key=lambda x: x["score"])
+    if tot["score"] >= 55 and (x := nay.get(tot["key"])) and x["score"] < 45:
+        return f" Riêng hôm nay {x['ten'].lower()} yếu ({x['score']}), việc ấy để ngày khác."
+    if kem["score"] < 45 and (x := nay.get(kem["key"])) and x["score"] >= 58:
+        return f" Riêng hôm nay {x['ten'].lower()} khá hơn ({x['score']})."
+    return ""
 
 
 def _tom_mang(mang: list[dict], score: int, co_viec: bool) -> str:
@@ -293,7 +317,7 @@ def today_report(chart: Chart, d: date, now_hour: int | None = None, ctx: Contex
                  "hy_than": HY_THAN[t["can"]], "tai_than": TAI_THAN[t["can"]]},
         "hours": hours, "gio": gio, "hoi": vn.hoan_canh(d).con_thieu(),
         "month": {"label": month["label"], "score": month["score"], "rating": month["rating"],
-                  "chot": month["chot"].split(". ", 1)[-1]} if month else None,
-        "week": week, "best_next": best, "tuan_viec": vn.tuan(d),
+                  "chot": month["chot"].split(". ", 1)[-1] + _thang_hom_nay(month["mang"], s["mang"])} if month else None,
+        "week": week, "best_next": best, "tuan_viec": vn.tuan(d, gio_nay=now_hour),
         "cat_toc": haircut_today(chart, d),
     }

@@ -236,3 +236,65 @@ def test_truc_ngay_giao_tiet(ngay, truc):
     """Tiết tới sau buổi trưa thì ngày ấy vẫn tính trọn vào tháng mới, nên lặp lại trực hôm trước (Hiệp Kỷ quyển 4; khớp xemlicham.com, huangli123.net)."""
     d = date(*ngay)
     assert traditional(d)["truc"] == truc == traditional(d - timedelta(days=1))["truc"]
+
+
+def test_cau_dau_neu_thang_viec_va_khop_thong_bao():
+    """Câu to nhất trong ngày phải nêu tên việc chứ không đếm «có 2 việc hợp»; thông báo sáng nêu việc nào thì câu này nêu đúng việc đó."""
+    import re
+    cung = 0
+    for vn in _nguoi(5, {"cong_viec": "kinh_doanh", "hon_nhan": "da_ket_hon"}, hat=21) + _nguoi(5, {"cong_viec": "nhan_vien", "hon_nhan": "doc_than"}, hat=22):
+        tin = nhieu_ngay(vn.chart, TU, 40, vn.ctx)
+        for d in _cac_ngay(40):
+            s = day_summary(vn.chart, d, vn, vn.ctx, 7)
+            c, v = s["chot"], s["viec"]
+            assert not re.search(r"\d+ việc", c) and ".." not in c and len(c) <= 260, c
+            assert not v["nen"] or any(x["goi"] in c for x in v["nen"]), c
+            assert not v["cho"] or v["cho"][0]["goi"] in c.split("Chưa nên: ")[1], c
+            m = re.search(r": hợp (.+?)(?: \d+h–\d+h)?$", tin[d.isoformat()]["title"])
+            if m:
+                cung += 1
+                assert f": {m[1]}" in c, (c, tin[d.isoformat()]["title"])
+    assert cung > 30
+
+
+def test_goi_y_trong_tuan_bo_gio_da_qua():
+    """Tối rồi thì «ngày hợp nhất cho từng việc» không chỉ vào khung giờ đã qua của hôm nay."""
+    from tuvi.viecngay import tu_gio
+    qua = 0
+    for vn in _nguoi(4, {"cong_viec": "nhan_vien", "hon_nhan": "doc_than"}, hat=9):
+        for d in _cac_ngay(20):
+            for x in vn.tuan(d, gio_nay=21):
+                if x["ngay"] and x["ngay"]["date"] == d.isoformat() and x["ngay"]["khung"]:
+                    assert (int(x["ngay"]["khung"].split("h")[0]) + 1) // 2 >= tu_gio(21), x
+            qua += any(x["ngay"] and x["ngay"]["date"] == d.isoformat() for x in vn.tuan(d))
+    assert qua > 10
+
+
+def test_thang_va_hom_nay_khong_doc_thanh_trai_nhau():
+    """Tháng khen một mảng mà hôm nay mảng ấy yếu thì phải nói rõ là riêng hôm nay."""
+    noi = 0
+    for vn in _nguoi(4, {"cong_viec": "nhan_vien", "hon_nhan": "da_ket_hon"}, hat=10):
+        for d in _cac_ngay(15):
+            r = today_report(vn.chart, d, None, vn.ctx)
+            ten = r["month"]["chot"].split("Nên dồn sức cho ")[-1].split(" (")[0] if "Nên dồn sức cho " in r["month"]["chot"] else None
+            nay = next((x for x in r["mang"] if ten and x["ten"].lower() == ten), None)
+            if nay and nay["score"] < 45:
+                noi += 1
+                assert f"Riêng hôm nay {ten} yếu ({nay['score']})" in r["month"]["chot"], r["month"]["chot"]
+    assert noi
+
+
+def test_gio_cua_viec_khong_doi_trong_ngay():
+    """Tối hôm trước xem «gặp khách 9h–11h» thì sáng hôm sau thông báo cũng phải là 9h–11h; chỉ việc lỡ giờ mới được xếp giờ khác."""
+    giu = 0
+    for vn in _nguoi(5, {"cong_viec": "kinh_doanh", "hon_nhan": "doc_than"}, hat=31) + _nguoi(5, {"cong_viec": "nhan_vien"}, hat=32):
+        for d in _cac_ngay(30):
+            goc = vn._chon_viec(d)[1]
+            for tu in (4, 6, 9):
+                gio = vn._chon_viec(d, tu)[1]
+                assert gio.keys() == goc.keys()
+                for v, g in goc.items():
+                    if g and g["h"] >= tu:
+                        giu += 1
+                        assert gio[v]["h"] == g["h"], (d, tu, v)
+    assert giu > 200

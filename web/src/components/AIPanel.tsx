@@ -47,7 +47,7 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
       try { natal_place = JSON.parse(localStorage.getItem("tuvi.noi_sinh") || "null"); } catch { /* bỏ qua */ }
       // Bảng ngày do hệ thống in thêm thì AI không cần đọc lại; giữ lịch sử gọn dưới giới hạn máy chủ
       const sent = prev.map((h) => ({ ...h, content: h.content.split(/\n+### (?:Bảng chọn ngày|Ngày bạn hỏi)/)[0].slice(0, 3800) }));
-      await streamText("/api/ai/chat", { birth, history: sent, message: m, tarot: tarot ?? null, natal_place: natal_place ?? { id: "ha_noi" } }, (t) => {
+      await streamText("/api/ai/chat", { birth, history: sent, message: m, tarot: tarot ?? null, natal_place }, (t) => {
         acc += t;
         setHistory([...prev, { role: "user", content: m }, { role: "assistant", content: acc }]);
       });

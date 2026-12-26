@@ -113,3 +113,31 @@ def test_loi_khuyen_theo_chieu_la():
             assert t[0].isupper() and t.endswith(".") and 25 <= len(t) <= 110 and not any(c in t for c in cham_ngon), (cid, t)
     r = reading("lua_chon", [("w07", True), ("m00", False), ("p10", True)], "")
     assert k["p10"][1] in r["tom_tat"] and k["p10"][0] not in r["tom_tat"]
+
+
+def test_sac_thai_va_luat_la_can():
+    """Waite III §7: lá tốt ở vị trí «cản» là cản nhẹ; lá 9 là mong hoặc sợ thì phải nói rõ cái nào."""
+    from tuvi.interpret import kb
+    st = kb()["tarot"]["sac_thai"]
+    ma = {c + r for c in DECK for r in ("", "r")}
+    assert not set(st["thuan"]) & set(st["giua"]) and set(st["thuan"]) | set(st["giua"]) <= ma
+    can = lambda c, r: reading("lua_chon", [("p07", False), (c, r), ("m09", False)])["positions"][1]["cau"]
+    assert "không nặng" in can("m19", False) and can("m16", False).startswith("Điều đang cản") and can("m12", False).startswith("Chỗ vướng")
+    la = [(c, False) for c in ("m02", "p07", "m09", "m12", "m13", "m20", "w02", "w07")]
+    for c, r, dau in (("m19", False, "Điều bạn mong"), ("s09", False, "Điều bạn sợ"), ("s04", False, "Điều bạn vừa mong vừa ngại")):
+        assert reading("celtic", la + [(c, r), ("c06", False)])["positions"][8]["cau"].startswith(dau)
+
+
+def test_loi_khuyen_cho_dieu_sap_toi():
+    """Lá sắp tới là Tòa Tháp mà chỉ khuyên theo lá hiện tại thì vô ích."""
+    from tuvi.interpret import kb
+    k = kb()["tarot_khuyen"]
+    r = reading("ba_la", [("m05", True), ("w06", False), ("m16", False)], "Có nên đầu tư lớn không?")
+    assert k["w06"][0] in r["tom_tat"] and k["m16"][0] in r["tom_tat"] and "đừng đẩy nhanh" in r["tom_tat"]
+    assert (r["nghieng"]["ten"], r["nghieng"]["vi"]) == ("Khó", "theo lá Tòa Tháp") and "bác sĩ" in r["luu_y"]
+    assert reading("ba_la", [("m05", True), ("w06", False), ("m19", False)], "Có nên đổi việc?")["luu_y"] is None
+    for kieu, n in (("mot_la", 1), ("ba_la", 3), ("lua_chon", 3), ("celtic", 10)):
+        for i in range(0, 70, 7):
+            t = reading(kieu, [(c, (i + j) % 3 == 0) for j, c in enumerate(DECK[i:i + n])])["tom_tat"] if i + n <= 78 else "."
+            assert "  " not in t and ".." not in t and "{" not in t, t
+

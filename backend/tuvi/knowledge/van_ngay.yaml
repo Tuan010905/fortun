@@ -206,7 +206,7 @@ ky:
     cung:
       Mệnh: "Mềm giọng một chút, đúng mà gắt thì cũng khó được việc"
       Phụ Mẫu: "Chuyện tiền với cha mẹ hoặc sếp thì để hôm khác nói"
-      Phúc Đức: "Đừng tính toán được mất trong mọi chuyện hôm nay"
+      Phúc Đức: "Đừng mở sổ nợ hay bảng lương ra xem lúc tối, dễ mất ngủ"
       Điền Trạch: "Khoản chi cho nhà nên xin báo giá ở hai nơi"
       Quan Lộc: "Ngân sách chưa duyệt thì chưa làm trước"
       Nô Bộc: "Bạn bè hỏi vay thì chỉ đưa số tiền mất cũng không sao"
@@ -256,14 +256,14 @@ loc:
       Quan Lộc: "Tìm cách làm nhanh hơn cho việc lặp đi lặp lại"
       Nô Bộc: "Mở cuộc nói chuyện nhóm để cùng gỡ một việc khó"
       Thiên Di: "Đổi đường đi hoặc ghé chỗ mới, dễ gặp điều hay"
-      Tật Ách: "Thử một thói quen nhỏ tốt cho sức khỏe"
+      Tật Ách: "Đổi một thói quen nhỏ: đi bộ sau bữa tối hoặc bớt một cốc nước ngọt"
       Tài Bạch: "Tính một nguồn thu từ kỹ năng bạn đang có"
       Tử Tức: "Thử cách làm khác cho dự án riêng hoặc cách dạy con"
       Phu Thê: "Cùng lên kế hoạch cho một chuyến đi hay một mục tiêu"
       Huynh Đệ: "Hỏi anh chị em cách họ đã xử lý chuyện tương tự"
   Thiên Đồng:
     cung:
-      Mệnh: "Tự thưởng cho mình một điều nhỏ, bạn đáng được nghỉ"
+      Mệnh: "Xin nghỉ, xin đổi lịch hoặc nhờ một việc nhỏ, hôm nay dễ được đồng ý"
       Phụ Mẫu: "Ăn cùng cha mẹ hoặc mang chút quà cho người lớn"
       Phúc Đức: "Để buổi tối trôi chậm, hôm nay nghỉ ngơi rất có lợi"
       Điền Trạch: "Nấu một món ngon ở nhà, không khí ấm lên ngay"
@@ -277,7 +277,7 @@ loc:
       Huynh Đệ: "Rủ bạn thân ngồi cà phê, không cần có việc"
   Thái Âm:
     cung:
-      Mệnh: "Chăm sóc da, tóc, quần áo, hôm nay dễ thấy đẹp"
+      Mệnh: "Chụp ảnh hồ sơ hoặc đổi ảnh đại diện, hôm nay dễ ưng ý"
       Phụ Mẫu: "Gọi cho mẹ hoặc hỏi ý một chị lớn ở chỗ làm"
       Phúc Đức: "Buổi tối yên tĩnh rất hợp để viết hoặc thiền"
       Điền Trạch: "Tính chuyện mua sắm lâu bền cho nhà hoặc để dành mua nhà"
@@ -287,7 +287,7 @@ loc:
       Tật Ách: "Ngủ sớm một hôm, lợi hơn uống thuốc bổ"
       Tài Bạch: "Chuyển ngay một khoản vào sổ tiết kiệm"
       Tử Tức: "Đọc sách hoặc kể chuyện cho con cháu trước giờ ngủ"
-      Phu Thê: "Một cử chỉ dịu dàng hôm nay đáng giá hơn quà"
+      Phu Thê: "Nấu món người ấy thích hoặc đón người ấy về, hôm nay đáng giá hơn quà"
       Huynh Đệ: "Nhắn hỏi thăm chị hoặc em gái"
   Tham Lang:
     cung:
@@ -302,7 +302,7 @@ loc:
       Tài Bạch: "Khoe thứ bạn làm được, dễ có người trả tiền cho nó"
       Tử Tức: "Cho con cháu thử một môn năng khiếu"
       Phu Thê: "Ăn diện cho buổi hẹn, người ấy sẽ để ý"
-      Huynh Đệ: "Rủ cả hội làm một việc vui có ích"
+      Huynh Đệ: "Rủ cả nhóm đi chơi thể thao hoặc nấu ăn, hôm nay dễ đông đủ"
   Vũ Khúc:
     cung:
       Mệnh: "Đặt một chỉ tiêu rõ cho hôm nay và làm cho đạt"
@@ -321,7 +321,7 @@ loc:
     cung:
       Mệnh: "Nhận phần đứng ra trước, hôm nay bạn dễ được tin"
       Phụ Mẫu: "Nhờ cha hoặc sếp nam nói giúp một tiếng"
-      Phúc Đức: "Làm một việc tử tế công khai, niềm vui sẽ lan ra"
+      Phúc Đức: "Cảm ơn hoặc khen một người trước mặt người khác, cả hai cùng vui"
       Điền Trạch: "Mở cửa đón nắng, thay bóng đèn hỏng, nhà sẽ khác"
       Quan Lộc: "Công bố kết quả, thuyết trình hoặc xin nhận dự án"
       Nô Bộc: "Đứng ra tổ chức cho nhóm, mọi người dễ theo"
@@ -361,9 +361,9 @@ loc:
       Huynh Đệ: "Anh chị lớn có thể đỡ bạn một tay, cứ mở lời"
   Phá Quân:
     cung:
-      Mệnh: "Bỏ một thói quen cũ ngay hôm nay"
+      Mệnh: "Bỏ một thứ làm bạn mất giờ: một nhóm chat, một ứng dụng hoặc một cuộc hẹn"
       Phụ Mẫu: "Xin sửa lại quy định đã lỗi thời, dễ được nghe"
-      Phúc Đức: "Buông một chuyện bạn giữ trong lòng đã lâu"
+      Phúc Đức: "Viết ra chuyện giữ trong lòng đã lâu, rồi nói với người trong cuộc hoặc xé đi"
       Điền Trạch: "Thanh lý đồ cũ, vừa trống nhà vừa có thêm tiền"
       Quan Lộc: "Làm lại phần chưa ổn từ đầu, sẽ nhanh hơn vá víu"
       Nô Bộc: "Đổi người phụ trách nếu cách cũ không chạy"

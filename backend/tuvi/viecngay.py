@@ -233,13 +233,13 @@ class ViecNgay:
         r = self._ngay_tot(viec, d)
         return self._ngay(viec, r) if r else None
 
-    def gio_viec(self, viec: str, d: date) -> dict | None:
-        """Giờ hợp nhất cho việc này trong ngày, đúng giờ mà «Hôm nay» sẽ nêu nếu hôm ấy có việc này."""
-        return self._chon_viec(d)[1].get(viec) or self.chon_gio(viec, d)
+    def gio_viec(self, viec: str, d: date, tu: int = 0) -> dict | None:
+        """Giờ hợp nhất cho việc này trong ngày, đúng giờ mà «Hôm nay» sẽ nêu nếu hôm ấy có việc này. tu: bỏ các giờ đã qua."""
+        return self._chon_viec(d, tu)[1].get(viec) or self.chon_gio(viec, d, tu)
 
-    def _ngay(self, viec: str, r: dict) -> dict:
+    def _ngay(self, viec: str, r: dict, tu: int = 0) -> dict:
         x = date.fromisoformat(r["date"])
-        gio = self.gio_viec(viec, x)
+        gio = self.gio_viec(viec, x, tu)
         ngan = f"{THU_NGAN[x.weekday()]} {x:%d/%m}"
         if mua_tet(x) in ("tet", "khai_xuan"):          # đầu năm ai cũng tính theo ngày âm
             ngan = f"mùng {(x - mung_mot(x.year)).days + 1}, {ngan}"
@@ -282,8 +282,9 @@ class ViecNgay:
             if not nen:                     # không việc nào thật nổi: chỉ nêu một việc nhỏ khá nhất, không rủ làm việc lớn
                 nen = sorted((v for v in ket if ket[v] == "duoc" and self.cham(v, d)["score"] >= 50 and v in VIEC_NHO
                               and not PURPOSES[v].get("lon") and not self.cham(v, d)["kieng"]), key=xep)[:1]
-            gio: dict[str, dict | None] = {}
-            for v in sorted(nen, key=lambda v: len(self._khung(v, d))):      # việc ít khung giờ thì chọn trước
+            # giờ đã xếp cho cả ngày thì giữ nguyên, chỉ việc lỡ giờ mới xếp lại: xem trước từ hôm qua, thông báo sáng và mở app buổi trưa đều ra một giờ
+            gio: dict[str, dict | None] = {v: g for v, g in self._chon_viec(d)[1].items() if g and g["h"] >= tu} if tu else {}
+            for v in sorted((v for v in nen if v not in gio), key=lambda v: len(self._khung(v, d))):      # việc ít khung giờ thì chọn trước
                 gio[v] = self.chon_gio(v, d, tu, tuple(g["h"] for g in gio.values() if g))
             self._chon[d, tu] = nen, gio, noi, ket, hen
         return self._chon[d, tu]
@@ -371,13 +372,19 @@ class ViecNgay:
                         "now": gio_nay is not None and g["h"] == tu, "qua": g["h"] < tu})
         return out
 
-    def tuan(self, d: date, so_ngay: int = 7) -> list[dict]:
-        """Mỗi việc chính: ngày đẹp nhất trong tuần tới."""
-        ngay_tuan, out, nay = [d + timedelta(days=i) for i in range(so_ngay)], [], self._chon_viec(d)[0]
+    def tuan(self, d: date, so_ngay: int = 7, gio_nay: int | None = None) -> list[dict]:
+        """Mỗi việc chính: ngày đẹp nhất trong tuần tới. gio_nay: giờ hiện tại; giờ tốt của hôm nay đã qua thì tính từ mai."""
+        ngay_tuan, out, tu = [d + timedelta(days=i) for i in range(so_ngay)], [], tu_gio(gio_nay)
+        nay = self._chon_viec(d, tu)[0]
+
+        def con(v: str) -> bool:
+            g = self.gio_viec(v, d, tu)
+            return not (g and g["qua"])
         for v in dict.fromkeys(v for x in ngay_tuan for v in self.bo_viec(x)[0] if v not in VIEC_RANH):
-            tot = max((self.cham(v, x) for x in ngay_tuan if self.dung_duoc(v, x) or (x == d and v in nay)), key=lambda r: r["score"], default=None)
+            tot = max((self.cham(v, x) for x in ngay_tuan if (self.dung_duoc(v, x) and (x != d or con(v))) or (x == d and v in nay and con(v))),
+                      key=lambda r: r["score"], default=None)
             ten = self.loi(v, date.fromisoformat(tot["date"]) if tot else d)["ten"]
-            out.append({"key": v, "ten": ten, "ngay": self._ngay(v, tot) if tot and tot["score"] >= 52 else None})
+            out.append({"key": v, "ten": ten, "ngay": self._ngay(v, tot, tu if tot["date"] == d.isoformat() else 0) if tot and tot["score"] >= 52 else None})
         return sorted(out, key=lambda x: (x["ngay"] is None, -(x["ngay"] or {"diem": 0})["diem"]))
 
 

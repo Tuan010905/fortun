@@ -58,21 +58,21 @@ trai_bai:
     mo_ta: "Cách trải phổ biến hiện đại, hợp khi cần biết nên làm gì."
     vi_tri:
       - {de_hieu: "Vấn đề là gì", mau: "Cốt lõi của vấn đề là {y}.", ten: "Tình huống", y: "bản chất vấn đề"}
-      - {de_hieu: "Điều đang cản", mau: "Điều đang cản bạn là {y}.", ten: "Thử thách", y: "điều đang cản trở"}
+      - {de_hieu: "Điều đang cản", mau: "Điều đang cản bạn là {y}.", mau_thuan: "Chỗ cản không nặng. Lá này là {y}. Đó vốn là điều tốt, chỉ là lúc này chưa giúp được việc bạn hỏi.", mau_giua: "Chỗ vướng nằm ở {y}.", ten: "Thử thách", y: "điều đang cản trở"}
       - {de_hieu: "Nên làm gì", mau: "Hướng nên đi: {khuyen_thuong}", ten: "Lời khuyên", y: "hướng nên đi"}
   celtic:
     ten: "Thập tự Celtic — 10 lá (Waite, 1910)"
     mo_ta: "«Phương pháp bói Celtic cổ» trong Pictorial Key, Phần III §7 — Waite cho là hợp nhất để trả lời một câu hỏi cụ thể. Tên và ý nghĩa vị trí dịch sát sách."
     vi_tri:
       - {de_hieu: "Chuyện chính đang diễn ra", mau: "Chuyện chính đang bao trùm là {y}.", ten: "1. Bao phủ", en: "This covers him", y: "ảnh hưởng chung bao trùm người hỏi hay sự việc — bầu không khí mà mọi dòng chảy khác vận hành trong đó"}
-      - {de_hieu: "Điều đang cản bạn", mau: "Điều đang cản trở là {y}.", ten: "2. Cản ngang", en: "This crosses him", y: "bản chất trở ngại; nếu là lá tốt thì lực cản không đáng kể, hoặc điều tốt tự thân lại không sinh lợi trong việc này"}
-      - {de_hieu: "Điều bạn hướng tới", mau: "Điều bạn mong đạt được (tốt nhất có thể) là {y}.", ten: "3. Đội trên đầu", en: "This crowns him", y: "mục tiêu, lý tưởng của người hỏi; điều tốt nhất có thể đạt nhưng chưa thành hiện thực"}
+      - {de_hieu: "Điều đang cản bạn", mau: "Điều đang cản trở là {y}.", mau_thuan: "Chỗ cản không nặng. Lá này là {y}. Đó vốn là điều tốt, chỉ là lúc này chưa giúp được việc bạn hỏi.", mau_giua: "Chỗ vướng nằm ở {y}.", ten: "2. Cản ngang", en: "This crosses him", y: "bản chất trở ngại; nếu là lá tốt thì lực cản không đáng kể, hoặc điều tốt tự thân lại không sinh lợi trong việc này"}
+      - {de_hieu: "Điều bạn hướng tới", mau: "Kể cả khi thuận nhất, việc này vẫn còn {y}.", mau_thuan: "Tốt nhất có thể đạt được là {y}.", mau_giua: "Điều bạn đang nhắm tới là {y}.", ten: "3. Đội trên đầu", en: "This crowns him", y: "mục tiêu, lý tưởng của người hỏi; điều tốt nhất có thể đạt nhưng chưa thành hiện thực"}
       - {de_hieu: "Gốc rễ của chuyện", mau: "Gốc rễ, nền tảng của chuyện này là {y}.", ten: "4. Bên dưới", en: "This is beneath him", y: "nền tảng của sự việc — điều đã thành hiện thực và người hỏi đã nắm trong tay"}
       - {de_hieu: "Chuyện vừa qua", mau: "Ảnh hưởng vừa qua, đang dần hết là {y}.", ten: "5. Phía sau", en: "This is behind him", y: "ảnh hưởng vừa qua hoặc đang qua đi"}
       - {de_hieu: "Sắp tới", mau: "Ảnh hưởng sắp đến trong thời gian gần là {y}.", ten: "6. Phía trước", en: "This is before him", y: "ảnh hưởng sắp đến, sẽ tác động trong tương lai gần"}
       - {de_hieu: "Bạn đang thế nào", mau: "Thái độ, vị thế của chính bạn là {y}.", ten: "7. Bản thân", y: "vị thế, thái độ của người hỏi trong hoàn cảnh này"}
       - {de_hieu: "Người và hoàn cảnh xung quanh", mau: "Về người và hoàn cảnh xung quanh: {y}.", ten: "8. Nhà (môi trường)", y: "môi trường, các khuynh hướng xung quanh: vị trí trong đời, ảnh hưởng của bạn bè thân…"}
-      - {de_hieu: "Điều bạn mong hoặc sợ", mau: "Điều bạn mong (hoặc sợ) trong lòng: {y}.", ten: "9. Hy vọng và nỗi sợ", y: "điều người hỏi mong hoặc lo trong việc này"}
+      - {de_hieu: "Điều bạn mong hoặc sợ", mau: "Điều bạn sợ trong lòng là {y}.", mau_thuan: "Điều bạn mong trong lòng là {y}.", mau_giua: "Điều bạn vừa mong vừa ngại là {y}.", ten: "9. Hy vọng và nỗi sợ", y: "điều người hỏi mong hoặc lo trong việc này"}
       - {de_hieu: "Kết cục có khả năng", mau: "Kết cục có khả năng xảy ra là {y}.", ten: "10. Kết quả", y: "điều sẽ đến — kết cục do các ảnh hưởng của những lá khác đưa lại"}
     ghi_chu: "Waite: nếu lá 10 mơ hồ, có thể trải lại lấy lá 10 làm lá chủ; nếu lá 10 là lá hoàng gia, kết cục nằm trong tay người mà lá đó đại diện."
 
@@ -110,6 +110,23 @@ lap_lai:
     3: {4: ["thành công lớn", "great success"], 3: ["thanh thản", "serenity"], 2: ["an toàn", "safety"]}
     2: {4: ["hòa giải", "reconciliation"], 3: ["lo sợ", "apprehension"], 2: ["ngờ vực", "mistrust"]}
     1: {4: ["ô nhục", "dishonour"], 3: ["trác táng", "debauchery"], 2: ["kẻ thù", "enemies"]}
+
+# Sắc thái từng lá (đuôi r = ra ngược); lá không nằm trong hai danh sách này là lá khó. ForTun xếp theo nghĩa ngắn ở
+# tarot_de_hieu.yaml, cần chuyên gia duyệt. Dùng cho: lá tốt ở vị trí «cản» là cản nhẹ (Waite III §7, lá 2), mong hay sợ (lá 9), câu kết.
+sac_thai:
+  thuan: [m00, m01, m03, m04, m06, m07, m08, m10, m11, m14, m17, m19, m21, w01, w03, w04, w06, w08, w11, w12, w13, w14,
+          c01, c02, c03, c09, c10, c11, c12, c13, c14, s01, s06, p01, p03, p06, p08, p09, p10, p11, p12, p13, p14,
+          m15r, m18r, c04r, c05r, c07r, s03r, s08r, s09r, s10r, p05r]
+  giua: [m02, m05, m09, m12, m13, m20, w02, w07, w09, c06, c08, s04, s11, s12, s13, s14, p02, p04, p07,
+         m05r, m19r, m21r, w10r, s02r, s05r, s07r]
+
+# Câu kết theo lá quyết định của từng kiểu trải (la: thứ tự lá, tính từ 0): [chữ ngắn, câu trong «Tóm lại»]
+nghieng:
+  mot_la: {la: 0, nhan: "Lá này nghiêng về", thuan: ["Thuận", "Đây là lá thuận."], giua: ["Lưng chừng", "Lá này chưa nghiêng hẳn về tốt hay xấu."], kho: ["Khó", "Đây là lá nhắc cẩn thận."]}
+  ba_la: {la: 2, nhan: "Sắp tới nghiêng về", thuan: ["Thuận", "Lá sắp tới thuận, nên giữ hướng đang đi."], giua: ["Lưng chừng", "Lá sắp tới lưng chừng, nên thử ở mức nhỏ trước khi quyết."], kho: ["Khó", "Lá sắp tới khó, nên đừng đẩy nhanh."]}
+  lua_chon: {la: 1, nhan: "Chỗ cản", thuan: ["Nhẹ", ""], giua: ["Vừa", ""], kho: ["Nặng", ""]}
+  celtic: {la: 9, nhan: "Kết cục nghiêng về", thuan: ["Thuận", "Lá kết cục thuận, nên giữ hướng đang đi."], giua: ["Lưng chừng", "Lá kết cục lưng chừng, nên thử ở mức nhỏ trước khi quyết."], kho: ["Khó", "Lá kết cục khó, nên đổi cách làm trước khi đi tiếp."]}
+luu_y: "Chuyện tiền lớn, sức khỏe hoặc pháp lý thì quyết theo số liệu, bác sĩ hoặc luật sư, đừng quyết theo lá bài."
 
 # Gợi ý đọc tổng thể — quy ước phổ biến hiện đại (không có trong sách Waite), do hệ thống áp dụng.
 tong_the:

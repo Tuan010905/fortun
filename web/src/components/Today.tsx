@@ -143,7 +143,11 @@ export default function Today({
   useEffect(() => {
     let alive = true;
     setErr("");
-    api.today(birth, day, day === iso(new Date()) ? gio : undefined).then((x) => alive && setR(x)).catch((e) => alive && setErr(e.message));
+    const dungHomNay = day === iso(new Date());
+    // Đang xem một ngày khác thì lời luận nói «hôm đó», không nói «hôm nay»
+    const doiChu = (x: TodayReport): TodayReport => (dungHomNay ? x
+      : JSON.parse(JSON.stringify(x).replaceAll("hôm nay", "hôm đó").replaceAll("Hôm nay", "Hôm đó")));
+    api.today(birth, day, dungHomNay ? gio : undefined).then((x) => alive && setR(doiChu(x))).catch((e) => alive && setErr(e.message));
     return () => { alive = false; };
   }, [birth, day, gio]);
 
@@ -324,7 +328,7 @@ export default function Today({
       <section className="card p-5 grid gap-3" aria-label="Xem thêm về ngày này">
         {r.than_so && (
           <div className="text-sm rounded-lg p-2.5 border border-line">
-            <b>Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân {r.than_so.nam} ({r.than_so.nam_ten}).
+            <b>Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân số {r.than_so.nam}: {thuongDau(r.than_so.nam_ten)}.
           </div>
         )}
         <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>

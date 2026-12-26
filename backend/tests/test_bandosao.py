@@ -108,6 +108,11 @@ def test_ai_chat_gets_natal_summary(monkeypatch):
                                                    "natal_place": {"id": "ha_noi"}})
     assert r.status_code == 200
     assert captured["ban_do_sao"]["bo_ba"][2].startswith("Cung Mọc Cự Giải")
+    # chưa chọn nơi sinh: không được đoán Cung Mọc theo Hà Nội
+    captured.clear()
+    assert TestClient(app).post("/api/ai/chat", json={"birth": b, "message": "Cung Mọc của tôi nói gì?"}).status_code == 200
+    ba = captured["ban_do_sao"]["bo_ba"]
+    assert len(ba) == 3 and "chưa chọn nơi sinh" in ba[2] and not any(x.startswith("Cung Mọc") for x in ba)
 
 
 def test_goc_chieu_noi_rieng_tung_cap():
@@ -164,3 +169,19 @@ def test_nhom_bang_diem_thi_noi_du():
             bang += len(cao) > 1
         assert not any(t in p["vi"] for p in r["planets"] for t in ("thiên Vương", "hải Vương", "diêm Vương"))
     assert bang > 5
+
+
+def test_cum_hanh_tinh_co_it_nhat_hai_sao_rieng():
+    """Thiên Vương, Hải Vương, Diêm Vương đi chậm: cụm chỉ có một sao riêng thì cả lứa tuổi đều gần như thế."""
+    import random
+    from tuvi import bandosao_luan as bl
+    from tuvi.chart import Chart, ChartInput
+    r, dem = random.Random(4), 0
+    for _ in range(60):
+        x = Chart(ChartInput("A", "nam", r.randint(1965, 2008), r.randint(1, 12), r.randint(1, 28), hour=r.randint(0, 23)))
+        for t in bl.natal_tai(x.solar, x.inp.hour, 0, {"id": "ha_noi"}, "placidus")["overview"]:
+            if "hành tinh tụ ở" in t:
+                dem += 1
+                assert len([s for s in t.split("(")[1].split(")")[0].split(", ") if s not in ("Sao Thiên Vương", "Sao Hải Vương", "Sao Diêm Vương")]) >= 2, t
+    assert dem > 20
+
