@@ -11,7 +11,7 @@ from datetime import date
 
 from .analysis import DOMAIN_OF_CUNG, DOMAINS, Analyzer
 from .chart import Chart
-from .constants import CHI, m12
+from .constants import CHI, CUNG, m12
 from .schools import HOA_NAMES
 from .stars import STAR_INFO
 from .vanhan import luu_nguyet, luu_nhat, luu_nien, year_can_chi
@@ -220,7 +220,8 @@ class DiemNgay:
     def __init__(self, chart: Chart, year: int, month: int, leap: bool = False):
         self.chart = chart
         self.nam = luu_nien(chart, year)["stars"]
-        self.thang = next(m for m in luu_nguyet(chart, year) if m["month"] == month and m["leap"] == leap)["stars"]
+        mo = next(m for m in luu_nguyet(chart, year) if m["month"] == month and m["leap"] == leap)
+        self.thang, self.pos_thang = mo["stars"], mo["pos"]
         a = Analyzer(chart, _merge(_overlay(self.nam), _overlay(self.thang)))
         self.nen = [a.raw_score(p) for p in range(12)]
         self.giam = [0.75 if a.tuan_triet(p) else 1.0 for p in range(12)]
@@ -233,6 +234,11 @@ class DiemNgay:
     def _tho(self, pos: int, *cans: int) -> float:
         them = sum(STAR_INFO[h][3] * self.CHIEU.get(m12(p - pos), 0) for can in cans for h, _, p in self.tu_hoa(can))
         return self.nen[pos] + them * self.giam[pos]
+
+    def cung_thang(self, cung: str) -> int:
+        """Điểm cả tháng của một cung: cung xoay theo tháng và cung gốc cùng tên, đúng số ở «Vận tháng»."""
+        ps = (m12(self.pos_thang + CUNG.index(cung)), self.chart.pos_of_cung(cung))
+        return round(sum(Analyzer.quy_diem(self.nen[p], "month") for p in ps) / 2)
 
     def diem(self, can: int, pos: int) -> int:
         return Analyzer.quy_diem(self._tho(pos, can), "day")

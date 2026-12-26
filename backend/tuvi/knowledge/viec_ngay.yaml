@@ -183,3 +183,70 @@ gio_cung:
   Tử Tức: {hop: "Con cháu, việc sáng tạo", tranh: "La mắng, đổi ý giữa chừng", gio_lam: "Việc sáng tạo, nghĩ cái mới", khong_con: "Việc sáng tạo, việc riêng", tet: "Chơi với trẻ nhỏ"}
   Phu Thê: {hop: "Nhắn, gặp người thương", tranh: "Khơi lại chuyện cũ", doc_than: "Trò chuyện, làm quen", da_ket_hon: "Trò chuyện với bạn đời", tre: "Trò chuyện với bạn thân"}
   Huynh Đệ: {hop: "Gọi anh chị em, bạn thân", tranh: "Vay mượn trong nhà"}
+
+# Giờ dễ vướng nhất trong ngày rơi vào cung nào thì dặn đúng một việc làm được ngay lúc ấy (giờ nằm trong 7h–21h nên không dặn chuyện ngủ nghê).
+# ten: gọi chuyện ấy trong một hai chữ. Khóa khác: tet, tet_tre (mùng 1 tới mùng 3), hoc (người còn đi học), nghi (ngày nghỉ), còn lại như mục rieng của van_ngay.yaml.
+can_than:
+  Mệnh:
+    ten: chuyện của mình
+    chung: ["đang bực thì đừng quyết gì, hẹn sáng mai trả lời", "ai rủ thêm việc thì nói để xem lịch đã", "bị chê thì ghi lại, một giờ sau hãy đáp"]
+  Phụ Mẫu:
+    ten: giấy tờ, người trên
+    chung: ["giấy tờ gửi đi thì đọc lại tên, ngày và số tiền", "người trên nói nặng thì nghe hết, chiều tối hãy trả lời", "xin duyệt việc khó thì gửi bản tóm tắt trước, chưa gặp vội"]
+    khong_sep: ["giấy tờ nộp đi thì chụp lại một bản", "người lớn nói nặng thì nghe hết, hôm khác hãy nói lại", "điền đơn từ thì đọc lại tên và ngày sinh"]
+    nghi: ["người lớn trong nhà nói nặng thì nghe hết, tối hãy nói lại", "chưa ký hay gửi giấy tờ gì, để ngày làm việc"]
+    hoc: ["thầy cô hoặc bố mẹ nhắc thì nghe hết rồi hãy nói", "bài hoặc giấy tờ sắp nộp thì soát lại tên và ngày", "xin phép bố mẹ thì nói rõ đi đâu, mấy giờ về"]
+    tet: ["người lớn nói chưa vừa ý thì vâng cho qua"]
+  Phúc Đức:
+    ten: đầu óc
+    chung: ["đầu óc dễ nặng, nghỉ mười phút rồi hãy làm tiếp", "đừng mở tin xấu, đi bộ một vòng cho nhẹ đầu", "họ hàng nhờ việc thì nói rõ làm được tới đâu"]
+    tet: ["đi nhiều nhà quá thì mệt, ngồi nghỉ một lúc"]
+  Điền Trạch:
+    ten: nhà cửa
+    chung: ["ra khỏi nhà thì xem lại bếp, ổ điện và khóa cửa", "chưa khoan sửa hay dời đồ nặng trong giờ này", "ai rủ đặt cọc nhà đất thì xin xem giấy tờ trước"]
+    tre_nha: ["chơi trong nhà thì tránh ổ điện và đồ dễ vỡ", "dùng bếp hay dao kéo thì gọi người lớn"]
+    tet: ["đông khách thì để mắt tới bếp và hương nến"]
+  Quan Lộc:
+    ten: công việc
+    chung: ["đừng gửi bản chưa soát, lỗi nhỏ dễ bị hỏi lại", "việc giao miệng thì nhắn lại cho rõ hạn", "việc gấp chen ngang thì hỏi rõ ai chịu trách nhiệm"]
+    hoc: ["đọc lại đề một lượt trước khi làm và trước khi nộp", "bài đang vướng thì ghi lại để hỏi, đừng ngồi mãi một câu", "tắt thông báo điện thoại rồi hãy học"]
+    kinh_doanh: ["nhận đơn thì nhắn lại số lượng, giá và ngày giao", "khách đòi giảm thêm thì hẹn trả lời sau một giờ", "đơn gấp thì xin cọc trước rồi hãy làm"]
+    tim_viec: ["gửi hồ sơ thì soát lại tên công ty và số điện thoại", "nơi nào bắt đóng tiền trước thì bỏ qua"]
+    nghi_huu: ["việc nhờ người khác thì gọi hỏi lại cho chắc", "giấy tờ, thuốc men để đúng chỗ rồi hãy đi"]
+    nghi: ["việc cơ quan nhắn tới thì hẹn ngày làm việc trả lời", "đừng mở máy làm nốt, để đầu óc nghỉ"]
+    tet: ["ai hỏi chuyện làm ăn thì hẹn qua Tết"]
+    tet_tre: ["chưa cần học dồn, ghi lại bài phải làm là đủ"]
+  Nô Bộc:
+    ten: bạn bè
+    chung: ["ai nhờ đứng tên hay bảo lãnh thì từ chối", "chuyện riêng đừng kể ở chỗ đông người", "hẹn ai thì nhắn lại giờ và chỗ, dễ bị trễ"]
+    hoc: ["bạn rủ chơi thêm thì xem bài tập đã xong chưa", "chuyện riêng của bạn khác thì đừng kể lại", "cho bạn mượn vở, mượn đồ thì hẹn luôn ngày trả"]
+    tet: ["bạn ép rượu thì nói thẳng là còn phải lái xe"]
+    tet_tre: ["bạn rủ chơi ăn tiền thì từ chối"]
+  Thiên Di:
+    ten: đi lại
+    chung: ["đi đâu thì ra sớm mười lăm phút và chạy chậm lại", "xem lại giấy tờ, điện thoại trước khi rời chỗ", "bị chen, bị lấn đường thì nhường, kẻo to chuyện"]
+    tet: ["đã uống rượu bia thì gọi xe, đừng cầm lái"]
+    tet_tre: ["đi đâu cũng báo người lớn, đội mũ bảo hiểm"]
+  Tật Ách:
+    ten: sức khỏe
+    chung: ["đừng bỏ bữa hay bê nặng, mệt thì nghỉ", "ngồi lâu thì đứng dậy, uống nước, giãn cổ vai", "cầm dao kéo, đồ nóng thì chậm tay lại"]
+    tet: ["rượu bia nhấp môi thôi, ăn chậm lại"]
+    tet_tre: ["ăn vừa thôi, bớt bánh kẹo và nước ngọt"]
+  Tài Bạch:
+    ten: tiền bạc
+    chung: ["chuyển tiền thì đọc lại tên và số tài khoản", "ai hỏi vay thì hẹn trả lời hôm khác", "món ngoài danh sách thì để ba ngày nữa hãy mua"]
+    hoc: ["đừng cho bạn mượn tiền trong giờ này", "đang muốn mua gì trên mạng thì để tối mai hãy đặt"]
+    tet: ["ai rủ chơi ăn tiền thì từ chối"]
+  Tử Tức:
+    ten: con cháu
+    chung: ["trẻ nhỏ thì để mắt lúc ngoài đường và gần nước", "con cháu quấy thì nhắc ngắn, đừng la", "việc đang làm dở thì lưu lại rồi hãy sửa tiếp"]
+    khong_con: ["việc riêng thì lưu một bản dự phòng rồi hãy sửa", "bị chê việc đang làm thì ghi lại, mai hãy sửa", "chưa hứa ngày giao cho việc riêng"]
+  Phu Thê:
+    ten: tình cảm
+    chung: ["chuyện cũ đừng khơi lại, nhắn tin cũng giữ lời", "chưa rõ ý thì gọi hỏi, đừng đoán qua tin nhắn", "đang giận thì dừng lại, sau bữa tối hãy nói"]
+    doc_than: ["chờ tin nhắn thì làm việc khác, đừng nhắn dồn", "người mới quen hỏi vay tiền thì dừng lại", "đùa vừa thôi, người mới quen dễ hiểu sai"]
+  Huynh Đệ:
+    ten: anh chị em
+    chung: ["vay mượn với người nhà thì ghi lại số tiền", "hai bên giận nhau thì đừng đứng giữa phân xử", "việc chung thì nói rõ ai lo phần nào"]
+    tre_anh_em: ["giận nhau với anh chị em thì ra chỗ khác một lúc", "đồ dùng chung thì hỏi trước khi lấy"]
+    hoc: ["cho anh chị em mượn đồ thì hẹn luôn ngày trả", "anh chị em trêu thì cười cho qua, đừng cãi lại"]

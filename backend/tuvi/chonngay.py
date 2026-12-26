@@ -73,6 +73,9 @@ PURPOSES = {
     "don_nha": {"label": "Dọn nhà, sửa chữa nhỏ", "cung": ["Điền Trạch", "Tật Ách"], "nho": True,
                 "good": {"Trừ", "Mãn", "Bình", "Phá", "Bế"}, "bad": set()},
 }
+# cung chủ của việc lớn -> tên mảng ở «Vận tháng»: tháng ấy mảng này yếu thì việc lớn không gọi là «nên»
+MANG_THANG = {"Quan Lộc": "công việc", "Tài Bạch": "tiền bạc", "Phu Thê": "tình cảm", "Điền Trạch": "nhà cửa"}
+THANG_YEU = 45
 VIEC_NHO = [k for k, v in PURPOSES.items() if v.get("nho")]      # việc hằng ngày, còn lại là việc lớn
 KY_CAN = {0: "ngày can Giáp kiêng xuất tiền"}
 KY_CHI = {5: "ngày Tỵ kiêng đi xa", 9: "ngày Dậu kiêng họp khách", 11: "ngày Hợi kiêng cưới gả"}
@@ -92,9 +95,11 @@ def ngay_am(n: int) -> str:
 
 
 def tiet_month_chi(d: date) -> int:
-    """Chi của tháng theo tiết khí (tháng Dần bắt đầu từ Lập Xuân, kinh độ Mặt Trời 315°)."""
+    """Chi của tháng theo tiết khí (tháng Dần bắt đầu từ Lập Xuân, kinh độ Mặt Trời 315°).
+    Ngày giao tiết tính trọn vào tháng mới dù tiết tới lúc nào trong ngày, nên hôm ấy lặp lại trực hôm trước
+    (Hiệp Kỷ Biện Phương Thư quyển 4: «mỗi tháng giao tiết thì hai ngày liền cùng một trực»)."""
     tz = default_tz(d.year)
-    jd = jd_from_date(d.day, d.month, d.year) - tz / 24  # giữa trưa giờ địa phương
+    jd = jd_from_date(d.day, d.month, d.year) + 0.5 - tz / 24  # hết ngày, giờ địa phương
     deg = math.degrees(_sun_longitude(jd)) % 360
     return (2 + int(((deg - 315) % 360) // 30)) % 12
 
@@ -153,8 +158,8 @@ def khung_gio(viec: str | None, d: date, hc=None) -> tuple[int, ...]:
 
 def hen_duoc(r: dict) -> bool:
     """Ngày đáng để hẹn tới hoặc gọi là tốt nhất: vận riêng không thấp, không xung tuổi, không phải ngày kiêng khởi sự
-    hay ngày cổ thư dặn tránh đúng việc ấy."""
-    return not (r["van_rieng_thap"] or r["xung"] or r["kieng"])
+    hay ngày cổ thư dặn tránh đúng việc ấy, và việc lớn thì không nằm trong tháng yếu về mảng ấy."""
+    return not (r["van_rieng_thap"] or r["xung"] or r["kieng"] or r["thang_yeu"])
 
 
 def ket_luan(r: dict) -> str:
@@ -246,7 +251,8 @@ class Picker:
         if t["nguyet_ky"]:
             s += ghi(w["nguyet_ky"], f"{ngay_am(t['lunar'].day)} âm lịch là ngày Nguyệt Kỵ — nên tránh khởi sự.", "ngày Nguyệt Kỵ")
 
-        people, van_rieng, xung_tuoi = [], [], False
+        people, van_rieng, xung_tuoi, thang_yeu = [], [], False, False
+        lon, mang = not nho or self.p.get("lon", False), MANG_THANG.get(self.p["cung"][0])
         for c, lr in zip(self.charts, self.lich):
             name = c.inp.name or "Bạn"
             ps = 0.0
@@ -288,6 +294,10 @@ class Picker:
                 if abs(diem - 50) >= 10 and not any(f"cung {cung}" in x["ngan"] for x in pr):
                     ghi((diem - 50) * CUNG_CHU, f"Cung {cung} (cung chủ việc này) của {name} ngày này {muc_cung(diem)} ({diem}/100).",
                         f"cung {cung} đang {muc_cung(diem)}", pr)
+            if dn and lon and mang and (dt := dn.cung_thang(self.p["cung"][0])) < THANG_YEU:
+                thang_yeu = True
+                ghi(-3, f"Cả tháng {t['lunar'].month} âm lịch, mảng {mang} của {name} yếu ({dt}/100 ở «Vận tháng»), nên việc lớn để sang tháng thì hơn.",
+                    f"{mang} cả tháng này yếu", pr)
             ms = lr.diem_thang(t["lunar"])
             if ms is not None:
                 ps += (ms - 50) * 0.1
@@ -304,19 +314,19 @@ class Picker:
             elif hoa == {"Hóa Lộc"} and not xung_tuoi:
                 score = max(score, CHO)
         low = bool(van_rieng) and min(van_rieng) < PERSONAL_FLOOR      # việc nào cũng vậy: không gọi là ngày tốt nhất, không hẹn vào
-        if low and not nho:
+        if low and lon:
             score = min(score, LOW_PERSONAL_CAP)
         # Tam Nương, Nguyệt Kỵ kiêng khởi sự, đi xa, buôn bán, ký kết; Bành Tổ bách kỵ dặn tránh đúng việc này:
         # buộc phải làm thì vẫn được, nhưng không gọi là «nên»
-        kieng = ky_rieng or ((t["tam_nuong"] or t["nguyet_ky"]) and (not nho or self.p.get("lon", False)))
-        if kieng:
+        kieng = ky_rieng or ((t["tam_nuong"] or t["nguyet_ky"]) and lon)
+        if kieng or thang_yeu or (xung_tuoi and lon):
             score = min(score, NEN - 1)
         lun = t["lunar"]
         return {
             "date": d.isoformat(), "weekday": THU[d.weekday()],
             "lunar": f"{lun.day}/{lun.month}{' nhuận' if lun.leap else ''}", "can_chi": f"{CAN[t['can']]} {CHI[t['chi']]}",
             "than": t["than"], "hoang_dao": t["hoang_dao"], "truc": t["truc"], "score": score,
-            "hard_bad": not nho and (xung_tuoi or t["tam_nuong"]), "kieng": kieng, "xung": xung_tuoi,
+            "hard_bad": not nho and (xung_tuoi or t["tam_nuong"]), "kieng": kieng, "thang_yeu": thang_yeu, "xung": xung_tuoi,
             "reasons": reasons, "people": people,
             "van_rieng": min(van_rieng) if van_rieng else None, "van_rieng_thap": low,
             "le": ten_ngay(d), "vuong": vuong(self.viec, d, self.hc),

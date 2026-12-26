@@ -2,6 +2,7 @@
 
 - Điểm từng việc là điểm của «Chọn ngày» (chonngay.Picker), nên hai màn hình luôn cùng một kết luận.
 - Vận giờ: cung của giờ đếm thuận từ cung lưu nhật (giờ Tý ở ngay cung ấy), can giờ theo ngũ thử độn; đã đối chiếu với thư viện iztro.
+  Giờ đi vào cung có Hóa Kỵ của ngày thì hạ một bậc, có Hóa Lộc của ngày thì nâng một bậc.
 - Ngày nghỉ và ngày Tết: việc không làm được thì không nêu, cũng không bảo chờ tới ngày ấy (ngaynghi.vuong).
 - Câu chữ ở knowledge/viec_ngay.yaml.
 """
@@ -12,12 +13,12 @@ import re
 from datetime import date, timedelta
 
 from .chart import Chart
-from .chonngay import HOANG_DAO, HY_THAN, KHONG_CO_SEP, PURPOSES, LichRieng, Picker, hen_duoc, ket_luan, khung_gio, pick_days, than_of
+from .chonngay import HOANG_DAO, HY_THAN, KHONG_CO_SEP, PURPOSES, VIEC_NHO, LichRieng, Picker, hen_duoc, ket_luan, khung_gio, pick_days, than_of
 from .combos import Context
 from .constants import CHI, GIO_KHUNG, m12
 from .forecast import LUC_XUNG
 from .interpret import kb
-from .ngaynghi import BUON_BAN, mua_tet, mung_mot, ngay_nghi, vuong
+from .ngaynghi import BUON_BAN, mua_tet, mung_mot, ngay_nghi, ten_le, vuong
 
 THU_NGAN = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
 GIO_THUC = range(3, 12)                                       # 5h–23h
@@ -117,6 +118,7 @@ class ViecNgay:
         self._chon: dict = {}
         self._loi: dict = {}
         self._tot: dict = {}
+        self._hon: dict = {}
 
     # -------- phần tính
     def cham(self, viec: str, d: date) -> dict:
@@ -146,13 +148,17 @@ class ViecNgay:
         if d not in self._gio:
             day, t, dn = self.lr.ngay(d)
             out = []
+            hoa = {h: p for h, _, p in dn.tu_hoa(t["can"])} if day else {}
+            loc, ky = hoa.get("Hóa Lộc"), hoa.get("Hóa Kỵ")
             for h in GIO_THUC if day else ():
                 pos = m12(day["pos"] + h)
                 hd, xung = than_of(t["chi"], h) in HOANG_DAO, LUC_XUNG[h] == self.chart.year_chi
                 diem = dn.diem_gio(t["can"], (t["can"] % 5 * 2 + h) % 10, pos) + (6 if hd else -4) - (14 if xung else 0)
+                tone = -1 if diem < 40 else 1 if diem >= 56 else 0
+                if loc != ky:
+                    tone = max(-1, min(1, tone + (pos == loc) - (pos == ky)))
                 out.append({"h": h, "chi": CHI[h], "khung": GIO_KHUNG[h], "cung": self.chart.palaces[pos].name, "pos": pos,
-                            "hoang_dao": hd, "xung": xung, "diem": max(5, min(95, diem)),
-                            "tone": -1 if xung or diem < 40 else 1 if diem >= 56 else 0})
+                            "hoang_dao": hd, "xung": xung, "diem": max(5, min(95, diem)), "tone": -1 if xung else tone})
             self._gio[d] = out
         return self._gio[d]
 
@@ -168,7 +174,7 @@ class ViecNgay:
         if not ung:
             return None
         g = max(con or ung, key=lambda g: (g["tone"] >= 0, g["h"] not in da_dung, g["hoang_dao"], g["diem"] + (8 if g["cung"] in cung else 0)))
-        return {"h": g["h"], "chi": g["chi"], "khung": g["khung"], "hoang_dao": g["hoang_dao"], "qua": not con}
+        return {"h": g["h"], "chi": g["chi"], "khung": g["khung"], "hoang_dao": g["hoang_dao"], "qua": not con, "kem": g["tone"] < 0}
 
     def xuat_hanh(self, d: date, tu: int = 0) -> dict | None:
         """Ba ngày Tết: giờ ra khỏi nhà hợp nhất với người này, và hướng Hỷ thần của ngày."""
@@ -181,12 +187,14 @@ class ViecNgay:
         return self.lam_duoc(viec, d) and ket_luan(r) != "cho" and hen_duoc(r)
 
     def _ngay_tot(self, viec: str, d: date) -> dict | None:
-        """Chờ tới ngày nào: ngày khá nhất trong 7 ngày tới (từ 55 điểm); cả tuần không có thì ngày đầu tiên đạt trong 30 ngày;
-        vẫn không có thì ngày khá nhất trong 30 ngày, miễn là hơn hôm nay rõ rệt."""
+        """Chờ tới ngày nào: ngày khá nhất trong 7 ngày tới (từ 55 điểm); cả tuần không có thì ngày đầu tiên đạt trong hạn chờ;
+        vẫn không có thì ngày khá nhất trong hạn ấy, miễn là hơn hôm nay rõ rệt. Hạn chờ phải thực tế: việc thường ngày không ai chờ
+        quá một tuần, khoản chi lớn hai tuần, việc lớn một tháng."""
         if (viec, d) in self._tot:
             return self._tot[viec, d]
         dat, kha, trong_tet = [], [], mua_tet(d) == "tet"
-        for i in range(1, 31):
+        p = PURPOSES[viec]
+        for i in range(1, (14 if p.get("lon") else 7 if p.get("nho") else 30) + 1):
             x = d + timedelta(days=i)
             if i > 7 and dat:
                 break
@@ -199,6 +207,21 @@ class ViecNgay:
         ung = dat or [r for r in kha if r["score"] >= self.cham(viec, d)["score"] + 10]
         self._tot[viec, d] = max(ung, key=lambda r: r["score"]) if ung else None
         return self._tot[viec, d]
+
+    def hop_hon(self, viec: str, d: date) -> dict | None:
+        """Trong 7 ngày kể từ hôm nay có ngày nào hợp việc này hơn hẳn (từ 5 điểm) không."""
+        if (viec, d) not in self._hon:
+            tet = mua_tet(d) == "tet"
+            ung = [self.cham(viec, x) for x in (d + timedelta(days=i) for i in range(1, 7)) if (tet or mua_tet(x) != "tet") and self.dung_duoc(viec, x)]
+            r = max(ung, key=lambda r: r["score"], default=None)
+            self._hon[viec, d] = r if r and r["score"] >= self.cham(viec, d)["score"] + 5 else None
+        return self._hon[viec, d]
+
+    def dinh(self, viec: str, d: date) -> bool:
+        """Ngày hợp nhất cho việc này trong khoảng sáu ngày trước tới sáu ngày sau: mỗi đợt chỉ có một ngày như vậy."""
+        nay = self.cham(viec, d)["score"]
+        return self.hop_hon(viec, d) is None and not any(
+            self.cham(viec, x)["score"] >= nay and self.dung_duoc(viec, x) for x in (d - timedelta(days=i) for i in range(1, 7)))
 
     def den_hen(self, viec: str, d: date) -> bool:
         """Mấy hôm trước đã bảo chờ việc này tới đúng hôm nay: tới ngày thì phải nhắc lại."""
@@ -250,13 +273,15 @@ class ViecNgay:
             hen = {v for v in chinh if self.den_hen(v, d)}
 
             def xep(v: str):
-                return v not in hen, v not in chinh, -self.cham(v, d)["score"]
-            nen = sorted((v for v in ket if ket[v] == "nen" or v in hen), key=xep)
+                return v not in hen, v not in chinh, self.hop_hon(v, d) is not None, -self.cham(v, d)["score"]
+            # việc phụ (dọn nhà, học thêm…) thì chỉ nêu vào đúng ngày hợp nhất của đợt, để không ngày nào cũng rủ
+            nen = sorted((v for v in ket if v in hen or (ket[v] == "nen" and (v in chinh or self.dinh(v, d)))), key=xep)
             toi_da = max(3, len(hen))       # việc tới hẹn thì nêu hết
             nen = [v for v in nen if v in chinh][:toi_da] + [v for v in nen if v not in chinh][:1 if any(v in chinh for v in nen) else 2]
             nen, noi = nen[:toi_da], bool(nen)
-            if not nen:                     # không việc nào thật nổi: nêu một việc khá nhất, miễn là không dưới trung bình
-                nen = sorted((v for v in ket if ket[v] == "duoc" and self.cham(v, d)["score"] >= 50 and not self.cham(v, d)["kieng"]), key=xep)[:1]
+            if not nen:                     # không việc nào thật nổi: chỉ nêu một việc nhỏ khá nhất, không rủ làm việc lớn
+                nen = sorted((v for v in ket if ket[v] == "duoc" and self.cham(v, d)["score"] >= 50 and v in VIEC_NHO
+                              and not PURPOSES[v].get("lon") and not self.cham(v, d)["kieng"]), key=xep)[:1]
             gio: dict[str, dict | None] = {}
             for v in sorted(nen, key=lambda v: len(self._khung(v, d))):      # việc ít khung giờ thì chọn trước
                 gio[v] = self.chon_gio(v, d, tu, tuple(g["h"] for g in gio.values() if g))
@@ -271,7 +296,8 @@ class ViecNgay:
         vi = " và ".join(x["ngan"] for x in ly_do) or "không có điểm nào thật nổi"
         return {"key": viec, "ten": loi["ten"], "goi": loi["goi"], "ket": ket, "diem": r["score"],
                 "gio": gio, "lam": cau[(d.toordinal() // 2) % len(cau)],
-                "vi": vi[:1].upper() + vi[1:], "ngay": self.ngay_hop_hon(viec, d) if ket == "cho" else None}
+                "vi": vi[:1].upper() + vi[1:], "ngay": self.ngay_hop_hon(viec, d) if ket == "cho" else None,
+                "hon": self._ngay(viec, r) if ket != "cho" and (r := self.hop_hon(viec, d)) else None}
 
     def viec(self, d: date, gio_nay: int | None = None) -> dict:
         """Việc nên làm (tối đa 3, trừ khi nhiều việc cùng tới hẹn), việc nên chờ (tối đa 3), còn lại. gio_nay: giờ hiện tại khi xem đúng hôm nay."""
@@ -287,8 +313,10 @@ class ViecNgay:
             xau = [x for x in self.cham(v, d)["reasons"] if x["tone"] < 0]
             vi = min(xau, key=lambda x: (not re.search(r" kiêng |Tam Nương|Nguyệt Kỵ", x["ngan"]), x["w"]), default=None)
             return f"{goi(v)} ({vi['ngan']})" if vi else goi(v)
-        return {"nen": [{**self._viec(v, d, gio[v]), "hen": v in hen} for v in nen], "noi": noi, "can": self._can(d, ket),
-                "cho": [{**self._viec(v, d, self.chon_gio(v, d, tu)), "hen": False} for v in cho],
+        chinh = self.bo_viec(d)[0]
+        return {"nen": [{**self._viec(v, d, gio[v]), "hen": v in hen, "dinh": self.dinh(v, d), "chinh": v in chinh and v not in VIEC_RANH} for v in nen], "noi": noi, "can": self._can(d, ket),
+                "cho": [{**self._viec(v, d, self.chon_gio(v, d, tu)), "hen": False, "dinh": False, "chinh": True} for v in cho],
+                "can_than": self.can_than(d, tu, {g["h"] for g in gio.values() if g}),
                 "duoc": [goi(v) for v in ket if ket[v] == "duoc" and v not in nen and not self.cham(v, d)["kieng"]],
                 "kem": [goi_kem(v) for v in ket if v not in cho and "cho" in self.loi(v, d)
                         and (ket[v] == "cho" or (ket[v] == "duoc" and self.cham(v, d)["kieng"]))],
@@ -305,6 +333,27 @@ class ViecNgay:
         nang = min(dem, key=dem.get, default="")
         return nang if nang.startswith(("trực ", "ngày hắc đạo", "ngày Tam Nương", "ngày Nguyệt Kỵ")) else ""
 
+    def can_than(self, d: date, tu: int = 0, da_dung: set[int] | None = None) -> dict | None:
+        """Giờ dễ vướng nhất trong ngày (7h–21h) và đúng một việc nên để ý lúc ấy: giờ đi vào cung có Hóa Kỵ của ngày trước, rồi tới giờ yếu nhất.
+        da_dung: giờ đã gợi ý cho một việc thì không đem ra cảnh báo nữa."""
+        day, t, dn = self.lr.ngay(d)
+        bang, hc = kb()["viec_ngay"]["can_than"], self.hoan_canh(d)
+        bo = {"Tài Bạch", "Phu Thê", "Tử Tức"} if hc.tre else set()
+        ung = [g for g in self.cac_gio(d) if g["tone"] < 0 and 4 <= g["h"] <= 10 and g["cung"] not in bo and g["h"] not in (da_dung or ())]
+        ung = [g for g in ung if g["h"] >= tu] or ung
+        if not ung:
+            return None
+        ky = next((p for h, _, p in dn.tu_hoa(t["can"]) if h == "Hóa Kỵ"), None)
+        g = min(ung, key=lambda g: (g["pos"] != ky, g["diem"]))
+        b = bang[g["cung"]]
+        tet, nghi = mua_tet(d) == "tet", ngay_nghi(d) and not (hc.viec in BUON_BAN and not ten_le(d))
+        rieng = hc.cau_rieng(g["cung"])
+        k = next((x for x, on in (("tet_tre", tet and hc.tre), ("tet", tet and not hc.tre), ("hoc", hc.hoc), ("nghi", nghi), (rieng, True)) if on and x in b), "chung")
+        return {"khung": g["khung"], "chi": g["chi"], "cung": g["cung"], "pos": g["pos"], "qua": g["h"] < tu, "ten": b["ten"],
+                "lam": b[k][d.toordinal() % len(b[k])],
+                "vi": "giờ xung tuổi bạn" if g["xung"] else f"vận giờ đi vào cung {g['cung']}, nơi có Hóa Kỵ của ngày" if g["pos"] == ky
+                      else f"vận giờ đi vào cung {g['cung']} đang yếu"}
+
     def gio(self, d: date, viec: dict, gio_nay: int | None = None) -> list[dict]:
         """Các giờ trong ngày kèm nhãn ngắn: hợp dùng cho việc gì, giờ kém thì tránh gì."""
         bang, hc = kb()["viec_ngay"]["gio_cung"], self.hoan_canh(d)
@@ -317,7 +366,7 @@ class ViecNgay:
                                            ("doc_than", hc.doi in ("doc_than", "ly_hon")), ("da_ket_hon", hc.doi == "da_ket_hon"), ("khong_con", hc.con is False),
                                            ("khong_sep", hc.viec in KHONG_CO_SEP or hc.tuoi >= 60)) if on and x in b), b["hop"])
             out.append({**{x: g[x] for x in ("chi", "khung", "cung", "pos", "tone", "hoang_dao", "xung")},
-                        "nhan": b["tranh"] if g["tone"] < 0 else hop,
+                        "nhan": b["tranh"] if g["tone"] < 0 else hop, "tranh": g["tone"] < 0,
                         "viec": [x["goi"] for x in viec["nen"] if x["gio"] and x["gio"]["h"] == g["h"]],
                         "now": gio_nay is not None and g["h"] == tu, "qua": g["h"] < tu})
         return out

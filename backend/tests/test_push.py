@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import api.main as m  # noqa: E402
 from api import push  # noqa: E402
 from tuvi.chart import Chart, ChartInput  # noqa: E402
-from tuvi.nhac import loi_nhac  # noqa: E402
+from tuvi.nhac import DAI, loi_nhac  # noqa: E402
 
 BIRTH = {"name": "Thử", "gender": "nam", "year": 1990, "month": 5, "day": 15, "hour": 8}
 SUB = {"endpoint": "https://web.push.apple.com/QGabc123", "keys": {"p256dh": "BPk" + "a" * 84, "auth": "x" * 22}}
@@ -29,9 +29,9 @@ def test_vapid_key_is_valid_p256_point():
 def test_morning_message_is_short_and_specific():
     c = Chart(ChartInput("Thử", "nam", 1990, 5, 15, hour=8))
     msg = loi_nhac(c, date(2026, 10, 12))   # 12/10/2026: Tam Nương
-    assert msg["title"] == "Thử, Thứ Hai 12/10: bình thường, 50/100" and len(msg["body"]) <= 210 and msg["url"] == "/?tab=hom_nay"
-    # nói việc cụ thể: việc gì, giờ nào, việc nào chờ tới ngày nào
-    assert re.match(r"(Nên|Khá nhất hôm nay): .+ \(\d+h–\d+h\)", msg["body"]) and re.search(r"Nên chờ: .+ \(tới (T\d|CN) \d\d/\d\d\)", msg["body"])
+    assert msg["title"] == "T2 12/10: ngày Tam Nương, chưa nên việc lớn" and len(msg["body"]) <= DAI and msg["url"] == "/?tab=hom_nay"
+    # nói việc cụ thể: việc nào chờ tới ngày nào, giờ nào cần để ý chuyện gì
+    assert re.search(r"Nên chờ: .+ tới (T\d|CN) \d\d/\d\d", msg["body"]) and re.search(r"\d+h–\d+h để ý .+: .+\.", msg["body"])
 
 
 def test_subscribe_status_test_unsubscribe(monkeypatch):
@@ -45,7 +45,7 @@ def test_subscribe_status_test_unsubscribe(monkeypatch):
     sent = []
     monkeypatch.setattr(push, "send", lambda row, msg: sent.append(msg) or True)
     assert c.post("/api/push/test", json={"endpoint": SUB["endpoint"]}).status_code == 200
-    assert sent and "/100" in sent[0]["title"] and sent[0]["body"]
+    assert sent and re.match(r".*(T\d|CN|Tết|Giao thừa)", sent[0]["title"]) and sent[0]["body"]
     c.post("/api/push/unsubscribe", json={"endpoint": SUB["endpoint"]})
     assert c.post("/api/push/status", json={"endpoint": SUB["endpoint"]}).json()["on"] is False
 

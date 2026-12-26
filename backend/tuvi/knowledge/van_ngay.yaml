@@ -1,75 +1,88 @@
 # Vận ngày. ForTun tự viết, dựa trên nghĩa truyền thống của sao và cung (nguồn đối chiếu: docs/KIEM_DUYET.md).
-# cung: vận ngày đi vào cung gốc nào thì chuyện gì nổi lên. thuan / binh / giu: việc nên làm theo mức của cung hôm đó.
+# cung: vận ngày đi vào cung gốc nào thì chuyện gì nổi lên. y: [khi thuận, khi vướng] điều dễ xảy ra, phải là việc nhìn thấy được.
+# thuan / binh / giu: việc nên làm theo mức của cung hôm đó. loc, ky: sao nào hóa Lộc, hóa Kỵ vào cung nào thì nên làm gì.
 cung:
   Mệnh:
     o: Bản thân bạn
     ngan: "bản thân"
+    y: ["Lời bạn nói dễ được nghe, việc tự quyết dễ trúng", "Dễ bực và quyết vội, quyết xong hay phải làm lại"]
     thuan: ["Tự đứng ra nói điều mình muốn, hôm nay lời bạn có sức nặng", "Bắt đầu việc riêng bạn vẫn để dành cho lúc có hứng", "Nhận lời xuất hiện hoặc phát biểu nếu có người mời"]
     binh: ["Chọn một việc của riêng mình và làm xong trước buổi trưa", "Dọn lại lịch cá nhân, bỏ bớt một việc không còn cần"]
-    giu: ["Đừng quyết chuyện của mình lúc đang bực, để qua một đêm", "Làm ít việc hơn thường ngày và làm cho chắc", "Bớt giải thích về mình, để kết quả nói thay"]
+    giu: ["Đừng quyết chuyện của mình lúc đang bực, để qua một đêm", "Bỏ bớt một cuộc hẹn, giữ sức cho việc phải xong hôm nay", "Lời mời mới thì hẹn mai trả lời, hôm nay dễ gật vội"]
   Phụ Mẫu:
     o: Cha mẹ, cấp trên, giấy tờ
     ngan: "cha mẹ, cấp trên"
+    y: ["Giấy tờ, xin phép và chuyện với người trên dễ xuôi", "Giấy tờ dễ sai hoặc bị trả lại, nói với người trên dễ lệch ý"]
     thuan: ["Xin ý kiến sếp hoặc người đi trước, dễ được gật đầu", "Nộp hồ sơ, xin chữ ký, làm nốt thủ tục đang treo", "Báo tin vui về nhà hoặc hẹn ngày về thăm"]
     binh: ["Trả lời dứt điểm một email hoặc giấy tờ còn nợ cấp trên", "Hỏi lại yêu cầu của sếp trước khi bắt tay làm"]
     giu: ["Đọc lại giấy tờ hai lượt trước khi ký hoặc bấm gửi", "Sếp hoặc cha mẹ nói nặng thì nghe hết, hẹn trả lời sau", "Xin duyệt việc khó thì dời sang hôm khác"]
   Phúc Đức:
     o: Tâm trạng, họ hàng
     ngan: "tâm trạng"
-    thuan: ["Làm điều khiến bạn thấy nhẹ lòng, sức sẽ về nhanh", "Giúp một người mà không cần họ trả lại", "Hỏi chuyện một người họ hàng lâu chưa gặp"]
+    y: ["Đầu óc nhẹ, dễ có tin vui từ họ hàng", "Dễ lo nghĩ, ngủ kém hoặc bận lòng chuyện họ hàng"]
+    thuan: ["Dành một giờ cho sở thích riêng, sức sẽ về nhanh", "Giúp một người mà không cần họ trả lại", "Hỏi chuyện một người họ hàng lâu chưa gặp"]
     binh: ["Để trống ba mươi phút không điện thoại", "Viết ra ba điều đang làm bạn bận lòng"]
     giu: ["Đầu óc dễ nặng, ngủ sớm và đừng đọc tin xấu buổi tối", "Đừng ôm việc họ hàng vượt quá sức mình", "Nói điều đang lo với một người bạn tin"]
   Điền Trạch:
     o: Nhà cửa, chỗ ở
     ngan: "nhà cửa"
+    y: ["Dễ mua được món ưng cho nhà, việc nhà cửa dễ xong", "Trong nhà dễ có món hỏng hoặc phát sinh tiền sửa"]
     thuan: ["Sửa hoặc mua món đồ nhà đang cần, dễ được món ưng", "Đi xem nhà, xem phòng hoặc bàn chuyện thuê mướn", "Mời người thân ăn bữa cơm ở nhà"]
     binh: ["Dọn một góc nhà, bỏ những thứ cả năm không dùng", "Gom hóa đơn, hợp đồng nhà vào một chỗ"]
     giu: ["Chưa nên đặt cọc nhà đất, hỏi thêm về pháp lý", "Trước khi ra khỏi nhà, xem lại khóa cửa, bếp và ổ điện", "Việc sửa nhà nên chốt giá bằng tin nhắn trước khi làm"]
   Quan Lộc:
     o: Công việc
     ngan: "công việc"
+    y: ["Việc dễ ra kết quả và được ghi nhận", "Việc dễ trễ, bị hỏi lại hoặc phải làm lại"]
     thuan: ["Đưa việc quan trọng nhất lên làm đầu ngày", "Trình bày ý tưởng hoặc báo kết quả cho người quyết định", "Nhận phần việc khó, hôm nay dễ được ghi nhận"]
     binh: ["Làm cho xong một việc dở trước khi nhận việc mới", "Chốt lại thời hạn với người đang chờ bạn"]
     giu: ["Kiểm tra kỹ trước khi gửi, lỗi nhỏ hôm nay dễ bị soi", "Chưa nên nói chuyện nghỉ việc hay đòi quyền lợi", "Việc gấp thì hỏi rõ ai chịu trách nhiệm rồi hãy làm"]
   Nô Bộc:
     o: Bạn bè, đồng nghiệp
     ngan: "bạn bè"
+    y: ["Bạn bè, đồng nghiệp dễ nhận lời giúp", "Người quen dễ trễ hẹn hoặc kéo bạn vào chuyện của họ"]
     thuan: ["Rủ người làm cùng, việc chung hôm nay chạy tốt", "Nhắn người bạn có thể giúp bạn mở lối", "Giao bớt việc cho người bạn tin"]
     binh: ["Cảm ơn hoặc trả ơn một người đã giúp bạn", "Làm chung với ai thì nói rõ ai lo phần nào"]
     giu: ["Chuyện riêng đừng kể ở nơi đông người", "Đừng bảo lãnh hay đứng tên hộ ai hôm nay", "Việc giao cho người khác thì tự kiểm tra lại một lượt"]
   Thiên Di:
     o: Ra ngoài, đi lại
     ngan: "đi lại"
+    y: ["Ra ngoài dễ gặp người hữu ích, đi lại suôn sẻ", "Đi lại dễ trễ giờ, kẹt đường hoặc quên đồ"]
     thuan: ["Đi gặp trực tiếp thay vì nhắn tin", "Ra ngoài nhiều hơn, dễ gặp người hợp chuyện", "Đặt vé hoặc chốt lịch cho chuyến đi sắp tới"]
     binh: ["Gộp các việc phải ra ngoài vào một lượt", "Đổi chỗ ngồi làm việc cho đầu óc thoáng hơn"]
     giu: ["Ra đường sớm hơn mười lăm phút, chạy xe chậm lại", "Mang đủ giấy tờ và sạc pin trước khi đi xa", "Người mới quen rủ làm ăn thì chỉ nghe, chưa nhận lời"]
   Tật Ách:
     o: Sức khỏe
     ngan: "sức khỏe"
+    y: ["Người khỏe hơn mọi hôm, hợp tập luyện và đi khám", "Dễ mệt, đau đầu hoặc đau bụng vặt"]
     thuan: ["Tập một buổi vừa sức, hôm nay cơ thể dễ theo", "Đặt lịch khám hoặc đi khám nếu còn trễ hẹn", "Bắt đầu lại nếp ngủ đúng giờ từ tối nay"]
     binh: ["Uống đủ nước và đứng dậy sau mỗi giờ ngồi", "Ăn một bữa nhạt và nhiều rau hơn thường ngày"]
     giu: ["Bớt một việc và về nghỉ sớm hơn mọi hôm", "Người có gì lạ thì đi khám, đừng tự đoán bệnh", "Tránh rượu bia, tránh vận động quá sức"]
   Tài Bạch:
     o: Tiền bạc
     ngan: "tiền bạc"
+    y: ["Dễ có tiền vào hoặc mua được giá tốt", "Dễ mất tiền vặt, chuyển nhầm hoặc tiền về chậm"]
     thuan: ["Gửi báo giá, nhắc nợ hoặc chốt khoản thu đang chờ", "Tiền về thì cất riêng một phần ngay trong ngày", "Mặc cả hoặc xin ưu đãi, hôm nay dễ được nhận lời"]
     binh: ["Ghi lại mọi khoản chi trong hôm nay", "Trả một khoản nợ nhỏ cho nhẹ đầu"]
     giu: ["Khoản chi ngoài kế hoạch thì chờ thêm ba ngày", "Không cho vay và không góp vốn hôm nay", "Kiểm tra lại số tài khoản trước khi chuyển tiền"]
   Tử Tức:
     o: Con cháu, việc bạn đang gây dựng
     ngan: "con cháu, việc riêng"
+    y: ["Con cháu dễ nghe lời, việc đang gây dựng dễ tiến thêm", "Con cháu dễ quấy, việc đang gây dựng dễ hỏng một khâu"]
     thuan: ["Dành một giờ cho dự án riêng, dễ ra ý hay", "Chơi hoặc học cùng con cháu, chúng dễ mở lòng", "Đưa sản phẩm hoặc bài viết của bạn cho người khác xem"]
     binh: ["Hỏi con cháu một câu về ngày của chúng rồi nghe hết", "Ghi lại bước tiếp theo của việc bạn đang gây dựng"]
     giu: ["Đừng la mắng lúc nóng, nói lại sau bữa tối", "Dự án riêng thì sửa lỗi cũ, chưa thêm phần mới", "Để mắt tới trẻ nhỏ khi ra ngoài hoặc gần nước"]
   Phu Thê:
     o: Tình cảm
     ngan: "tình cảm"
+    y: ["Hai người dễ nói chuyện, chuyện khó nói hôm nay nhẹ hơn", "Dễ hiểu lầm hoặc giận nhau vì chuyện nhỏ"]
     thuan: ["Nói một lời khen cụ thể với người bạn thương", "Hẹn một buổi đi chơi hoặc nhận lời gặp mặt", "Bàn chuyện chung, hôm nay hai bên dễ nghe nhau"]
     binh: ["Hỏi thăm người ấy rồi nghe hết, chưa cần khuyên", "Cùng làm một việc nhỏ, nấu ăn hoặc đi bộ"]
     giu: ["Chuyện cũ đừng khơi lại, để hôm khác hãy nói", "Có gì chưa rõ thì hỏi thẳng, đừng tự đoán", "Đang giận thì đừng nhắn tin dài"]
   Huynh Đệ:
     o: Anh chị em, bạn thân
     ngan: "anh chị em"
+    y: ["Anh chị em, bạn thân dễ đồng lòng, nhờ là được", "Dễ vướng chuyện tiền hoặc trách nhau với người thân"]
     thuan: ["Nhờ anh chị em hoặc bạn thân một việc cụ thể", "Hẹn gặp người bạn lâu rồi chưa ngồi cùng", "Bàn việc làm chung, hôm nay dễ đồng lòng"]
     binh: ["Nhắn hỏi thăm một người anh chị em", "Trả món đồ hoặc khoản tiền còn mượn của bạn"]
     giu: ["Việc chung với người thân thì nói rõ ai lo phần nào", "Đừng đứng giữa phân xử chuyện của người khác", "Vay mượn trong nhà nên ghi lại, dù số tiền nhỏ"]
@@ -78,24 +91,22 @@ cung:
 # Hóa Kỵ của ngày: sao nào vướng thì vướng kiểu ấy (y), rơi vào cung nào thì giữ chuyện ấy (cung).
 ky:
   Thái Dương:
-    y: dễ bỏ công mà ít được ghi nhận, hoặc chạm chuyện thể diện
     cung:
-      Mệnh: "Đừng cố chứng tỏ mình đúng, làm vừa sức thôi"
+      Mệnh: "Ai góp ý thì ghi lại, một giờ sau hãy trả lời"
       Phụ Mẫu: "Với cha hoặc sếp nam, nói ngắn và giữ thể diện cho họ"
-      Phúc Đức: "Đừng nhận thêm việc chỉ vì ngại từ chối"
+      Phúc Đức: "Họ hàng, bạn bè nhờ việc thì nói rõ làm được tới đâu"
       Điền Trạch: "Việc nhà chia ra mỗi người một phần, đừng lo hết một mình"
       Quan Lộc: "Ghi lại phần việc mình đã làm, kẻo công thành của người khác"
       Nô Bộc: "Giúp bạn bè thì nói rõ giúp tới đâu"
-      Thiên Di: "Ra ngoài tránh tranh hơn thua, nhất là chỗ đông người"
+      Thiên Di: "Bị chen hàng, bị lấn đường thì nhường, kẻo to chuyện"
       Tật Ách: "Cho mắt nghỉ, tránh nắng gắt và đừng thức khuya"
       Tài Bạch: "Đừng trả tiền thay người khác vì sĩ diện"
       Tử Tức: "Đừng so con mình với con người ta, khen trước rồi hãy góp ý"
       Phu Thê: "Đừng kể công, nói điều mình cần thì dễ được nghe hơn"
       Huynh Đệ: "Đừng nhận phần nặng rồi trách, hãy chia việc từ đầu"
   Thái Âm:
-    y: dễ nghĩ ngợi, nhạy cảm và khó giữ tiền trong tay
     cung:
-      Mệnh: "Buồn vu vơ thì ra ngoài đi bộ, đừng nằm nghĩ một mình"
+      Mệnh: "Buồn vu vơ thì đi bộ hai mươi phút, đừng nằm nghĩ một mình"
       Phụ Mẫu: "Hỏi thăm mẹ hoặc người nữ lớn tuổi, nghe nhiều hơn khuyên"
       Phúc Đức: "Tắt màn hình sớm, đầu óc cần một đêm ngủ đủ"
       Điền Trạch: "Kiểm tra chỗ dột, đường nước và tiền thuê, tiền góp nhà"
@@ -108,7 +119,6 @@ ky:
       Phu Thê: "Người ấy im lặng chưa chắc là giận, hỏi nhẹ một câu"
       Huynh Đệ: "Chuyện tiền với chị em gái nên nói thẳng từ đầu"
   Liêm Trinh:
-    y: dễ vướng quy định, giấy tờ hoặc nóng lên vì tự ái
     cung:
       Mệnh: "Thấy tự ái nổi lên thì dừng lại, trả lời sau một giờ"
       Phụ Mẫu: "Giấy tờ nộp cơ quan phải đúng mẫu, thiếu một chữ cũng dễ bị trả"
@@ -123,7 +133,6 @@ ky:
       Phu Thê: "Đừng ghen qua tin nhắn, gặp mặt rồi hãy nói"
       Huynh Đệ: "Đừng ký thay hay đứng tên hộ người nhà"
   Cự Môn:
-    y: lời nói dễ bị hiểu sai, chuyện nhỏ thành chuyện to
     cung:
       Mệnh: "Nói ít lại một nửa, điều quan trọng thì viết ra"
       Phụ Mẫu: "Đừng cãi lý với cha mẹ hoặc sếp, hẹn lúc khác nói tiếp"
@@ -138,11 +147,10 @@ ky:
       Phu Thê: "Câu dễ gây tổn thương thì đừng nói, dù chỉ là đùa"
       Huynh Đệ: "Đừng truyền lời giữa anh chị em, để họ nói với nhau"
   Thiên Cơ:
-    y: nghĩ quá nhiều, hay đổi ý và dễ tính sai một bước
     cung:
       Mệnh: "Đã quyết thì làm, đừng đổi kế hoạch quá một lần"
       Phụ Mẫu: "Hỏi sếp cho rõ thay vì tự suy ra ý của họ"
-      Phúc Đức: "Lo điều gì thì viết ra, việc nào chưa tới thì gạch đi"
+      Phúc Đức: "Viết ba điều đang lo ra giấy, việc nào tuần này chưa tới thì gạch"
       Điền Trạch: "Chưa vội dời đồ, đổi nhà hay sửa lớn hôm nay"
       Quan Lộc: "Kiểm tra lại con số và lịch hẹn trước khi gửi"
       Nô Bộc: "Đừng đổi hẹn sát giờ, đã đổi thì báo cả nhóm"
@@ -153,7 +161,6 @@ ky:
       Phu Thê: "Đừng thử lòng hay đoán ý, nói thẳng điều mình muốn"
       Huynh Đệ: "Việc chung chưa rõ thì chốt lại từng bước trước khi làm"
   Văn Khúc:
-    y: lời hứa miệng, giấy tay và cảm xúc nhất thời dễ gây rắc rối
     cung:
       Mệnh: "Đừng hứa khi đang vui, hẹn hôm sau trả lời"
       Phụ Mẫu: "Lời dặn miệng của sếp nên xin xác nhận bằng tin nhắn"
@@ -168,9 +175,8 @@ ky:
       Phu Thê: "Lời ngọt chưa đủ, hãy làm một việc nhỏ cho người ấy"
       Huynh Đệ: "Mượn trả trong nhà nên nhắn lại một dòng cho rõ"
   Thiên Đồng:
-    y: người dễ mệt, mất vui và muốn buông việc giữa chừng
     cung:
-      Mệnh: "Chọn một việc phải xong, còn lại cho phép mình chậm"
+      Mệnh: "Làm xong một việc trước mười một giờ, phần còn lại dời được thì dời"
       Phụ Mẫu: "Người lớn hay hờn hôm nay, chịu khó nhường một câu"
       Phúc Đức: "Nghỉ cho ra nghỉ, đừng vừa nằm vừa lướt điện thoại"
       Điền Trạch: "Nhà bừa làm bạn mệt thêm, dọn đúng mười lăm phút"
@@ -183,7 +189,6 @@ ky:
       Phu Thê: "Đừng để người kia đoán, nói mình đang mệt"
       Huynh Đệ: "Rủ rê mà bạn không muốn đi thì nói thật"
   Văn Xương:
-    y: chữ nghĩa dễ sai sót, từ giấy tờ, tin nhắn tới bài thi
     cung:
       Mệnh: "Đọc lại mọi thứ mang tên bạn trước khi gửi đi"
       Phụ Mẫu: "Hồ sơ, đơn từ nhờ một người khác soát lại"
@@ -198,7 +203,6 @@ ky:
       Phu Thê: "Chuyện khó nói thì gặp mặt, viết ra dễ bị hiểu lạnh"
       Huynh Đệ: "Giấy tờ chung với người nhà, mỗi người giữ một bản"
   Vũ Khúc:
-    y: tiền dễ kẹt, còn lời nói thì dễ cứng
     cung:
       Mệnh: "Mềm giọng một chút, đúng mà gắt thì cũng khó được việc"
       Phụ Mẫu: "Chuyện tiền với cha mẹ hoặc sếp thì để hôm khác nói"
@@ -213,29 +217,27 @@ ky:
       Phu Thê: "Bàn chuyện tiền thì cầm sổ ra tính, đừng trách nhau"
       Huynh Đệ: "Góp vốn với người thân thì chưa chốt hôm nay"
   Tham Lang:
-    y: dễ ham, dễ quá đà và hứa với quá nhiều người
     cung:
-      Mệnh: "Chỉ chọn một điều mình muốn nhất, bỏ bớt phần còn lại"
+      Mệnh: "Đang muốn mua hay đăng ký gì mới thì để ba ngày nữa"
       Phụ Mẫu: "Đừng hứa với sếp điều mình chưa chắc làm được"
-      Phúc Đức: "Cuộc vui nên có giờ về"
+      Phúc Đức: "Đi chơi thì đặt sẵn giờ về trước mười giờ rưỡi tối"
       Điền Trạch: "Đừng rinh thêm đồ về nhà chỉ vì đang giảm giá"
       Quan Lộc: "Đừng ôm hai ba việc mới cùng lúc"
       Nô Bộc: "Bữa nhậu bàn chuyện làm ăn thì đừng chốt tại bàn"
       Thiên Di: "Lời mời mới lạ và hấp dẫn thì hẹn hôm sau trả lời"
       Tật Ách: "Dừng ăn khi vừa no, tránh rượu bia và đồ ngọt"
       Tài Bạch: "Tránh cờ bạc, lướt sóng và những lời mời lãi cao"
-      Tử Tức: "Đừng chiều theo mọi đòi hỏi, giữ điều đã thống nhất"
+      Tử Tức: "Con cháu đòi thêm đồ thì giữ đúng điều đã hẹn từ trước"
       Phu Thê: "Giữ khoảng cách với người ngoài, tránh để hiểu lầm"
       Huynh Đệ: "Đừng theo phong trào của bạn thân khi chưa tính kỹ"
 
 # Hóa Lộc của ngày: sao nào mang lộc thì thuận kiểu ấy (y), rơi vào cung nào thì tận dụng chuyện ấy (cung).
 loc:
   Liêm Trinh:
-    y: khéo giao thiệp, được lòng người và việc chính danh thì dễ xong
     cung:
       Mệnh: "Chăm chút vẻ ngoài rồi đi gặp người, dễ có thiện cảm"
       Phụ Mẫu: "Làm thủ tục hành chính, dễ gặp người chịu hướng dẫn"
-      Phúc Đức: "Làm điều bạn say mê, hôm nay có lửa hơn thường ngày"
+      Phúc Đức: "Dành buổi tối cho môn bạn mê, hôm nay có hứng hơn mọi hôm"
       Điền Trạch: "Trang trí lại chỗ ở, nhà sáng ra là người cũng vui"
       Quan Lộc: "Xin việc cần quyền hoặc cần sự tin cậy, dễ được giao"
       Nô Bộc: "Đứng ra kết nối hai người bạn quen"
@@ -246,7 +248,6 @@ loc:
       Phu Thê: "Làm mới buổi hẹn, đổi chỗ quen bằng nơi chưa từng tới"
       Huynh Đệ: "Rủ anh chị em làm chung một việc có luật chơi rõ"
   Thiên Cơ:
-    y: đầu óc nhanh, nhiều ý và đổi cách làm thì có lợi
     cung:
       Mệnh: "Ý nảy ra thì ghi ngay, hôm nay có ý dùng được"
       Phụ Mẫu: "Đề xuất cách làm mới với sếp, kèm một ví dụ nhỏ"
@@ -261,7 +262,6 @@ loc:
       Phu Thê: "Cùng lên kế hoạch cho một chuyến đi hay một mục tiêu"
       Huynh Đệ: "Hỏi anh chị em cách họ đã xử lý chuyện tương tự"
   Thiên Đồng:
-    y: lòng nhẹ, dễ được chiều và gặp chuyện vui nhỏ
     cung:
       Mệnh: "Tự thưởng cho mình một điều nhỏ, bạn đáng được nghỉ"
       Phụ Mẫu: "Ăn cùng cha mẹ hoặc mang chút quà cho người lớn"
@@ -276,7 +276,6 @@ loc:
       Phu Thê: "Chiều nhau một chút, hôm nay nói ngọt rất được việc"
       Huynh Đệ: "Rủ bạn thân ngồi cà phê, không cần có việc"
   Thái Âm:
-    y: hợp tích lũy, chăm chút và được người nữ giúp
     cung:
       Mệnh: "Chăm sóc da, tóc, quần áo, hôm nay dễ thấy đẹp"
       Phụ Mẫu: "Gọi cho mẹ hoặc hỏi ý một chị lớn ở chỗ làm"
@@ -291,7 +290,6 @@ loc:
       Phu Thê: "Một cử chỉ dịu dàng hôm nay đáng giá hơn quà"
       Huynh Đệ: "Nhắn hỏi thăm chị hoặc em gái"
   Tham Lang:
-    y: khéo xã giao, nhiều lời mời và tài lẻ có chỗ dùng
     cung:
       Mệnh: "Khoe một tài lẻ của bạn, hôm nay có người để ý"
       Phụ Mẫu: "Mời sếp hoặc người lớn ly trà, câu chuyện sẽ cởi mở"
@@ -306,7 +304,6 @@ loc:
       Phu Thê: "Ăn diện cho buổi hẹn, người ấy sẽ để ý"
       Huynh Đệ: "Rủ cả hội làm một việc vui có ích"
   Vũ Khúc:
-    y: làm bao nhiêu được bấy nhiêu, chuyện tiền dứt khoát thì xong
     cung:
       Mệnh: "Đặt một chỉ tiêu rõ cho hôm nay và làm cho đạt"
       Phụ Mẫu: "Trình bày với sếp bằng con số, dễ được duyệt"
@@ -321,7 +318,6 @@ loc:
       Phu Thê: "Bàn chuyện tiền chung hôm nay dễ ra kết quả"
       Huynh Đệ: "Chia tiền, chia việc với người nhà cho xong"
   Thái Dương:
-    y: càng công khai càng thuận, được tiếng và có người nam giúp
     cung:
       Mệnh: "Nhận phần đứng ra trước, hôm nay bạn dễ được tin"
       Phụ Mẫu: "Nhờ cha hoặc sếp nam nói giúp một tiếng"
@@ -336,7 +332,6 @@ loc:
       Phu Thê: "Giới thiệu người ấy với bạn bè hoặc gia đình"
       Huynh Đệ: "Nhờ anh em trai một việc cần sức hoặc cần quen biết"
   Cự Môn:
-    y: nói đâu trúng đó, hợp thương lượng và thuyết phục
     cung:
       Mệnh: "Điều vẫn ngại nói thì nói hôm nay, bình tĩnh là được"
       Phụ Mẫu: "Trình bày nguyện vọng với cha mẹ hoặc sếp"
@@ -351,7 +346,6 @@ loc:
       Phu Thê: "Nói rõ điều bạn mong ở người ấy, hôm nay dễ được nghe"
       Huynh Đệ: "Ngồi lại nói cho xong chuyện còn vướng với anh chị em"
   Thiên Lương:
-    y: có người lớn hoặc người có chuyên môn che chở
     cung:
       Mệnh: "Hỏi người có kinh nghiệm trước khi tự mò"
       Phụ Mẫu: "Nhờ người lớn đứng ra nói giúp, việc sẽ nhẹ"
@@ -366,7 +360,6 @@ loc:
       Phu Thê: "Có người lớn vun vào, đưa người ấy về nhà chơi"
       Huynh Đệ: "Anh chị lớn có thể đỡ bạn một tay, cứ mở lời"
   Phá Quân:
-    y: bỏ cái cũ thì được cái mới, càng dám đổi càng có lợi
     cung:
       Mệnh: "Bỏ một thói quen cũ ngay hôm nay"
       Phụ Mẫu: "Xin sửa lại quy định đã lỗi thời, dễ được nghe"
@@ -387,6 +380,7 @@ rieng:
     cung: Quan Lộc
     o: Học hành
     ngan: "học hành"
+    y: ["Học dễ vào, làm bài trôi hơn mọi hôm", "Dễ đọc nhầm đề, sót câu hoặc mất tập trung"]
     thuan: ["Học phần khó nhất trước, hôm nay dễ vào", "Giơ tay phát biểu hoặc hỏi thầy cô điều còn vướng", "Làm bài tập nhóm, dễ hiểu bài hơn học một mình", "Ôn lại rồi tự giảng thành lời của mình"]
     binh: ["Làm xong bài hôm nay trước khi mở điện thoại", "Soạn sách vở cho ngày mai từ buổi tối"]
     giu: ["Đọc lại đề hai lượt trước khi làm", "Bài sai thì sửa kỹ, chưa chạy sang bài mới", "Khó tập trung thì học từng chặng hai mươi lăm phút", "Để điện thoại ở phòng khác khi học bài"]
@@ -396,6 +390,7 @@ rieng:
     cung: Tài Bạch
     o: Tiền bạc
     ngan: "tiền bạc"
+    y: ["Dễ có thêm khoản nhỏ hoặc mua được đồ rẻ", "Dễ tiêu quá tay, hoặc cho mượn rồi khó đòi"]
     thuan: ["Hỏi lịch học bổng, trợ cấp hoặc việc làm thêm", "Để dành một khoản nhỏ ngay khi có tiền", "Bán lại sách vở, đồ cũ không dùng"]
     binh: ["Ghi lại các khoản chi trong tuần", "Nấu ăn ở nhà một bữa thay vì gọi đồ"]
     giu: ["Đừng cho bạn mượn phần tiền học", "Tránh mua trả góp và nạp tiền vào trò chơi", "Việc nhẹ lương cao thì bỏ qua, kẻo bị lừa"]
@@ -403,6 +398,7 @@ rieng:
     cung: Điền Trạch
     o: Nhà cửa, góc học tập
     ngan: "nhà cửa"
+    y: ["Ở nhà dễ chịu, xin phép bố mẹ dễ được", "Dễ bị nhắc chuyện bừa bộn hoặc lỡ làm hỏng đồ"]
     thuan: ["Dọn góc học tập cho gọn, học sẽ vào hơn", "Phụ bố mẹ một việc nhà, không khí vui hẳn", "Trồng hoặc chăm một chậu cây"]
     binh: ["Gấp quần áo, xếp lại sách vở", "Ăn cơm cùng cả nhà, để điện thoại sang bên"]
     giu: ["Khóa cửa, tắt bếp trước khi ra khỏi nhà", "Đồ của người khác trong nhà thì hỏi trước khi dùng", "Nhà đang căng thì phụ một việc, đừng cãi thêm"]
@@ -410,6 +406,7 @@ rieng:
     cung: Huynh Đệ
     o: Anh chị em, bạn thân
     ngan: "anh chị em"
+    y: ["Anh chị em, bạn thân dễ rủ, chơi với nhau vui", "Dễ cãi nhau vì đồ dùng hoặc trò chơi"]
     thuan: ["Rủ anh chị em hoặc bạn thân ra ngoài vận động", "Nhờ anh chị chỉ cho một bài khó", "Hẹn bạn thân làm chung một việc nhỏ"]
     binh: ["Chia sẻ một món đồ với anh chị em", "Nhắn hỏi thăm một người bạn thân"]
     giu: ["Đang bực thì ra ngoài một lát, đừng to tiếng", "Chuyện của anh chị em thì để họ tự kể", "Mượn đồ của ai thì trả đúng hẹn"]
@@ -418,6 +415,7 @@ rieng:
     sua: true
     o: Công việc
     ngan: "công việc"
+    y: ["Khách dễ gật đầu, đơn dễ chốt", "Đơn dễ trễ, khách dễ đổi ý hoặc trả lại"]
     thuan: ["Đưa việc ra tiền nhất lên làm đầu ngày", "Trình bày sản phẩm cho người quyết định mua", "Nhận đơn khó nếu giá xứng đáng, dễ được khách nhớ"]
     binh: ["Làm cho xong một đơn dở trước khi nhận đơn mới", "Chốt lại thời hạn với khách đang chờ bạn"]
     giu: ["Kiểm hàng kỹ trước khi giao, lỗi nhỏ hôm nay dễ bị soi", "Chưa nên đổi giá hay đổi chính sách hôm nay", "Đơn gấp thì chốt tiền và hạn giao bằng tin nhắn rồi hãy làm"]
@@ -427,6 +425,7 @@ rieng:
     cung: Quan Lộc
     o: Tìm việc
     ngan: "tìm việc"
+    y: ["Hồ sơ dễ được để ý, dễ có người gọi lại", "Nơi tuyển dễ trả lời chậm, hồ sơ dễ thiếu giấy"]
     thuan: ["Nộp hồ sơ vào chỗ bạn thích nhất trước", "Gọi lại nơi đã phỏng vấn để hỏi kết quả", "Viết thẳng cho người phụ trách nhóm, không chỉ gửi qua trang tuyển dụng"]
     binh: ["Sửa lại ba dòng đầu của hồ sơ", "Tìm hiểu kỹ một công ty trước khi nộp"]
     giu: ["Nộp ít nơi thôi nhưng sửa hồ sơ cho từng nơi", "Chưa vội nhận lời, xin một ngày suy nghĩ", "Chuẩn bị giấy tờ, bằng cấp còn thiếu"]
@@ -440,6 +439,7 @@ rieng:
     cung: Quan Lộc
     o: Việc bạn đang lo
     ngan: "việc đang lo"
+    y: ["Việc bạn đang lo dễ xong, nhờ ai cũng tiện", "Việc nhờ người khác dễ chậm hoặc sai ý"]
     thuan: ["Nhận một việc vừa sức ở hội nhóm, khu phố", "Truyền lại cho con cháu một nghề, một mẹo bạn rành", "Làm cho xong việc vẫn hẹn lần lữa", "Đứng ra bàn chuyện chung, mọi người dễ nghe"]
     binh: ["Sắp lại giấy tờ, sổ sách quan trọng vào một chỗ", "Làm vừa phải, nghỉ trước khi thấy mệt"]
     giu: ["Việc nhờ quá sức thì từ chối khéo", "Chưa nhận giữ tiền hay sổ sách hộ hội nhóm", "Giấy tờ khó hiểu thì nhờ con cháu đọc cùng", "Chuyện cũ ở cơ quan thì nghe rồi thôi"]
@@ -447,6 +447,7 @@ rieng:
     cung: Phụ Mẫu
     o: Người lớn, giấy tờ
     ngan: "người lớn, giấy tờ"
+    y: ["Giấy tờ dễ xuôi, người lớn trong nhà dễ đồng ý", "Giấy tờ dễ sai hoặc bị trả lại, nói với người lớn dễ lệch ý"]
     thuan: ["Nộp hồ sơ, xin chữ ký, làm nốt thủ tục đang treo", "Xin ý kiến một người đi trước, dễ được chỉ tận tình", "Báo tin vui về nhà hoặc hẹn ngày về thăm"]
     binh: ["Làm dứt điểm một giấy tờ còn nợ", "Kiểm tra hạn của giấy tờ tùy thân, bảo hiểm"]
     giu: ["Đọc lại giấy tờ hai lượt trước khi ký hoặc bấm gửi", "Người lớn nói nặng thì nghe hết, hẹn trả lời sau", "Thủ tục khó thì dời sang hôm khác"]
@@ -460,16 +461,18 @@ rieng:
     cung: Phu Thê
     o: Tình cảm
     ngan: "tình cảm"
+    y: ["Dễ gặp hoặc trò chuyện được với người hợp ý", "Dễ hiểu lầm người mình để ý, hoặc buồn vì chờ tin"]
     thuan: ["Rủ người bạn để ý đi uống nước, nói luôn ngày giờ", "Đăng ký một lớp học hoặc câu lạc bộ có người mới", "Nhận lời gặp mặt nếu có người hẹn"]
     binh: ["Hỏi thăm một người lâu rồi không nói chuyện", "Dành buổi tối cho mình, làm điều mình thích"]
     giu: ["Chưa vội nói tình cảm, giữ câu chuyện nhẹ thôi", "Đang buồn thì đừng nhắn tin lúc khuya", "Ai làm bạn phải đoán mãi thì bớt chờ"]
     loc: {Liêm Trinh: "Ăn mặc chỉn chu rồi đến chỗ đông người, bạn dễ được để ý", Thiên Cơ: "Bắt chuyện bằng một câu hỏi về thứ người ấy thích", Thiên Đồng: "Nhắn một câu hỏi thăm nhẹ nhàng, dễ được đáp lại", Thái Âm: "Đi dạo hoặc cà phê vào chiều tối, câu chuyện sẽ dễ mở", Tham Lang: "Nhận lời cuộc vui có người mới, duyên dễ đến từ đó", Vũ Khúc: "Thích ai thì rủ gặp thẳng, đừng vòng vo", Thái Dương: "Nhờ bạn bè giới thiệu, nói rõ bạn muốn gặp người thế nào", Cự Môn: "Gọi điện thay vì nhắn tin, giọng nói hôm nay có duyên", Thiên Lương: "Người lớn mai mối thì cứ gặp thử một lần", Phá Quân: "Đổi một thói quen cũ, đến chỗ mới, dễ gặp người hợp"}
-    ky: {Thái Dương: "Đừng cố gây ấn tượng, cứ là mình thì dễ chịu hơn", Thái Âm: "Thấy buồn về đêm thì ngủ sớm, chuyện tình cảm để sáng mai nghĩ", Liêm Trinh: "Người chưa dứt chuyện cũ thì đừng vội dính vào", Cự Môn: "Đùa vừa thôi, người mới quen dễ hiểu sai", Thiên Cơ: "Người ta trả lời chậm thì thôi, đừng suy đoán", Văn Khúc: "Lời ngọt trên mạng thì nghe vậy, chưa gặp đừng tin", Thiên Đồng: "Đang buồn thì gặp bạn bè, đừng nhận lời yêu cho có", Văn Xương: "Đọc lại tin nhắn trước khi gửi cho người bạn thích", Vũ Khúc: "Ai mới quen đã hỏi vay tiền thì dừng lại", Tham Lang: "Đừng thả thính nhiều người cùng lúc"}
+    ky: {Thái Dương: "Mới quen thì hỏi chuyện người ta trước, đừng khoe mình", Thái Âm: "Thấy buồn về đêm thì ngủ sớm, chuyện tình cảm để sáng mai nghĩ", Liêm Trinh: "Người chưa dứt chuyện cũ thì đừng vội dính vào", Cự Môn: "Đùa vừa thôi, người mới quen dễ hiểu sai", Thiên Cơ: "Người ta trả lời chậm thì thôi, đừng suy đoán", Văn Khúc: "Lời ngọt trên mạng thì nghe vậy, chưa gặp đừng tin", Thiên Đồng: "Đang buồn thì gặp bạn bè, đừng nhận lời yêu cho có", Văn Xương: "Đọc lại tin nhắn trước khi gửi cho người bạn thích", Vũ Khúc: "Ai mới quen đã hỏi vay tiền thì dừng lại", Tham Lang: "Đừng thả thính nhiều người cùng lúc"}
   ket_hon:
     cung: Phu Thê
     sua: true
     o: Bạn đời
     ngan: "bạn đời"
+    y: ["Hai vợ chồng dễ nói chuyện, chuyện khó nói nhẹ hơn", "Dễ giận nhau vì chuyện nhỏ trong nhà"]
     thuan: ["Nói một lời khen cụ thể với bạn đời", "Rủ bạn đời ra ngoài ăn một bữa, chỉ hai người", "Bàn chuyện chung, hôm nay hai bên dễ nghe nhau"]
     binh: ["Hỏi bạn đời hôm nay thế nào rồi nghe hết, chưa cần khuyên", "Cùng làm một việc nhà, nấu ăn hoặc đi bộ"]
     giu: ["Chuyện cũ đừng khơi lại, để hôm khác hãy nói", "Có gì chưa rõ thì hỏi thẳng, đừng tự đoán", "Đang giận thì đừng nhắn tin dài, về nhà hãy nói"]
@@ -479,29 +482,33 @@ rieng:
     cung: Tử Tức
     o: Việc bạn đang gây dựng
     ngan: "việc riêng"
+    y: ["Việc riêng bạn đang gây dựng dễ tiến thêm", "Việc riêng dễ hỏng một khâu, phải làm lại"]
     thuan: ["Dành một giờ cho việc riêng, dễ ra ý hay", "Cho một người xem thử thứ bạn đang làm", "Dạy lại một điều cho người nhỏ tuổi hơn"]
     binh: ["Ghi lại bước tiếp theo của việc bạn đang gây dựng", "Xem lại ghi chú cũ, nhặt một ý còn dùng được"]
-    giu: ["Sửa lỗi cũ trước, chưa thêm phần mới", "Bỏ bớt một món trong danh sách việc riêng", "Với người nhỏ tuổi thì nhắc nhẹ, đừng gắt"]
+    giu: ["Sửa lỗi cũ trước, chưa thêm phần mới", "Việc riêng quá sức thì dời hạn, báo sớm cho người đang chờ", "Với người nhỏ tuổi thì nhắc nhẹ, đừng gắt"]
     loc: {Liêm Trinh: "Đưa việc riêng cho một người có uy tín xem", Thiên Cơ: "Thử một cách làm khác cho việc bạn đang gây dựng", Thiên Đồng: "Làm thứ bạn thấy vui, hôm nay ý đến nhẹ nhàng", Thái Âm: "Trau chuốt phần nhìn của sản phẩm hoặc bài viết", Tham Lang: "Quay, viết hoặc vẽ một thứ rồi đăng lên", Vũ Khúc: "Tính xem việc riêng có thể ra tiền từ đâu", Thái Dương: "Cho nhiều người xem thứ bạn làm, dễ được khen", Cự Môn: "Kể ý tưởng cho một người nghe, nói ra sẽ rõ hơn", Thiên Lương: "Nhờ người đi trước góp ý cho việc bạn đang làm", Phá Quân: "Mạnh dạn làm lại phần hỏng, đừng vá nữa"}
-    ky: {Thái Dương: "Đừng so việc của mình với người khác trên mạng", Thái Âm: "Chưa có hứng thì dọn bàn, đừng ép mình sáng tạo", Liêm Trinh: "Dùng ảnh, nhạc của người khác thì xin phép trước", Cự Môn: "Đừng cãi với lời chê, ghi lại rồi mai đọc", Thiên Cơ: "Giữ hướng cũ, hôm nay chưa đổi cách làm", Văn Khúc: "Chưa chắc làm kịp thì đừng hứa ngày giao", Thiên Đồng: "Việc riêng làm mười lăm phút cũng tính là làm", Văn Xương: "Soát lỗi chính tả trước khi đăng", Vũ Khúc: "Chưa bỏ thêm tiền vào việc riêng hôm nay", Tham Lang: "Đừng mở thêm việc mới khi việc cũ chưa xong"}
+    ky: {Thái Dương: "Đăng gì lên mạng thì nhờ một người xem trước", Thái Âm: "Lưu thêm một bản dự phòng cho việc đang làm", Liêm Trinh: "Dùng ảnh, nhạc của người khác thì xin phép trước", Cự Môn: "Đừng cãi với lời chê, ghi lại rồi mai đọc", Thiên Cơ: "Giữ hướng cũ, hôm nay chưa đổi cách làm", Văn Khúc: "Chưa chắc làm kịp thì đừng hứa ngày giao", Thiên Đồng: "Chỉ làm phần dễ nhất của việc riêng trong mười lăm phút", Văn Xương: "Soát lỗi chính tả trước khi đăng", Vũ Khúc: "Chưa bỏ thêm tiền vào việc riêng hôm nay", Tham Lang: "Đừng mở thêm việc mới khi việc cũ chưa xong"}
 
 # Ngày nghỉ (cuối tuần, ngày lễ): ba cung này mà nói chuyện sếp, đồng nghiệp thì không dùng được, nên viết riêng.
 nghi:
   Quan Lộc:
     o: Công việc
     ngan: "công việc"
+    y: ["Dễ ra ý hay cho công việc dù đang nghỉ", "Việc cơ quan dễ chen vào ngày nghỉ"]
     thuan: ["Viết ra ba việc sẽ làm đầu tiên khi đi làm lại", "Nghĩ kỹ một hướng mới cho việc đang làm, hôm nay dễ ra ý", "Đọc hoặc học một thứ giúp tuần tới nhẹ hơn"]
     binh: ["Dọn hộp thư trong mười lăm phút rồi nghỉ hẳn", "Để việc cơ quan sang ngày đi làm, nghỉ cho trọn"]
     giu: ["Tin nhắn công việc không gấp thì để ngày đi làm trả lời", "Bản quan trọng đừng gửi hôm nay, soát lại rồi hãy gửi", "Chuyện bực ở chỗ làm đừng mang vào bữa cơm"]
   Phụ Mẫu:
     o: Cha mẹ, người lớn trong nhà
     ngan: "người lớn trong nhà"
+    y: ["Người lớn trong nhà dễ vui, dễ đồng ý", "Nói với người lớn trong nhà dễ lệch ý"]
     thuan: ["Ghé thăm hoặc gọi cho người lớn trong nhà, câu chuyện dễ vui", "Xin ý kiến một người đi trước về việc bạn đang tính", "Ăn một bữa cùng người lớn, mang theo món họ thích"]
     binh: ["Hỏi người lớn đang thiếu món gì rồi mua giúp", "Chỉ người lớn một cách dùng điện thoại cho tiện"]
     giu: ["Người lớn nói nặng thì nghe hết, hẹn trả lời sau", "Đừng cãi lý với người lớn, đổi sang chuyện khác", "Chuyện tiền với người lớn trong nhà thì để hôm khác nói"]
   Nô Bộc:
     o: Bạn bè
     ngan: "bạn bè"
+    y: ["Bạn bè dễ rủ, dễ có tin hay", "Bạn bè dễ trễ hẹn hoặc kéo bạn vào chuyện của họ"]
     thuan: ["Rủ vài người bạn cùng làm một việc, hôm nay dễ vui", "Nhắn người bạn có thể giúp bạn mở lối", "Nhận lời một buổi gặp bạn, dễ có tin hay"]
     binh: ["Cảm ơn hoặc trả ơn một người đã giúp bạn", "Nhắn hỏi thăm một người bạn lâu chưa gặp"]
     giu: ["Chuyện riêng đừng kể ở nơi đông người", "Đừng bảo lãnh hay đứng tên hộ ai hôm nay", "Bạn rủ mà mệt thì từ chối thẳng, hẹn hôm khác"]
@@ -530,12 +537,14 @@ tet:
     Điền Trạch:
       o: Nhà cửa
       ngan: "nhà cửa"
+      y: ["Nhà dễ đông vui, khách tới hợp chuyện", "Đông khách dễ vỡ đồ, cháy nồi hoặc thất lạc món nhỏ"]
       thuan: ["Mời người thân tới nhà ăn bữa cơm đầu năm", "Cắm thêm hoa, bật đèn sáng, nhà hôm nay dễ có khách vui"]
       binh: ["Nhà bạn giữ lệ thì gom rác vào một góc, qua mùng 3 hãy đổ"]
       giu: ["Đông khách thì để mắt tới bếp, ổ điện và hương nến", "Đi vắng nhớ khóa cửa, tắt bếp và nhờ hàng xóm để ý"]
     Quan Lộc:
       o: Công việc
       ngan: "công việc"
+      y: ["Người từng làm cùng dễ nhắn hỏi thăm, có tin vui", "Dễ bị hỏi chuyện làm ăn, lương thưởng lúc đang vui"]
       thuan: ["Viết ra việc lớn nhất muốn làm xong trong năm nay", "Nhắn lời chúc tới người từng giúp bạn trong công việc"]
       binh: ["Chọn sẵn việc đầu tiên sẽ làm khi hết Tết"]
       giu: ["Chuyện làm ăn để qua Tết, nghỉ cho trọn", "Ai hỏi chuyện làm ăn thì trả lời một câu rồi đổi chuyện"]
@@ -560,12 +569,14 @@ tet:
     Tài Bạch:
       o: Tiền bạc
       ngan: "tiền bạc"
+      y: ["Dễ có lộc nhỏ đầu năm, tiền ra tiền vào đều vui", "Dễ tiêu quá tay tiền mừng tuổi và ăn uống"]
       thuan: ["Mừng tuổi vừa sức, kèm một lời chúc riêng cho từng người", "Cất riêng tiền mừng tuổi, qua Tết hãy tính việc dùng"]
       binh: ["Ghi lại khoản mừng tuổi đã cho và đã nhận"]
       giu: ["Đầu năm nhiều nhà kiêng vay mượn, ai hỏi thì hẹn qua Tết", "Ai rủ chơi ăn tiền thì từ chối, đầu năm giữ tiền cho chắc"]
     Tử Tức:
       o: Trẻ nhỏ trong nhà
       ngan: "trẻ nhỏ"
+      y: ["Trẻ nhỏ trong nhà ngoan, chơi với nhau vui", "Trẻ nhỏ dễ mệt, dễ ngã lúc nhà đông người"]
       thuan: ["Chơi với trẻ nhỏ một buổi, mừng tuổi kèm một lời khen", "Dạy trẻ cách chúc Tết, hôm nay chúng dễ nghe"]
       binh: ["Chụp một tấm ảnh chung với bọn trẻ trong nhà"]
       giu: ["Đừng so trẻ con với nhau trước mặt họ hàng", "Khách đông thì để mắt tới trẻ nhỏ gần bếp, gần nước"]

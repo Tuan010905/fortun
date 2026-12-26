@@ -45,7 +45,7 @@ def test_pick_days_avoids_clash():
         assert len(res["days"]) == 60 and res["top"]
         for d in res["top"]:
             assert not d["can_chi"].endswith("Tý")  # ngày Tý xung tuổi Ngọ không được đề xuất
-            assert d["hours"]
+            assert d["hours"] or purpose in ("tinh_cam", "ky_hop_dong")      # hẹn hò chỉ tính buổi tối, ký giấy tờ thứ Bảy chỉ buổi sáng: có hôm không trúng giờ hoàng đạo
 
 
 def test_api_endpoints():

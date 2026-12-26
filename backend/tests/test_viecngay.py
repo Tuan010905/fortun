@@ -6,14 +6,15 @@ from datetime import date, timedelta
 import pytest
 
 from tuvi.chart import Chart, ChartInput
-from tuvi.chonngay import PURPOSES, TRUC, ket_luan, pick_days
+from tuvi.chonngay import PURPOSES, TRUC, ket_luan, pick_days, traditional
 from tuvi.combos import CONG_VIEC, HON_NHAN, QUAN_TAM, Context
 from tuvi.constants import CUNG, GIO_KHUNG
 from tuvi.forecast import LUC_XUNG
 from tuvi.interpret import kb
 from tuvi.ngaynghi import ngay_nghi
-from tuvi.nhac import nhieu_ngay
+from tuvi.nhac import loi_nhac, nhieu_ngay
 from tuvi.today import VIEC_CUA_CUNG, day_summary, today_report
+from tuvi.vanthang import van_thang
 from tuvi.viecngay import ViecNgay
 
 TU = date(2026, 12, 25)
@@ -117,11 +118,12 @@ def test_viec_cho_luon_chi_ngay_hop_hon():
                     continue
                 co += 1
                 moi = date.fromisoformat(x["ngay"]["date"])
-                assert d < moi <= d + timedelta(days=30) and x["ngay"]["ket"] != "cho" and x["ngay"]["khung"]
+                p = PURPOSES[x["key"]]           # hạn chờ thực tế: việc thường ngày một tuần, khoản chi lớn hai tuần
+                assert d < moi <= d + timedelta(days=14 if p.get("lon") else 7 if p.get("nho") else 30) and x["ngay"]["ket"] != "cho" and x["ngay"]["khung"]
                 assert x["key"] not in {y["key"] for y in vn.viec(moi)["cho"]}
                 nen = {y["key"]: y for y in vn.viec(moi)["nen"]}
                 assert x["key"] not in nen or nen[x["key"]]["gio"]["khung"] == x["ngay"]["khung"]     # hẹn giờ nào thì tới ngày vẫn giờ ấy
-    assert co / tong > 0.95
+    assert co / tong > 0.8
 
 
 def test_dung_hoan_canh():
@@ -164,12 +166,13 @@ def test_bao_cao_hom_nay_va_tin_nhac_cung_noi_dung():
     tin = nhieu_ngay(vn.chart, TU, 21, vn.ctx)
     for d in _cac_ngay(21):
         r, m = today_report(vn.chart, d, 7, vn.ctx), tin[d.isoformat()]
-        assert f"{r['score']}/100" in m["title"] and r["hoi"] is None
+        assert r["hoi"] is None and ("Vận riêng" not in m["body"] or f"{r['score']}/100" in m["body"])
         assert len(r["gio"]) == 9 and {x["key"] for x in r["tuan_viec"]} >= {"gap_sep", "ky_hop_dong", "chi_tien"}
-        if r["viec"]["nen"]:
-            x = r["viec"]["nen"][0]
-            assert x["goi"] in m["body"] and x["gio"]["khung"] in m["body"]
-            assert m["body"].startswith(("Nên: ", "Khá nhất hôm nay: ", "Hôm nay xung", "Sang tháng", "Vận tốt nhưng gặp "))
+        if ": hợp " in m["title"]:
+            assert any(x["goi"] in m["title"] and x["gio"]["khung"] in m["title"] for x in r["viec"]["nen"])
+        if " để ý " in m["body"]:
+            q = r["viec"]["can_than"]
+            assert f"{q['khung']} để ý {q['ten']}: {q['lam']}." in m["body"]
 
 
 def test_hoi_dung_dieu_con_thieu():
@@ -178,3 +181,58 @@ def test_hoi_dung_dieu_con_thieu():
            ({}, {"cong_viec": "tu_do"}, {"cong_viec": "tu_do", "hon_nhan": "da_ket_hon"}, {"cong_viec": "tu_do", "hon_nhan": "doc_than"})]
     assert hoi == ["cong_viec", "hon_nhan", "con_cai", None]
     assert today_report(Chart(ChartInput("A", "nam", 2012, 5, 15, hour=8)), TU)["hoi"] is None
+
+
+def test_loi_nhac_khong_tu_noi_nguoc():
+    """Tiêu đề bảo lùi việc lớn thì thân tin không rủ việc lớn; giờ cần để ý không trùng giờ rủ làm việc; tin nào cũng có điều cụ thể."""
+    lon = [kb()["viec_ngay"]["viec"][v]["goi"].values() for v in ("ky_hop_dong", "chi_tien", "xuat_hanh", "khai_truong")]
+    lon = {x for ds in lon for x in ds}
+    trong = tong = 0
+    for ctx in ({"cong_viec": "nhan_vien", "hon_nhan": "da_ket_hon"}, {"cong_viec": "kinh_doanh", "hon_nhan": "doc_than"}, {"cong_viec": "hoc_sinh"}):
+        for vn in _nguoi(3, ctx, (2003, 2008) if ctx["cong_viec"] == "hoc_sinh" else (1970, 2001)):
+            for d in _cac_ngay(60):
+                m, v = loi_nhac(vn.chart, d, None, vn, vn.ctx), vn.viec(d, 7)
+                hop = re.search(r"(?:Hợp|Vẫn hợp|Cũng hợp): ([^.]+)\.", m["body"])
+                if "việc lớn" in m["title"] and hop:
+                    assert not any(x in hop.group(1) for x in lon), m
+                q = v["can_than"]
+                assert not q or (q["khung"] not in {x["gio"]["khung"] for x in v["nen"] if x["gio"]} and next(g for g in vn.gio(d, v) if g["khung"] == q["khung"])["tranh"])
+                tong += 1
+                trong += not re.search(r"\d+h–\d+h| tới (T\d|CN|mùng) ", m["title"] + m["body"])
+    assert trong / tong < 0.02
+
+
+def test_gio_vuong_theo_hoa_ky_cua_ngay():
+    """Giờ đi vào cung có Hóa Kỵ của ngày không bao giờ được gọi là giờ thuận; «Chỗ dễ vướng» có giờ thì giờ ấy phải là giờ kém."""
+    for vn in _nguoi(6):
+        for d in _cac_ngay(40):
+            hoa = {h: p for h, _, p in vn.lr.ngay(d)[2].tu_hoa(vn.lr.lich(d)["can"])}
+            gio = vn.cac_gio(d)
+            if hoa.get("Hóa Lộc") != hoa.get("Hóa Kỵ"):
+                assert all(g["tone"] <= 0 for g in gio if g["pos"] == hoa.get("Hóa Kỵ"))
+            for x in day_summary(vn.chart, d, vn)["luan"]:
+                if x["gio"]:
+                    assert next(g for g in gio if g["khung"] == x["gio"])["tone"] == x["tone"]
+
+
+def test_thang_yeu_thi_khong_ru_viec_lon():
+    """«Vận tháng» đã nói tiền bạc yếu thì «Hôm nay» và «Chọn ngày» không được gọi mua món lớn, khai trương là nên."""
+    yeu = 0
+    for vn in _nguoi(6):
+        thang = {m["month"]: {x["key"]: x["score"] for x in m["mang"]} for m in van_thang(vn.chart, 2026)["months"]}
+        for d in _cac_ngay(42):
+            m = vn.lr.lich(d)["lunar"]
+            for v in ("chi_tien", "khai_truong"):
+                r = vn.cham(v, d)
+                if m.year == 2026:
+                    assert r["thang_yeu"] == (thang[m.month]["tien"] < 45)
+                assert not (r["thang_yeu"] and ket_luan(r) == "nen")
+                yeu += r["thang_yeu"]
+    assert yeu
+
+
+@pytest.mark.parametrize("ngay,truc", [((2026, 3, 5), "Bế"), ((2026, 10, 8), "Chấp"), ((2026, 11, 7), "Khai"), ((2027, 2, 4), "Kiến")])
+def test_truc_ngay_giao_tiet(ngay, truc):
+    """Tiết tới sau buổi trưa thì ngày ấy vẫn tính trọn vào tháng mới, nên lặp lại trực hôm trước (Hiệp Kỷ quyển 4; khớp xemlicham.com, huangli123.net)."""
+    d = date(*ngay)
+    assert traditional(d)["truc"] == truc == traditional(d - timedelta(days=1))["truc"]

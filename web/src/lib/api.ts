@@ -352,10 +352,14 @@ export type PickResult = { purpose: string; days: PickedDay[]; top: PickedDay[];
 export type ViecNgay = { date: string; thu: string; ngan: string; khung: string | null; diem: number; ket: string };
 export type Viec = {
   key: string; ten: string; goi: string; ket: "nen" | "duoc" | "cho"; diem: number; lam: string; vi: string;
-  gio: { h: number; chi: string; khung: string; hoang_dao: boolean; qua: boolean } | null;
+  gio: { h: number; chi: string; khung: string; hoang_dao: boolean; qua: boolean; kem: boolean } | null;      // kem: giờ yếu, nhưng là lúc duy nhất làm được việc này
   ngay: ViecNgay | null;       // việc nên chờ: ngày gần nhất hợp hơn
+  hon: ViecNgay | null;        // việc làm được hôm nay nhưng trong tuần còn ngày hợp hơn hẳn
   hen: boolean;                // mấy hôm trước đã khuyên chờ việc này tới đúng ngày đang xem
+  dinh: boolean; chinh: boolean;      // ngày hợp nhất của đợt; việc chính (không phải dọn nhà, học thêm)
 };
+/** Giờ dễ vướng nhất trong ngày và đúng một việc nên để ý lúc ấy. */
+export type CanThan = { khung: string; chi: string; cung: string; pos: number; qua: boolean; ten: string; lam: string; vi: string };
 
 export type TodayReport = {
   date: string; weekday: string; score: number; rating: string;
@@ -363,12 +367,12 @@ export type TodayReport = {
   can_chi: string;
   reasons: { text: string; tone: number; pos?: number }[];
   le: string | null; chot: string; tom_mang: string; co: string[];
-  viec: { nen: Viec[]; noi: boolean; cho: Viec[]; duoc: string[]; kem: string[]; nghi: boolean;
+  viec: { nen: Viec[]; noi: boolean; cho: Viec[]; can_than: CanThan | null; duoc: string[]; kem: string[]; nghi: boolean;
     nep: string; can: string; xuat_hanh: { khung: string; chi: string; huong: string } | null };      // xuat_hanh: chỉ có ở mùng 1 tới mùng 3 Tết
-  gio: { chi: string; khung: string; cung: string; pos: number; tone: number; hoang_dao: boolean; xung: boolean; nhan: string; viec: string[]; now: boolean; qua: boolean }[];
+  gio: { chi: string; khung: string; cung: string; pos: number; tone: number; hoang_dao: boolean; xung: boolean; nhan: string; tranh: boolean; viec: string[]; now: boolean; qua: boolean }[];
   hoi: "cong_viec" | "hon_nhan" | "con_cai" | null;      // điều nên hỏi thêm để gợi ý đúng việc
   tuan_viec: { key: string; ten: string; ngay: ViecNgay | null }[];
-  luan: { loai: "cung" | "loc" | "ky"; nhan: string; ten: string; cung: string; pos: number; tone: number; muc: number; muc_chu: string; y: string; lam: string; can_cu: string }[];
+  luan: { loai: "cung" | "loc" | "ky"; gio: string | null; nhan: string; ten: string; cung: string; pos: number; tone: number; muc: number; muc_chu: string; y: string; lam: string; can_cu: string }[];
   mang: { key: string; ten: string; score: number; rating: string; sao: string[] }[];
   do: string[]; avoid: string[];
   cung: string | null; pos: number | null;

@@ -39,7 +39,7 @@ function HoiNhanh({ hoi, ctx, onBoiCanh }: { hoi: NonNullable<TodayReport["hoi"]
   );
 }
 
-function ViecNen({ x }: { x: Viec }) {
+function ViecNen({ x, onDay }: { x: Viec; onDay: (d: string) => void }) {
   return (
     <li className="grid gap-1 border-l-2 border-good pl-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -47,7 +47,16 @@ function ViecNen({ x }: { x: Viec }) {
         {x.gio && <span className="font-semibold tabular-nums whitespace-nowrap">{x.gio.khung}{x.gio.qua && <span className="font-normal text-sm text-muted"> · đã qua</span>}</span>}
       </div>
       <p className="leading-relaxed">{x.lam}.</p>
-      {x.hen && <p className="text-sm font-semibold text-good">Nếu bạn đang chờ ngày tốt cho việc này thì đây là ngày ấy.</p>}
+      {x.hen ? <p className="text-sm font-semibold text-good">Nếu bạn đang chờ ngày tốt cho việc này thì đây là ngày ấy.</p>
+        : x.hon ? (
+          <p className="text-sm">
+            Không gấp thì để{" "}
+            <button type="button" className="font-semibold tabular-nums underline underline-offset-4 decoration-gold" onClick={() => onDay(x.hon!.date)}>
+              {x.hon.ngan}{x.hon.khung ? `, ${x.hon.khung}` : ""}
+            </button>{" "}còn hợp hơn ({x.hon.diem} điểm).
+          </p>
+        ) : <p className="text-sm font-semibold text-good">Sáu ngày tới không ngày nào hợp hơn hẳn.</p>}
+      {x.gio?.kem && <p className="text-sm text-muted">Giờ này hơi yếu nhưng là lúc duy nhất tiện làm, nên làm gọn.</p>}
       <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>.</p>
     </li>
   );
@@ -64,7 +73,7 @@ function ViecCho({ x, onDay }: { x: Viec; onDay: (d: string) => void }) {
           </button>
         )}
       </div>
-      <p className="leading-relaxed">Nếu phải làm {x.ngay ? "ngay" : "trong ngày"}: {x.lam}.</p>
+      <p className="leading-relaxed">{x.ngay ? "Nếu phải làm ngay" : "Sắp tới chưa có ngày hợp hơn hẳn, nên nếu phải làm"}: {x.lam}.</p>
       <p className="text-xs text-muted">Vì: {thuongDau(x.vi)}. Điểm hợp việc <span className="tabular-nums">{x.diem}</span>{x.ngay ? <>, ngày {fmt(x.ngay.date).slice(0, 5)} là <span className="tabular-nums">{x.ngay.diem}</span></> : ""}.</p>
     </li>
   );
@@ -205,13 +214,23 @@ export default function Today({
         {viec.nen.length > 0 && (
           <div className="grid gap-3">
             <h4 className="font-semibold text-good">{viec.noi ? "Nên làm" : "Khá nhất trong ngày"}</h4>
-            <ul className="grid gap-4">{viec.nen.map((x) => <ViecNen key={x.key} x={x} />)}</ul>
+            <ul className="grid gap-4">{viec.nen.map((x) => <ViecNen key={x.key} x={x} onDay={xemNgay} />)}</ul>
           </div>
         )}
         {viec.cho.length > 0 && (
           <div className="grid gap-3">
             <h4 className="font-semibold text-bad">Nên chờ ngày khác</h4>
             <ul className="grid gap-4">{viec.cho.map((x) => <ViecCho key={x.key} x={x} onDay={xemNgay} />)}</ul>
+          </div>
+        )}
+        {viec.can_than && (
+          <div className="grid gap-1 border-l-2 border-gold pl-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h4 className="font-serif font-bold text-lg leading-snug">Giờ cần để ý: {viec.can_than.ten}</h4>
+              <span className="font-semibold tabular-nums whitespace-nowrap">{viec.can_than.khung}{viec.can_than.qua && <span className="font-normal text-sm text-muted"> · đã qua</span>}</span>
+            </div>
+            <p className="leading-relaxed">{hoaDau(viec.can_than.lam)}.</p>
+            <p className="text-xs text-muted">Vì: {viec.can_than.vi}.</p>
           </div>
         )}
         <div className="text-sm grid gap-1.5 border-t border-line pt-4">
@@ -230,7 +249,7 @@ export default function Today({
                 className={`grid grid-cols-[4.75rem_1fr_auto] gap-x-3 items-baseline py-2 border-t border-line first:border-t-0 ${g.qua ? "opacity-55" : ""} ${g.now ? "bg-gold-soft -mx-3 px-3" : ""}`}>
                 <span className="tabular-nums text-sm font-semibold">{g.khung}</span>
                 <span className="leading-snug">
-                  {g.viec.length ? <b>{hoaDau(g.viec.join(", "))}</b> : g.tone < 0 ? <>Tránh: {thuongDau(g.nhan)}</> : g.nhan}
+                  {g.viec.length ? <b>{hoaDau(g.viec.join(", "))}</b> : g.tranh ? <>Tránh: {thuongDau(g.nhan)}</> : g.nhan}
                   {g.now && <span className="text-xs text-accent font-semibold whitespace-nowrap"> · bây giờ</span>}
                 </span>
                 <span className="text-sm" style={{ color: g.tone > 0 ? "var(--good)" : g.tone < 0 ? "var(--bad)" : "var(--muted)" }}>
@@ -261,12 +280,12 @@ export default function Today({
         </div>
 
         {r.luan.length > 0 && (
-          <div className="border-y border-line" aria-label="Ba điểm của ngày">
+          <div className="border-y border-line" aria-label="Các điểm của ngày">
             {r.luan.map((x, i) => (
               <div key={x.loai} className={`grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1.5 py-4 ${i ? "border-t border-line" : ""}`}>
                 <div className="grid content-start gap-0.5">
                   <div className="text-xs font-semibold" style={{ color: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--gold)" }}>
-                    {x.nhan}{x.loai !== "cung" ? ` · ${x.muc_chu.toLowerCase()}` : ""}
+                    {x.nhan}{x.gio ? ` · ${x.gio}` : ""}
                   </div>
                   <h4 className="font-serif font-bold text-lg leading-snug">{x.ten}</h4>
                 </div>
@@ -369,10 +388,10 @@ export default function Today({
         <InstallHint />
       </div>
 
-      <Sources method="Điểm hợp việc ghép hai phần: cung chủ của việc đó trên lá số trong ngày, và lịch cổ (hoàng đạo, 12 trực, Tam Nương, Nguyệt Kỵ, xung hợp tuổi). Từ 65 là nên làm, dưới 40 là nên chờ; mục Chọn ngày dùng đúng điểm này. Vận riêng là điểm của cung lưu nhật, trừ bớt khi ngày xung tuổi."
+      <Sources method="Điểm hợp việc ghép hai phần: cung chủ của việc đó trên lá số trong ngày, và lịch cổ (hoàng đạo, 12 trực, Tam Nương, Nguyệt Kỵ, xung hợp tuổi). Từ 65 là nên làm, dưới 40 là nên chờ; mục Chọn ngày dùng đúng điểm này. Việc lớn gặp ngày kiêng, ngày xung tuổi hoặc tháng yếu về mảng ấy thì không xếp vào nên làm. Vận riêng là điểm của cung lưu nhật, trừ bớt khi ngày xung tuổi."
         items={[
           "Lưu nhật, sao lưu năm và tháng: Tử Vi Đẩu Số Nam phái (Thái Thứ Lang).",
-          "Vận giờ: đếm từ cung lưu nhật, can giờ theo ngũ thử độn. Vị trí cung đã đối chiếu với thư viện độc lập iztro.",
+          "Vận giờ: đếm từ cung lưu nhật, can giờ theo ngũ thử độn; giờ đi vào cung có Hóa Kỵ của ngày thì hạ một bậc, có Hóa Lộc thì nâng một bậc (cách hạ, nâng do ForTun đặt). Vị trí cung đã đối chiếu với thư viện độc lập iztro.",
           "Trực hợp và kỵ từng việc: Khâm định Hiệp Kỷ Biện Phương Thư quyển 10 và 11, đối chiếu các trang lịch tiếng Việt. Chỗ các sách trái nhau thì không cộng, không trừ.",
           "Ngày nghỉ lễ: Bộ luật Lao động 2019, Nghị quyết 28/2026/QH16 và thông báo nghỉ Tết của Bộ Nội vụ. Tục ngày Tết: báo Đầu tư, báo Pháp luật Việt Nam.",
           "Tứ Hóa của ngày: tính theo can ngày, nghĩa từng sao đối chiếu nhiều nguồn.",

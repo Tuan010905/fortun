@@ -115,9 +115,9 @@ def test_loi_nhac_dip_tet_va_ngay_vuong():
             for d, m in tin.items():
                 assert len(m["body"]) <= DAI and "Nên chờ: ;" not in m["body"]
                 cho = re.search(r"Nên chờ: ([^.]+)\.", m["body"])
-                assert not cho or all("(tới " in x for x in cho.group(1).split("; ")), m["body"]
+                assert not cho or all(" tới " in x for x in cho.group(1).split("; ")), m["body"]
             m = tin[TET.isoformat()]
-            assert "mùng 1 Tết" in m["title"] and "Giờ xuất hành đẹp:" in m["body"] and "hướng " in m["body"]
+            assert "ùng 1 Tết: xuất hành " in m["title"] and "hướng " in m["title"]
 
 
 def test_van_tot_ma_viec_khong_hop_thi_noi_ro():

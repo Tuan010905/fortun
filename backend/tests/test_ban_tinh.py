@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from api.main import app
 from tuvi.ban_tinh import DUONG_DAN, goi
+from tuvi.nhac import DAI, DAI_TIEU_DE
 from tuvi.verify import EVENT_KINDS
 
 HOM_NAY = date.today().isoformat()
@@ -97,19 +98,22 @@ def test_goi_da_dong_du_tep(tmp_path):
 
 
 def test_nhac_rieng_tung_la_so():
-    """Lời nhắc tính sẵn: đủ ngày, vừa khung thông báo, điểm khớp mục Hôm nay, mỗi người một khác."""
+    """Lời nhắc tính sẵn: đủ ngày, vừa khung thông báo, nói đúng việc của mục Hôm nay, mỗi người một khác."""
     from datetime import timedelta
     r = random.Random(11)
     a = {**_ho_so(r), "name": "Nguyễn Văn An"}
     ra = json.loads(goi("/api/nhac", json.dumps({"birth": a, "days": 60}), "2026-12-25"))["ok"]["ngay"]
     rb = json.loads(goi("/api/nhac", json.dumps({"birth": {**_ho_so(r), "name": ""}, "days": 60}), "2026-12-25"))["ok"]["ngay"]
     assert list(ra) == [(date(2026, 12, 25) + timedelta(i)).isoformat() for i in range(60)]
-    assert all(n["title"].startswith("An, ") and len(n["body"]) <= 210 for n in ra.values())
-    assert all(n["title"].startswith(("Thứ", "Chủ", "Giao thừa", "Mùng ")) for n in rb.values())
+    dau = ("T2", "T3", "T4", "T5", "T6", "T7", "CN", "Giao thừa", "Mùng ")
+    assert all(n["title"].startswith(("An, ", *dau)) and len(n["title"]) <= DAI_TIEU_DE and len(n["body"]) <= DAI for n in ra.values())
+    assert sum(n["title"].startswith("An, ") for n in ra.values()) >= 20 and all(n["title"].startswith(dau) for n in rb.values())
     for ngay in list(ra)[::9]:
         hn = json.loads(goi("/api/hom-nay", json.dumps({"birth": a, "day": ngay}), "2026-12-25"))["ok"]
-        assert ra[ngay]["title"].endswith(f", {hn['score']}/100")
-    assert ra["2027-01-08"]["body"].startswith("Sang tháng 12 âm lịch")
+        if ": hợp " in ra[ngay]["title"]:
+            assert any(x["goi"] in ra[ngay]["title"] for x in hn["viec"]["nen"])
+        assert "Vận riêng" not in ra[ngay]["body"] or f"Vận riêng {hn['score']}/100" in ra[ngay]["body"]
+    assert ra["2027-01-08"]["body"].startswith("Sang tháng 12 âm, cả tháng: ")
     assert sum(ra[k]["body"] == rb[k]["body"] for k in ra) <= 6
 
 
