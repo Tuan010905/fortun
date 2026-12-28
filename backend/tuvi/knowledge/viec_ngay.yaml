@@ -3,6 +3,7 @@
 # cho: vẫn phải làm hôm nay thì làm thế nào (việc không có phần này thì app không bao giờ khuyên chờ).
 # Lời riêng theo ngày (phần nào không ghi thì dùng lời thường): nghi (ngày nghỉ của người đi làm thuê), cuoi_nam (từ 23 Chạp tới giao thừa),
 # tet (mùng 1 tới mùng 3), khai_xuan (mùng 4 tới mùng 10). Việc nào không làm được vào ngày nghỉ, ngày Tết: ngaynghi.vuong.
+# Khóa theo tuổi: be (tuổi mụ dưới 7, chưa vào lớp 1; câu viết cho người chăm bé), tre (7 tới 18 tuổi), hoc_sinh (mọi người còn đi học).
 # gio: hanh_chinh (7h–17h, tránh giờ trưa), ca_ngay (7h–21h), mo_cua (9h–21h, giờ cửa hàng mở), ngoai_gio (người đi làm, đi học thì buổi tối), gio_lam (người đi làm thì trong giờ làm), toi (17h–21h), di_xa (5h–17h).
 bo_viec:      # chinh: việc chính ngày làm việc; phu: nêu khi ngày hợp; nghi: thêm vào việc chính của ngày nghỉ, ngày lễ
   chung: {chinh: [gap_sep, gap_go, ky_hop_dong, chi_tien, tinh_cam], phu: [thu_tien, hoc_tap, don_nha], nghi: [don_nha, xuat_hanh]}
@@ -13,11 +14,13 @@ bo_viec:      # chinh: việc chính ngày làm việc; phu: nêu khi ngày hợ
   chua_di_lam: {chinh: [phong_van, gap_go, hoc_tap, chi_tien, tinh_cam], phu: [thu_tien, xuat_hanh, don_nha], nghi: [don_nha]}
   hoc_sinh: {chinh: [hoc_tap, gap_go, chi_tien, tinh_cam], phu: [don_nha], nghi: [don_nha, xuat_hanh]}
   nghi_huu: {chinh: [gap_go, chi_tien, ky_hop_dong, tinh_cam], phu: [xuat_hanh, don_nha, hoc_tap], nghi: [don_nha]}
+  be: {chinh: [gap_go, hoc_tap], phu: [xuat_hanh], nghi: []}
 tet:          # mùng 1 tới mùng 3 chỉ nêu những việc này (giờ và hướng xuất hành ghi riêng, ngày nào cũng có)
   chung: [gap_go, tinh_cam]
   kinh_doanh: [khai_truong, gap_go, tinh_cam]
   tu_do: [khai_truong, gap_go, tinh_cam]
   hoc_sinh: [hoc_tap, gap_go, tinh_cam]
+  be: [gap_go, hoc_tap]
 quan_tam: {su_nghiep: gap_sep, tai_chinh: thu_tien, tinh_cam: tinh_cam, hoc_tap: hoc_tap, nha_cua: nhap_trach, xuat_ngoai: xuat_hanh}
 
 viec:
@@ -32,9 +35,9 @@ viec:
   gap_go:
     gio: gio_lam
     ten: {chung: "Gặp gỡ, nhờ vả", nhan_vien: "Gặp đối tác, nhờ đồng nghiệp", quan_ly: "Gặp đối tác, nói chuyện với nhân sự", kinh_doanh: "Gặp khách, chào hàng",
-          tu_do: "Gặp khách, tìm mối mới", chua_di_lam: "Nhờ người quen giới thiệu việc", hoc_sinh: "Học nhóm, nhờ bạn giúp", nghi_huu: "Gặp bạn bè, họ hàng"}
+          tu_do: "Gặp khách, tìm mối mới", chua_di_lam: "Nhờ người quen giới thiệu việc", hoc_sinh: "Học nhóm, nhờ bạn giúp", nghi_huu: "Gặp bạn bè, họ hàng", be: "Cho bé đi chơi, gặp bạn"}
     goi: {chung: "gặp gỡ, nhờ vả", nhan_vien: "gặp đối tác", quan_ly: "gặp đối tác", kinh_doanh: "gặp khách", tu_do: "gặp khách",
-          chua_di_lam: "nhờ người giới thiệu việc", hoc_sinh: "học nhóm", nghi_huu: "gặp bạn bè"}
+          chua_di_lam: "nhờ người giới thiệu việc", hoc_sinh: "học nhóm", nghi_huu: "gặp bạn bè", be: "cho bé đi chơi"}
     nen:
       chung: ["Nhờ đúng một việc cụ thể, kèm hạn trả lời", "Gặp trực tiếp thay vì nhắn tin, dễ được nhận lời hơn", "Hỏi chuyện họ trước, rồi hãy nói điều mình cần"]
       kinh_doanh: &khach ["Gọi lại ba khách đã hỏi giá mà chưa chốt", "Hẹn gặp trực tiếp, mang theo mẫu và bảng giá", "Xin một lời giới thiệu từ khách đang hài lòng"]
@@ -42,24 +45,30 @@ viec:
       chua_di_lam: ["Nhắn ba người đang làm đúng ngành, hỏi chỗ họ còn tuyển không", "Gửi kèm hồ sơ một trang để họ dễ chuyển tiếp", "Hẹn cà phê với một người đi trước trong nghề"]
       hoc_sinh: ["Hẹn học nhóm, mỗi người giảng lại một phần", "Hỏi bạn giỏi hơn về đúng bài bạn đang vướng", "Rủ một bạn ít nói cùng làm bài tập"]
       nghi_huu: ["Gọi một người bạn lâu chưa gặp, hẹn luôn ngày giờ", "Rủ nhau đi bộ hoặc uống trà thay vì hẹn suông", "Ghé thăm một nhà họ hàng gần, báo trước một tiếng"]
+      be: ["Ra công viên hoặc sang nhà có trẻ cùng tuổi, chừng một tiếng là vừa", "Đưa bé sang ông bà, đợi bé quen chỗ rồi hãy để người khác bế", "Chọn chỗ thoáng, mang theo nước, mũ và một bộ đồ thay"]
     cho:
       chung: ["hẹn gọn trong một giờ, chưa nhờ việc lớn", "chỉ hỏi thăm, chuyện cần nhờ để lần sau", "nhắn trước mình cần gì để họ chuẩn bị"]
+      be: ["chơi gần nhà thôi, về trước khi bé mệt", "đi một chỗ thôi, tránh nơi quá đông và ồn"]
     nghi:
       ten: {chung: "Gặp bạn bè, người quen"}
       goi: {chung: "gặp bạn bè"}
       nen:
         chung: ["Hẹn một người bạn lâu chưa ngồi cùng, chốt luôn giờ và chỗ", "Gặp người có thể giúp bạn, hỏi chuyện họ trước rồi mới nhờ", "Rủ nhóm nhỏ hai ba người, nói chuyện được lâu hơn"]
     tet:
-      ten: {chung: "Đi chúc Tết, thăm họ hàng"}
-      goi: {chung: "đi chúc Tết"}
+      ten: {chung: "Đi chúc Tết, thăm họ hàng", be: "Đưa bé đi chúc Tết"}
+      goi: {chung: "đi chúc Tết", be: "đưa bé đi chúc Tết"}
       nen:
         chung: ["Gọi trước khi tới, mỗi nhà ngồi chừng nửa tiếng", "Tới nhà người lớn tuổi trước, bạn bè để sau", "Chuẩn bị sẵn phong bao cho trẻ nhỏ và người già"]
+        lon_tuoi: ["Đi một hai nhà gần, nhờ người nhà đưa đón", "Hẹn khách tới theo lượt, mỗi lượt chừng nửa tiếng rồi nghỉ", "Chuẩn bị sẵn phong bao cho trẻ nhỏ"]
+        tre: ["Đi cùng bố mẹ, tới nhà nào chào người lớn trước", "Nghĩ sẵn một câu chúc của riêng mình"]
+        be: ["Đi một hai nhà gần, về trước giờ bé ngủ", "Mang đồ ăn quen cho bé, đừng để người lạ đút bánh kẹo"]
   ky_hop_dong:
     gio: hanh_chinh
     ten: {chung: "Ký giấy tờ, chốt thỏa thuận", kinh_doanh: "Ký hợp đồng, chốt đơn lớn", tu_do: "Ký hợp đồng, nhận việc lớn"}
     goi: {chung: "ký giấy tờ", kinh_doanh: "ký hợp đồng", tu_do: "ký hợp đồng"}
     nen:
       chung: ["Đọc to ba mục: số tiền, thời hạn, điều kiện hủy, rồi hãy ký", "Ký xong chụp lại cả bản và gửi cho hai bên", "Chốt hết các điểm còn mở trước khi ngồi vào bàn"]
+      nghi_huu: ["Nhờ một người nhà đọc cùng rồi hãy ký", "Đọc to ba mục: số tiền, thời hạn, điều kiện hủy, rồi hãy ký", "Ký xong chụp lại cả bản, gửi một người nhà giữ hộ"]
     cho:
       chung: ["ký bản ghi nhớ trước, bản chính để ngày sau", "nhờ một người khác đọc lại trước khi ký", "hỏi rõ mức phạt và cách hủy trước khi đặt bút"]
   thu_tien:
@@ -84,6 +93,7 @@ viec:
     nen:
       chung: ["Chốt khoản đã tính kỹ, hỏi thêm bảo hành và đổi trả", "So giá ba nơi rồi hãy trả tiền", "Chỉ mua món đã nằm trong danh sách từ trước"]
       kinh_doanh: ["Nhập mặt hàng bán chạy nhất, chưa ôm mẫu mới", "Xin trả làm hai đợt để giữ tiền mặt", "So giá ba nơi cung cấp rồi hãy chốt"]
+      nghi_huu: ["Chốt khoản đã tính kỹ, hỏi thêm bảo hành và đổi trả", "So giá ba nơi, rủ một người nhà đi cùng", "Chỉ mua món đã nằm trong danh sách từ trước"]
     cho:
       chung: ["đặt cọc phần nhỏ nhất và xin giữ giá", "đọc kỹ điều kiện đổi trả, giữ lại hóa đơn", "trả từng phần, đừng trả hết một lần"]
   tinh_cam:
@@ -113,22 +123,28 @@ viec:
       chung: ["có lịch hẹn thì cứ đi, đến sớm mười lăm phút", "soát lại tên công ty và vị trí trước khi gửi", "trả lời ngắn, chậm, đừng hứa quá sức"]
   hoc_tap:
     gio: ngoai_gio
-    ten: {chung: "Học thứ mới, bắt đầu khóa học", hoc_sinh: "Thi, nộp bài, học phần mới", chua_di_lam: "Học thêm nghề, bắt đầu khóa mới"}
-    goi: {chung: "học thứ mới", hoc_sinh: "học phần mới", chua_di_lam: "học thêm nghề"}
+    ten: {chung: "Học thứ mới, bắt đầu khóa học", hoc_sinh: "Thi, nộp bài, học phần mới", chua_di_lam: "Học thêm nghề, bắt đầu khóa mới", be: "Tập cho bé một nếp mới"}
+    goi: {chung: "học thứ mới", hoc_sinh: "học phần mới", chua_di_lam: "học thêm nghề", be: "tập nếp mới cho bé"}
     nen:
       chung: ["Học phần khó nhất trong bốn mươi lăm phút đầu", "Đăng ký và học luôn bài đầu tiên trong hôm nay", "Học xong thì tự giảng lại thành lời của mình"]
+      nghi_huu: ["Nhờ người trẻ chỉ một việc trên điện thoại, làm lại ngay ba lần", "Đăng ký một lớp dưỡng sinh, cờ hoặc hát gần nhà", "Đọc mười trang sách rồi kể lại cho người nhà nghe"]
       hoc_sinh: ["Học phần khó nhất trong bốn mươi lăm phút đầu", "Làm một đề có bấm giờ rồi chữa lại câu sai", "Nộp bài sớm trong ngày, đừng để sát giờ"]
+      be: ["Chọn đúng một nếp: tự xúc ăn, tự cất đồ chơi hoặc ngủ đúng giờ", "Làm mẫu trước một lần, bé làm được thì khen ngay", "Đọc cùng bé một cuốn tranh, giữ đúng giờ ấy mỗi ngày"]
     tet:
-      ten: {chung: "Khai bút đầu xuân"}
-      goi: {chung: "khai bút"}
+      ten: {chung: "Khai bút đầu xuân", be: "Cho bé tô màu đầu năm"}
+      goi: {chung: "khai bút", be: "cho bé tô màu đầu năm"}
       nen:
         chung: ["Viết ra điều bạn muốn học được trong năm nay, ghi ngày giờ ở dưới", "Làm một bài vừa sức thật cẩn thận, lấy nếp cho cả năm"]
+        be: ["Cho bé tô một bức tranh, ghi ngày ở góc rồi cất làm kỷ niệm"]
   xuat_hanh:
     gio: di_xa
-    ten: {chung: "Đi xa, khởi hành"}
-    goi: {chung: "đi xa"}
+    ten: {chung: "Đi xa, khởi hành", tre: "Đi chơi xa, về quê", be: "Cho bé đi xa, về quê"}
+    goi: {chung: "đi xa", tre: "đi chơi xa", be: "cho bé đi xa"}
     nen:
       chung: ["Kiểm tra vé, giấy tờ, sạc pin rồi lên đường đúng giờ", "Hẹn gặp một người ở nơi đến, dễ có chuyện hay", "Đi trong giờ sáng, đường thoáng và đỡ mệt"]
+      lon_tuoi: ["Mang đủ thuốc đang dùng và thẻ bảo hiểm y tế", "Đi trong giờ sáng, đường thoáng và đỡ mệt", "Báo người nhà giờ đi, giờ tới, rủ một người đi cùng"]
+      tre: ["Báo bố mẹ đi đâu, đi với ai, mấy giờ về", "Sạc đầy pin, mang áo khoác và nước uống"]
+      be: ["Cho bé ăn trước nửa tiếng rồi hãy lên xe", "Cứ một tiếng rưỡi thì dừng cho bé vận động", "Đi buổi sáng cho mát, mang đủ sữa, tã và thuốc bé đang dùng"]
     cho:
       chung: ["đi sớm hơn nửa tiếng, cứ hai giờ lái thì nghỉ", "báo người nhà lịch trình, tránh chạy khuya"]
     cuoi_nam:
@@ -136,6 +152,9 @@ viec:
       goi: {chung: "về quê, đi xa"}
       nen:
         chung: ["Lên đường trước giờ cao điểm, mang đủ giấy tờ và nước uống", "Kiểm tra xe, lốp, đèn từ hôm trước rồi hãy đi đường dài", "Báo giờ đến cho người nhà, đi tới đâu nhắn tới đó"]
+        lon_tuoi: ["Lên đường trước giờ cao điểm, mang đủ thuốc và nước uống", "Báo giờ đến cho người nhà, đi tới đâu nhắn tới đó"]
+        tre: ["Soạn túi từ tối hôm trước: áo ấm, sạc pin, nước uống", "Lên xe thì thắt dây an toàn, thấy say xe thì báo bố mẹ sớm"]
+        be: ["Tránh giờ đông xe, cứ một tiếng rưỡi thì dừng cho bé vận động", "Mang đủ sữa, tã, áo ấm và thuốc bé đang dùng"]
   khai_truong:
     gio: hanh_chinh
     ten: {chung: "Mở bán, ra mắt cái mới"}
@@ -158,10 +177,12 @@ viec:
       chung: ["Mang bếp, gạo, nước vào trước theo lệ, đồ nặng chuyển sau", "Chụp lại chỉ số điện, nước và hiện trạng nhà khi nhận"]
   don_nha:
     gio: ngoai_gio
-    ten: {chung: "Dọn nhà, sửa chữa nhỏ"}
-    goi: {chung: "dọn nhà, sửa đồ"}
+    ten: {chung: "Dọn nhà, sửa chữa nhỏ", tre: "Dọn góc học tập, phụ việc nhà"}
+    goi: {chung: "dọn nhà, sửa đồ", tre: "dọn góc học tập"}
     nen:
       chung: ["Dọn một góc trong ba mươi phút, món cả năm không dùng thì bỏ", "Sửa món hỏng lâu nay vẫn để đó", "Thay bóng đèn, vòi nước, khóa cửa đang trục trặc"]
+      lon_tuoi: ["Dọn lối đi cho thoáng, bỏ tấm thảm dễ trượt", "Soát tủ thuốc, bỏ thuốc đã hết hạn", "Bóng đèn hỏng, đồ trên cao thì nhờ người trẻ làm"]
+      tre: ["Dọn góc học tập trong hai mươi phút, giấy cũ thì bỏ", "Soạn lại cặp sách, gấp quần áo của mình", "Phụ bố mẹ một việc nhà đang dở"]
     cuoi_nam:
       ten: {chung: "Dọn nhà đón Tết"}
       goi: {chung: "dọn nhà đón Tết"}
@@ -171,43 +192,66 @@ viec:
 # Vận giờ đi vào cung nào thì hợp dùng giờ ấy cho việc gì, giờ xấu thì tránh gì.
 # tet: mùng 1 tới mùng 3, som: 5h–7h, khuya: 21h–23h, gio_lam: 7h–17h ngày đi làm, ngoai_gio: buổi tối và ngày nghỉ; các khóa còn lại theo hoàn cảnh.
 gio_cung:
-  Mệnh: {hop: "Việc của riêng bạn", tranh: "Quyết định lúc đang bực"}
-  Phụ Mẫu: {hop: "Giấy tờ, gặp cấp trên", tranh: "Cãi lý với người trên", ngoai_gio: "Hỏi thăm cha mẹ, xem lại giấy tờ", tet: "Chúc Tết cha mẹ, người lớn", hoc_sinh: "Hỏi thầy cô, giấy tờ", khong_sep: "Giấy tờ, gặp người lớn"}
-  Phúc Đức: {hop: "Nghỉ, lấy lại sức", tranh: "Nghĩ ngợi, đọc tin xấu", gio_lam: "Nghỉ ngắn, đi lại vài phút"}
-  Điền Trạch: {hop: "Việc nhà", tranh: "Khoan sửa, dời đồ nặng", gio_lam: "Dọn bàn, sắp lại hồ sơ", tet: "Tiếp khách, ăn cơm cùng nhà"}
-  Quan Lộc: {hop: "Việc chính, việc khó nhất", tranh: "Nộp bản chưa soát lại", ngoai_gio: "Soạn việc, lên kế hoạch", tet: "Viết điều muốn làm trong năm", hoc_sinh: "Học phần khó nhất"}
-  Nô Bộc: {hop: "Làm nhóm, nhờ người giúp", tranh: "Kể chuyện riêng, bảo lãnh", ngoai_gio: "Gặp bạn bè, trả lời tin nhắn"}
-  Thiên Di: {hop: "Ra ngoài, gặp trực tiếp", tranh: "Đi vội, đi xa", som: "Đi bộ, ra ngoài sớm", khuya: "Chuẩn bị đồ cho ngày mai"}
-  Tật Ách: {hop: "Vận động, nghỉ mắt", tranh: "Làm quá sức", khuya: "Giãn cơ, đi ngủ sớm"}
-  Tài Bạch: {hop: "Chuyện tiền, sổ sách", tranh: "Chuyển tiền vội, cho vay", ngoai_gio: "Ghi sổ chi tiêu, xem lại hóa đơn", tet: "Mừng tuổi, cất tiền mừng tuổi", tre: "Sắp xếp đồ đạc, tiền tiêu vặt"}
-  Tử Tức: {hop: "Con cháu, việc sáng tạo", tranh: "La mắng, đổi ý giữa chừng", gio_lam: "Việc sáng tạo, nghĩ cái mới", khong_con: "Việc sáng tạo, việc riêng", tet: "Chơi với trẻ nhỏ"}
-  Phu Thê: {hop: "Nhắn, gặp người thương", tranh: "Khơi lại chuyện cũ", doc_than: "Trò chuyện, làm quen", da_ket_hon: "Trò chuyện với bạn đời", tre: "Trò chuyện với bạn thân"}
-  Huynh Đệ: {hop: "Gọi anh chị em, bạn thân", tranh: "Vay mượn trong nhà"}
+  Mệnh: {hop: "Việc của riêng bạn", tranh: "Quyết định lúc đang bực", be: "Chơi cùng bé, để bé chọn trò", tranh_be: "Ép bé làm theo lúc đang quấy"}
+  Phụ Mẫu: {hop: "Giấy tờ, gặp cấp trên", tranh: "Cãi lý với người trên", ngoai_gio: "Hỏi thăm cha mẹ, xem lại giấy tờ", tet: "Chúc Tết cha mẹ, người lớn", hoc_sinh: "Hỏi thầy cô, giấy tờ", hoc_toi: "Nói chuyện với bố mẹ", khong_sep: "Giấy tờ, gặp người lớn", lon_tuoi: "Xem lại giấy tờ, sổ khám", tet_lon_tuoi: "Đón người nhà tới chúc Tết", tranh_lon_tuoi: "Ký giấy tờ chưa đọc kỹ", tranh_tre: "Cãi lý với bố mẹ, thầy cô", be: "Bố mẹ ôm và trò chuyện với bé", tranh_be: "To tiếng trước mặt bé"}
+  Phúc Đức: {hop: "Nghỉ, lấy lại sức", tranh: "Nghĩ ngợi, đọc tin xấu", gio_lam: "Nghỉ ngắn, đi lại vài phút", be: "Cho bé nghỉ, nghe kể chuyện", tranh_be: "Cho bé xem điện thoại"}
+  Điền Trạch: {hop: "Việc nhà", tranh: "Khoan sửa, dời đồ nặng", gio_lam: "Dọn bàn, sắp lại hồ sơ", tet: "Tiếp khách, ăn cơm cùng nhà", tranh_tre: "Dùng bếp, đồ điện khi ở một mình", be: "Chơi trong nhà, cùng bé cất đồ chơi", tranh_be: "Để bé gần bếp, ổ điện"}
+  Quan Lộc: {hop: "Việc chính, việc khó nhất", tranh: "Nộp bản chưa soát lại", ngoai_gio: "Soạn việc, lên kế hoạch", tet: "Viết điều muốn làm trong năm", hoc_sinh: "Học phần khó nhất", nghi_huu: "Việc cần làm trong ngày", tranh_nghi_huu: "Nhận thêm việc quá sức", tranh_hoc: "Nộp bài chưa soát lại", be: "Tập một nếp mới, học qua trò chơi", tranh_be: "Bắt bé ngồi yên quá lâu"}
+  Nô Bộc: {hop: "Làm nhóm, nhờ người giúp", tranh: "Kể chuyện riêng, bảo lãnh", ngoai_gio: "Gặp bạn bè, trả lời tin nhắn", nghi_huu: "Gặp bạn bè, hàng xóm", tranh_tre: "Kể chuyện riêng của bạn khác", be: "Chơi với bạn cùng tuổi", tranh_be: "Chỗ đông trẻ, dễ giành đồ"}
+  Thiên Di: {hop: "Ra ngoài, gặp trực tiếp", tranh: "Đi vội, đi xa", som: "Đi bộ, ra ngoài sớm", khuya: "Chuẩn bị đồ cho ngày mai", be: "Ra ngoài, đi dạo", tranh_be: "Đi xa, tới chỗ quá đông"}
+  Tật Ách: {hop: "Vận động, nghỉ mắt", tranh: "Làm quá sức", khuya: "Giãn cơ, đi ngủ sớm", be: "Vận động, tắm rửa", tranh_be: "Trò leo trèo, vật nhỏ dễ nuốt"}
+  Tài Bạch: {hop: "Chuyện tiền, sổ sách", tranh: "Chuyển tiền vội, cho vay", ngoai_gio: "Ghi sổ chi tiêu, xem lại hóa đơn", tet: "Mừng tuổi, cất tiền mừng tuổi", tre: "Sắp xếp đồ đạc, tiền tiêu vặt", tranh_tre: "Tiêu tiền vội, cho mượn tiền", be: "Chơi đếm, xếp hình", tranh_be: "Mua thêm đồ chơi vì bé đòi"}
+  Tử Tức: {hop: "Con cháu, việc sáng tạo", tranh: "La mắng, đổi ý giữa chừng", gio_lam: "Việc sáng tạo, nghĩ cái mới", khong_con: "Việc sáng tạo, việc riêng", tet: "Chơi với trẻ nhỏ", tranh_tre: "Bỏ dở, đổi ý giữa chừng", be: "Vẽ, nặn, chơi cát", tranh_be: "La mắng khi bé làm đổ, làm hỏng"}
+  Phu Thê: {hop: "Nhắn, gặp người thương", tranh: "Khơi lại chuyện cũ", doc_than: "Trò chuyện, làm quen", da_ket_hon: "Trò chuyện với bạn đời", lon_tuoi: "Trò chuyện với người thân", tre: "Trò chuyện với bạn thân", be: "Chơi trò đóng vai cùng bé", tranh_be: "Đổi người trông bé đột ngột"}
+  Huynh Đệ: {hop: "Gọi anh chị em, bạn thân", tranh: "Vay mượn trong nhà", tranh_tre: "Giành đồ, cãi nhau trong nhà", be: "Chơi với trẻ trong nhà, trong họ", tranh_be: "So sánh bé với trẻ khác"}
+gio_be:       # trẻ chưa vào lớp 1: giờ trưa và giờ khuya thì việc chính là ngủ, dù vận giờ vào cung nào
+  som: {hop: "Dậy, vệ sinh, ăn sáng", tranh: "Giục bé dậy, ép ăn vội"}
+  trua: {hop: "Ăn trưa, ngủ trưa", tranh: "Đưa bé ra nắng, bỏ giấc trưa"}
+  khuya: {hop: "Cho bé ngủ", tranh: "Cho bé thức khuya, xem điện thoại"}
+gio_nhi_dong:       # học sinh tiểu học: sáng sớm và khuya cũng vậy
+  som: {hop: "Ăn sáng, vận động nhẹ", tranh: "Dậy muộn, đi vội"}
+  khuya: {hop: "Đọc truyện rồi đi ngủ", tranh: "Thức khuya, lướt điện thoại"}
 
 # Giờ dễ vướng nhất trong ngày rơi vào cung nào thì dặn đúng một việc làm được ngay lúc ấy (giờ nằm trong 7h–21h nên không dặn chuyện ngủ nghê).
-# ten: gọi chuyện ấy trong một hai chữ. Khóa khác: tet, tet_tre (mùng 1 tới mùng 3), hoc (người còn đi học), nghi (ngày nghỉ), còn lại như mục rieng của van_ngay.yaml.
+# ten: gọi chuyện ấy trong một hai chữ. Khóa khác: tet, tet_tre (mùng 1 tới mùng 3), hoc (người còn đi học), nghi (ngày nghỉ), be (trẻ chưa vào lớp 1, ten_be là tên gọi khi ấy), còn lại như mục rieng của van_ngay.yaml.
 can_than:
   Mệnh:
     ten: chuyện của mình
+    ten_be: tính khí của bé
+    be: ["bé quấy thì ôm, đợi nguôi rồi hãy dỗ", "bé đòi bằng được thì cho chọn một trong hai thứ"]
     chung: ["đang bực thì đừng quyết gì, hẹn sáng mai trả lời", "ai rủ thêm việc thì nói để xem lịch đã", "bị chê thì ghi lại, một giờ sau hãy đáp"]
   Phụ Mẫu:
     ten: giấy tờ, người trên
+    ten_be: người chăm bé
+    be: ["dặn người trông bé giờ ăn, giờ ngủ cho rõ", "hai người lớn khác ý thì bàn riêng, đừng trước mặt bé"]
     chung: ["giấy tờ gửi đi thì đọc lại tên, ngày và số tiền", "người trên nói nặng thì nghe hết, chiều tối hãy trả lời", "xin duyệt việc khó thì gửi bản tóm tắt trước, chưa gặp vội"]
+    ten_khong_sep: giấy tờ, người lớn
+    ten_lon_tuoi: giấy tờ
+    lon_tuoi: ["giấy tờ chưa hiểu thì nhờ người trẻ đọc cùng, đừng ký vội", "người lạ gọi xin mã hay số giấy tờ thì tắt máy", "thẻ khám, sổ khám soạn sẵn vào một túi"]
+    tet_lon_tuoi: ["khách tới đông thì xin nghỉ một lúc, không cần tiếp hết"]
     khong_sep: ["giấy tờ nộp đi thì chụp lại một bản", "người lớn nói nặng thì nghe hết, hôm khác hãy nói lại", "điền đơn từ thì đọc lại tên và ngày sinh"]
     nghi: ["người lớn trong nhà nói nặng thì nghe hết, tối hãy nói lại", "chưa ký hay gửi giấy tờ gì, để ngày làm việc"]
     hoc: ["thầy cô hoặc bố mẹ nhắc thì nghe hết rồi hãy nói", "bài hoặc giấy tờ sắp nộp thì soát lại tên và ngày", "xin phép bố mẹ thì nói rõ đi đâu, mấy giờ về"]
     tet: ["người lớn nói chưa vừa ý thì vâng cho qua"]
   Phúc Đức:
-    ten: đầu óc
-    chung: ["đầu óc dễ nặng, nghỉ mười phút rồi hãy làm tiếp", "đừng mở tin xấu, đi bộ một vòng cho nhẹ đầu", "họ hàng nhờ việc thì nói rõ làm được tới đâu"]
+    ten: tinh thần
+    ten_be: giấc ngủ của bé
+    be: ["tắt màn hình, giảm đèn sớm để bé dễ ngủ", "bớt một trò chạy nhảy, cho bé ngồi nghe kể chuyện"]
+    chung: ["dễ nặng đầu, nghỉ mười phút rồi hãy làm tiếp", "đừng mở tin xấu, đi bộ một vòng cho nhẹ đầu", "đang rối thì viết ba việc cần làm ra giấy, khoan nghĩ tiếp"]
+    hoc: ["dễ nặng đầu, nghỉ mười phút rồi hãy học tiếp", "đừng lướt mạng, đi bộ một vòng cho nhẹ đầu"]
     tet: ["đi nhiều nhà quá thì mệt, ngồi nghỉ một lúc"]
   Điền Trạch:
     ten: nhà cửa
+    ten_be: đồ trong nhà
+    be: ["cất dao kéo, phích nước và đồ nhỏ lên cao", "khóa cửa ban công, cầu thang và nhà tắm"]
     chung: ["ra khỏi nhà thì xem lại bếp, ổ điện và khóa cửa", "chưa khoan sửa hay dời đồ nặng trong giờ này", "ai rủ đặt cọc nhà đất thì xin xem giấy tờ trước"]
     tre_nha: ["chơi trong nhà thì tránh ổ điện và đồ dễ vỡ", "dùng bếp hay dao kéo thì gọi người lớn"]
     tet: ["đông khách thì để mắt tới bếp và hương nến"]
   Quan Lộc:
     ten: công việc
+    ten_hoc: việc học
+    ten_tim_viec: chuyện tìm việc
+    ten_nghi_huu: việc đang lo
     chung: ["đừng gửi bản chưa soát, lỗi nhỏ dễ bị hỏi lại", "việc giao miệng thì nhắn lại cho rõ hạn", "việc gấp chen ngang thì hỏi rõ ai chịu trách nhiệm"]
     hoc: ["đọc lại đề một lượt trước khi làm và trước khi nộp", "bài đang vướng thì ghi lại để hỏi, đừng ngồi mãi một câu", "tắt thông báo điện thoại rồi hãy học"]
     kinh_doanh: ["nhận đơn thì nhắn lại số lượng, giá và ngày giao", "khách đòi giảm thêm thì hẹn trả lời sau một giờ", "đơn gấp thì xin cọc trước rồi hãy làm"]
@@ -215,20 +259,28 @@ can_than:
     nghi_huu: ["việc nhờ người khác thì gọi hỏi lại cho chắc", "giấy tờ, thuốc men để đúng chỗ rồi hãy đi"]
     nghi: ["việc cơ quan nhắn tới thì hẹn ngày làm việc trả lời", "đừng mở máy làm nốt, để đầu óc nghỉ"]
     tet: ["ai hỏi chuyện làm ăn thì hẹn qua Tết"]
+    tet_nghi_huu: ["việc bếp núc, bê đồ thì chia cho cả nhà cùng làm"]
     tet_tre: ["chưa cần học dồn, ghi lại bài phải làm là đủ"]
   Nô Bộc:
     ten: bạn bè
+    ten_be: bạn chơi của bé
+    be: ["chơi chỗ đông trẻ thì ngồi gần, dễ xô nhau", "món bé quý thì cất đi trước khi bạn tới"]
     chung: ["ai nhờ đứng tên hay bảo lãnh thì từ chối", "chuyện riêng đừng kể ở chỗ đông người", "hẹn ai thì nhắn lại giờ và chỗ, dễ bị trễ"]
     hoc: ["bạn rủ chơi thêm thì xem bài tập đã xong chưa", "chuyện riêng của bạn khác thì đừng kể lại", "cho bạn mượn vở, mượn đồ thì hẹn luôn ngày trả"]
     tet: ["bạn ép rượu thì nói thẳng là còn phải lái xe"]
+    tet_lon_tuoi: ["bạn mời rượu thì nhấp môi rồi thôi"]
     tet_tre: ["bạn rủ chơi ăn tiền thì từ chối"]
   Thiên Di:
     ten: đi lại
+    ten_be: chuyện ra ngoài
+    be: ["ra đường thì bế hoặc dắt tay, đừng để bé chạy trước", "đi xe thì đội mũ, cài dây an toàn cho bé"]
     chung: ["đi đâu thì ra sớm mười lăm phút và chạy chậm lại", "xem lại giấy tờ, điện thoại trước khi rời chỗ", "bị chen, bị lấn đường thì nhường, kẻo to chuyện"]
     tet: ["đã uống rượu bia thì gọi xe, đừng cầm lái"]
     tet_tre: ["đi đâu cũng báo người lớn, đội mũ bảo hiểm"]
   Tật Ách:
     ten: sức khỏe
+    ten_be: sức khỏe của bé
+    be: ["sốt cao hoặc lừ đừ thì đưa bé đi khám ngay", "giữ đồ ăn bé đã quen, chưa thử món lạ"]
     chung: ["đừng bỏ bữa hay bê nặng, mệt thì nghỉ", "ngồi lâu thì đứng dậy, uống nước, giãn cổ vai", "cầm dao kéo, đồ nóng thì chậm tay lại"]
     tet: ["rượu bia nhấp môi thôi, ăn chậm lại"]
     tet_tre: ["ăn vừa thôi, bớt bánh kẹo và nước ngọt"]
@@ -239,11 +291,14 @@ can_than:
     tet: ["ai rủ chơi ăn tiền thì từ chối"]
   Tử Tức:
     ten: con cháu
-    chung: ["trẻ nhỏ thì để mắt lúc ngoài đường và gần nước", "con cháu quấy thì nhắc ngắn, đừng la", "việc đang làm dở thì lưu lại rồi hãy sửa tiếp"]
+    chung: ["trẻ nhỏ thì để mắt lúc ngoài đường và gần nước", "con cháu quấy thì nhắc ngắn, đừng la", "con cháu xin gì thì hẹn tối trả lời, đừng hứa ngay"]
+    ten_khong_con: việc riêng
     khong_con: ["việc riêng thì lưu một bản dự phòng rồi hãy sửa", "bị chê việc đang làm thì ghi lại, mai hãy sửa", "chưa hứa ngày giao cho việc riêng"]
   Phu Thê:
     ten: tình cảm
     chung: ["chuyện cũ đừng khơi lại, nhắn tin cũng giữ lời", "chưa rõ ý thì gọi hỏi, đừng đoán qua tin nhắn", "đang giận thì dừng lại, sau bữa tối hãy nói"]
+    ten_nguoi_than: người thân nhất
+    nguoi_than: ["nghe chưa rõ thì hỏi lại ngay, đừng tự đoán", "đang giận thì ra ngoài đi một vòng rồi hãy nói"]
     doc_than: ["chờ tin nhắn thì làm việc khác, đừng nhắn dồn", "người mới quen hỏi vay tiền thì dừng lại", "đùa vừa thôi, người mới quen dễ hiểu sai"]
   Huynh Đệ:
     ten: anh chị em

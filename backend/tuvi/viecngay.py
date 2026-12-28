@@ -23,11 +23,17 @@ from .ngaynghi import BUON_BAN, mua_tet, mung_mot, ngay_nghi, ten_le, vuong
 THU_NGAN = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
 GIO_THUC = range(3, 12)                                       # 5h–23h
 VIEC_RANH = {"don_nha", "xuat_hanh"}                          # chỉ rủ khi hợp, không khuyên chờ
+TUOI_NGHI = 62                                                # từ tuổi mụ này mà chưa nói đang làm gì thì coi như đã nghỉ hưu
 
 
 def tu_gio(gio_nay: int | None) -> int:
     """Chi giờ đang sống, đếm từ 0 (giờ Tý đầu ngày); từ 23h thì cả ngày đã qua."""
     return 0 if gio_nay is None else 12 if gio_nay >= 23 else (gio_nay + 1) // 2
+
+
+# cung -> bộ câu cho người chăm bé trong van_ngay.yaml
+BO_BE = {"Mệnh": "be_menh", "Phụ Mẫu": "be_phu_mau", "Phúc Đức": "be_phuc_duc", "Điền Trạch": "be_dien_trach", "Nô Bộc": "be_no_boc",
+         "Thiên Di": "be_thien_di", "Tật Ách": "be_tat_ach"}
 
 
 @dataclass
@@ -38,6 +44,7 @@ class HoanCanh:
     doi: str | None = None
     con: bool | None = None
     quan_tam: list[str] = field(default_factory=list)
+    da_noi: bool = True             # viec là do người dùng nói; False là app đoán theo tuổi, vẫn phải hỏi
 
     @classmethod
     def cua(cls, chart: Chart, nam_am: int, ctx: Context | None) -> "HoanCanh":
@@ -46,11 +53,36 @@ class HoanCanh:
         con = {"co_con": True, "chua_co": False}.get(ctx.con_cai)
         if con is None and (tuoi < 28 or ctx.hon_nhan in ("doc_than", "dang_yeu")):
             con = False
-        return cls(tuoi, ctx.cong_viec, ctx.hon_nhan, con, ctx.quan_tam)
+        return cls(tuoi, ctx.cong_viec or ("nghi_huu" if tuoi >= TUOI_NGHI else None), ctx.hon_nhan, con, ctx.quan_tam, bool(ctx.cong_viec))
+
+    @property
+    def be(self) -> bool:
+        """Chưa tới tuổi vào lớp 1: mọi gợi ý là cho người chăm bé."""
+        return self.tuoi < 7
 
     @property
     def tre(self) -> bool:
         return self.tuoi < 19
+
+    @property
+    def gia(self) -> bool:
+        """Từ TUOI_NGHI: không nói chuyện cha mẹ còn sống, không rủ leo trèo, bê nặng, dù còn đi làm hay không."""
+        return self.tuoi >= TUOI_NGHI
+
+    def ten_mang(self, key: str, ten: str) -> str:
+        """Tên mảng công việc theo người: học hành, việc đang lo."""
+        return ten if key != "cong_viec" else "Học hành" if self.hoc else "Việc đang lo" if self.viec == "nghi_huu" else ten
+
+    @property
+    def viec_gac(self) -> str:
+        """Điều dân gian kiêng khởi sự, nói theo tuổi: người lớn là việc lớn, người đi học là việc mới."""
+        return "việc mới" if self.tre else "việc lớn"
+
+    @property
+    def ghi(self) -> str | None:
+        """Lời nói trước khi xem cho trẻ nhỏ."""
+        return (f"Bé mới {self.tuoi} tuổi mụ, nên các gợi ý ở đây là cho người chăm bé. "
+                "Bé ốm hoặc có hẹn tiêm, hẹn khám thì cứ đi, đừng đợi ngày tốt.") if self.be else None
 
     @property
     def hoc(self) -> bool:
@@ -64,13 +96,15 @@ class HoanCanh:
     def cua_bang(self, bang: dict):
         """Lấy phần viết riêng cho hoàn cảnh này, không có thì lấy phần chung."""
         v = "hoc_sinh" if self.hoc else self.viec
-        for k in (v, {"quan_ly": "nhan_vien"}.get(v), self.doi):
+        for k in ("be" if self.be else None, "tre" if self.tre else None, "lon_tuoi" if self.gia else None, v, {"quan_ly": "nhan_vien"}.get(v), self.doi):
             if k in bang:
                 return bang[k]
         return bang["chung"]
 
     def cau_rieng(self, cung: str) -> str | None:
         """Tên bộ câu trong van_ngay.yaml (mục rieng) thay cho câu chung của cung này."""
+        if self.be:
+            return BO_BE.get(cung)
         if cung == "Quan Lộc":
             return "hoc" if self.hoc else {"kinh_doanh": "kinh_doanh", "tu_do": "kinh_doanh", "chua_di_lam": "tim_viec",
                                            "nghi_huu": "nghi_huu"}.get(self.viec)
@@ -78,6 +112,8 @@ class HoanCanh:
             return "hoc_tien"
         if cung in ("Điền Trạch", "Huynh Đệ") and self.tre:
             return "tre_nha" if cung == "Điền Trạch" else "tre_anh_em"
+        if self.gia and (cung == "Phụ Mẫu" or (cung == "Phu Thê" and not self.doi)):
+            return "lon_tuoi" if cung == "Phụ Mẫu" else "nguoi_than"
         if cung == "Phụ Mẫu" and not self.hoc and (self.viec in KHONG_CO_SEP or self.tuoi >= 60):
             return "khong_sep"
         if cung == "Phu Thê" and self.doi in ("doc_than", "ly_hon"):
@@ -92,6 +128,8 @@ class HoanCanh:
         """Ngày không có việc nào nổi thì cứ sống như thường, mỗi ngày một kiểu."""
         if mua_tet(d) in ("giao_thua", "tet"):
             return "cứ thong thả đón Tết"
+        if self.be:
+            return "cứ giữ nếp ăn ngủ như thường"
         if self.lam_thue and ngay_nghi(d):
             return "cứ nghỉ ngơi thoải mái"
         return "cứ học đều như thường" if self.hoc else "cứ làm việc thường ngày"
@@ -100,7 +138,7 @@ class HoanCanh:
         """Điều nên hỏi thêm trước tiên để gợi ý đúng việc."""
         if self.tre:
             return None
-        if not self.viec:
+        if not self.viec or not self.da_noi:
             return "cong_viec"
         if not self.doi:
             return "hon_nhan"
@@ -124,7 +162,7 @@ class ViecNgay:
     def cham(self, viec: str, d: date) -> dict:
         if (viec, d) not in self._diem:
             if viec not in self._pk:
-                self._pk[viec] = Picker([self.chart], viec, [self.lr])
+                self._pk[viec] = Picker([self.chart], viec, [self.lr], goi_viec=self.hoan_canh(d).ten_mang("cong_viec", "công việc").lower())
             self._diem[viec, d] = self._pk[viec].score_day(d)
         return self._diem[viec, d]
 
@@ -250,16 +288,18 @@ class ViecNgay:
     def bo_viec(self, d: date) -> tuple[list[str], list[str]]:
         """(việc chính, việc phụ) hợp với hoàn cảnh và với ngày làm, ngày nghỉ hay ngày Tết."""
         k, hc, mua = kb()["viec_ngay"], self.hoan_canh(d), mua_tet(d)
-        ten = "hoc_sinh" if hc.hoc else hc.viec
+        ten = "be" if hc.be else "hoc_sinh" if hc.hoc else hc.viec
         if mua == "tet":
             chinh, phu = list(k["tet"].get(ten) or k["tet"]["chung"]), []
         else:
             b = k["bo_viec"].get(ten) or k["bo_viec"]["chung"]
             chinh = [*(["khai_truong"] if mua == "khai_xuan" and hc.viec in BUON_BAN else []),
-                     *(k["quan_tam"][q] for q in hc.quan_tam if q in k["quan_tam"]), *b["chinh"], *(b["nghi"] if ngay_nghi(d) else [])]
+                     *(k["quan_tam"][q] for q in hc.quan_tam if q in k["quan_tam"] and not hc.be), *b["chinh"], *(b["nghi"] if ngay_nghi(d) else [])]
             phu = list(b["phu"])
         if hc.tre:
             chinh = [v for v in chinh if v not in ("tinh_cam", "chi_tien", "thu_tien", "gap_sep", "ky_hop_dong")]
+        elif hc.gia and not hc.doi:       # chưa biết gì về chuyện riêng thì không rủ người lớn tuổi hẹn hò
+            chinh = [v for v in chinh if v != "tinh_cam"]
         chinh = [v for v in dict.fromkeys(chinh) if self.lam_duoc(v, d)]
         return chinh, [v for v in phu if v not in chinh and self.lam_duoc(v, d)]
 
@@ -339,7 +379,7 @@ class ViecNgay:
         da_dung: giờ đã gợi ý cho một việc thì không đem ra cảnh báo nữa."""
         day, t, dn = self.lr.ngay(d)
         bang, hc = kb()["viec_ngay"]["can_than"], self.hoan_canh(d)
-        bo = {"Tài Bạch", "Phu Thê", "Tử Tức"} if hc.tre else set()
+        bo = set(bang) - set(BO_BE) if hc.be else {"Tài Bạch", "Phu Thê", "Tử Tức"} if hc.tre else set()
         ung = [g for g in self.cac_gio(d) if g["tone"] < 0 and 4 <= g["h"] <= 10 and g["cung"] not in bo and g["h"] not in (da_dung or ())]
         ung = [g for g in ung if g["h"] >= tu] or ung
         if not ung:
@@ -348,9 +388,11 @@ class ViecNgay:
         g = min(ung, key=lambda g: (g["pos"] != ky, g["diem"]))
         b = bang[g["cung"]]
         tet, nghi = mua_tet(d) == "tet", ngay_nghi(d) and not (hc.viec in BUON_BAN and not ten_le(d))
-        rieng = hc.cau_rieng(g["cung"])
-        k = next((x for x, on in (("tet_tre", tet and hc.tre), ("tet", tet and not hc.tre), ("hoc", hc.hoc), ("nghi", nghi), (rieng, True)) if on and x in b), "chung")
-        return {"khung": g["khung"], "chi": g["chi"], "cung": g["cung"], "pos": g["pos"], "qua": g["h"] < tu, "ten": b["ten"],
+        rieng = hc.cau_rieng(g["cung"]) or ""
+        k = next((x for x, on in (("be", hc.be), ("tet_tre", tet and hc.tre), ("tet_lon_tuoi", tet and hc.gia), ("tet_nghi_huu", tet and hc.viec == "nghi_huu"),
+                                  ("tet", tet and not hc.tre), ("hoc", hc.hoc), ("lon_tuoi", hc.gia), ("nghi", nghi and (g["cung"] != "Quan Lộc" or hc.lam_thue)),
+                                  (rieng, True)) if on and x in b), "chung")
+        return {"khung": g["khung"], "chi": g["chi"], "cung": g["cung"], "pos": g["pos"], "qua": g["h"] < tu, "ten": b["ten_be"] if hc.be else b.get(f"ten_{rieng}", b["ten"]),
                 "lam": b[k][d.toordinal() % len(b[k])],
                 "vi": "giờ xung tuổi bạn" if g["xung"] else f"vận giờ đi vào cung {g['cung']}, nơi có Hóa Kỵ của ngày" if g["pos"] == ky
                       else f"vận giờ đi vào cung {g['cung']} đang yếu"}
@@ -362,12 +404,19 @@ class ViecNgay:
         nghi, tet = ngay_nghi(d), mua_tet(d) == "tet"
         for g in self.cac_gio(d):
             b, ban_ngay = bang[g["cung"]], 4 <= g["h"] <= 8          # 7h–17h
-            hop = next((b[x] for x, on in (("tet", tet), ("hoc_sinh", hc.hoc), ("tre", hc.tre), ("som", g["h"] == 3), ("khuya", g["h"] == 11),
+            if hc.tuoi < 13:                                         # trẻ nhỏ: sớm, trưa, khuya thì ăn ngủ trước đã
+                luc = {3: "som", 6: "trua", 11: "khuya"}.get(g["h"])
+                b = kb()["viec_ngay"]["gio_be" if hc.be else "gio_nhi_dong"].get(luc, b)
+            hop = next((b[x] for x, on in (("be", hc.be), ("tet_lon_tuoi", tet and hc.gia), ("tet", tet), ("hoc_toi", hc.hoc and not ban_ngay), ("hoc_sinh", hc.hoc), ("tre", hc.tre),
+                                           ("som", g["h"] == 3), ("khuya", g["h"] == 11), ("nghi_huu", hc.viec == "nghi_huu"),
+                                           ("lon_tuoi", hc.gia and not (g["cung"] == "Phu Thê" and hc.doi)),
                                            ("gio_lam", hc.lam_thue and ban_ngay and not nghi), ("ngoai_gio", nghi or not ban_ngay),
                                            ("doc_than", hc.doi in ("doc_than", "ly_hon")), ("da_ket_hon", hc.doi == "da_ket_hon"), ("khong_con", hc.con is False),
                                            ("khong_sep", hc.viec in KHONG_CO_SEP or hc.tuoi >= 60)) if on and x in b), b["hop"])
+            tranh = next((b[x] for x, on in (("tranh_be", hc.be), ("tranh_tre", hc.tre), ("tranh_hoc", hc.hoc), ("tranh_nghi_huu", hc.viec == "nghi_huu"),
+                                             ("tranh_lon_tuoi", hc.gia)) if on and x in b), b["tranh"])
             out.append({**{x: g[x] for x in ("chi", "khung", "cung", "pos", "tone", "hoang_dao", "xung")},
-                        "nhan": b["tranh"] if g["tone"] < 0 else hop, "tranh": g["tone"] < 0,
+                        "nhan": tranh if g["tone"] < 0 else hop, "tranh": g["tone"] < 0,
                         "viec": [x["goi"] for x in viec["nen"] if x["gio"] and x["gio"]["h"] == g["h"]],
                         "now": gio_nay is not None and g["h"] == tu, "qua": g["h"] < tu})
         return out

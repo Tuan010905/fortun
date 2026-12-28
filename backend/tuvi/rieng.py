@@ -12,8 +12,10 @@ from .constants import m12
 from .forecast import diem_mang, year_forecast
 from .interpret import kb
 from .saohan import year_flags
+from .vanhan import DONG_HAN
 from .vanthang import MANG, chuyen_cua_cung
-from .viecngay import HoanCanh
+from .vannam import dong_han
+from .viecngay import TUOI_NGHI, HoanCanh
 
 CUNG_QUAN_TAM = {"su_nghiep": "Quan Lộc", "tai_chinh": "Tài Bạch", "tinh_cam": "Phu Thê", "suc_khoe": "Tật Ách",
                  "gia_dinh": "Tử Tức", "hoc_tap": "Quan Lộc", "nha_cua": "Điền Trạch", "xuat_ngoai": "Thiên Di"}
@@ -27,7 +29,7 @@ def _doan(t: str, tone: int = 0, pos: int | None = None, sao: list[str] | None =
 # ---------------- Đại vận ----------------
 def _hc_doan(hc: HoanCanh, giua: int) -> HoanCanh:
     """Hoàn cảnh để đọc một đoạn đời: lúc nhỏ là đi học, ngoài 62 tuổi là nghỉ hưu, còn lại theo điều người dùng đã cho biết."""
-    viec = "hoc_sinh" if giua < 19 else "nghi_huu" if giua >= 62 else hc.viec if hc.viec in ("nhan_vien", "quan_ly", "kinh_doanh", "tu_do") else None
+    viec = "hoc_sinh" if giua < 19 else "nghi_huu" if giua >= TUOI_NGHI else hc.viec if hc.viec in ("nhan_vien", "quan_ly", "kinh_doanh", "tu_do") else None
     gan = abs(giua - hc.tuoi) <= 10
     return HoanCanh(giua, viec, hc.doi if gan else None, hc.con if gan or hc.con else None)
 
@@ -50,7 +52,7 @@ def dai_van(chart: Chart, an: Analyzer, hc: HoanCanh, nam_nay: int, tu_nam: int)
             cau.append("Nếp của bạn " + ("lúc ấy" if qua else "đoạn này") + ": " + "; ".join(
                 [f"{x['y']} ({x['nhan']})" for x in duoc] + [f"dễ vấp vì {x['y']} ({x['nhan']})" for x in vuong]) + ".")
         khoa = ("cong_viec", "suc_khoe", "nha") if doan.hoc else tuple(MANG)
-        diem_m = sorted(((diem_mang(chart, an, pos, MANG[k][1]), "học hành" if k == "cong_viec" and doan.hoc else MANG[k][0].lower()) for k in khoa), reverse=True)
+        diem_m = sorted(((diem_mang(chart, an, pos, MANG[k][1]), doan.ten_mang(k, MANG[k][0]).lower()) for k in khoa), reverse=True)
         (a, ten_a), (b, ten_b) = diem_m[0], diem_m[-1]
         cau.append(f"Mảng {'mạnh nhất' if a >= 55 else 'đỡ nhất'} là {ten_a} ({a}), mảng {'phải giữ' if b < 45 else 'yếu hơn cả'} là {ten_b} ({b})."
                    if a - b >= 6 else f"Các mảng ngang nhau, quanh {round((a + b) / 2)} điểm.")
@@ -145,14 +147,16 @@ def theo_hoan_canh(chart: Chart, hc: HoanCanh, cung: str, tu: int) -> list[dict]
 
 
 # ---------------- Dành riêng cho bạn ----------------
-def danh_rieng(chart: Chart, hc: HoanCanh, dv: list[dict], palaces: list[dict]) -> list[dict]:
+def danh_rieng(chart: Chart, an: Analyzer, hc: HoanCanh, dv: list[dict], palaces: list[dict]) -> list[dict]:
     out = []
     nay = next((d for d in dv if d["current"]), None)
     if nay:
         out.append(_doan(f"Bạn {hc.tuoi} tuổi mụ, đang ở đại vận {nay['from']}–{nay['to']} tuổi ({nay['year_from']}–{nay['year_to']}), {nay['score']}/100. {nay['text']}",
                          1 if nay["score"] >= 55 else -1 if nay["score"] < 45 else 0, nay["pos"]))
     elif dv and hc.tuoi < dv[0]["from"]:
-        out.append(_doan(f"{hc.tuoi} tuổi mụ là chưa vào đại vận đầu tiên, vốn bắt đầu từ {dv[0]['from']} tuổi. Lúc này đọc vận của cha mẹ thì sát hơn."))
+        out.append(_doan(dong_han(chart, hc.tuoi, an), 0, chart.pos_of_cung(DONG_HAN[hc.tuoi - 1])))
+    if hc.be:
+        out.append(_doan("Lá số nói về nếp cả đời, nên các dòng «Nên» ở từng cung là để dành cho lúc bé đã đi học. Việc nên làm cho bé bây giờ thì xem ở «Hôm nay» và «Vận tháng»."))
     for q in hc.quan_tam:
         p = next(p for p in palaces if p["cung"] == CUNG_QUAN_TAM[q])
         ds = p["sections"][0]["paragraphs"]

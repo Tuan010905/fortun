@@ -186,4 +186,4 @@ def detailed_reading(chart: Chart, nam_nay: int, context: Context | None = None,
     que = halac.compute(chart, nam_nay)["tien_thien"]
     palaces = [n.palace(m12(chart.menh + i), que) for i in range(12)]
     dv = dai_van(chart, n.a, n.hc, nam_nay, n.tu_nam)
-    return {"palaces": palaces, "dai_van": dv, "personal": danh_rieng(chart, n.hc, dv, palaces)}
+    return {"palaces": palaces, "dai_van": dv, "personal": danh_rieng(chart, n.a, n.hc, dv, palaces)}

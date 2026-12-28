@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { Birth, track } from "@/lib/api";
 import { BAN_TINH } from "@/lib/engine";
+import { dsNgayNho } from "@/lib/nha";
 import { batNhac, caiDat, LoiNhac, tatNhac, thuNhac, xemTruoc } from "@/lib/nhac";
 
 const KEY = "tuvi.nhac";
@@ -79,7 +80,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
       const { key } = await fetch("/api/push/key").then((r) => r.json());
       const sub = (await reg.pushManager.getSubscription())
         || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) });
-      await postJson("/api/push/subscribe", { subscription: sub.toJSON(), birth, hour });
+      await postJson("/api/push/subscribe", { subscription: sub.toJSON(), birth, hour, nho: dsNgayNho() });
       try { localStorage.setItem(KEY, JSON.stringify({ name: birth.name, hour })); } catch {}
       setState("on");
       track("nhac_bat", "hom_nay", `${hour}:00`);
@@ -152,7 +153,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
               ? cua.name === birth.name
                 ? <>Hồ sơ vừa đổi. Bấm «Lưu» để nhắc theo hồ sơ mới.</>
                 : <>Đang nhắc theo lá số <b>{cua.name || "khác"}</b>. Bấm «Lưu» để chuyển sang <b>{birth.name || "lá số đang mở"}</b>.</>
-              : <>Mỗi sáng: việc nên làm và giờ hợp, việc nên chờ và chờ tới ngày nào, điều cần để ý. Tính theo lá số của <b>{birth.name || "bạn"}</b>.</>}
+              : <>Mỗi sáng: việc nên làm và giờ hợp, việc nên chờ và chờ tới ngày nào, ngày giỗ và sinh nhật sắp tới trong Lịch. Tính theo lá số của <b>{birth.name || "bạn"}</b>.</>}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <label className="flex items-center gap-1.5 whitespace-nowrap">Giờ nhắc

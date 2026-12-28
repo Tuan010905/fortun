@@ -416,7 +416,7 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
     trung = [g for g in nam["mang"] if not cung_chinh or MANG[g["key"]][1] in cung_chinh] if nam else []
     pack["van_nam"] = {
         "diem_tong": fc["score"], "xep_loai": fc["label"], "diem_linh_vuc_duoc_hoi": dom_scores,
-        "dai_van_cung": fc["dai_van_cung"], "thai_tue_cung": fc["thai_tue_cung"], "tieu_van_cung": fc["tieu_van_cung"],
+        ("dai_van_cung" if fc["dai_van"] else "dong_han_cung"): fc["dai_van_cung"], "thai_tue_cung": fc["thai_tue_cung"], "tieu_van_cung": fc["tieu_van_cung"],
         "tin_hieu": [f"{'tốt' if s['polarity'] > 0 else 'xấu'}: {', '.join(s['stars'])} tại {s['cung']}"
                      for s in fc["signals"] if not domains or s["domain"] in domains],
         "nen": [g["nen"]["viec"] + (f" ({ten_thang(g['nen']['thang'])})" if g["nen"]["thang"] else "") for g in trung],

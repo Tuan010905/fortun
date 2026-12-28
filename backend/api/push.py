@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS push_subs (
     sub_json TEXT NOT NULL,
     birth_json TEXT NOT NULL,
     hour INTEGER NOT NULL DEFAULT 7,
+    nho_json TEXT NOT NULL DEFAULT '[]',
     last_sent TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -38,6 +39,8 @@ CREATE TABLE IF NOT EXISTS push_subs (
 def init() -> None:
     with connect() as c:
         c.executescript(SCHEMA)
+        if "nho_json" not in {r["name"] for r in c.execute("PRAGMA table_info(push_subs)")}:      # cơ sở dữ liệu tạo trước khi có lịch nhà mình
+            c.execute("ALTER TABLE push_subs ADD COLUMN nho_json TEXT NOT NULL DEFAULT '[]'")
 
 
 def _b64(b: bytes) -> str:
@@ -61,12 +64,17 @@ def vapid() -> dict:
     return data
 
 
-def save(sub: dict, birth: dict, hour: int) -> None:
+def save(sub: dict, birth: dict, hour: int, nho: list | None = None) -> None:
     with connect() as c:
-        c.execute("INSERT INTO push_subs (endpoint, sub_json, birth_json, hour) VALUES (?, ?, ?, ?) "
+        c.execute("INSERT INTO push_subs (endpoint, sub_json, birth_json, hour, nho_json) VALUES (?, ?, ?, ?, ?) "
                   "ON CONFLICT(endpoint) DO UPDATE SET sub_json = excluded.sub_json, birth_json = excluded.birth_json, "
-                  "hour = excluded.hour, last_sent = ''",
-                  (sub["endpoint"], json.dumps(sub), json.dumps(birth, ensure_ascii=False), hour))
+                  "hour = excluded.hour, nho_json = excluded.nho_json, last_sent = ''",
+                  (sub["endpoint"], json.dumps(sub), json.dumps(birth, ensure_ascii=False), hour, json.dumps(nho or [], ensure_ascii=False)))
+
+
+def save_nho(endpoint: str, nho: list) -> bool:
+    with connect() as c:
+        return c.execute("UPDATE push_subs SET nho_json = ? WHERE endpoint = ?", (json.dumps(nho, ensure_ascii=False), endpoint)).rowcount > 0
 
 
 def remove(endpoint: str) -> None:

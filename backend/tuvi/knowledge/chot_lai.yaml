@@ -1,3 +1,4 @@
+# lon_tuoi: từ 62 tuổi mụ.
 # Cách xử theo thế của cung: thuan (từ 55 điểm), giang_co (45 đến 54), vuong (dưới 45). rieng: câu thay thế theo hoàn cảnh.
 # Điều được, điều vướng nằm ở la_so.yaml, theo đúng sao của từng người.
 Mệnh:
@@ -5,12 +6,14 @@ Mệnh:
   giang_co: Trước khi quyết việc lớn, hỏi một người dám nói trái ý bạn
   vuong: Chọn một nghề, một chỗ và theo đủ ba năm trước khi đổi
   rieng:
+    lon_tuoi: {thuan: "Việc nhà, việc họ thì nói rõ ý mình, mọi người đang nghe", giang_co: "Trước khi quyết việc lớn, hỏi một người dám nói trái ý bạn", vuong: "Bớt một việc đang ôm, giữ sức cho mình trước"}
     hoc_sinh: {thuan: "Nhận vai nhóm trưởng hoặc một việc có trách nhiệm rõ", giang_co: "Trước khi quyết việc lớn, hỏi một người dám nói trái ý bạn", vuong: "Chọn một môn mình khá và theo tới cùng trước khi thử môn khác"}
 Phụ Mẫu:
   thuan: Hỏi ý người lớn trước việc trọng, họ mở được cửa cho bạn
   giang_co: Nhận sự giúp đỡ nhưng thỏa thuận trước ai là người quyết
   vuong: Ở riêng và tự lo tiền bạc thì tình cảm với cha mẹ lại dễ chịu hơn
   rieng:
+    lon_tuoi: {thuan: "Giấy tờ nhà đất, sổ sách thì làm cho xong lúc còn khỏe", giang_co: "Nhận người khác giúp, nhưng nói trước ai là người quyết", vuong: "Giấy tờ quan trọng thì có hai người cùng đọc rồi mới ký"}
     hoc_sinh: {thuan: "Hỏi ý cha mẹ, thầy cô trước việc quan trọng", giang_co: "Nói rõ phần nào bạn muốn tự làm, phần nào cần giúp", vuong: "Có chuyện thì kể sớm với một người lớn mình tin"}
 Phúc Đức:
   thuan: Dùng sức bền tinh thần đó để theo việc dài hơi
@@ -23,6 +26,7 @@ Phúc Đức:
   giang_co: Mua được, nhưng chỉ khi giấy tờ sạch và khoản vay dưới một phần ba thu nhập
   vuong: Thuê lâu hơn một chút cũng được, đừng đứng tên chung khi chưa rõ phần ai
   rieng:
+    lon_tuoi: {thuan: "Sửa nhà cho dễ đi lại: tay vịn, đèn lối đi, nền chống trượt", giang_co: "Giấy tờ nhà đất để một chỗ và cho một người nhà biết chỗ cất", vuong: "Chưa sang tên hay bán nhà khi chưa hỏi người hiểu luật"}
     hoc_sinh: {thuan: "Nhận cố định một việc nhà", giang_co: "Giữ góc học gọn, đồ dùng để đúng chỗ", vuong: "Tìm một chỗ học yên ngoài nhà, như thư viện"}
 Quan Lộc:
   thuan: Xin việc khó hơn mức bạn thấy thoải mái, đây là chỗ bạn bật lên
@@ -39,6 +43,7 @@ Nô Bộc:
   giang_co: Thân thì cứ thân, tiền và việc phải có giấy
   vuong: Không bảo lãnh, không cho mượn tên, giữ vòng bạn nhỏ
   rieng:
+    nghi_huu: {thuan: "Giữ một nhóm bạn gặp đều mỗi tuần", giang_co: "Thân thì cứ thân, tiền và việc phải có giấy", vuong: "Không bảo lãnh, không cho mượn tên, giữ vòng bạn nhỏ"}
     hoc_sinh: {thuan: "Rủ bạn học chung và nhận phần khó nhất của nhóm", giang_co: "Chơi với ai làm mình học tốt hơn, mượn gì thì trả đúng hẹn", vuong: "Giữ vòng bạn nhỏ, chuyện riêng chỉ kể với một người thật tin"}
 Thiên Di:
   thuan: Nhận việc phải đi, mở thị trường, chuyển nơi ở nếu có dịp
@@ -51,6 +56,10 @@ Tật Ách:
   thuan: Giữ nếp tập luyện để đừng phí vốn sức khỏe
   giang_co: Khám định kỳ đúng hẹn, khỏe mà chủ quan mới là chỗ hở
   vuong: Xếp ngủ và khám sức khỏe lên trước công việc, có triệu chứng thì đi khám
+  rieng:
+    tre: {thuan: "Giữ nếp vận động để đừng phí vốn sức khỏe", giang_co: "Ngủ đủ, ăn sáng, mỗi ngày vận động ba mươi phút", vuong: "Ngủ đủ trước đã, trong người thấy lạ thì nói ngay với bố mẹ"}
+    lon_tuoi: &giu_suc {thuan: "Giữ nếp đi bộ hoặc tập nhẹ mỗi ngày", giang_co: "Khám định kỳ đúng hẹn, uống thuốc đúng giờ", vuong: "Có triệu chứng thì đi khám ngay, đừng tự mua thuốc uống"}
+    nghi_huu: *giu_suc
 Tài Bạch:
   thuan: Đặt tỉ lệ để dành cố định mỗi tháng và để nó tự chạy
   giang_co: Tách tài khoản kiếm và tài khoản giữ, khoản lớn chờ ba ngày mới chi
@@ -63,8 +72,9 @@ Tài Bạch:
 Tử Tức:
   thuan: Dành thời gian đều cho con hoặc học trò, công này đền đáp thật
   giang_co: Nghe con nói hết rồi mới dạy
-  vuong: Kế hoạch con cái nên hỏi bác sĩ sớm, đừng tự trách hay trách nhau
+  vuong: Bớt dạy, thêm nghe. Đang mong con thì đi khám sớm, đừng tự trách hay trách nhau
   rieng:
+    lon_tuoi: {thuan: "Dành giờ đều cho lớp trẻ trong nhà, trong họ, công này đền đáp thật", giang_co: "Nghe lớp trẻ nói hết rồi hãy góp ý", vuong: "Chuyện của lớp trẻ thì góp ý một lần, còn lại để họ tự quyết"}
     hoc_sinh: {thuan: "Kèm một em nhỏ hoặc một bạn học yếu hơn", giang_co: "Dành giờ cố định cho việc bạn đang tự làm", vuong: "Việc tự làm thì chia thành chặng ngắn, xong từng chặng"}
     khong_con: {thuan: "Dành giờ đều cho học trò, người nhỏ tuổi hơn hoặc dự án riêng", giang_co: "Dự án riêng thì đặt mốc nhỏ từng tháng", vuong: "Đang mong con thì đi khám sớm, đừng tự trách hay trách nhau"}
     co_con: {thuan: "Dành giờ đều cho con, công này đền đáp thật", giang_co: "Nghe con nói hết rồi mới dạy", vuong: "Bớt dạy, thêm chơi cùng, chuyện khó thì nhờ thầy cô hoặc người con tin"}
@@ -73,6 +83,7 @@ Phu Thê:
   giang_co: Thống nhất sớm chuyện tiền và chuyện hai bên gia đình, đó là hai chỗ dễ va nhất
   vuong: Cưới muộn hơn bạn bè lại tốt, tìm hiểu ít nhất qua một lần cùng gặp khó
   rieng:
+    lon_tuoi: {thuan: "Mỗi tuần dành một buổi cho người thân nhất, không bàn việc khác", giang_co: "Chuyện tiền và chuyện nhà thì nói rõ với nhau từ sớm", vuong: "Có chuyện thì nói trong ngày, khó quá thì nhờ một người cả hai cùng nể"}
     hoc_sinh: {thuan: "Giữ lời với bạn, thấy quý ai thì cứ làm bạn cho tốt đã", giang_co: "Chuyện tình cảm thì đi chậm, việc học lên trước", vuong: "Buồn vì tình cảm thì kể với một người lớn mình tin"}
     doc_than: &mot_minh {thuan: "Nhận lời gặp người mới, thấy hợp thì hẹn lần hai trong tuần", giang_co: "Nói rõ điều mình cần từ sớm, không hợp thì dừng nhẹ nhàng", vuong: "Đừng cưới vội vì tuổi, tìm hiểu ít nhất qua một lần cùng gặp khó"}
     ly_hon: *mot_minh
@@ -83,4 +94,5 @@ Huynh Đệ:
   giang_co: Giúp nhau bằng việc thì tốt, bằng tiền thì ghi lại
   vuong: Giữ tình thân, đừng chung vốn
   rieng:
+    lon_tuoi: {thuan: "Gọi nhau đều mỗi tuần, việc họ thì cùng gánh", giang_co: "Giúp nhau bằng việc thì tốt, bằng tiền thì ghi lại", vuong: "Giữ tình thân, đừng chung vốn"}
     hoc_sinh: {thuan: "Học chung, mỗi người chỉ nhau một môn", giang_co: "Mượn đồ của nhau thì hỏi trước", vuong: "Nhường nhau trước, chuyện khó thì nhờ cha mẹ"}

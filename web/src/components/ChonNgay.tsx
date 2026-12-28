@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import { api, Birth, PickedDay, PickResult, track, User } from "@/lib/api";
+import { dsNgayNho, useNgayNho } from "@/lib/nha";
+import { fmt, iso, tuoiTron } from "@/lib/ngay";
+import { suaNgayNho } from "@/lib/nhac";
 import CatToc from "./CatToc";
+import { ghepCap, useDsHoSo } from "./HoSo";
+import { ngayTrong } from "./NgayNhoForm";
 import PartnerPicker from "./PartnerPicker";
 import { KeyFacts, Sources } from "./Section";
 
 const tone = (s: number) => (s >= 65 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 const NEN = 65;      // cùng ngưỡng với bộ tính: từ 65 điểm mới gọi là ngày tốt
-const fmt = (iso: string) => iso.split("-").reverse().join("/");
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+const VIEC_CUA_TRE = ["hoc_tap", "phong_van", "xuat_hanh"];
 
 const gioKhac = (d: PickedDay) => (d.hours ?? []).filter((h) => h.khung !== d.gio);
 
@@ -29,12 +30,32 @@ function Reasons({ d }: { d: PickedDay }) {
   );
 }
 
+/** Chọn xong thì ghi vào Lịch để được nhắc, khỏi phải nhớ. */
+function GhiLich({ date, viec }: { date: string; viec: string }) {
+  const nho = useNgayNho();
+  const [loi, setLoi] = useState("");
+  const [nam, thang, ngay] = date.split("-").map(Number), ten = viec.slice(0, 30).trim();
+  const co = nho.some((x) => x.loai === "viec" && x.lich === "duong" && x.lap === "mot_lan" && x.ten === ten && x.ngay === ngay && x.thang === thang && x.nam === nam);
+  if (co) return <p className="text-sm text-good" role="status">Đã ghi vào Lịch. ForTun nhắc trong thông báo sáng hôm trước và sáng hôm đó nếu bạn đã bật thông báo.</p>;
+  return (
+    <div className="grid gap-1 justify-items-start">
+      <button type="button" className="btn-ghost" onClick={() => {
+        try { suaNgayNho([...dsNgayNho(), { ...ngayTrong("viec", { ngay, thang, nam }), ten }]).catch((e) => console.warn("nhắc:", e)); } catch (e) { setLoi((e as Error).message); }
+      }}>Ghi vào Lịch</button>
+      {loi && <p role="alert" className="text-sm text-bad">{loi}</p>}
+    </div>
+  );
+}
+
 export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, onHighlight }: {
   birth: Birth; user: User | null; purposes: Record<string, string>; viecNho: string[]; hairModes: Record<string, string>;
   onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
 }) {
-  const [purpose, setPurpose] = useState("cuoi_hoi");
-  const [start, setStart] = useState(today());
+  const tre = tuoiTron(birth) < 18;
+  const viec = Object.entries(purposes).filter(([k]) => !tre || VIEC_CUA_TRE.includes(k));
+  const [purpose, setPurpose] = useState(tre ? "hoc_tap" : "cuoi_hoi");
+  const haiNguoi = purpose === "cuoi_hoi" || purpose === "tinh_cam", ds = useDsHoSo(user);
+  const [start, setStart] = useState(iso(new Date()));
   const [days, setDays] = useState(60);
   const [partner, setPartner] = useState<Birth | null>(null);
   const [withPartner, setWithPartner] = useState(false);
@@ -69,15 +90,16 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
             ngày rơi vào cung nào, Tứ Hóa theo can ngày) — không phải lịch chung cho tất cả mọi người.
           </p>
         </div>
+        {tre && <p className="text-sm">{birth.name || "Hồ sơ này"} chưa đủ 18 tuổi nên chỉ có những việc của trẻ. Cưới hỏi, ký kết, nhà cửa thì bấm «Đổi» ở đầu trang để xem bằng hồ sơ người lớn.</p>}
         <div className="grid sm:grid-cols-3 gap-3 text-sm">
           <label className="grid gap-1">
             <span className="text-muted">Việc cần làm</span>
-            <select className="input" value={purpose} onChange={(e) => { setPurpose(e.target.value); setRes(null); setSel(null); if (e.target.value === "cat_toc" && days > 90) setDays(90); }}>
+            <select className="input" value={purpose} onChange={(e) => { setPurpose(e.target.value); setRes(null); setSel(null); setPartner(null); if (e.target.value === "cat_toc" && days > 90) setDays(90); }}>
               <optgroup label="Việc lớn">
-                {Object.entries(purposes).filter(([k]) => !viecNho.includes(k)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                {viec.filter(([k]) => !viecNho.includes(k)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </optgroup>
               <optgroup label="Việc hằng ngày">
-                {Object.entries(purposes).filter(([k]) => viecNho.includes(k)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                {viec.filter(([k]) => viecNho.includes(k)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
                 <option value="cat_toc">Cắt tóc, làm tóc</option>
               </optgroup>
             </select>
@@ -99,9 +121,9 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
           <>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={withPartner} onChange={(e) => setWithPartner(e.target.checked)} />
-              Xét thêm lá số người cùng tham gia (vợ/chồng, đối tác…)
+              Xét thêm lá số người cùng tham gia ({tre ? "bố, mẹ đi cùng" : "vợ/chồng, đối tác"}…)
             </label>
-            {withPartner && <PartnerPicker user={user} exclude={birth} value={partner} onChange={setPartner} title="Người cùng tham gia" />}
+            {withPartner && <PartnerPicker user={user} exclude={birth} value={partner} onChange={setPartner} title="Người cùng tham gia" loc={haiNguoi ? ghepCap(ds, birth, true) : undefined} />}
             <button type="button" className="btn justify-self-start" disabled={busy || (withPartner && !partner)} onClick={run}>
               {busy ? "Đang xem ngày…" : "Tìm ngày tốt"}
             </button>
@@ -149,6 +171,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
                     {gioKhac(d).map((h) => `${h.chi} (${h.khung})`).join(", ")}
                   </p>
                 ) : !d.gio && <p className="text-sm">Trong khung giờ làm được việc này không có giờ hoàng đạo hợp cả hai tuổi, chọn giờ tiện là được.</p>}
+                <GhiLich date={d.date} viec={res.purpose} />
               </div>
             ))}
           </div>
@@ -174,6 +197,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
                 </div>
                 {(sel.vuong || sel.le) && <p className="text-sm">{sel.vuong ?? sel.le}.{!sel.vuong && sel.luu_y ? ` ${sel.luu_y}` : ""}</p>}
                 <Reasons d={sel} />
+                <GhiLich date={sel.date} viec={res.purpose} />
               </div>
             )}
             <p className="text-xs text-muted">{res.note}</p>

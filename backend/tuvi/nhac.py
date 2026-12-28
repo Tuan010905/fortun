@@ -9,10 +9,11 @@ from datetime import date, timedelta
 from .chart import Chart
 from .chonngay import PERSONAL_FLOOR, VIEC_NHO
 from .combos import Context
+from .lich import NgayNho, bang_nhac
 from .ngaynghi import mua_tet, ten_ngay
-from .today import day_summary, trai_lich, viec_chinh
+from .today import cho_be, day_summary, trai_lich, viec_chinh
 from .vanthang import van_thang
-from .viecngay import THU_NGAN, ViecNgay
+from .viecngay import THU_NGAN, HoanCanh, ViecNgay
 
 DAI, DAI_TIEU_DE = 178, 44
 GIO_NHAC = 7
@@ -32,32 +33,36 @@ def _gio(x: dict) -> str:
     return x["gio"]["khung"] if x["gio"] and not x["gio"]["qua"] and not x["gio"]["kem"] else ""
 
 
-def _ngay_nay(s: dict, trai: str | None, hoc: bool) -> str:
+def _ngay_nay(s: dict, trai: str | None, hc: HoanCanh) -> str:
     """Tiêu đề khi không có việc nào thật hợp."""
+    giu, viec = "giữ nếp quen" if hc.be else "", hc.viec_gac
     kieng = next((x for x in s["co"] if x != "xung tuổi bạn"), None)
     if "xung tuổi bạn" in s["co"]:
-        return "xung tuổi bạn, việc lớn để sau"
+        return "xung tuổi bạn, " + (giu or f"{viec} để sau")
     if kieng:
-        return f"ngày {kieng}, chưa nên việc lớn"
+        return f"ngày {kieng}, " + (giu or f"chưa nên {viec}")
     if trai:
-        return "vận tốt, lịch xấu, lùi việc lớn"
+        return "vận tốt, lịch xấu, " + (giu or f"lùi {viec}")
     if s["score"] < 45:
         return "nên đi chậm, giữ là chính"
-    return "ngày thường, cứ học đều" if hoc else "ngày thường, chưa hợp việc lớn"
+    if hc.be:
+        return "ngày thường, giữ nếp ăn ngủ"
+    return "ngày thường, cứ học đều" if hc.hoc else "ngày thường, chưa hợp việc lớn"
 
 
 def _tieu_de(ten: str, d: date, y: list[str]) -> str:
     """Câu đầy đủ nhất còn vừa một dòng: bớt tên trước, rồi bớt ngày tháng, giờ thì giữ tới cùng."""
     ngay = [ten_ngay(d)] if mua_tet(d) in ("giao_thua", "tet") else [f"{THU_NGAN[d.weekday()]} {d:%d/%m}", THU_NGAN[d.weekday()]]
     ung = [f"{dau}: {c}" for c in y for dau in [*([f"{ten}, {_thuong(ngay[0]) if 'Tết' in ngay[0] else ngay[0]}"] if ten else []), *ngay]]
-    return next((x for x in ung if len(x) <= DAI_TIEU_DE), ung[-1])
+    return next((x for x in ung if len(x) <= DAI_TIEU_DE), ung[-1] if len(ung[-1]) <= DAI_TIEU_DE else ung[-1][:DAI_TIEU_DE - 1].rstrip() + "…")
 
 
 def loi_nhac(chart: Chart, d: date, thang: dict | None = None, vn: ViecNgay | None = None, ctx: Context | None = None,
-             gio: int = GIO_NHAC) -> dict:
-    """thang: kết quả van_thang của năm âm chứa d, chỉ cần khi d là mùng 1. gio: giờ nhắc, không gợi ý giờ đã qua."""
+             gio: int = GIO_NHAC, nho: dict | None = None) -> dict:
+    """thang: kết quả van_thang của năm âm chứa d, chỉ cần khi d là mùng 1. gio: giờ nhắc, không gợi ý giờ đã qua.
+    nho: phần của ngày d trong lich.bang_nhac; ngày giỗ, sinh nhật hôm nay lên tiêu đề, việc sắp tới đứng đầu thân tin."""
     vn = vn or ViecNgay(chart, ctx)
-    s = day_summary(chart, d, vn, ctx, gio)
+    s, hc = day_summary(chart, d, vn, ctx, gio), vn.hoan_canh(d)
     t, viec, trai = s["t"], s["viec"], trai_lich(s["score"], s["viec"], s["co"])
     nen, xh, cho, can = viec_chinh(viec) if viec["noi"] else [], viec["xuat_hanh"], [x for x in viec["cho"] if x["ngay"]], viec["can_than"]
     # ngày xung tuổi hoặc vận riêng thấp thì tiêu đề phải nói điều ấy trước, việc hợp để trong thân tin
@@ -71,10 +76,18 @@ def loi_nhac(chart: Chart, d: date, thang: dict | None = None, vn: ViecNgay | No
     elif giao_thua and "xung tuổi bạn" not in s["co"]:
         y = ["cứ thong thả đón Tết"]
     else:
-        y = [_ngay_nay(s, trai, vn.hoan_canh(d).hoc)]
+        y = [_ngay_nay(s, trai, hc)]
 
     # mỗi mục: (thứ tự hiện, câu); xếp theo mức cần thiết rồi lấy dần cho tới khi hết chỗ
     muc: list[tuple[int, list[str]]] = []
+    ten, nay = _goi(chart.inp.name), (nho or {}).get("nay", [])
+    if nay:
+        van, y = y, [", ".join(nay), *([f"{nay[0]} và {len(nay) - 1} việc nữa"] if len(nay) > 1 else []), nay[0]]
+        if len(nay) > 1 and y[0] not in _tieu_de(ten, d, y):
+            muc.append((-2, [f"Hôm nay còn {', '.join(nay[1:n])}." for n in range(len(nay), 1, -1)]))
+        muc.append((0, [f"{x[:1].upper()}{x[1:]}." for x in van]))
+    for cau in (nho or {}).get("sap", [])[:2]:
+        muc.append((-1, cau))
     if thang and t["lunar"].day == 1 and (m := next((x for x in thang["months"] if x["month"] == t["lunar"].month and x["leap"] == t["lunar"].leap), None)):
         muc.append((0, [f"Sang {m['label'].lower()} âm, cả tháng: {_thuong(m['chot_mang'])}"]))
     con = [x for x in nen if x is not dau]
@@ -106,20 +119,26 @@ def loi_nhac(chart: Chart, d: date, thang: dict | None = None, vn: ViecNgay | No
         cau = next((c for c in ung if sum(len(x) + 1 for _, x in lay) + len(c) <= DAI), None)
         if cau:
             lay.append((thu_tu, cau))
-    return {"title": _tieu_de(_goi(chart.inp.name), d, y), "body": " ".join(c for _, c in sorted(lay, key=lambda x: x[0])),
-            "url": "/?tab=hom_nay", "tag": f"hom-nay-{d.isoformat()}"}
+    tin = {"title": _tieu_de(ten, d, y), "body": " ".join(c for _, c in sorted(lay, key=lambda x: x[0]))}
+    return {**(cho_be(tin) if hc.be else tin), "url": "/?tab=hom_nay&nhac=1", "tag": f"hom-nay-{d.isoformat()}"}
 
 
-def nhieu_ngay(chart: Chart, tu: date, so_ngay: int, ctx: Context | None = None, gio: int = GIO_NHAC) -> dict[str, dict]:
-    """Tính sẵn lời nhắc cho nhiều ngày: bản không máy chủ cất trên điện thoại rồi tự lấy ra mỗi sáng."""
+def nhieu_ngay(chart: Chart, tu: date, so_ngay: int, ctx: Context | None = None, gio: int = GIO_NHAC, nho: list[NgayNho] = (),
+               nho_cu: list[NgayNho] | None = None) -> dict[str, dict]:
+    """Tính sẵn lời nhắc cho nhiều ngày: bản không máy chủ cất trên điện thoại rồi tự lấy ra mỗi sáng.
+    nho_cu: danh sách ngày cần nhớ trước khi sửa; có thì chỉ tính lại những ngày mà lời nhắc phải đổi."""
+    bang = bang_nhac(nho, tu, so_ngay)
+    cu = bang_nhac(nho_cu, tu, so_ngay) if nho_cu is not None else None
     ctx = ctx or Context.from_dict(None)
     nam: dict[int, dict] = {}
     out, vn = {}, ViecNgay(chart, ctx)
     for i in range(so_ngay):
         d = tu + timedelta(days=i)
+        if cu is not None and bang.get(d) == cu.get(d):
+            continue
         lun = vn.lr.lich(d)["lunar"]
         th = None
         if lun.day == 1:
             th = nam.get(lun.year) or nam.setdefault(lun.year, van_thang(chart, lun.year, ctx))
-        out[d.isoformat()] = loi_nhac(chart, d, th, vn, ctx, gio)
+        out[d.isoformat()] = loi_nhac(chart, d, th, vn, ctx, gio, bang.get(d))
     return out

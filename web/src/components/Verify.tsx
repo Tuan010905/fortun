@@ -71,7 +71,7 @@ function KiemChung({ birth, onHighlight }: { birth: Birth; onHighlight: (h: { po
         </p>
       </div>
       {err && <p className="text-bad text-sm">{err}</p>}
-      {qs?.length === 0 && <p className="text-sm text-muted">Bạn còn nhỏ quá, chưa đủ năm đã qua để so.</p>}
+      {qs?.length === 0 && <p className="text-sm text-muted">Hồ sơ này còn ít tuổi, chưa đủ năm đã qua để so.</p>}
       {q && qs && (
         <section className="grid gap-3" aria-live="polite">
           <div className="flex items-center justify-between text-xs text-muted">

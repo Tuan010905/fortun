@@ -17,7 +17,7 @@ from .constants import m12
 from .forecast import _label, _overlay, loi_trai, year_forecast
 from .interpret import kb
 from .saohan import year_flags
-from .vanhan import luu_nien
+from .vanhan import DONG_HAN, luu_nien
 from .vanthang import MANG, _hoa, can_mang, cau, chuyen_cua_cung, van_thang
 from .viecngay import HoanCanh
 
@@ -48,9 +48,7 @@ def _dan_gian(f: dict, hc: HoanCanh, key: str) -> str | None:
 
 def _mot_mang(chart: Chart, a: Analyzer, key: str, dau: int, nam: list[dict], hc: HoanCanh, con: list[dict], f: dict) -> dict:
     ten, cung = MANG[key]
-    khoa = key
-    if key == "cong_viec" and hc.hoc:
-        ten, khoa = "Học hành", "hoc"
+    ten, khoa = hc.ten_mang(key, ten), "hoc" if key == "cong_viec" and hc.hoc else key
     x = can_mang(chart, a, key, khoa, dau, nam, [])
     y = lambda s: cau(hc, s["nhom"], khoa)
     loi, can_cu = [], []
@@ -92,7 +90,8 @@ def _chuyen_khac(chart: Chart, nam: list[dict], hc: HoanCanh) -> list[dict]:
     out = []
     for pos, co in theo.items():
         cung = chart.palaces[pos].name
-        bang = {**kn[cung], **(kn[cung].get("tre", {}) if hc.tre else {}), **(kn[cung].get("khong_con", {}) if hc.con is False else {})}
+        bang = {**kn[cung], **{k: v for ten, on in (("tre", hc.tre), ("nghi_huu", hc.viec == "nghi_huu"), ("lon_tuoi", hc.gia), ("khong_con", hc.con is False)) if on
+                               for k, v in kn[cung].get(ten, {}).items()}}
         ds = [k for k in THU_TU if k in co]
         chinh = ds[0]
         nguoc = next((k for k in ds[1:] if (k in TOT) != (chinh in TOT) and k != "dong" and chinh != "dong"), None)
@@ -103,6 +102,13 @@ def _chuyen_khac(chart: Chart, nam: list[dict], hc: HoanCanh) -> list[dict]:
                     "text": text, "lam": bang[chinh][1], "pos": pos, "nang": THU_TU.index(chinh),
                     "can_cu": f"{', '.join(t for k in ds for t in co[k])} ở cung {cung}"})
     return sorted(out, key=lambda x: x["nang"])
+
+
+def dong_han(chart: Chart, tuoi: int, a: Analyzer) -> str:
+    """Trẻ chưa vào đại vận đầu tiên thì mỗi tuổi xem một cung (vanhan.DONG_HAN)."""
+    cung = DONG_HAN[tuoi - 1]
+    return (f"{tuoi} tuổi mụ là chưa vào đại vận đầu tiên, vốn bắt đầu từ {chart.cuc_so} tuổi. Sách cổ xem quãng này theo đồng hạn: "
+            f"{tuoi} tuổi xem cung {cung}, được {a.score(chart.pos_of_cung(cung))}/100. Cũng sách ấy ví vận trẻ nhỏ như bọt nước, nên đừng coi là chắc.")
 
 
 def van_nam(chart: Chart, year: int, ctx: Context | None = None, today: date | None = None, fc: dict | None = None) -> dict | None:
@@ -118,15 +124,16 @@ def van_nam(chart: Chart, year: int, ctx: Context | None = None, today: date | N
     con = con or vt["months"]
     mang = [_mot_mang(chart, a, g["key"], dau, nam, hc, con, f) for g in vt["months"][0]["mang"]]
     tot, kem = max(mang, key=lambda x: x["score"]), min(mang, key=lambda x: x["score"])
-    chot = (f"{'Nên dồn sức cho' if tot['score'] >= 55 else 'Đỡ nhất là'} {tot['ten'].lower()} ({tot['score']}), "
+    chot = (f"{'Đỡ nhất là' if tot['score'] < 55 else 'Khá nhất là' if hc.be else 'Nên dồn sức cho'} {tot['ten'].lower()} ({tot['score']}), "
             f"{'cần giữ nhất là' if kem['score'] < 45 else 'yếu hơn cả là'} {kem['ten'].lower()} ({kem['score']})."
             if tot["score"] - kem["score"] >= 8 else "Các mảng khá đều nhau, không có mảng nào vượt hẳn.")
-    chot = loi_trai(fc["score"], [x["score"] for x in mang], "của năm") + chot
+    chot = ("" if hc.be else loi_trai(fc["score"], [x["score"] for x in mang], "của năm")) + chot
     xep = sorted(con, key=lambda m: -m["score"])
     cung = chart.palaces[dau].name
     return {"year": year, "can_chi": fc["can_chi"], "tuoi": fc["tuoi"], "tu": vt["months"][0]["solar_start"], "den": vt["months"][-1]["solar_end"], "score": fc["score"], "label": fc["label"], "chot": chot,
-            "de_tai": f"Năm {year} đặt lên bàn {chuyen_cua_cung(hc, cung)['chu_de']}, vì Thái Tuế đóng ở cung {cung}.",
-            "mang": mang, "khac": _chuyen_khac(chart, nam, hc), "con_lai": con_lai,
+            "de_tai": f"Năm {year} đặt lên bàn {chuyen_cua_cung(hc, cung)['chu_de']}, vì Thái Tuế đóng ở cung {cung}."
+                      + (f" {dong_han(chart, hc.tuoi, a)}" if ln["dai_van"] is None and ln["dai_van_pos"] is not None else ""),
+            "mang": mang, "khac": [] if hc.be else _chuyen_khac(chart, nam, hc), "ghi": hc.ghi, "con_lai": con_lai,
             "thang": {"tot": _rut(xep[0], xep[0]["score"]) if xep[0]["score"] >= 50 else None,
                       "kho": _rut(xep[-1], xep[-1]["score"]) if xep[-1]["score"] < 50 else None},
             "tung_thang": [{"label": m["label"], "chot": m["chot"]} for m in vt["months"]]}

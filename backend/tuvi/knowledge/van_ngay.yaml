@@ -376,6 +376,63 @@ loc:
 
 # rieng: câu thay cho đúng hoàn cảnh. cung: thay ở cung nào. Có loc/ky thì theo từng sao; sua: chỉ sửa vài câu, còn lại dùng câu chung.
 rieng:
+  # Trẻ chưa vào lớp 1 (tuổi mụ dưới 7): câu viết cho người chăm bé. Cung học hành, tiền bạc, đôi lứa, con cái và anh chị em thì không luận.
+  be_menh:
+    cung: Mệnh
+    o: Tính khí của bé
+    ngan: "tính khí của bé"
+    y: ["Bé dễ vui và nghe lời hơn mọi hôm", "Bé dễ quấy, đòi bế hoặc cáu vì chuyện nhỏ"]
+    thuan: ["Để bé tự chọn áo hoặc trò chơi, bé sẽ hợp tác hơn", "Cho bé thử tự làm một việc nhỏ, như tự xỏ giày", "Chụp vài tấm ảnh, hôm nay bé dễ cười"]
+    binh: ["Chơi trọn mười lăm phút với bé, điện thoại để chỗ khác", "Giữ giờ ăn, giờ ngủ như mọi hôm"]
+    giu: ["Bé cáu thì ôm trước, đợi nguôi rồi hãy dạy", "Bớt một việc trong ngày của bé để bé được nghỉ", "Đổi trò sớm, trước khi bé chán rồi quấy"]
+  be_phu_mau:
+    cung: Phụ Mẫu
+    o: Bố mẹ, người chăm bé
+    ngan: "bố mẹ và bé"
+    y: ["Bé dễ quấn và dễ nghe bố mẹ", "Người lớn dễ mệt hoặc khác ý nhau về chuyện chăm bé"]
+    thuan: ["Thống nhất một quy tắc chung, như giờ tắt màn hình", "Bố mẹ cùng chơi với bé một lúc, bé sẽ nhớ lâu", "Làm nốt giấy tờ của bé: khai sinh, bảo hiểm, sổ tiêm"]
+    binh: ["Hỏi người trông bé xem hôm nay bé ăn ngủ thế nào", "Ghi lịch tiêm, lịch khám sắp tới của bé vào điện thoại"]
+    giu: ["Hai người khác ý thì bàn riêng, đừng trước mặt bé", "Người đang mệt thì đổi ca, nghỉ nửa tiếng", "Giấy tờ của bé thì soát lại tên và ngày sinh rồi hãy nộp"]
+  be_phuc_duc:
+    cung: Phúc Đức
+    o: Giấc ngủ, tinh thần của bé
+    ngan: "giấc ngủ của bé"
+    y: ["Bé dễ ngủ sâu, người khoan khoái", "Bé dễ khó ngủ hoặc giật mình giữa đêm"]
+    thuan: ["Dời giờ ngủ sớm hơn mười lăm phút, hôm nay dễ thành nếp", "Cho bé gặp ông bà hoặc gọi hình, bé dễ vui", "Kể một câu chuyện ngắn rồi tắt đèn"]
+    binh: ["Tắt màn hình trước giờ ngủ một tiếng", "Giữ phòng ngủ tối, thoáng và yên"]
+    giu: ["Buổi chiều bớt trò chạy nhảy, kẻo tối bé khó ngủ", "Hoãn việc tập ngủ riêng sang hôm khác", "Bé giật mình thì vỗ nhẹ, chưa vội bế dậy"]
+  be_dien_trach:
+    cung: Điền Trạch
+    o: Nhà và góc chơi
+    ngan: "trong nhà"
+    y: ["Bé chơi trong nhà ngoan, cả nhà đỡ mệt", "Đồ đạc dễ đổ vỡ, bé dễ va vào góc bàn"]
+    thuan: ["Dọn lại góc chơi cùng bé, đồ nào cất chỗ nấy", "Dựng lều bằng chăn gối, bé chơi được cả buổi", "Mời người thân sang ăn cơm, bé có người chơi cùng"]
+    binh: ["Kiểm tra ổ điện, góc bàn và cửa ban công", "Cất bớt nửa số đồ chơi, vài tuần sau đổi lại"]
+    giu: ["Phích nước, dao kéo và thuốc để lên chỗ cao", "Đừng để bé một mình trong bếp hoặc nhà tắm", "Lau khô sàn ngay khi có nước, bé dễ trượt"]
+  be_no_boc:
+    cung: Nô Bộc
+    o: Bạn chơi của bé
+    ngan: "bạn chơi"
+    y: ["Bé dễ nhập nhóm, chơi với bạn vui", "Bé dễ giành đồ hoặc bị bạn làm khóc"]
+    thuan: ["Rủ một bạn cùng tuổi sang chơi chừng một tiếng", "Tập cho bé nói lời cảm ơn, hôm nay bé dễ bắt chước", "Cho bé thử một nhóm chơi hoặc lớp vận động mới"]
+    binh: ["Cho bé chơi với một bạn thôi, chưa cần đông", "Đọc cho bé một truyện tranh về chia đồ chơi"]
+    giu: ["Món bé quý thì cất đi trước khi bạn tới", "Ngồi gần khi bé chơi ở chỗ đông trẻ", "Bé không muốn cho mượn đồ thì đừng ép"]
+  be_thien_di:
+    cung: Thiên Di
+    o: Ra ngoài, đi xa
+    ngan: "ra ngoài"
+    y: ["Bé ra ngoài dễ vui, đi đường ngoan", "Bé dễ say xe hoặc quấy khi ra ngoài"]
+    thuan: ["Đưa bé ra công viên hoặc sở thú một buổi", "Đi thăm ông bà ở xa, bé dễ hợp tác", "Cho bé tự đi bộ một đoạn thay vì bế"]
+    binh: ["Đi dạo gần nhà hai mươi phút lúc trời mát", "Soạn sẵn túi đồ ra ngoài của bé: nước, khăn, áo"]
+    giu: ["Chỗ đông thì dắt tay, chụp sẵn một ảnh bé mặc đồ hôm nay", "Chuyến xa thì rút ngắn hoặc dừng nghỉ nhiều hơn", "Gần ao hồ, bể nước thì luôn ở trong tầm tay bé"]
+  be_tat_ach:
+    cung: Tật Ách
+    o: Sức khỏe của bé
+    ngan: "sức khỏe của bé"
+    y: ["Bé ăn ngủ khá, người lanh lợi", "Bé dễ biếng ăn hoặc khó chịu trong người"]
+    thuan: ["Cho bé vận động ngoài trời nửa tiếng", "Thử thêm một món rau mới, mỗi lần một chút", "Tập cho bé nếp rửa tay trước khi ăn"]
+    binh: ["Cân và đo chiều cao cho bé, ghi vào sổ", "Cho bé uống đủ nước, thay áo khi ra mồ hôi"]
+    giu: ["Bé sốt cao, nôn nhiều hoặc lừ đừ thì đưa đi khám ngay", "Giữ đồ ăn bé đã quen, chưa thử món lạ", "Cho bé nghỉ sớm, bớt một buổi ra ngoài"]
   hoc:
     cung: Quan Lộc
     o: Học hành
@@ -440,9 +497,31 @@ rieng:
     o: Việc bạn đang lo
     ngan: "việc đang lo"
     y: ["Việc bạn đang lo dễ xong, nhờ ai cũng tiện", "Việc nhờ người khác dễ chậm hoặc sai ý"]
-    thuan: ["Nhận một việc vừa sức ở hội nhóm, khu phố", "Truyền lại cho con cháu một nghề, một mẹo bạn rành", "Làm cho xong việc vẫn hẹn lần lữa", "Đứng ra bàn chuyện chung, mọi người dễ nghe"]
+    thuan: ["Nhận một việc vừa sức ở hội nhóm, khu phố", "Truyền lại cho lớp trẻ một nghề, một mẹo bạn rành", "Làm cho xong việc vẫn hẹn lần lữa", "Đứng ra bàn chuyện chung, mọi người dễ nghe"]
     binh: ["Sắp lại giấy tờ, sổ sách quan trọng vào một chỗ", "Làm vừa phải, nghỉ trước khi thấy mệt"]
-    giu: ["Việc nhờ quá sức thì từ chối khéo", "Chưa nhận giữ tiền hay sổ sách hộ hội nhóm", "Giấy tờ khó hiểu thì nhờ con cháu đọc cùng", "Chuyện cũ ở cơ quan thì nghe rồi thôi"]
+    giu: ["Việc nhờ quá sức thì từ chối khéo", "Chưa nhận giữ tiền hay sổ sách hộ hội nhóm", "Giấy tờ khó hiểu thì nhờ người nhà đọc cùng", "Chuyện cũ ở cơ quan thì nghe rồi thôi"]
+  # từ 62 tuổi mụ: cha mẹ phần lớn đã khuất, nên cung Phụ Mẫu nói về giấy tờ và người trong họ
+  lon_tuoi:
+    cung: Phụ Mẫu
+    o: Giấy tờ, người trong họ
+    ngan: "giấy tờ, họ hàng"
+    y: ["Giấy tờ dễ xuôi, nhờ người trong họ cũng tiện", "Giấy tờ dễ sai hoặc phải đi lại nhiều lần"]
+    thuan: ["Làm nốt thủ tục đang treo: bảo hiểm, sổ khám, chế độ", "Ghé thăm một người cao tuổi trong họ, mang chút quà", "Viết ra điều muốn dặn người nhà, hôm nay dễ nói cho trọn"]
+    binh: ["Xem hạn thẻ bảo hiểm và lịch khám kế tiếp", "Gom giấy tờ nhà đất, sổ sách vào một túi"]
+    giu: ["Giấy tờ chưa hiểu thì nhờ người trẻ đọc cùng rồi hãy ký", "Người lạ gọi xin mã hay số giấy tờ thì tắt máy ngay", "Thủ tục nào rườm rà thì hẹn sang tuần, đi cùng một người"]
+    nghi:
+      thuan: ["Ghé thăm một người cao tuổi trong họ, mang chút quà", "Viết ra điều muốn dặn người nhà, hôm nay dễ nói cho trọn"]
+      binh: ["Gom giấy tờ nhà đất, sổ sách vào một túi", "Xem hạn thẻ bảo hiểm và lịch khám kế tiếp"]
+      giu: ["Người lạ gọi xin mã hay số giấy tờ thì tắt máy ngay", "Giấy tờ khó thì chờ ngày làm việc, hỏi tận nơi cho chắc"]
+  # từ 62 tuổi mụ mà chưa nói chuyện riêng: không đoán là đang yêu hay đang có bạn đời
+  nguoi_than:
+    cung: Phu Thê
+    o: Người thân nhất
+    ngan: "người thân nhất"
+    y: ["Với người thân nhất dễ nói chuyện, điều khó nói hôm nay nhẹ hơn", "Dễ hờn giận người thân nhất vì chuyện nhỏ"]
+    thuan: ["Rủ người thân nhất đi dạo một vòng buổi sáng", "Nói ra một điều đang cần giúp, hôm nay dễ được nghe", "Cùng xem lại ảnh cũ hoặc nấu món cả hai thích"]
+    binh: ["Hỏi thăm rồi ngồi nghe hết, chưa cần khuyên", "Cùng làm một việc nhỏ, nhặt rau hoặc tưới cây"]
+    giu: ["Chuyện buồn cũ thì để yên, nói sang chuyện hôm nay", "Nghe chưa rõ thì hỏi lại ngay, kẻo giận nhầm", "Đang giận thì ra ngoài đi bộ một vòng rồi hãy nói"]
   khong_sep:
     cung: Phụ Mẫu
     o: Người lớn, giấy tờ
@@ -593,6 +672,27 @@ tet:
       binh: ["Nhắn vào nhóm anh chị em, hẹn một bữa đủ mặt"]
       giu: ["Chuyện tiền giữa anh chị em thì để qua Tết hãy nói", "Đừng đứng giữa phân xử chuyện nhà người khác"]
   rieng:
+    lon_tuoi:
+      o: Họ hàng, người cùng tuổi
+      ngan: "họ hàng"
+      y: ["Người trong họ dễ ghé chơi, câu chuyện vui", "Khách tới dồn một lúc, dễ mệt hoặc lỡ lời"]
+      thuan: ["Kể cho lớp trẻ nghe một chuyện Tết xưa", "Mừng tuổi từng đứa, kèm một lời dặn ngắn"]
+      binh: ["Gọi hình chúc Tết một người bạn già ở xa"]
+      giu: ["Khách tới dồn thì xin nghỉ một lúc, không cần tiếp hết", "Chuyện nhà đất, thừa kế để qua Tết hãy bàn"]
+    nghi_huu:
+      o: Việc bạn đang lo
+      ngan: "việc đang lo"
+      y: ["Việc Tết trong nhà chạy êm, nhờ ai cũng tiện", "Dễ ôm hết việc Tết vào mình rồi mệt"]
+      thuan: ["Chia mỗi người một việc Tết, hôm nay ai cũng dễ nghe", "Viết ra một việc muốn làm xong trong năm nay"]
+      binh: ["Nghỉ cho trọn, việc nhỏ để qua Tết"]
+      giu: ["Việc bếp, bê đồ nặng thì để người trẻ làm", "Ai nhờ giữ tiền hộ thì hẹn qua Tết"]
+    nguoi_than:
+      o: Người thân nhất
+      ngan: "người thân nhất"
+      y: ["Với người thân nhất dễ nói chuyện, cả nhà vui lây", "Dễ tủi hoặc hờn nhau vì một câu nói"]
+      thuan: ["Đi dạo xuân cùng người thân nhất, chưa cần bàn chuyện nặng", "Nói một lời cảm ơn cho năm vừa qua"]
+      binh: ["Cùng ngồi uống trà, xem lại ảnh cũ"]
+      giu: ["Thấy tủi thì gọi cho người mình tin, đừng ngồi một mình", "Chuyện chưa vừa lòng thì để qua Tết hãy nói"]
     hoc:
       o: Học hành
       ngan: "học hành"

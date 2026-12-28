@@ -17,23 +17,60 @@ cung:
 # cùng cung ấy nhưng nói theo hoàn cảnh
 cung_rieng:
   Quan Lộc:
+    be: {chu_de: "nếp sinh hoạt và những điều bé đang học", dung: "Chọn đúng một nếp để tập trong cả tháng"}
     hoc_sinh: {chu_de: "việc học, điểm số và cách thầy cô nhìn bạn", dung: Chọn một môn cần kéo điểm và học đều mỗi ngày nửa giờ}
     chua_di_lam: {chu_de: chuyện tìm việc và cách nơi tuyển nhìn năng lực của bạn, dung: Đặt số hồ sơ nộp mỗi tuần và giữ đúng số ấy}
     kinh_doanh: {chu_de: "việc làm ăn, vị thế và cách khách nhìn năng lực của bạn", dung: Đặt một mục tiêu doanh thu rõ cho tháng và xem lại mỗi tuần}
     tu_do: {chu_de: "nghề của bạn, giá của bạn và cách khách đánh giá", dung: Đặt một mục tiêu thu nhập rõ cho tháng và xem lại mỗi tuần}
     nghi_huu: {chu_de: "việc chung, vai trò của bạn và cách mọi người nhìn bạn", dung: Nhận một việc vừa sức và làm cho xong}
   Tài Bạch:
+    be: {chu_de: "đồ dùng và khoản chi cho bé", dung: "Lập danh sách món thật cần rồi hãy mua"}
     hoc_sinh: {chu_de: "tiền tiêu vặt, đồ dùng và cách bạn giữ tiền", dung: "Ghi lại khoản đã tiêu, muốn mua gì thì để dành dần"}
   Phu Thê:
+    lon_tuoi: {chu_de: "người thân nhất với bạn", dung: "Dành một buổi ngồi riêng, nói điều muốn nhờ hoặc muốn dặn"}
+    be: {chu_de: "người bé quấn nhất", dung: "Mỗi ngày dành cho bé mười lăm phút chỉ có hai người"}
     hoc_sinh: {chu_de: bạn thân nhất và chuyện cảm mến, dung: "Giữ lời với bạn, chuyện tình cảm thì đi chậm và kể với người lớn mình tin"}
     doc_than: {chu_de: chuyện tình cảm và người cộng tác gần nhất, dung: "Nhận lời gặp một người mới, việc làm chung thì nói rõ phần ai"}
     ly_hon: {chu_de: chuyện tình cảm và người cộng tác gần nhất, dung: "Gỡ xong một chuyện cũ, việc làm chung thì nói rõ phần ai"}
   Tử Tức:
+    lon_tuoi: {chu_de: "con cháu, lớp trẻ và việc riêng bạn thích", dung: "Dành giờ cố định mỗi tuần cho lớp trẻ trong nhà hoặc cho việc mình thích"}
+    be: {chu_de: "đồ chơi, vật nuôi và trò bé tự bày ra", dung: "Bày sẵn một chỗ cho bé vẽ, nặn, xếp hình"}
     hoc_sinh: {chu_de: "em nhỏ, vật nuôi và thứ bạn đang tự làm", dung: Dành giờ cố định cho việc bạn đang tự làm}
     khong_con: {chu_de: thứ bạn đang gây dựng và người nhỏ tuổi hơn, dung: Dành giờ cố định mỗi tuần cho dự án riêng của mình}
   Nô Bộc:
+    chua_di_lam: {chu_de: "bạn bè và người quen", dung: "Hỏi thăm ba người quen đang đi làm, khoản nợ với bạn bè thì nói cho rõ"}
+    nghi_huu: {chu_de: "bạn bè, hàng xóm và hội nhóm", dung: "Gặp bạn đều mỗi tuần, khoản nợ với bạn bè thì nói cho rõ"}
+    be: {chu_de: "bạn chơi và lớp học của bé", dung: "Cho bé gặp bạn cùng tuổi đều đặn mỗi tuần"}
     hoc_sinh: {chu_de: "bạn bè, nhóm chơi và nhóm học", dung: "Xem ai làm mình học tốt hơn thì chơi gần, mượn gì thì trả đúng hẹn"}
-
+  Mệnh:
+    tre: {chu_de: "chuyện của chính bạn, từ sức lực, dáng vẻ tới điều mình muốn", dung: "Chọn một điều muốn giỏi hơn và làm đều cả tháng"}
+    be: {chu_de: "tính khí và sức lớn của bé", dung: "Xem bé đang thích gì, cho bé tự làm thêm một việc nhỏ"}
+  Phụ Mẫu:
+    nghi_huu: &khong_sep {chu_de: "cha mẹ, giấy tờ và người lớn tuổi", dung: "Gọi về nhà, làm nốt giấy tờ còn treo, hỏi ý người có kinh nghiệm"}
+    kinh_doanh: *khong_sep
+    tu_do: *khong_sep
+    chua_di_lam: *khong_sep
+    hoc_sinh: {chu_de: "cha mẹ, thầy cô, giấy tờ và người lớn tuổi", dung: "Gọi về nhà, nộp hồ sơ còn treo, xin ý kiến thầy cô"}
+    tre: {chu_de: "cha mẹ, thầy cô và giấy tờ ở trường", dung: "Nói chuyện với bố mẹ mỗi tối mười phút, nộp giấy tờ ở trường đúng hạn"}
+    lon_tuoi: {chu_de: "giấy tờ, sổ khám và người cao tuổi trong họ", dung: "Làm nốt giấy tờ còn treo, chỗ khó thì nhờ người trẻ đọc cùng"}
+    be: {chu_de: "bố mẹ, người trông bé và giấy tờ của bé", dung: "Thống nhất cách chăm giữa những người lớn, làm nốt giấy tờ còn thiếu"}
+  Phúc Đức:
+    tre: {chu_de: "tâm trạng, giấc ngủ và chuyện trong họ", dung: "Ngủ đủ, mỗi ngày có một giờ không điện thoại"}
+    be: {chu_de: "giấc ngủ và tinh thần của bé", dung: "Giữ giờ ngủ cố định, tối nào cũng một trình tự như nhau"}
+  Điền Trạch:
+    hoc_sinh: {chu_de: "nhà cửa, chỗ trọ và đồ đạc", dung: "Dọn chỗ ở, đang thuê trọ thì đọc lại hợp đồng"}
+    tre: {chu_de: "nhà cửa, góc học và đồ đạc của bạn", dung: "Sắp lại góc học và ngăn tủ, nhận cố định một việc nhà"}
+    be: {chu_de: "nhà cửa và góc chơi của bé", dung: "Rà lại chỗ dễ té ngã, ổ điện và cửa ban công"}
+  Thiên Di:
+    tre: {chu_de: "đi lại, ra ngoài và gặp bạn mới", dung: "Đi đâu cũng báo nhà, thử một hoạt động ngoài trường"}
+    be: {chu_de: "chuyện ra ngoài, đi xa cùng bé", dung: "Đi chuyến ngắn trước, chuyến dài thì chia chặng"}
+  Tật Ách:
+    tre: {chu_de: "sức khỏe và những thứ làm bạn mệt", dung: "Ngủ đúng giờ, đau kéo dài thì nói ngay với bố mẹ"}
+    be: {chu_de: "sức khỏe của bé", dung: "Xem lại lịch tiêm, lịch khám; bé ốm thì đi khám ngay"}
+  Huynh Đệ:
+    tre: {chu_de: "anh chị em và bạn thân", dung: "Rủ nhau học hoặc chơi thể thao mỗi tuần, mượn đồ thì hỏi trước"}
+    lon_tuoi: {chu_de: "anh chị em và bạn thân", dung: "Gọi hỏi thăm nhau đều mỗi tuần, việc chung thì chia phần rõ"}
+    be: {chu_de: "anh chị em và trẻ trong họ", dung: "Khen từng đứa một, đừng so sánh"}
 # chính tinh thủ cung tháng: cách làm việc hợp nhất trong tháng
 chinh_tinh:
   Tử Vi: Đứng ra cầm trịch được, miễn là chịu nghe một ý trái chiều
@@ -161,6 +198,32 @@ sao:
 
 # việc nên làm trong tháng viết riêng theo hoàn cảnh; không có ở đây thì dùng câu chung phía trên
 rieng:
+  nha:
+    tre:
+      Hóa Lộc: "Xin góp ý chọn một món cho góc học của mình"
+      Hóa Quyền: "Nhận hẳn một việc nhà và làm đều cả tháng"
+      Hóa Khoa: "Nhắc bố mẹ làm nốt giấy tờ ở trường còn thiếu"
+      Hóa Kỵ: "Đồ trong nhà hỏng thì báo người lớn ngay, đừng tự sửa điện"
+      Lộc Tồn: "Dọn góc học, để riêng thứ không dùng nữa"
+      Kình Dương: "Nhà đang to tiếng thì tránh ra chỗ khác, lát sau hãy nói"
+      Đà La: "Dọn mỗi tuần một ngăn, đừng dồn tới cuối tháng"
+      Thiên Mã: "Nhà đổi chỗ hoặc đi vắng thì soạn sẵn đồ học của mình"
+      Không Kiếp: "Ghi tên lên đồ dùng, ra khỏi nhà thì khóa cửa"
+      Hỏa Linh: "Không nghịch bếp và ổ điện, ngửi mùi khét thì gọi người lớn"
+      Khôi Việt: "Nhờ ông bà hoặc cô chú nói giúp một chuyện khó"
+      Xương Khúc: "Sắp sách vở và giấy tờ của mình vào một ngăn"
+      Tả Hữu: "Chia việc nhà với anh chị em, mỗi người một việc cố định"
+      Đào Hồng: "Phụ dọn bàn, nấu ăn khi nhà có khách"
+      Tang Hổ: "Gọi hỏi thăm hoặc sang chơi với ông bà"
+  suc_khoe:
+    tre:
+      Hóa Khoa: "Nhờ bố mẹ đưa đi khám mắt, khám răng"
+      Kình Dương: "Đi xe thì đội mũ, chơi thể thao thì khởi động kỹ"
+      Đà La: "Bớt một lớp học thêm, ngủ bù cho đủ"
+      Hỏa Linh: "Uống đủ nước, bớt đồ cay và nước ngọt"
+      Khôi Việt: "Trong người thấy lạ thì nói ngay với bố mẹ hoặc cô y tế ở trường"
+      Đào Hồng: "Giữ giờ ngủ cả khi đang vui bạn"
+      Tang Hổ: "Mỗi ngày ra ngoài chơi, buồn kéo dài thì nói với người lớn mình tin"
   cong_viec:
     kinh_doanh: &ban_hang
       Hóa Lộc: Chạy thêm một đợt bán hoặc mở thêm một kênh và đo doanh thu từng tuần
@@ -205,7 +268,7 @@ rieng:
       Không Kiếp: "Việc ai hứa thì coi như chưa chắc, tính sẵn cách khác"
       Hỏa Linh: "Đừng nhận việc gấp, hẹn lại hôm sau"
       Khôi Việt: Cần việc gì thì nhờ người cũ trong cơ quan
-      Xương Khúc: Viết lại chuyện nghề hoặc chuyện nhà cho con cháu
+      Xương Khúc: Viết lại chuyện nghề hoặc chuyện nhà cho lớp sau đọc
       Tả Hữu: Rủ bạn cũ cùng làm một việc chung
       Đào Hồng: "Tham gia câu lạc bộ, hội nhóm gần nhà"
   tinh_cam:
@@ -227,3 +290,30 @@ rieng:
     ly_hon: *mot_minh
     dang_yeu: {Đào Hồng: "Làm mới một buổi hẹn, chọn chỗ hai người chưa từng tới"}
     da_ket_hon: {Đào Hồng: "Làm mới một buổi hẹn, chỉ có hai người", Tả Hữu: Rủ một nhà bạn bè cùng ăn bữa cơm}
+# trẻ chưa vào lớp 1 (tuổi mụ dưới 7): chỉ luận sức khỏe và nhà cửa, câu viết cho người chăm bé
+be:
+  suc_khoe:      # nhóm sao vào mảng sức khỏe thì điều gì dễ xảy ra với bé
+    Hóa Lộc: "bé ăn ngủ khá, người lanh lợi"
+    Hóa Quyền: "bé nhiều sức, chơi hăng quá thì dễ mệt"
+    Hóa Khoa: "dễ gặp đúng thầy, đúng thuốc"
+    Hóa Kỵ: "bé dễ biếng ăn, ngủ không tròn giấc"
+    Lộc Tồn: "thể trạng của bé ổn định"
+    Kình Dương: "bé dễ trầy xước, va quệt khi chơi"
+    Đà La: "bé mệt thì lâu hồi"
+    Thiên Mã: "đi lại nhiều nên bé dễ đuối"
+    Không Kiếp: "bé dễ thất thường, bữa ăn bữa bỏ"
+    Hỏa Linh: "bé dễ bứt rứt, ngủ chập chờn"
+    Khôi Việt: "dễ gặp người có chuyên môn giúp"
+    Xương Khúc: "bé lanh, hỏi nhiều, khó chịu đi ngủ sớm"
+    Tả Hữu: "có nhiều người phụ chăm bé"
+    Đào Hồng: "bé ham vui nên quên ngủ"
+    Tang Hổ: "bé dễ ủ rũ, cần được bế ẵm nhiều hơn"
+  nen:
+    suc_khoe:
+      thuan: ["Cho bé vận động ngoài trời mỗi ngày nửa tiếng", "Thử thêm món mới, mỗi tuần một món", "Tập nếp đánh răng, rửa tay khi bé đang hợp tác"]
+      binh: ["Giữ giờ ăn, giờ ngủ như cũ", "Cân đo một lần trong tháng và ghi vào sổ", "Xem lại lịch tiêm, lịch khám còn thiếu"]
+      giu: ["Bé ốm thì đi khám ngay, không chờ tháng tốt", "Bớt chỗ đông người, rửa tay khi về tới nhà", "Cho bé ngủ sớm hơn, bớt một buổi đi chơi mỗi tuần"]
+    nha:
+      thuan: ["Đổi chỗ ngủ hoặc sắp lại góc chơi nếu đã tính từ trước", "Mời ông bà, họ hàng sang chơi với bé", "Sắm món bé đang cần như ghế ăn, kệ sách thấp"]
+      binh: ["Rà lại ổ điện, góc bàn và cửa ban công", "Cất bớt nửa số đồ chơi, tháng sau đổi lại", "Cho bé cùng cất đồ chơi mỗi tối"]
+      giu: ["Thuốc, dao kéo, phích nước để lên chỗ cao", "Người lớn bận thì chia ca trông, đừng để bé một mình", "Chuyển nhà hoặc sửa nhà ồn ào thì hoãn nếu chưa gấp"]

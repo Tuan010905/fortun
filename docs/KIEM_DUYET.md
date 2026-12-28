@@ -273,3 +273,14 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - **Câu đầu «Hôm nay»:** nêu tên việc và giờ, cùng việc với thông báo sáng (`today.viec_chinh`). Giờ của từng việc giữ nguyên suốt ngày, chỉ việc lỡ giờ mới xếp lại.
 - **Câu mơ hồ:** quét bằng danh sách từ sáo tự lập trên 10 người ngẫu nhiên. Tỉ lệ câu dính từ sáo: Thần số học 14% còn 1%, Bản đồ sao 8% còn 2%, Tarot 7,5%, Lá số 8,7% (hơn nửa là chữ «vượng», một thuật ngữ). Đây là đo câu chữ, không phải đo độ đúng.
 - **Chưa chứng minh được:** lời đoán đúng ngoài đời hay không. Toàn bộ câu chữ và cách chấm điểm vẫn cần người am hiểu duyệt.
+
+## Ngày giỗ, đồng hạn và lời khuyên theo tuổi (28/12/2026)
+
+- **Ngày giỗ hằng năm:** theo ngày, tháng âm của ngày mất, làm ở tháng chính. Mất vào tháng nhuận thì giỗ ở tháng thường cùng tên. Nguồn: giacngo.vn (post67771, post76652), xemlicham.com, lichamgiadinh.com, amthucgiaotuyet.com. Một số nhà giữ tháng nhuận khi năm ấy lại nhuận đúng tháng đó, app không tính cách này.
+- **Mất ngày 30 mà năm ấy tháng chỉ có 29 ngày:** làm ngày 29 (xemlicham.com, lichamgiadinh.com, amthucgiaotuyet.com).
+- **Giỗ đầu, giỗ hết mà ở giữa có tháng nhuận:** giacngo.vn (post66456, post53329) đếm đủ 12, 24 tháng nên sớm hơn một tháng; lichamgiadinh.com giữ ngày âm. App ghi theo ngày âm và nêu cả ngày kia.
+- **Giỗ làm chiều hôm trước hay đúng ngày:** tiên thường là chiều hôm trước, chính kỵ là đúng ngày mất (lichamgiadinh.com dẫn Phan Kế Bính; giacngo.vn post67771). Mất lúc 23h50 thì giacngo.vn (post71111) tính ngày hôm ấy, có nhà tính sang hôm sau; app để gia đình tự chọn.
+- **Đổi ngày âm, dương:** khớp ví dụ của lichamgiadinh.com, cochay.vn. Ngày lễ âm lịch: hoatieu.vn, dienmayxanh.com; rằm tháng Mười là Tết Hạ Nguyên: baophapluat.vn.
+- **Đồng hạn** (trẻ chưa vào đại vận đầu): 1 tuổi Mệnh, 2 Tài Bạch, 3 Tật Ách, 4 Phu Thê, 5 Phúc Đức, 6 Quan Lộc, theo Tử Vi Đẩu Số Toàn Thư quyển 2, mục 安童限訣 (zh.wikisource.org). Khớp thư viện iztro ở cả 788 lá số thử.
+- **Lời khuyên theo tuổi:** câu cho em bé (viết cho người chăm), người đi học, người từ 62 tuổi, người đã nghỉ hưu do ForTun viết. Mốc tuổi là quy ước của dự án. **Cần người am hiểu duyệt.**
+- **Trẻ em:** không luận tiền bạc, yêu đương, công việc cho người dưới 19 tuổi mụ. Hợp đôi, cưới hỏi, hẹn hò chỉ xem cho người đã tròn 18.

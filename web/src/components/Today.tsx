@@ -7,13 +7,13 @@ import Reminder, { IN_APP_BROWSER } from "./Reminder";
 import { KeyFacts, Sources } from "./Section";
 import { BAN_TINH } from "@/lib/engine";
 import { caiDat } from "@/lib/nhac";
-import { api, Birth, TodayReport, UserContext, Viec } from "@/lib/api";
+import { api, Birth, SapToi, TodayReport, UserContext, Viec } from "@/lib/api";
+import { useNgayNho } from "@/lib/nha";
+import { fmt, iso, noiHomDo } from "@/lib/ngay";
 import { RichText } from "./Narrative";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 const vien = (t: number) => (t > 0 ? "var(--good)" : t < 0 ? "var(--bad)" : "var(--line)");
-const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const fmt = (s: string) => s.split("-").reverse().join("/");
 const hoaDau = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const thuongDau = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
@@ -108,20 +108,46 @@ function InstallHint() {
   return <p className="text-xs text-muted">Mẹo: dùng menu trình duyệt → “Cài đặt ứng dụng / Thêm vào màn hình chính” để xem mỗi ngày.</p>;
 }
 
+/** Ngày giỗ, sinh nhật, việc hẹn đã tới lúc cần nhắc, cùng mốc với thông báo buổi sáng. */
+function CanNho({ onLich }: { onLich?: () => void }) {
+  const nho = useNgayNho();
+  const [sap, setSap] = useState<SapToi[]>([]);
+  useEffect(() => {
+    let song = true;
+    if (nho.length) api.ngayNho(nho).then((r) => song && setSap(r.sap_toi)).catch(() => {}); else setSap([]);
+    return () => { song = false; };
+  }, [nho]);
+  const ds = sap.filter((x) => x.con !== null && x.con <= Math.max(0, ...(nho.find((n) => n.id === x.id)?.nhac ?? []))).slice(0, 4);
+  if (!ds.length) return null;
+  return (
+    <section className="card p-4 flex flex-wrap items-center justify-between gap-3 border-gold" aria-label="Ngày cần nhớ">
+      <ul className="grid gap-1">
+        {ds.map((x) => <li key={x.id}><b>{x.con === 0 ? "Hôm nay" : x.con === 1 ? "Mai" : `Còn ${x.con} ngày`}: {x.ten}</b>{x.phu && `, ${x.phu}`}
+          <span className="text-sm text-muted"> · {x.thu} {fmt(x.date!)}, {x.am} âm</span></li>)}
+      </ul>
+      {onLich && <button type="button" className="btn-ghost" onClick={onLich}>Mở lịch</button>}
+    </section>
+  );
+}
+
 export default function Today({
   birth,
+  mo,
+  onLich,
   onHighlight,
   onMonth,
   onBoiCanh,
 }: {
   birth: Birth;
+  mo?: string | null;            // ngày được chọn từ Lịch
+  onLich?: () => void;
   onMonth?: (year: number, label: string) => void;
   onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
   onBoiCanh?: (c: UserContext) => void;
 }) {
-  const [day, setDay] = useState(() => iso(new Date()));
+  const [day, setDay] = useState(() => mo ?? iso(new Date()));
   const [gio, setGio] = useState(() => new Date().getHours());
-  const nayRef = useRef(day);
+  const nayRef = useRef(iso(new Date()));
   const [r, setR] = useState<TodayReport | null>(null);
   const [err, setErr] = useState("");
   const [chuaNhac, setChuaNhac] = useState(false);
@@ -144,10 +170,7 @@ export default function Today({
     let alive = true;
     setErr("");
     const dungHomNay = day === iso(new Date());
-    // Đang xem một ngày khác thì lời luận nói «hôm đó», không nói «hôm nay»
-    const doiChu = (x: TodayReport): TodayReport => (dungHomNay ? x
-      : JSON.parse(JSON.stringify(x).replaceAll("hôm nay", "hôm đó").replaceAll("Hôm nay", "Hôm đó")));
-    api.today(birth, day, dungHomNay ? gio : undefined).then((x) => alive && setR(doiChu(x))).catch((e) => alive && setErr(e.message));
+    api.today(birth, day, dungHomNay ? gio : undefined).then((x) => alive && setR(noiHomDo(x, dungHomNay))).catch((e) => alive && setErr(e.message));
     return () => { alive = false; };
   }, [birth, day, gio]);
 
@@ -166,6 +189,8 @@ export default function Today({
   const conLai = hetNgay ? r.gio : r.gio.filter((g) => !g.qua);
   const thuan = conLai.filter((g) => g.tone > 0);
   const gioTot = thuan.length ? thuan : conLai.filter((g) => g.tone === 0 && g.hoang_dao);
+  // không còn khung nào nổi thì ô «giờ» lấy đúng khung mà câu đầu và việc nên làm đang nêu, để hai chỗ không nói khác nhau
+  const gioViec = hetNgay || gioTot.length ? undefined : viec.nen.find((v) => v.gio && !v.gio.qua && !v.gio.kem)?.gio?.khung;
   const xemNgay = (d: string) => { setDay(d); document.getElementById("ngay")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
   return (
@@ -184,6 +209,7 @@ export default function Today({
           </div>
         </div>
         <p className="leading-relaxed font-semibold text-lg">{r.chot}</p>
+        {r.ghi && <p className="text-sm text-muted leading-relaxed">{r.ghi}</p>}
         {viec.xuat_hanh && (
           <p className="leading-relaxed border-l-2 border-gold pl-4">
             Giờ xuất hành đẹp nhất với bạn: <b className="tabular-nums whitespace-nowrap">{viec.xuat_hanh.khung}</b> (giờ {viec.xuat_hanh.chi}),
@@ -203,13 +229,16 @@ export default function Today({
         )}
       </div>
 
+      {isToday && <CanNho onLich={onLich} />}
+
       <KeyFacts facts={[
         { label: "Vận riêng", value: `${r.score}/100`, note: r.rating, score: r.score },
         { label: "Theo lịch", value: r.lich.hoang_dao ? "Hoàng đạo" : "Hắc đạo",
           note: <>Trực {r.lich.truc}{r.lich.tam_nuong ? " · Tam Nương" : ""}{r.lich.nguyet_ky ? " · Nguyệt Kỵ" : ""}</> },
         ...(r.than_so ? [{ label: "Ngày cá nhân", value: `Số ${r.than_so.ngay}`, note: "Thần số học" }] : []),
-        { label: isToday && !hetNgay ? "Giờ thuận còn lại" : "Giờ thuận", value: gioTot[0]?.khung ?? "—",
-          note: hetNgay ? "đã qua, xem ngày mai" : gioTot.length > 1 ? `và ${gioTot.length - 1} khung khác` : gioTot.length ? undefined : "không có khung nào nổi" },
+        gioViec ? { label: "Giờ nên dùng", value: gioViec, note: "khá nhất cho việc nên làm" }
+          : { label: isToday && !hetNgay ? "Giờ thuận còn lại" : "Giờ thuận", value: gioTot[0]?.khung ?? "—",
+              note: hetNgay ? "đã qua, xem ngày mai" : gioTot.length > 1 ? `và ${gioTot.length - 1} khung khác` : gioTot.length ? undefined : "không có khung nào nổi" },
       ]} />
 
       <section className="card p-5 grid gap-5" aria-labelledby="viec">

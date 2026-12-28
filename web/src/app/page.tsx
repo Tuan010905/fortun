@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { AccountMenu, AuthModal, SaveChartButton, SavedCharts } from "@/components/Account";
 import AIChat, { AIReading } from "@/components/AIPanel";
-import BirthForm, { DEFAULT_BIRTH } from "@/components/BirthForm";
+import BirthForm, { Chips, DEFAULT_BIRTH } from "@/components/BirthForm";
+import { DoiHoSo, NguoiNha } from "@/components/HoSo";
+import Lich from "@/components/Lich";
 import ChartGrid from "@/components/ChartGrid";
 import Logo from "@/components/Logo";
 import Hero from "@/components/Hero";
@@ -28,11 +30,14 @@ import CanLuong from "@/components/CanLuong";
 import KinhDich from "@/components/KinhDich";
 import ThienBan from "@/components/ThienBan";
 import { BAN_TINH, khoiDong } from "@/lib/engine";
-import { boSungNhac, capNhatNhac } from "@/lib/nhac";
+import { cungNguoi, dsHoSo, giuHoSo, QUAN_HE, useHoSo } from "@/lib/nha";
+import { boSungNhac, caiDat, capNhatNhac } from "@/lib/nhac";
+import { tuoiTron } from "@/lib/ngay";
 import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta, Numerology, SavedProfile, streamText, TarotPick, User, UserContext, YearForecast } from "@/lib/api";
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
 const CHART_TABS: Tab[] = ["la_so", "van_han", "kiem_chung"];   // các mục cần nhìn lá số bên cạnh
+const CA_DOI: Tab[] = ["kinh_dich", "than_so", "ban_do_sao"];     // nói chuyện cả đời, không viết theo tuổi
 const STORE_KEY = "tuvi.birth";
 
 function loadBirth(): Birth | null {
@@ -84,9 +89,13 @@ export default function Home() {
     }
     setTimeout(() => { window.print(); setPrinting(false); }, 300);
   };
+  const [ngayMo, setNgayMo] = useState<string | null>(null);        // ngày được bấm từ Lịch
+  const moNgay = (d: string) => { setNgayMo(d); setTab("hom_nay"); window.scrollTo({ top: 0 }); };
   const [thangMo, setThangMo] = useState<{ year: number; label: string } | null>(null);   // tháng được bấm từ mục khác
   const moThang = (year: number, label: string) => { setThangMo({ year, label }); setTab("van_thang"); window.scrollTo({ top: 0 }); };
   const [savedRefresh, setSavedRefresh] = useState(0);
+  const nguoiNha = useHoSo();                                          // bản không máy chủ: hồ sơ lưu trên máy này
+  const [quanHe, setQuanHe] = useState<string | null>(null);
 
   useEffect(() => {
     if (BAN_TINH) { khoiDong(); setTimeout(() => boSungNhac().catch((e) => console.warn("nhắc:", e)), 5000); }
@@ -95,8 +104,11 @@ export default function Home() {
     api.meta().then(setMeta).catch(() => {});
     const q = new URLSearchParams(window.location.search);
     const want = q.get("tab") as Tab | null;
-    const saved = loadBirth();
-    if (saved) { setInitial(saved); setStoredBirth(saved); }
+    const cuoi = loadBirth();
+    if (BAN_TINH && cuoi && !dsHoSo().length) try { giuHoSo(cuoi); } catch (e) { console.warn(e); }     // hồ sơ có từ trước khi lưu được nhiều người
+    // bấm vào thông báo thì mở đúng người được nhắc, không phải người xem gần nhất
+    const saved = (BAN_TINH && q.get("nhac") && caiDat()?.birth) || cuoi;
+    if (saved) { if (!BAN_TINH) setInitial(saved); setStoredBirth(saved); }
     if (q.get("xem") === "tarot" || (want === "tarot" && !saved)) { setSoloTarot(true); setTab("tarot"); }
     else if (saved && want && ALL_TABS.includes(want)) submit(saved, null, want);
   }, []);
@@ -112,27 +124,35 @@ export default function Home() {
     if (window.location.search !== url) window.history.replaceState(null, "", url);
   }, [tab, chart, soloTarot]);
 
-  const goHome = () => { setChart(null); setBirth(null); setSoloTarot(false); window.history.replaceState(null, "", "/"); };
-  const goForm = () => {
+  const goHome = () => {
+    setChart(null); setBirth(null); setSoloTarot(false); setNgayMo(null); window.history.replaceState(null, "", "/");
+    if (BAN_TINH) { setEditing(null); setInitial(DEFAULT_BIRTH); setQuanHe(null); }
+  };
+  /** Tới ô nhập. Bản không máy chủ: có sua thì sửa hồ sơ ấy, không thì thêm người mới. */
+  const goForm = (sua?: SavedProfile) => {
+    const behavior = appMode ? "instant" : "smooth";      // từ mục khác sang thì tới thẳng ô nhập, khỏi trôi qua cả trang chủ
     goHome();
-    setTimeout(() => document.getElementById("ho-so")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    if (BAN_TINH && sua) { setEditing(sua); setInitial(sua.birth); setQuanHe(sua.relation); }
+    setTimeout(() => document.getElementById("ho-so")?.scrollIntoView({ behavior, block: "start" }), 50);
   };
   // Chọn một mục chính: mục cần ngày sinh mà chưa có hồ sơ → mở hồ sơ đã lưu, hoặc đưa tới ô nhập
   const pickSection = (sec: Section) => {
     const first = SECTIONS.find((x) => x.key === sec)!.tabs[0][0];
+    setNgayMo(null);
     if (chart) { setTab(first); window.scrollTo({ top: 0 }); return; }
     if (sec === "tarot") { setSoloTarot(true); setTab("tarot"); window.scrollTo({ top: 0 }); return; }
     if (storedBirth) submit(storedBirth, null, first);
     else goForm();
   };
 
-  const openSaved = (p: SavedProfile) => {
+  const openSaved = (p: SavedProfile, openTab: Tab = "hom_nay") => {
     setEditing(p);
-    setInitial(p.birth);
-    submit(p.birth, p.id, "hom_nay");
+    if (!BAN_TINH) setInitial(p.birth);
+    submit(p.birth, p.id, openTab);
   };
 
-  const submit = async (b: Birth, fromSaved: number | null = null, openTab: Tab = "la_so") => {
+  /** oNhap: chỉ ô nhập mới truyền, để ghi đè đúng hồ sơ đang sửa. Mở lá số từ chỗ khác thì không được đụng tới hồ sơ ấy. */
+  const submit = async (b: Birth, fromSaved: number | null = null, openTab: Tab = "la_so", oNhap?: { sua: SavedProfile | null; quanHe: string | null }) => {
     setLoading(true);
     setErr("");
     if (BAN_TINH) setInitial(b);       // màn hình chờ thay chỗ ô nhập: giữ lại những gì vừa gõ nếu có lỗi
@@ -148,11 +168,14 @@ export default function Home() {
       setAi(null);
       setSavedId(fromSaved);
       setTab(openTab);
+      window.scrollTo({ top: 0 });       // ô nhập nằm giữa trang chủ, đừng để người xem rơi vào giữa kết quả
+      if (BAN_TINH && !fromSaved) {
+        try { const p = giuHoSo(b, oNhap?.sua?.id, oNhap?.quanHe); setSavedId(p.id); setEditing(p); } catch (e) { setErr((e as Error).message); }
+      }
       // Nếu lá số này đã lưu trong tài khoản thì đánh dấu, tránh lưu trùng
       if (!fromSaved && user) {
-        const key = (x: Birth) => JSON.stringify([x.gender, x.year, x.month, x.day, x.hour, x.minute, x.calendar, x.lunar_leap]);
         profiles.list().then((d) => {
-          const same = d.profiles.find((p) => key(p.birth) === key(b));
+          const same = d.profiles.find((p) => cungNguoi(p.birth, b));
           if (same) { setSavedId(same.id); setEditing(same); }
         }).catch(() => {});
       }
@@ -160,7 +183,7 @@ export default function Home() {
       setTrackProfile(b);
       track("open_profile", openTab);
       try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
-      if (BAN_TINH) capNhatNhac(b).catch((e) => console.warn("nhắc:", e));
+      if (BAN_TINH) capNhatNhac(b, oNhap?.sua?.birth).catch((e) => console.warn("nhắc:", e));
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -175,7 +198,7 @@ export default function Home() {
     setBirth(b); setInitial(b); setStoredBirth(b);
     try { localStorage.setItem(STORE_KEY, JSON.stringify(b)); } catch {}
     if (BAN_TINH) capNhatNhac(b).catch((e) => console.warn("nhắc:", e));
-    if (savedId && editing?.id === savedId) profiles.update(savedId, editing.label, editing.relation, b).catch(() => {});
+    if (savedId && editing?.id === savedId) profiles.update(savedId, editing.label, editing.relation, b).then(setEditing).catch(() => {});
     api.chart(b).then(setChart).catch(() => {});        // phần luận cung cũng viết theo bối cảnh mới
   };
 
@@ -222,7 +245,8 @@ export default function Home() {
           {appMode && who && (
             <span className="profile-chip">
               <span className="who"><b>{who.name || "Hồ sơ"}</b><span className="hidden lg:inline text-muted"> · {birthLine(who)}</span></span>
-              <button type="button" className="btn-ghost !py-1 !px-2.5 text-xs" onClick={goForm}>Đổi</button>
+              <DoiHoSo user={user} refreshKey={savedRefresh} dangMo={who} loading={loading} onOpen={(p) => openSaved(p, tab)}
+                onThem={() => { if (!BAN_TINH) { setEditing(null); setInitial(DEFAULT_BIRTH); } goForm(); }} onSua={() => goForm(editing ?? undefined)} />
             </span>
           )}
           {!BAN_TINH && chart && birth && (
@@ -260,7 +284,11 @@ export default function Home() {
       )}
       {!appMode && !(BAN_TINH && loading) && (
         <>
-          {storedBirth && (
+          {BAN_TINH && nguoiNha.length > 0 && (
+            <NguoiNha ds={nguoiNha} loading={loading} onOpen={openSaved} onThem={() => goForm()} onSua={goForm}
+              onXoa={(p) => { if (storedBirth && cungNguoi(storedBirth, p.birth)) { setStoredBirth(null); try { localStorage.removeItem(STORE_KEY); } catch {} } if (editing?.id === p.id) goHome(); }} />
+          )}
+          {!BAN_TINH && storedBirth && (
             <div className="card p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="text-sm">
                 <div className="eyebrow">Chào bạn quay lại</div>
@@ -272,13 +300,18 @@ export default function Home() {
               </button>
             </div>
           )}
-          <Hero onStart={goForm} onPick={pickSection} />
+          <Hero onStart={() => goForm()} onPick={pickSection} />
 
           <section id="ho-so" className="grid gap-5 scroll-mt-24">
             <div className="ornament">Lập lá số</div>
             <div className="grid lg:grid-cols-[1.15fr_1fr] gap-6 items-start">
               <div className="grid gap-4">
-                <BirthForm key={JSON.stringify(initial)} initial={initial} loading={loading} onSubmit={(b) => submit(b, null, "hom_nay")} />
+                <BirthForm key={`${editing?.id ?? ""}${JSON.stringify(initial)}`} initial={initial} loading={loading} onSubmit={(b) => submit(b, null, "hom_nay", { sua: editing, quanHe })}
+                  tieuDe={!BAN_TINH || !nguoiNha.length ? "Hồ sơ của bạn" : editing ? `Sửa hồ sơ của ${editing.label}` : "Thêm người nhà"}
+                  dau={BAN_TINH && nguoiNha.length > 0 && (
+                    <div className="grid gap-1 text-sm"><span className="text-muted">Người này là</span>
+                      <Chips options={Object.entries(QUAN_HE)} value={quanHe} onChange={setQuanHe} /></div>
+                  )} />
                 {!BAN_TINH && <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />}
               </div>
               <div className="card p-5 grid gap-4">
@@ -318,13 +351,13 @@ export default function Home() {
                 <span className="text-sm text-muted">{chart.info.am_duong} · tuổi {chart.info.can_chi.nam} · {chart.info.ban_menh.ten} · {chart.info.cuc.ten}</span>
               )}
             </div>
-            <SubNav section={section} tab={tab} onPick={setTab} />
+            <SubNav section={section} tab={tab} onPick={(t) => { setNgayMo(null); setTab(t); }} />
           </div>
 
           {!chart && sec.needsBirth && (
             <div className="card p-5 grid gap-3 text-sm">
               <p>Phần này cần ngày giờ sinh.</p>
-              <button type="button" className="btn justify-self-start" onClick={goForm}>Nhập hồ sơ →</button>
+              <button type="button" className="btn justify-self-start" onClick={() => goForm()}>Nhập hồ sơ →</button>
             </div>
           )}
 
@@ -354,7 +387,7 @@ export default function Home() {
               </div>
             )}
 
-            <div className="grid gap-4 min-w-0">
+            <div key={birth ? JSON.stringify([birth.name, birth.gender, birth.year, birth.month, birth.day, birth.hour, birth.minute, birth.calendar]) : "khach"} className="grid gap-4 min-w-0">
               {ai && chart && (
                 <div className="card p-5 grid gap-2">
                   <div className="flex justify-between items-center">
@@ -423,12 +456,18 @@ export default function Home() {
                 <VanThang key={`${thangMo?.year}${thangMo?.label}`} birth={birth} currentYear={currentYear} mo={thangMo} aiEnabled={aiEnabled}
                   onAskAI={(year, month, label) => { runAI(`Vận ${label.toLowerCase()} năm ${year}`, { task: "thang", year, month }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
               )}
-              {chart && birth && tab === "hom_nay" && <Today birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} />}
+              {chart && birth && tab === "hom_nay" && <Today key={ngayMo ?? "nay"} mo={ngayMo} birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} onLich={() => setTab("lich")} />}
+              {chart && birth && tab === "lich" && <Lich birth={birth} user={user} onMoNgay={moNgay}
+                onBatNhac={() => { setNgayMo(null); setTab("hom_nay"); setTimeout(() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600); }} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
               {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}} viecNho={meta?.viec_nho ?? []}
                 hairModes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}
               {chart && birth && tab === "kiem_chung" && (
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />
+              )}
+              {chart && birth && CA_DOI.includes(tab) && tuoiTron(birth) < 18 && (
+                <p className="card p-4 text-sm leading-relaxed" role="note">{birth.name || "Hồ sơ này"} chưa đủ 18 tuổi. Phần này nói về tính nết và đường dài cả đời, nên những câu về nghề nghiệp, tiền bạc,
+                  tình cảm là để sau này. Việc hợp tuổi bây giờ nằm ở mục <button type="button" className="underline text-accent" onClick={() => setTab("hom_nay")}>Hôm nay</button>.</p>
               )}
               {chart && birth && tab === "kinh_dich" && <KinhDich d={chart.ha_lac} />}
               {chart && birth && tab === "thuat_ngu" && <GlossaryPanel />}

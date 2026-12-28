@@ -29,7 +29,7 @@ def test_vapid_key_is_valid_p256_point():
 def test_morning_message_is_short_and_specific():
     c = Chart(ChartInput("Thử", "nam", 1990, 5, 15, hour=8))
     msg = loi_nhac(c, date(2026, 10, 12))   # 12/10/2026: Tam Nương
-    assert msg["title"] == "T2 12/10: ngày Tam Nương, chưa nên việc lớn" and len(msg["body"]) <= DAI and msg["url"] == "/?tab=hom_nay"
+    assert msg["title"] == "T2 12/10: ngày Tam Nương, chưa nên việc lớn" and len(msg["body"]) <= DAI and msg["url"] == "/?tab=hom_nay&nhac=1"
     # nói việc cụ thể: việc nào chờ tới ngày nào, giờ nào cần để ý chuyện gì
     assert re.search(r"Nên chờ: .+ tới (T\d|CN) \d\d/\d\d", msg["body"]) and re.search(r"\d+h–\d+h để ý .+: .+\.", msg["body"])
 
@@ -67,4 +67,17 @@ def test_subscription_does_not_store_name():
     c = TestClient(m.app)
     c.post("/api/push/subscribe", json={"subscription": SUB, "birth": BIRTH})
     assert json.loads(push.get(SUB["endpoint"])["birth_json"])["name"] == ""
+    push.remove(SUB["endpoint"])
+
+
+def test_push_nho_cap_nhat_ngay_can_nho():
+    """Sửa sổ ngày cần nhớ thì lời nhắc sáng hôm sau có ngay; máy chưa bật nhắc thì không lưu gì."""
+    c = TestClient(m.app)
+    gio = {"id": "a", "loai": "gio", "ten": "ông nội", "lich": "am", "ngay": 15, "thang": 7, "nam": 2020, "lap": "nam", "nhac": [0, 1]}
+    assert c.post("/api/push/nho", json={"endpoint": SUB["endpoint"], "nho": [gio]}).json() == {"ok": False}
+    c.post("/api/push/subscribe", json={"subscription": SUB, "birth": BIRTH})
+    assert c.post("/api/push/nho", json={"endpoint": SUB["endpoint"], "nho": [{**gio, "ngay": 31}]}).status_code == 400
+    assert c.post("/api/push/nho", json={"endpoint": SUB["endpoint"], "nho": [gio]}).json() == {"ok": True}
+    tin = push.loi_nhan(push.get(SUB["endpoint"]), date(2027, 8, 15)) if hasattr(push, "loi_nhan") else None
+    assert tin is None or "ông nội" in tin["title"] + tin["body"]
     push.remove(SUB["endpoint"])

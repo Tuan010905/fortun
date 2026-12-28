@@ -32,10 +32,10 @@ def _cac_ngay(n, buoc=1):
 
 def test_kho_viec_day_du():
     k = kb()["viec_ngay"]
-    assert set(k["bo_viec"]) == {"chung", *CONG_VIEC} and set(k["quan_tam"]) <= set(QUAN_TAM)
+    assert set(k["bo_viec"]) == {"chung", "be", *CONG_VIEC} and set(k["quan_tam"]) <= set(QUAN_TAM)
     dung = {v for b in k["bo_viec"].values() for m in ("chinh", "phu", "nghi") for v in b[m]} | set(k["quan_tam"].values())
     assert dung <= set(k["viec"]) <= set(PURPOSES)
-    khoa = {"chung", *CONG_VIEC, *HON_NHAN}
+    khoa = {"chung", "be", "tre", "lon_tuoi", *CONG_VIEC, *HON_NHAN}
     for v in k["viec"].values():
         cau = [x for m in ("nen", "cho") if m in v for ds in v[m].values() for x in ds]
         assert all(len(x) <= 80 and not x.endswith(".") for x in cau)

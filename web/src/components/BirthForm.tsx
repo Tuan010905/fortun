@@ -73,12 +73,16 @@ export default function BirthForm({
   onSubmit,
   submitLabel = "Xem kết quả",
   compact = false,
+  tieuDe = "Hồ sơ của bạn",
+  dau,
 }: {
   initial: Birth;
   loading: boolean;
   onSubmit: (b: Birth) => void;
   submitLabel?: string;
   compact?: boolean;
+  tieuDe?: string;
+  dau?: React.ReactNode;
 }) {
   // Hồ sơ mới thì để trống giới tính, ngày và giờ sinh: điền sẵn thì ai lướt qua sẽ nhận sai lá số mà không biết.
   const moi = initial === DEFAULT_BIRTH;
@@ -110,11 +114,12 @@ export default function BirthForm({
     >
       {!compact && (
         <div>
-          <h3 className="font-serif font-bold text-xl">Hồ sơ của bạn</h3>
+          <h3 className="font-serif font-bold text-xl">{tieuDe}</h3>
           <p className="text-xs text-muted mt-1">Dùng chung cho cả bốn hệ thống{BAN_TINH && ", chỉ lưu trên máy bạn"}. Giờ sinh càng chính xác, kết quả càng đúng —
             chưa chắc giờ thì dùng Tử Vi › Kiểm chứng để định giờ sau.</p>
         </div>
       )}
+      {dau}
       <div className="grid sm:grid-cols-[1fr_auto] gap-3">
         <label className="grid gap-1 text-sm">
           <span className="text-muted">Họ và tên</span>

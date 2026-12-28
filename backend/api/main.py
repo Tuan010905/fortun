@@ -7,7 +7,7 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
-from datetime import date
+from datetime import date, timedelta
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from tuvi import ai
+from tuvi import ai, lich
 
 from .auth import router as auth_router
 from .feedback import router as feedback_router
@@ -31,7 +31,7 @@ from tuvi.combos import Context
 from tuvi.lunar import nam_am
 from tuvi.narrative import detailed_reading
 from tuvi.hopdoi import KINDS, compatibility
-from tuvi.chonngay import PURPOSES, VIEC_NHO
+from tuvi.chonngay import CHO_NGUOI_LON, PURPOSES, VIEC_NHO, chua_du_tuoi
 from tuvi.nhac import nhieu_ngay
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
@@ -173,6 +173,30 @@ class TodayReq(BaseModel):
     hour: int | None = Field(None, ge=0, le=23)
 
 
+class NgayNhoReq(BaseModel):
+    nho: list[dict] = Field(default_factory=list, max_length=lich.TOI_DA)
+
+    def doc(self) -> list[lich.NgayNho]:
+        try:
+            return lich.doc(self.nho)
+        except ValueError as e:
+            raise HTTPException(400, str(e)) from e
+
+
+class LichReq(NgayNhoReq):
+    birth: BirthInput
+    year: int = Field(ge=1901, le=2098)
+    month: int = Field(ge=1, le=12)
+
+
+class DoiNgayReq(BaseModel):
+    lich: Literal["duong", "am"]
+    ngay: int = Field(ge=1, le=31)
+    thang: int = Field(ge=1, le=12)
+    nam: int = Field(ge=1901, le=2098)
+    nhuan: bool = False
+
+
 class VerifyScoreReq(BaseModel):
     birth: BirthInput
     answers: dict[str, str] = Field(max_length=40)      # {id câu: năm đã chọn | "nhu_nhau" | "khong_nho"}
@@ -261,6 +285,24 @@ def days(req: DayReq):
         return {"days": day_forecast(c, req.year, req.month, req.leap)}
     except (StopIteration, ValueError) as e:
         raise HTTPException(400, "Tháng không hợp lệ") from e
+
+
+@app.post("/api/lich")
+def lich_thang(req: LichReq):
+    return {"ngay": lich.thang_lich(req.birth.chart(), req.year, req.month, req.doc())}
+
+
+@app.post("/api/ngay-nho")
+def ngay_nho(req: NgayNhoReq):
+    return {"sap_toi": lich.sap_toi(req.doc(), date.today())}
+
+
+@app.post("/api/doi-ngay")
+def doi_ngay(req: DoiNgayReq):
+    try:
+        return lich.doi_ngay(req.lich, req.ngay, req.thang, req.nam, req.nhuan)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
 
 
 @app.post("/api/hom-nay", dependencies=[Depends(limit("chart", 60))])
@@ -393,6 +435,8 @@ def natal_chart(req: NatalReq):
 def hop_doi(req: CompatReq):
     ca, cb = req.a.chart(), req.b.chart()
     nay = date.today()
+    if loi := chua_du_tuoi([ca, cb], nay, "Hợp đôi"):
+        raise HTTPException(400, loi)
     res = compatibility(ca, cb, req.kind, nam_am(nay)[1])
     res["than_so_hoc"] = thansohoc.compatibility(req.a.name, ca.solar, req.b.name, cb.solar, nay.year + (nay.month == 12))
     return res
@@ -405,6 +449,8 @@ def chon_ngay(req: PickDaysReq):
     if req.start.year < 1902 or req.start.year > 2098:
         raise HTTPException(400, "Ngày bắt đầu ngoài phạm vi hỗ trợ")
     charts = [b.chart() for b in req.births]
+    if (viec := CHO_NGUOI_LON.get(req.purpose)) and (loi := chua_du_tuoi(charts, req.start + timedelta(days=req.days), viec)):
+        raise HTTPException(400, loi)
     return chon_ngay_viec(charts, req.purpose, req.start, req.days, req.births[0].user_context())
 
 
@@ -625,7 +671,7 @@ class PushSub(BaseModel):
     keys: PushKeys
 
 
-class PushSubscribeReq(BaseModel):
+class PushSubscribeReq(NgayNhoReq):
     subscription: PushSub
     birth: BirthInput
     hour: int = Field(7, ge=5, le=11)
@@ -644,7 +690,7 @@ def _check_endpoint(url: str) -> None:
 
 def _morning_for(row) -> dict:
     b = BirthInput(**json.loads(row["birth_json"]))
-    return next(iter(nhieu_ngay(b.chart(), push.today_vn(), 1, b.user_context(), row["hour"]).values()))
+    return next(iter(nhieu_ngay(b.chart(), push.today_vn(), 1, b.user_context(), row["hour"], lich.doc(json.loads(row["nho_json"]))).values()))
 
 
 @app.get("/api/push/key")
@@ -657,8 +703,19 @@ def push_subscribe(req: PushSubscribeReq):
     _check_endpoint(req.subscription.endpoint)
     req.birth.chart()                       # lá số không hợp lệ thì báo lỗi ngay, không để tới sáng mai mới lỗi
     birth = {**req.birth.model_dump(), "name": ""}   # nhắc không cần họ tên → không lưu
-    push.save(req.subscription.model_dump(), birth, req.hour)
+    req.doc()
+    push.save(req.subscription.model_dump(), birth, req.hour, req.nho)
     return {"ok": True, "hour": req.hour}
+
+
+class PushNhoReq(NgayNhoReq):
+    endpoint: str = Field(max_length=1000)
+
+
+@app.post("/api/push/nho", dependencies=[Depends(limit("push", 20))])
+def push_nho(req: PushNhoReq):
+    req.doc()
+    return {"ok": push.save_nho(req.endpoint, req.nho)}
 
 
 @app.post("/api/push/unsubscribe")

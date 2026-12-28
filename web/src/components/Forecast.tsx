@@ -167,7 +167,7 @@ export default function Forecast({
       {y && y.tuoi >= 1 && (
         <KeyFacts title={`Tóm tắt năm ${year}`} facts={[
           { label: "Vận năm", value: `${y.score}/100`, note: y.label, score: y.score },
-          { label: "Đại vận", value: `Cung ${y.dai_van_cung}`, note: y.dai_van ? `${y.dai_van[0]}–${y.dai_van[1]} tuổi` : undefined },
+          { label: y.dai_van ? "Đại vận" : "Đồng hạn", value: `Cung ${y.dai_van_cung}`, note: y.dai_van ? `${y.dai_van[0]}–${y.dai_van[1]} tuổi` : "Chưa vào đại vận đầu tiên" },
           ...(sh && !("chua_sinh" in sh && sh.chua_sinh) ? [{ label: "Sao hạn", value: sh.sao.ten,
             note: [sh.han?.ten, sh.tam_tai.pham ? "Tam Tai" : null, sh.kim_lau.pham ? "Kim Lâu" : null].filter(Boolean).join(" · ") || "Không phạm Tam Tai, Kim Lâu" }] : []),
           ...(best ? [{ label: nam.con_lai ? "Tháng thuận nhất còn lại" : "Tháng thuận nhất", value: best.label, score: best.score,
@@ -187,7 +187,7 @@ export default function Forecast({
             <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
               <ScoreDial score={y.score} label={y.label} />
               <div className="text-sm grid gap-1">
-                <div>Đại vận: cung <b>{y.dai_van_cung}</b>{y.dai_van ? ` (${y.dai_van[0]}–${y.dai_van[1]} tuổi)` : ""}</div>
+                <div>{y.dai_van ? "Đại vận" : "Đồng hạn"}: cung <b>{y.dai_van_cung}</b>{y.dai_van ? ` (${y.dai_van[0]}–${y.dai_van[1]} tuổi)` : " (chưa vào đại vận đầu tiên)"}</div>
                 <div>Lưu Thái Tuế: cung <b>{y.thai_tue_cung}</b> · Tiểu vận: cung <b>{y.tieu_van_cung}</b></div>
                 <div className="text-muted text-xs">Sao lưu năm đang hiển thị màu nâu đồng trên lá số.</div>
                 <ScoreNote />
@@ -197,6 +197,7 @@ export default function Forecast({
               <div className="grid gap-1.5">
                 <p className="leading-relaxed font-semibold">{nam.chot}</p>
                 <p className="leading-relaxed">{nam.de_tai}</p>
+                {nam.ghi && <p className="text-sm text-muted leading-relaxed">{nam.ghi}</p>}
                 <p className="text-sm text-muted">Năm {nam.can_chi} tính từ mùng 1 Tết {ngay(nam.tu)} tới hết {ngay(nam.den)}.{nam.con_lai && " Năm đang trôi nên phần dưới chỉ nói những tháng còn lại."}</p>
               </div>
             )}

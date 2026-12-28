@@ -11,8 +11,9 @@ function KhongMayChu() {
       <h1 className="font-serif text-3xl font-bold text-accent">Chính sách bảo mật</h1>
       <p>Bản này không có tài khoản. Lá số, thần số học, bản đồ sao và Tarot đều được tính ngay trong trình duyệt của bạn.</p>
       <ul className="list-disc pl-5 grid gap-1">
-        <li><b>Hồ sơ của bạn</b> (tên, giới tính, ngày giờ sinh, nơi sinh, bối cảnh) và <b>lịch sử rút Tarot</b> chỉ lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi.
-          Muốn xóa, bạn xóa dữ liệu trang này trong cài đặt trình duyệt.</li>
+        <li><b>Hồ sơ của bạn và người nhà</b> (tên, giới tính, ngày giờ sinh, nơi sinh, bối cảnh), <b>ngày cần nhớ</b> (giỗ, sinh nhật, việc hẹn) và <b>lịch sử rút Tarot</b> chỉ
+          lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi. Bạn xóa từng hồ sơ, từng ngày ngay trong app; muốn xóa hết thì xóa dữ liệu trang này trong cài đặt trình duyệt.
+          Mã sao lưu do bạn tự chép có ngày sinh của cả nhà, bạn giữ như giấy tờ riêng.</li>
         <li><b>Nếu bạn bật thông báo mỗi sáng</b>, lời nhắc được tính sẵn và cất trên máy bạn. Chúng tôi chỉ giữ địa chỉ nhận thông báo do
           trình duyệt cấp, giờ nhắc và thời điểm gửi gần nhất, không có tên hay ngày sinh. Bấm «Tắt nhắc» là xóa. Thông báo đi qua dịch vụ của
           Apple, Google, Mozilla hoặc Microsoft, tùy máy bạn.</li>
@@ -36,8 +37,8 @@ export default function Privacy() {
         <li>Tài khoản: email, tên hiển thị, mật khẩu (chỉ lưu dạng đã băm, không ai đọc được).</li>
         <li>Lá số bạn lưu: họ tên, giới tính, ngày giờ sinh và bối cảnh bạn tự chọn chia sẻ (tình trạng hôn nhân, công việc…).</li>
         <li>Phản hồi 👍/👎 về các đoạn luận giải (kèm mã ngẫu nhiên của trình duyệt, không gắn với danh tính nếu bạn chưa đăng nhập).</li>
-        <li>Nếu bật «Nhắc mỗi sáng»: ngày giờ sinh của lá số được nhắc, giờ nhắc và địa chỉ nhận thông báo do trình duyệt cấp
-          (không chứa tên hay số điện thoại). Bấm «Tắt nhắc» là xóa ngay khỏi máy chủ.</li>
+        <li>Nếu bật «Nhắc mỗi sáng»: ngày giờ sinh của lá số được nhắc, danh sách ngày cần nhớ trong Lịch (tên bạn đặt và ngày), giờ nhắc và địa chỉ nhận thông báo do trình duyệt cấp
+          (địa chỉ này không chứa tên hay số điện thoại). Bấm «Tắt nhắc» là xóa ngay khỏi máy chủ.</li>
         <li>Nhật ký dùng thử: các mục bạn mở, thao tác (rút Tarot, chọn ngày, hợp đôi…), câu hỏi gửi AI, tên và ngày giờ sinh của
           hồ sơ đang xem, loại thiết bị/trình duyệt và 3 phần đầu địa chỉ mạng (không lưu đầy đủ). Gắn với một mã ngẫu nhiên của
           trình duyệt, không cần tài khoản. Chỉ quản trị viên xem được, dùng để cải thiện app; tự xóa sau 90 ngày. Bạn có thể yêu cầu

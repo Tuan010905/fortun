@@ -24,7 +24,7 @@ from .vanhan import tuoi_mu, year_can_chi
 # khóa: (tên mảng, cung, từ tuổi mụ, đến tuổi mụ, câu hỏi năm khá hơn, câu hỏi năm kém hơn)
 HOI = {
     "hoc": ("Học hành", "Quan Lộc", 10, 18, "Năm nào bạn học tốt hơn, thi cử suôn sẻ hơn?", "Năm nào việc học trục trặc hơn: điểm kém đi, thi trượt hoặc phải đổi trường?"),
-    "cong_viec": ("Công việc", "Quan Lộc", 23, 200, "Năm nào việc làm tiến hơn: được giao việc tốt hơn, tăng lương hoặc đổi được chỗ tốt hơn?",
+    "cong_viec": ("Công việc", "Quan Lộc", 23, 65, "Năm nào việc làm tiến hơn: được giao việc tốt hơn, tăng lương hoặc đổi được chỗ tốt hơn?",
                   "Năm nào việc làm trục trặc hơn: nghỉ việc, bị ép hoặc làm dở phải bỏ?"),
     "suc_khoe": ("Sức khỏe", "Tật Ách", 10, 200, "Năm nào bạn khỏe hơn, ít phải uống thuốc hơn?", "Năm nào bạn ốm, đi viện hoặc bị thương nhiều hơn?"),
     "tien": ("Tiền bạc", "Tài Bạch", 22, 200, "Năm nào bạn để dành được nhiều tiền hơn?", "Năm nào bạn hao tiền hơn: mất, bị chậm trả hoặc phải chi khoản lớn ngoài ý?"),

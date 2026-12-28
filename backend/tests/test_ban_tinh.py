@@ -14,6 +14,9 @@ from tuvi.nhac import DAI, DAI_TIEU_DE
 from tuvi.verify import EVENT_KINDS
 
 HOM_NAY = date.today().isoformat()
+NHO = [{"id": "1", "loai": "gio", "ten": "ông nội", "lich": "am", "ngay": 10, "thang": 5, "nam": 2026, "nhac": [0, 1, 3]},
+       {"id": "2", "loai": "sinh_nhat", "ten": "Lan", "lich": "duong", "ngay": 29, "thang": 2, "nam": 1996, "nhac": [0, 1]},
+       {"id": "3", "loai": "viec", "ten": "Nộp tiền nhà", "lich": "duong", "ngay": 31, "lap": "thang", "nhac": [0]}]
 
 
 def _ho_so(r):
@@ -41,6 +44,9 @@ def test_khop_api():
               ("/api/than-so-hoc", {"birth": a, "year": 2027}), ("/api/ban-do-sao", {"birth": a, "place": {"id": r.choice(["ha_noi", "tp_hcm", "paris"])}}),
               ("/api/ban-do-sao", {"birth": a, "place": {"lat": 78.2, "lon": 15.6, "tz": "Europe/Oslo", "ten": "Bắc cực"}, "house_system": r.choice(["placidus", "whole", "equal"])}),
               ("/api/ban-do-sao", {"birth": a, "place": {"lat": 10, "lon": 106, "tz": "../etc"}}), ("/api/ban-do-sao", {"birth": a, "place": {}}),
+              ("/api/lich", {"birth": a, "year": 2028, "month": 6, "nho": NHO}), ("/api/lich", {"birth": a, "year": a["year"], "month": a["month"]}),
+              ("/api/ngay-nho", {"nho": NHO}), ("/api/ngay-nho", {"nho": [{**NHO[0], "ten": " "}]}), ("/api/ngay-nho", {"nho": [{**NHO[1], "ngay": 31}]}),
+              ("/api/doi-ngay", {"lich": "duong", "ngay": 3, "thang": 8, "nam": 2025}), ("/api/doi-ngay", {"lich": "am", "ngay": 30, "thang": 2, "nam": 2026}),
               ("/api/verify/questions", a), ("/api/verify/score", {"birth": a, "answers": _tra_loi(a, r)}),
               ("/api/rectify", {"birth": a, "buoi": r.choice([None, "sang", "toi"]), "events": [{"year": a["year"] + 20 + i, "kind": k} for i, k in enumerate(r.choice([list(EVENT_KINDS)[:5], ["cuoi_hoi", "khong_co"]]))]})]
         for path, body in ca:

@@ -44,6 +44,8 @@ sao:
     tinh_cam: {chung: "chuyện khó nói để lâu thành nặng", doc_than: quen lâu mà chưa rõ là gì của nhau}
   Tả Hữu:
     tinh_cam: {chung: bạn bè hai bên đỡ cho chuyện tình cảm, doc_than: "bạn bè dễ mai mối, dẫn người mới tới"}
+  Khôi Việt:
+    tien: {chung: có người mách mối làm ăn tốt, nghi_huu: "có người thân đỡ một khoản hoặc chỉ chỗ mua đáng tin"}
   Thiên Mã:
     tinh_cam: {chung: dễ xa nhau một thời gian hoặc gặp nhau ở nơi mới, doc_than: dễ quen người ở xa hoặc ở nơi mới}
   Đào Hồng:
@@ -97,18 +99,22 @@ viec:
     lam:
       chung: {thuan: "Bắt đầu một môn vận động ngay lúc đang có sức, ba buổi mỗi tuần", binh: "Giữ giờ ngủ cố định, khám tổng quát một lần trong năm", giu: "Khám tổng quát sớm. Có triệu chứng thì đi ngay, không chờ tháng tốt"}
       hoc_sinh: {thuan: "Chọn một môn thể thao, tập đều ba buổi mỗi tuần", binh: "Ngủ trước 23h và ăn sáng đủ", giu: Đau hoặc mất ngủ kéo dài thì nói với bố mẹ để đi khám ngay}
+      be: {thuan: "Cho bé vận động ngoài trời mỗi ngày, mỗi quý tập một nếp vệ sinh mới", binh: "Theo đúng lịch tiêm và lịch khám, mỗi tháng ghi cân nặng một lần", giu: "Theo sát lịch tiêm, lịch khám. Bé ốm thì đi khám ngay, không chờ tháng tốt"}
       nghi_huu: {thuan: "Đi bộ mỗi sáng, rủ thêm một người đi cùng", binh: "Khám đúng hẹn, uống thuốc đúng đơn", giu: "Khám sớm. Có triệu chứng thì đi ngay, không chờ tháng tốt"}
     tranh:
       chung: thức khuya nhiều đêm liền hoặc lái xe đường dài lúc mệt
       hoc_sinh: thức khuya chơi game hoặc học dồn sát kỳ thi
       nghi_huu: "leo trèo, bê nặng hoặc tự đổi thuốc"
+      be: "tự cho bé uống thuốc theo lời mách"
   nha:
     lam:
       chung: {thuan: "Làm việc nhà lớn đã tính sẵn: mua đồ lớn, sửa nhà hoặc đổi chỗ ở", binh: "Rà lại giấy tờ nhà hoặc hợp đồng thuê, sửa chỗ hỏng nhỏ", giu: "Kiểm tra điện nước và giấy tờ nhà, việc xây sửa lớn thì hỏi thêm người có nghề"}
+      be: {thuan: "Sắp phòng hoặc góc chơi riêng cho bé", binh: "Mỗi quý rà lại chỗ dễ té ngã, ổ điện và cửa ban công một lần", giu: "Đổi người trông hoặc đổi chỗ ở thì làm từ từ cho bé quen dần"}
       hoc_sinh: {thuan: "Dọn lại góc học, xin sắm thứ đang thiếu", binh: Nhận cố định một việc nhà, giu: "Giữ gìn đồ đạc, ra khỏi nhà thì khóa cửa"}
     tranh:
       chung: đặt cọc nhà đất khi chưa xem sổ gốc và quy hoạch
       hoc_sinh: cho người lạ vào nhà khi ở một mình
+      be: "để bé một mình gần bếp, bể nước hoặc ban công"
 
 # bảy cung còn lại. loc: Hóa Lộc, Lộc Tồn; quyen, khoa, ky; va: Kình Dương; cham: Đà La; dong: Thiên Mã. Mỗi ô: [điều dễ xảy ra, việc nên làm]
 cung_khac:
@@ -121,16 +127,35 @@ cung_khac:
     va: ["dễ nóng tính, dễ va quệt tay chân", "Bớt hơn thua, cẩn thận xe cộ và dao kéo"]
     cham: ["hay do dự, việc của mình bị kéo dài", Mỗi tháng chốt đúng một việc của mình]
     dong: ["có dịp đổi chỗ, đổi việc hoặc đi xa", Kiểm tra giấy tờ cá nhân còn hạn]
+    tre:
+      loc: ["nhiều người quý, dễ được rủ vào nhóm hay", "Nhận một vai trong lớp hoặc trong câu lạc bộ"]
+      khoa: ["hay được khen, được nhắc tên", "Đăng ký một cuộc thi hoặc tiết mục hợp với mình"]
+      dong: ["có dịp đổi lớp, đổi chỗ ở hoặc đi xa", "Soạn sẵn đồ học, giữ liên lạc với bạn cũ"]
+    nghi_huu:
+      loc: [có người tìm tới nhờ hoặc rủ làm việc chung, "Chọn một việc vừa sức, việc khác thì từ chối khéo"]
+      khoa: ["tên bạn được nhắc tới, gặp khó dễ có người gỡ", "Sắp giấy tờ tùy thân, bảo hiểm vào một chỗ"]
+      dong: ["có dịp đi xa hoặc đổi chỗ ở", Kiểm tra giấy tờ cá nhân còn hạn]
   Phụ Mẫu:
     ten: "Cha mẹ, người trên, giấy tờ"
     loc: [cha mẹ hoặc người trên giúp được việc thật, Mở lời nhờ người trên đúng một việc cụ thể]
     quyen: [người trên muốn quyết thay bạn, "Hỏi ý trước khi làm, đừng để tới lúc cãi nhau"]
     khoa: ["hồ sơ, bằng cấp, giấy xin phép dễ được duyệt", Nộp cho xong giấy tờ còn treo]
     ky: [dễ vướng giấy tờ hoặc mất lòng người trên, "Giữ bản sao mọi giấy tờ, về thăm cha mẹ đều hơn"]
-    va: [dễ cãi với cha mẹ hoặc cấp trên, Nghe hết rồi xin trả lời vào hôm sau]
+    va: [dễ cãi với cha mẹ hoặc người trên, Nghe hết rồi xin trả lời vào hôm sau]
     cham: [giấy tờ bị trả về hoặc phải chờ lâu, Nộp sớm hơn hạn ít nhất hai tuần]
     dong: [phải đi lại nhiều vì cha mẹ hoặc vì giấy tờ, "Gom các lần về quê, lên cơ quan vào một đợt"]
+    lon_tuoi:
+      ten: "Giấy tờ, người trong họ"
+      loc: [giấy tờ hoặc chế độ dễ được giải quyết, Làm nốt thủ tục đang treo]
+      quyen: [người trong họ muốn quyết thay bạn, "Nói rõ điều mình muốn, nhờ một người ghi lại"]
+      khoa: [giấy tờ và thủ tục đi thuận, Nộp cho xong giấy tờ còn treo]
+      ky: [dễ vướng giấy tờ hoặc mất lòng người trong họ, "Giữ bản sao mọi giấy tờ, chưa hiểu thì chưa ký"]
+      va: [dễ to tiếng với người trong họ, Nghe hết rồi xin trả lời vào hôm sau]
+      dong: [phải đi lại nhiều vì giấy tờ, "Gom các lần lên cơ quan vào một đợt, nhờ người nhà đưa đi"]
     tre:
+      ten: "Bố mẹ, thầy cô, giấy tờ"
+      quyen: ["bố mẹ muốn quyết thay bạn", "Nói rõ phần nào mình muốn tự làm"]
+      va: ["dễ cãi với bố mẹ hoặc thầy cô", "Nghe hết đã, hôm sau hãy nói lại ý mình"]
       khoa: ["thầy cô, bố mẹ dễ đồng ý điều bạn xin", Viết ra giấy điều muốn xin rồi hãy nói]
       ky: [dễ bị hiểu lầm với bố mẹ hoặc thầy cô, "Nói thật sớm, đừng giấu điểm kém"]
       cham: [giấy tờ ở trường dễ nộp trễ, Ghi hạn nộp lên lịch treo tường]
@@ -145,6 +170,7 @@ cung_khac:
     cham: ["chuyện buồn cũ hay quay lại, người ì", Đặt một việc vui cố định mỗi tuần]
     dong: ["hay bồn chồn, muốn đi đâu đó", "Đi một chuyến ngắn, đừng vội đổi hẳn chỗ"]
     tre:
+      loc: ["lòng nhẹ, họ hàng có tin vui", "Đi chơi với nhà một chuyến, không mang bài theo"]
       quyen: [được giao một việc trong nhà hoặc trong họ, Nhận một phần vừa sức và làm tới cùng]
       va: [dễ cáu mà không rõ vì sao, Chơi một môn thể thao cho xả bớt]
   Nô Bộc:
@@ -156,7 +182,16 @@ cung_khac:
     va: [dễ cãi với đồng nghiệp hoặc người làm chung, "Góp ý riêng, đừng nói trước cả nhóm"]
     cham: [người hứa giúp hay trễ hẹn, "Nhờ ai việc gì thì hỏi lại trước hạn ba ngày"]
     dong: [người quanh bạn đến rồi đi, Ghi lại việc của từng người để ai nghỉ cũng không đứt]
+    nghi_huu:
+      ten: "Bạn bè, hàng xóm"
+      loc: [bạn bè hay rủ rê và giúp được việc thật, Nhận lời một nhóm sinh hoạt đều mỗi tuần]
+      quyen: [trong nhóm dễ có người lấn phần, "Nói rõ mình nhận phần nào, tiền chung thì ghi sổ"]
+      khoa: [gặp được người giỏi chịu chỉ dạy, Nhờ họ xem giúp một việc bạn đang vướng]
+      va: [dễ cãi với bạn hoặc hàng xóm, "Góp ý riêng, đừng nói trước cả nhóm"]
+      dong: [người quanh bạn đến rồi đi, Gọi hỏi thăm một người bạn cũ mỗi tháng]
     tre:
+      ten: "Bạn bè, nhóm học"
+      dong: ["bạn hay chuyển lớp, chuyển trường", "Xin cách liên lạc, hẹn gặp nhau dịp hè"]
       loc: [có thêm bạn tốt, Rủ một bạn học giỏi học chung]
       quyen: [trong nhóm có bạn thích quyết hết, Chia việc nhóm ra giấy ngay buổi đầu]
       khoa: [gặp bạn hoặc anh chị chịu chỉ bài, Mang câu khó tới hỏi mỗi tuần một lần]
@@ -172,6 +207,14 @@ cung_khac:
     va: [dễ va quệt trên đường hoặc to tiếng với người lạ, "Đi chậm lại, bị chen thì nhường"]
     cham: [chuyến đi hay bị hoãn hoặc trễ, Để dư một ngày ở hai đầu chuyến đi]
     dong: ["đi lại nhiều, có dịp đổi chỗ", Lên lịch đi sớm để giữ sức và giữ tiền]
+    tre:
+      loc: ["ra ngoài gặp may hơn ngồi nhà", "Tham gia một trại hè hoặc hoạt động ngoài trường"]
+      quyen: ["ra ngoài nói có người nghe", "Mỗi tháng xung phong nói trước nhóm một lần"]
+      khoa: ["đi thi, đi tham quan dễ thuận", "Soạn giấy tờ, đồ dùng từ tối hôm trước"]
+      ky: ["đi xa dễ trục trặc, dễ bị hiểu lầm", "Đi đâu cũng báo nhà, thuộc số điện thoại của bố mẹ"]
+      va: ["dễ va quệt trên đường hoặc to tiếng với người lạ", "Đội mũ, đi chậm, bị trêu thì bỏ đi"]
+      cham: ["chuyến đi hay bị hoãn hoặc trễ", "Có sẵn một việc khác để làm hôm ấy"]
+      dong: ["đi lại nhiều, có dịp đổi chỗ", "Giữ giờ ngủ, giờ học cả khi đi xa"]
   Tử Tức:
     ten: "Con cái, việc riêng gây dựng"
     loc: [con cái có tin vui hoặc việc riêng sinh lời, Dành một buổi cố định mỗi tuần cho con hoặc cho việc riêng]
@@ -181,7 +224,26 @@ cung_khac:
     va: [dễ gắt với con, "Đang bực thì ra chỗ khác, nói với con sau"]
     cham: [chuyện của con hoặc việc riêng tiến chậm, "Chia thành mốc từng tháng, đừng so với nhà khác"]
     dong: ["con đi học xa, đổi trường hoặc hay đi lại", Thống nhất lịch gọi và lịch đón]
+    tre:
+      ten: "Em nhỏ, việc tự làm"
+      loc: ["thứ bạn tự làm bắt đầu có kết quả", "Mỗi tuần dành cho nó một buổi cố định"]
+      quyen: ["muốn làm mọi thứ theo ý mình", "Chọn một thứ và làm tới bản đầu tiên"]
+      khoa: ["thứ bạn tự làm được khen", "Đưa cho ba người xem, hỏi họ thấy thiếu gì"]
+      ky: ["thứ đang tự làm dễ dở dang", "Làm nhỏ lại và đặt một ngày xong"]
+      va: ["dễ gắt với em nhỏ", "Đang bực thì ra chỗ khác, lát sau hãy nói"]
+      cham: ["thứ đang tự làm tiến chậm", "Chia thành mốc từng tháng"]
+      dong: ["hay đổi ý, bỏ dở thứ đang làm", "Làm xong một thứ rồi mới sang thứ khác"]
+    lon_tuoi:
+      ten: Con cháu
+      loc: [con cháu có tin vui, Dành một buổi cố định mỗi tuần cho con cháu]
+      quyen: ["con cháu có chính kiến, hay cãi", Nói ý mình một lần rồi để con tự quyết]
+      khoa: [con cháu học hành hoặc làm việc khá, Khen đúng việc con cháu làm được]
+      ky: [hay lo vì con cháu, "Hỏi trước khi trách, chuyện tiền của con thì để con tự lo"]
+      va: [dễ gắt với con cháu, "Đang bực thì ra chỗ khác, lát sau hãy nói"]
+      cham: [chuyện của con cháu tiến chậm, "Đừng so với nhà khác, hỏi xem cần giúp gì"]
+      dong: [con cháu đi xa hoặc ít về, Hẹn một giờ gọi hình cố định mỗi tuần]
     khong_con:
+      ten: "Việc riêng gây dựng"
       loc: [việc riêng bạn gây dựng bắt đầu có kết quả, Dành một buổi cố định mỗi tuần cho việc riêng]
       quyen: [bạn muốn làm việc riêng theo ý mình, "Chọn một việc riêng và làm tới bản đầu tiên"]
       khoa: [việc riêng của bạn được khen, "Đưa ra cho mười người xem, hỏi họ thiếu gì"]

@@ -184,6 +184,7 @@ export default function VanThang({ birth, currentYear, mo, aiEnabled, onAskAI }:
         {err && <p className="text-sm text-bad">{err}</p>}
         {!d && !err && <p className="text-sm text-muted">Đang tính…</p>}
         {d && !d.months.length && <p className="text-sm text-muted">Năm {d.year} bạn chưa sinh nên chưa có vận tháng.</p>}
+        {d?.ghi && d.months.length > 0 && <p className="text-sm text-muted leading-relaxed">{d.ghi}</p>}
         {d && d.months.length > 0 && <NamThang months={d.months} chon={chon} onPick={setChon} nay={nay} />}
       </section>
 

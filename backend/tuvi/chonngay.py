@@ -135,18 +135,29 @@ def muc_cung(diem: float) -> str:
 
 
 # Các khung giờ làm việc được, tính theo chi giờ: 3 là 5h–7h, 11 là 21h–23h
-KHUNG = {"hanh_chinh": (4, 5, 7, 8), "ca_ngay": (4, 5, 6, 7, 8, 9, 10), "mo_cua": (5, 6, 7, 8, 9, 10), "di_xa": (3, 4, 5, 6, 7, 8), "chuc_tet": (5, 7, 8, 9)}
+KHUNG = {"hanh_chinh": (4, 5, 7, 8), "ca_ngay": (4, 5, 6, 7, 8, 9, 10), "mo_cua": (5, 6, 7, 8, 9, 10), "di_xa": (3, 4, 5, 6, 7, 8), "chuc_tet": (5, 7, 8, 9), "be": (4, 5, 8, 9)}      # be: tránh giờ trưa và giờ ngủ của trẻ nhỏ
 KHONG_CO_SEP = {"kinh_doanh", "tu_do", "chua_di_lam", "nghi_huu"}
 
 
 def khung_gio(viec: str | None, d: date, hc=None) -> tuple[int, ...]:
     """Các giờ thật sự làm được việc này, theo ngày làm hay ngày nghỉ và hoàn cảnh người xem (viecngay.HoanCanh, None là chưa biết)."""
+    gio = _khung_gio(viec, d, hc)
+    if hc and hc.gia and hc.viec == "nghi_huu" and viec != "tinh_cam":      # ông bà: ra ngoài hay lo việc thì làm khi trời còn sáng
+        return tuple(h for h in gio if h != 6 and h < 10) or gio
+    return gio
+
+
+def _khung_gio(viec: str | None, d: date, hc=None) -> tuple[int, ...]:
     kieu, nghi = kb()["viec_ngay"]["viec"].get(viec, {}).get("gio", "di_xa" if viec else "ca_ngay"), ngay_nghi(d)     # cưới hỏi, động thổ: ban ngày
     nghe, doi, hoc = (hc.viec, hc.doi, hc.hoc) if hc else (None, None, False)
     if viec == "ky_hop_dong" and d.weekday() == 5:      # thứ Bảy: cơ quan, công chứng có làm thì cũng chỉ buổi sáng
         return KHUNG[kieu][:2]
+    if hc and hc.be and viec in ("gap_go", "hoc_tap", "xuat_hanh"):
+        return KHUNG["be"][:3] if viec == "xuat_hanh" else KHUNG["be"]
     if viec == "gap_go" and mua_tet(d) == "tet":
         return KHUNG["chuc_tet"]
+    if hc and hc.tre and viec == "gap_go" and not nghi:      # ngày đi học: hẹn học nhóm sau giờ tan trường
+        return (9, 10)
     if kieu == "toi":
         return (10, 11) if doi == "da_ket_hon" else (7, 8, 9, 10) if nghi else (9, 10)
     if kieu == "ngoai_gio":             # ngày đi làm, đi học thì chỉ còn buổi tối
@@ -216,9 +227,10 @@ class LichRieng:
 
 
 class Picker:
-    def __init__(self, charts: list[Chart], purpose: str, lich: list[LichRieng] | None = None, hc=None):
-        """hc: hoàn cảnh người xem (viecngay.HoanCanh), để biết ngày nghỉ có vướng việc này không."""
+    def __init__(self, charts: list[Chart], purpose: str, lich: list[LichRieng] | None = None, hc=None, goi_viec: str | None = None):
+        """hc: hoàn cảnh người xem (viecngay.HoanCanh), để biết ngày nghỉ có vướng việc này không. goi_viec: tên mảng công việc của người ấy."""
         self.charts, self.viec, self.hc = charts, purpose, hc
+        self.goi_viec = goi_viec or (hc.ten_mang("cong_viec", "công việc").lower() if hc else "công việc")
         self.p = PURPOSES[purpose]
         self.lich = lich or [LichRieng(c) for c in charts]
 
@@ -276,8 +288,8 @@ class Picker:
                 if day["cung"] in self.p["cung"]:
                     ps += ghi(8 if day["score"] >= 50 else 2,
                               f"Vì lưu nhật của {name} rơi đúng cung {day['cung']} (cung chủ việc này)"
-                              f"{', cung lại vượng' if day['score'] >= 55 else ''}, nên ngày này "
-                              f"\"đánh thức\" đúng lĩnh vực cần làm.", f"vận ngày vào cung {day['cung']}", pr)
+                              f"{', cung lại vượng' if day['score'] >= 55 else ''}, nên hôm đó "
+                              f"dễ dồn sức cho việc này hơn ngày thường.", f"vận ngày vào cung {day['cung']}", pr)
             if day and vr < PERSONAL_FLOOR:
                 ghi(-1, f"Vận riêng của {name} ngày này thấp ({vr}/100 theo lá số, cung "
                         f"{day['cung']}), nên dù lịch đẹp cũng không xếp vào ngày tốt nhất.", "vận riêng trong ngày thấp", pr)
@@ -295,7 +307,7 @@ class Picker:
                     ghi((diem - 50) * CUNG_CHU, f"Cung {cung} (cung chủ việc này) của {name} ngày này {muc_cung(diem)} ({diem}/100).",
                         f"cung {cung} đang {muc_cung(diem)}", pr)
             if dn and lon and mang and (dt := dn.cung_thang(self.p["cung"][0])) < THANG_YEU:
-                thang_yeu = True
+                thang_yeu, mang = True, self.goi_viec if mang == "công việc" else mang
                 ghi(-3, f"Cả tháng {t['lunar'].month} âm lịch, mảng {mang} của {name} yếu ({dt}/100 ở «Vận tháng»), nên việc lớn để sang tháng thì hơn.",
                     f"{mang} cả tháng này yếu", pr)
             ms = lr.diem_thang(t["lunar"])
@@ -354,7 +366,7 @@ class Picker:
                 ghi(lech, f"Cung {cung} (cung chủ việc này) của {name} ngày này {muc_cung(diem)} ({diem}/100).",
                     f"cung {cung} đang {muc_cung(diem)}", pr)
         if day["cung"] in self.p["cung"][:2] and day["score"] >= 50:
-            tong += ghi(5, f"Vì lưu nhật của {name} rơi đúng cung {day['cung']}, nên ngày này \"đánh thức\" đúng lĩnh vực cần làm.",
+            tong += ghi(5, f"Vì lưu nhật của {name} rơi đúng cung {day['cung']}, nên hôm đó dễ dồn sức cho việc này hơn ngày thường.",
                         f"vận ngày vào cung {day['cung']}", pr)
         return tong
 
@@ -374,6 +386,15 @@ class Picker:
                 "note": "Điểm «hợp việc» ghép lịch truyền thống (Hoàng đạo, Trực, Tam Nương, Nguyệt Kỵ) với vận riêng theo "
                         "lá số (chính là điểm ở tab «Hôm nay»). Ngày nghỉ, ngày Tết khó làm việc này thì không xếp vào tốt nhất. Đây là quy đổi theo luật truyền thống để dễ so sánh, không "
                         "phải xác suất thành công — hãy cân nhắc thêm điều kiện thực tế."}
+
+
+CHO_NGUOI_LON = {"cuoi_hoi": "Cưới hỏi", "tinh_cam": "Hẹn hò, chuyện tình cảm"}
+
+
+def chua_du_tuoi(charts: list[Chart], ngay: date, viec: str) -> str | None:
+    """Câu báo khi có người chưa tròn 18: hợp đôi, cưới hỏi, hẹn hò chỉ xem cho người lớn."""
+    tre = next((c for c in charts if not c.du_tuoi(ngay)), None)
+    return f"{viec} chỉ xem cho người đã đủ 18 tuổi, mà {tre.inp.name or 'người này'} chưa đủ." if tre else None
 
 
 def pick_days(charts: list[Chart], purpose: str, start: date, days: int, hc=None) -> dict:

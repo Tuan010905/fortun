@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { auth, Birth, profiles, SavedProfile, User } from "@/lib/api";
-
-const RELATIONS: Record<string, string> = {
-  ban_than: "Bản thân", vo_chong: "Vợ/Chồng", nguoi_yeu: "Người yêu", con: "Con", bo_me: "Bố/Mẹ",
-  anh_chi_em: "Anh chị em", ban_be: "Bạn bè", doi_tac: "Đối tác", khac: "Khác",
-};
+import { QUAN_HE } from "@/lib/nha";
 
 export function AuthModal({ onClose, onUser }: { onClose: () => void; onUser: (u: User) => void }) {
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -242,7 +238,7 @@ export function SaveChartButton({
             <input className="input" value={label} maxLength={80} required onChange={(e) => setLabel(e.target.value)} /></label>
           <label className="grid gap-1"><span className="text-muted">Quan hệ</span>
             <select className="input" value={relation} onChange={(e) => setRelation(e.target.value)}>
-              {Object.entries(RELATIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {Object.entries(QUAN_HE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select></label>
           {err && <p className="text-bad">{err}</p>}
           <button className="btn">Lưu</button>

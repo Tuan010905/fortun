@@ -23,6 +23,15 @@ def dai_van_at(chart: Chart, age: int) -> int | None:
     return None
 
 
+# «An đồng hạn quyết» (Tử Vi Đẩu Số Toàn Thư, quyển 2): nhất mệnh, nhị tài, tam tật ách, tứ thê, ngũ phúc, lục quan lộc
+DONG_HAN = ("Mệnh", "Tài Bạch", "Tật Ách", "Phu Thê", "Phúc Đức", "Quan Lộc")
+
+
+def dong_han_at(chart: Chart, age: int) -> int | None:
+    """Trẻ chưa vào đại vận đầu tiên (bắt đầu ở tuổi bằng số Cục): mỗi tuổi xem một cung, thay cho cung đại vận."""
+    return chart.pos_of_cung(DONG_HAN[age - 1]) if 1 <= age < chart.cuc_so else None
+
+
 def tieu_van_pos(chart: Chart, year: int) -> int:
     start = [10, 7, 4, 1][tam_hop_group(chart.year_chi)]  # Thân Tý Thìn→Tuất, Tị Dậu Sửu→Mùi, Dần Ngọ Tuất→Thìn, Hợi Mão Mùi→Sửu
     step = 1 if chart.is_male else -1
@@ -81,7 +90,7 @@ def luu_nien(chart: Chart, year: int) -> dict:
         "tuoi": age,
         "thai_tue_pos": chi,
         "tieu_van_pos": tieu_van_pos(chart, year),
-        "dai_van_pos": dv,
+        "dai_van_pos": dv if dv is not None else dong_han_at(chart, age),        # dai_van trống mà có cung: đang xem theo đồng hạn
         "dai_van": chart.palaces[dv].to_dict()["dai_van"] if dv is not None else None,
         "stars": luu_stars_for_can_chi(chart, can, chi),
     }

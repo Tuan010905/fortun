@@ -6,12 +6,12 @@ Bản này có đủ Tử Vi, thần số học, bản đồ sao, Tarot; không 
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, timedelta
 
-from . import bandosao_luan, canluong, halac, tarot, thansohoc
+from . import bandosao_luan, canluong, halac, lich, tarot, thansohoc
 from .cattoc import MODES as HAIR_MODES, pick_haircut
 from .chart import Chart, ChartInput
-from .chonngay import PURPOSES, VIEC_NHO
+from .chonngay import CHO_NGUOI_LON, PURPOSES, VIEC_NHO, chua_du_tuoi
 from .combos import Context
 from .forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from .hopdoi import KINDS, compatibility
@@ -110,7 +110,37 @@ def _hom_nay(b, today):
 
 
 def _nhac(b, today):
-    return {"ngay": nhieu_ngay(_chart(b["birth"]), today, _so_ngay(b), _ctx(b["birth"]), max(5, min(11, int(b.get("hour") or 7))))}
+    return {"ngay": nhieu_ngay(_chart(b["birth"]), today, _so_ngay(b), _ctx(b["birth"]), max(5, min(11, int(b.get("hour") or 7))), _doc_nho(b),
+                               _doc_nho(b, "nho_cu") if b.get("nho_cu") is not None else None)}
+
+
+def _doc_nho(b, khoa: str = "nho") -> list[lich.NgayNho]:
+    try:
+        return lich.doc(b.get(khoa) or [])
+    except ValueError as e:
+        raise Loi(str(e)) from e
+
+
+def _so(b, khoa: str, lo: int, hi: int) -> int:
+    x = b.get(khoa)
+    if not isinstance(x, int) or not lo <= x <= hi:
+        raise Loi("Ngày tháng không hợp lệ")
+    return x
+
+
+def _lich(b, today):
+    return {"ngay": lich.thang_lich(_chart(b["birth"]), _so(b, "year", 1901, 2098), _so(b, "month", 1, 12), _doc_nho(b))}
+
+
+def _doi_ngay(b, today):
+    if b.get("lich") not in ("duong", "am"):
+        raise Loi("Ngày tháng không hợp lệ")
+    try:
+        return lich.doi_ngay(b["lich"], _so(b, "ngay", 1, 31), _so(b, "thang", 1, 12), _so(b, "nam", 1901, 2098), bool(b.get("nhuan")))
+    except Loi:
+        raise
+    except ValueError as e:
+        raise Loi(str(e)) from e
 
 
 def _so_ngay(b) -> int:
@@ -123,6 +153,8 @@ def _cat_toc(b, _today):
 
 def _hop_doi(b, today):
     x, y = _chart(b["a"]), _chart(b["b"])
+    if loi := chua_du_tuoi([x, y], today, "Hợp đôi"):
+        raise Loi(loi)
     return {**compatibility(x, y, b.get("kind") or "tinh_cam", nam_am(today)[1]),
             "than_so_hoc": thansohoc.compatibility(x.inp.name, x.solar, y.inp.name, y.solar, today.year + (today.month == 12))}
 
@@ -131,6 +163,8 @@ def _chon_ngay(b, _today):
     if b["purpose"] not in PURPOSES:
         raise Loi("Việc cần làm không hợp lệ")
     charts, tu = [_chart(x) for x in b["births"][:2]], _ngay(b["start"])
+    if (viec := CHO_NGUOI_LON.get(b["purpose"])) and (loi := chua_du_tuoi(charts, tu + timedelta(days=_so_ngay(b)), viec)):
+        raise Loi(loi)
     return chon_ngay(charts, b["purpose"], tu, _so_ngay(b), _ctx(b["births"][0]))
 
 
@@ -183,7 +217,8 @@ def _ban_do_sao(b, _today):
 
 DUONG_DAN = {
     "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
-    "/api/nhac": _nhac, "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
+    "/api/nhac": _nhac, "/api/lich": _lich, "/api/doi-ngay": _doi_ngay, "/api/ngay-nho": lambda b, t: {"sap_toi": lich.sap_toi(_doc_nho(b), t)},
+    "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
     "/api/than-so-hoc": _than_so, "/api/tarot/draw": _rut_bai, "/api/tarot/doc": _doc_bai, "/api/ban-do-sao": _ban_do_sao,
     "/api/tarot/cards": lambda b, t: {"cards": tarot.all_cards(), "spreads": tarot.spreads(), "nguon": kb()["tarot"]["nguon"]},
     "/api/ban-do-sao/noi-sinh": lambda b, t: {"places": list(bandosao_luan.places().values())},

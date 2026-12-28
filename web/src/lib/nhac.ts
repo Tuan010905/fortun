@@ -3,7 +3,8 @@
  * Cloudflare (nhac-worker.mjs) chỉ giữ địa chỉ nhận thông báo và giờ nhắc, đến giờ thì gửi tín hiệu rỗng để sw.js hiện lời nhắc.
  */
 import type { Birth } from "./api";
-import { goiMay } from "./engine";
+import { BAN_TINH, goiMay } from "./engine";
+import { dsNgayNho, ghiNgayNho, NgayNho } from "./nha";
 
 export type LoiNhac = { title: string; body: string };
 type CaiDat = { birth: Birth; gio: number; ghi?: string };
@@ -12,8 +13,8 @@ type Kho = { ngay: Record<string, LoiNhac>; ma: string };
 const KEY = "fortun.nhac", SO_NGAY = 90, CON_LAI = 45;
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const sauNgay = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
-// đổi lá số, giờ nhắc hoặc bộ tính thì phải tính lại lời nhắc
-const maCua = (b: Birth, gio: number) => `${process.env.NEXT_PUBLIC_ENGINE_V ?? "dev"}|${gio}|${JSON.stringify(b)}`;
+// đổi lá số, giờ nhắc, ngày cần nhớ hoặc bộ tính thì phải tính lại lời nhắc
+const maCua = (b: Birth, gio: number, nho = dsNgayNho()) => `${process.env.NEXT_PUBLIC_ENGINE_V ?? "dev"}|${gio}|${JSON.stringify(b)}|${JSON.stringify(nho)}`;
 // cùng một người: giống mọi thứ trừ bối cảnh
 const nguoi = (b: Birth) => JSON.stringify([b.name, b.gender, b.year, b.month, b.day, b.hour, b.minute, b.calendar, b.lunar_leap]);
 
@@ -30,6 +31,11 @@ async function goi(viec: string, body: unknown) {
 
 const phutUtc = (gio: number) => (((gio * 60 + new Date().getTimezoneOffset()) % 1440) + 1440) % 1440;
 
+/** Máy này đã bật thông báo mỗi sáng chưa. */
+export function dangNhac(): boolean {
+  try { return !!localStorage.getItem(BAN_TINH ? KEY : "tuvi.nhac"); } catch { return false; }
+}
+
 async function docKho(): Promise<Kho | null> {
   try { return await (await (await caches.open("fortun-nhac")).match("/__nhac"))?.json() ?? null; } catch { return null; }
 }
@@ -39,14 +45,37 @@ export async function xemTruoc(birth: Birth, gio: number): Promise<LoiNhac | nul
   const k = await docKho();
   const c = k?.ma === maCua(birth, gio) ? k : null;
   if (c?.ngay[sauNgay(1)]) return c.ngay[sauNgay(1)];
-  const r = await goiMay<{ ngay: Record<string, LoiNhac> }>("/api/nhac", { birth, days: 7, hour: gio });
+  const r = await goiMay<{ ngay: Record<string, LoiNhac> }>("/api/nhac", { birth, days: 7, hour: gio, nho: dsNgayNho() });
   return r.ngay[sauNgay(1)] ?? null;
 }
 
+const ghiKho = async (kho: Kho) => (await caches.open("fortun-nhac")).put("/__nhac", new Response(JSON.stringify(kho), { headers: { "Content-Type": "application/json" } }));
+
 async function napLoiNhac(birth: Birth, gio: number) {
-  const { ngay } = await goiMay<{ ngay: Record<string, LoiNhac> }>("/api/nhac", { birth, days: SO_NGAY, hour: gio });
-  const kho: Kho = { ngay, ma: maCua(birth, gio) };
-  await (await caches.open("fortun-nhac")).put("/__nhac", new Response(JSON.stringify(kho), { headers: { "Content-Type": "application/json" } }));
+  const nho = dsNgayNho();
+  const { ngay } = await goiMay<{ ngay: Record<string, LoiNhac> }>("/api/nhac", { birth, days: SO_NGAY, hour: gio, nho });
+  await ghiKho({ ngay, ma: maCua(birth, gio, nho) });
+}
+
+let hang: Promise<unknown> = Promise.resolve();        // sửa liền mấy ngày thì làm lần lượt, khỏi ghi đè nhau
+/** Mọi thay đổi ngày cần nhớ đi qua đây: ghi ngay, rồi chỉ viết lại lời nhắc của những sáng bị ảnh hưởng. */
+export function suaNgayNho(moi: NgayNho[]): Promise<unknown> {
+  const cu = dsNgayNho();
+  ghiNgayNho(moi);
+  hang = hang.catch(() => {}).then(async () => {
+    if (!BAN_TINH) {
+      const sub = await diaChiCu();
+      if (sub && dangNhac()) await fetch("/api/push/nho", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint, nho: moi }) });
+      return;
+    }
+    const c = caiDat(), k = await docKho();
+    if (!c) return;
+    if (k?.ma !== maCua(c.birth, c.gio, cu)) return napLoiNhac(c.birth, c.gio);
+    const { ngay } = await goiMay<{ ngay: Record<string, LoiNhac> }>("/api/nhac", { birth: c.birth, days: SO_NGAY, hour: c.gio, nho: moi, nho_cu: cu });
+    for (const [d, x] of Object.entries(ngay)) if (k.ngay[d]) k.ngay[d] = x;
+    await ghiKho({ ngay: k.ngay, ma: maCua(c.birth, c.gio, moi) });
+  });
+  return hang;
 }
 
 function bytes(b64: string) {
@@ -74,15 +103,15 @@ export async function batNhac(birth: Birth, gio: number) {
   ghiCaiDat({ birth, gio, ghi: iso(new Date()) });
 }
 
-/** Người đang được nhắc vừa đổi bối cảnh (công việc, tình cảm, con cái): viết lại lời nhắc cho đúng người. */
-export async function capNhatNhac(birth: Birth) {
+/** Người đang được nhắc vừa đổi bối cảnh hoặc sửa lại ngày giờ sinh (cu: hồ sơ trước khi sửa): viết lại lời nhắc cho đúng người. */
+export async function capNhatNhac(birth: Birth, cu?: Birth) {
   const c = caiDat();
-  if (!c || nguoi(c.birth) !== nguoi(birth) || JSON.stringify(c.birth) === JSON.stringify(birth)) return;
+  if (!c || ![birth, cu].some((x) => x && nguoi(c.birth) === nguoi(x)) || JSON.stringify(c.birth) === JSON.stringify(birth)) return;
   ghiCaiDat({ ...c, birth });
   await napLoiNhac(birth, c.gio);
 }
 
-const diaChiCu = async () => (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription()) ?? null;
+const diaChiCu = async () => (await (await navigator.serviceWorker?.getRegistration())?.pushManager.getSubscription()) ?? null;
 
 export async function tatNhac() {
   const sub = await diaChiCu();

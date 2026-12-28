@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — ForTun (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 27/12/2026 · 246/246 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
+> Cập nhật: 28/12/2026 · 304/304 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -28,7 +28,7 @@
   - `cd web && npm run dev` → http://localhost:3000
 - AI miễn phí: Ollama cài ở `~/Applications/Ollama.app`, lệnh `~/.local/bin/ollama`, model `qwen2.5:7b`.
   Nếu không chạy: `~/.local/bin/ollama serve &`. Đổi nhà cung cấp: `TUVI_AI_PROVIDER=gemini|anthropic`.
-- Test: `cd backend && .venv/bin/python -m pytest -q`
+- Test: `backend/.venv/bin/python scripts/thu.py` ở thư mục gốc (chạy song song, khoảng 26 giây; phải thấy «0 trượt, 0 lỗi»). Một tệp: `cd backend && .venv/bin/python -m pytest -q tests/<tệp>.py`
 - Bản đồ sao dùng bảng rút gọn `backend/tuvi/bang_sao.bin` (có trong git). File gốc `backend/data/ephem/de440s.bsp` (32 MB, NASA JPL) và
   Skyfield chỉ cần khi dựng lại bảng (`scripts/dung_bang_sao.py`) hoặc chạy `tests/test_saobang.py` — lệnh tải trong README.
 - Tài khoản thử nghiệm cục bộ: `backend/data/dev_account.json` (không đưa lên git). CSDL: `backend/data/app.db` (SQLite).
@@ -214,4 +214,17 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Viết lại: `than_so_hoc.yaml`, `bando_sao_cung.yaml`, `bando_sao_nha.yaml`, một phần `to_hop_sau.yaml`, `chinh_tinh.yaml`. Tất cả vẫn cần người am hiểu duyệt.
 - Bản đồ sao: nơi sinh phải tự chọn, không điền sẵn Hà Nội. Tarot: nói trải bài nghiêng về đâu, khuyên cho cả lá sắp tới. Thần số học: báo khi hồ sơ mới có tên gọi.
 - Câu đầu «Hôm nay» nêu tên việc và giờ, khớp thông báo sáng; giờ của từng việc giữ nguyên suốt ngày.
-- Chưa làm, đang chờ chủ dự án: nút Đúng / Sai ở «Hôm nay» (lưu trên điện thoại); Hỏi AI trên bản Cloudflare. Chưa thử trên iPhone thật.
+- Nút Đúng / Sai ở «Hôm nay»: chủ dự án trả lời **không cần**, đừng làm. Đang chờ chủ dự án: Hỏi AI trên bản Cloudflare. Chưa thử trên iPhone thật.
+
+## Lịch nhà mình và hồ sơ người nhà (28/12/2026)
+- **Hôm nay › Lịch** (`Lich.tsx`, `NgayNhoForm.tsx`): lịch tháng có ngày âm và điểm vận riêng từng ngày; ngày giỗ, sinh nhật, kỷ niệm, việc hẹn. Bộ tính: `backend/tuvi/lich.py`,
+  đường dẫn `/api/lich`, `/api/ngay-nho`, `/api/doi-ngay`. Luật tính ngày giỗ và nguồn: `docs/KIEM_DUYET.md`, mục «Ngày giỗ».
+- Nhắc giỗ, sinh nhật nằm trong thông báo sáng: `/api/nhac` nhận thêm `nho`. Sửa một ngày thì chỉ viết lại những sáng bị ảnh hưởng (`nho_cu`, `web/src/lib/nhac.ts: suaNgayNho`).
+  Bản đầy đủ gửi qua `/api/push/nho`, cột `nho_json` của bảng `push_subs`.
+- **Hồ sơ người nhà** (bản Cloudflare): `web/src/lib/nha.ts` giữ `fortun.ho_so` và `fortun.ngay_nho` trong localStorage, tối đa 40 hồ sơ và 60 ngày. Mã sao lưu `FORTUN1.…` để chép sang máy khác.
+  Chỉ ô nhập mới được ghi đè hồ sơ đang sửa (tham số `oNhap` của `submit` trong `page.tsx`); mở lá số từ chỗ khác không được đụng tới hồ sơ ấy.
+- **Lời khuyên theo tuổi**: `viecngay.HoanCanh` có `be` (dưới 7 tuổi mụ), `tre` (dưới 19), `gia` (từ 62). Câu mới có chuyện tiền, yêu đương, đi làm thì phải có bản cho `tre` và `be`;
+  `tests/test_tuoi.py` quét việc này. Trẻ chưa vào đại vận đầu thì dùng Đồng hạn (`vanhan.DONG_HAN`).
+- **Từ 18 tuổi mới xem được** Hợp đôi, cưới hỏi, hẹn hò: chặn ở bộ tính của cả hai bản (`chonngay.chua_du_tuoi`), màn hình chỉ lọc danh sách cho gọn (`HoSo.ghepCap`, `nha.coTheLaCap`).
+- Trước khi đưa lên mạng: `scripts/soi_khoa.py` (phải thấy «sạch»); sau khi đưa lên: `scripts/so_live.py` (mọi tệp trùng bản vừa dựng).
+- `api-2` trong `.claude/launch.json` dùng kho dữ liệu riêng `backend/data/thu.db`, thử thoải mái mà không đụng dữ liệu thật; `web-2` là giao diện đi kèm.

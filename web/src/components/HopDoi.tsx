@@ -6,6 +6,9 @@ import { api, Birth, CompatResult, track, User } from "@/lib/api";
 import { RichText } from "./Narrative";
 import PartnerPicker from "./PartnerPicker";
 import { KeyFacts, Sources } from "./Section";
+import { ghepCap, useDsHoSo } from "./HoSo";
+import { cungNguoi } from "@/lib/nha";
+import { tuoiTron } from "@/lib/ngay";
 
 const tone = (s: number) => (s >= 60 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
 
@@ -15,20 +18,34 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
   const [res, setRes] = useState<CompatResult | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const ds = useDsHoSo(user);
 
-  const run = async (p: Birth | null = partner) => {
+  const run = async (p: Birth | null = partner, k = kind) => {
     if (!p) return;
-    track("hop_doi", "hop_doi", `${kinds[kind] ?? kind} với ${p.name || "(không tên)"} — ${p.day}/${p.month}/${p.year}`);
+    track("hop_doi", "hop_doi", `${kinds[k] ?? k} với ${p.name || "(không tên)"} — ${p.day}/${p.month}/${p.year}`);
     setBusy(true);
     setErr("");
     try {
-      setRes(await api.compat(birth, p, kind));
+      setRes(await api.compat(birth, p, k));
     } catch (e) {
       setErr((e as Error).message);
     } finally {
       setBusy(false);
     }
   };
+
+  const doiKieu = (k: string) => {
+    const cu = partner && ds.find((p) => cungNguoi(p.birth, partner));
+    setKind(k); setRes(null); setErr("");
+    if (cu && !ghepCap(ds, birth, k === "tinh_cam")(cu)) setPartner(null); else run(partner, k);
+  };
+
+  if (tuoiTron(birth) < 18) return (
+    <div className="card p-5 grid gap-2">
+      <h3 className="font-serif font-bold text-lg">Xem hợp đôi</h3>
+      <p>Mục này so chuyện vợ chồng, yêu đương và làm ăn, nên cả hai người phải đủ 18 tuổi. Bấm «Đổi» ở đầu trang để mở hồ sơ người lớn.</p>
+    </div>
+  );
 
   return (
     <div className="grid gap-4">
@@ -41,10 +58,10 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
         </div>
         <div className="flex flex-wrap gap-2">
           {Object.entries(kinds).map(([k, l]) => (
-            <button key={k} type="button" className="btn-ghost" aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>
+            <button key={k} type="button" className="btn-ghost" aria-pressed={kind === k} onClick={() => doiKieu(k)}>{l}</button>
           ))}
         </div>
-        <PartnerPicker user={user} exclude={birth} value={partner} title="Chọn người cần xem cùng"
+        <PartnerPicker user={user} exclude={birth} value={partner} title="Chọn người cần xem cùng" loc={ghepCap(ds, birth, kind === "tinh_cam")}
           onChange={(p) => { setPartner(p); if (p) run(p); }} />
         {partner && (
           <button type="button" className="btn justify-self-start" disabled={busy} onClick={() => run()}>

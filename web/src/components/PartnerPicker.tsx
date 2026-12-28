@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Birth, profiles, SavedProfile, User } from "@/lib/api";
+import { useState } from "react";
+import { Birth, SavedProfile, User } from "@/lib/api";
+import { BAN_TINH } from "@/lib/engine";
+import { cungNguoi, giuHoSo } from "@/lib/nha";
+import { useDsHoSo } from "./HoSo";
 import BirthForm, { DEFAULT_BIRTH } from "./BirthForm";
 
 /** Chọn người thứ hai: từ lá số đã lưu, hoặc nhập mới. */
@@ -12,6 +15,7 @@ export default function PartnerPicker({
   onChange,
   optional = false,
   title = "Người thứ hai",
+  loc,
 }: {
   user: User | null;
   exclude?: Birth;
@@ -19,18 +23,17 @@ export default function PartnerPicker({
   onChange: (b: Birth | null) => void;
   optional?: boolean;
   title?: string;
+  loc?: (p: SavedProfile) => boolean;                 // hồ sơ nào được đưa ra để chọn
 }) {
-  const [saved, setSaved] = useState<SavedProfile[]>([]);
-  const [mode, setMode] = useState<"saved" | "new">("new");
-
-  useEffect(() => {
-    if (!user) { setSaved([]); return; }
-    profiles.list().then((d) => {
-      const others = d.profiles.filter((p) => JSON.stringify(p.birth) !== JSON.stringify(exclude));
-      setSaved(others);
-      if (others.length) setMode("saved");
-    }).catch(() => {});
-  }, [user, exclude]);
+  const ds = useDsHoSo(user);
+  const saved = ds.filter((p) => (!exclude || !cungNguoi(p.birth, exclude)) && (!loc || loc(p)));
+  const [chonMode, setMode] = useState<"saved" | "new" | null>(null);
+  const mode = chonMode ?? (saved.length ? "saved" : "new");
+  // bản không máy chủ: nhập một lần rồi giữ lại trên máy, lần sau chỉ việc chọn
+  const nhapMoi = (b: Birth) => {
+    if (BAN_TINH && b.name.trim()) { try { giuHoSo(b); setMode("saved"); } catch (e) { console.warn(e); } }
+    onChange(b);
+  };
 
   return (
     <div className="grid gap-3">
@@ -49,7 +52,7 @@ export default function PartnerPicker({
       {mode === "saved" && saved.length > 0 ? (
         <div className="grid gap-1.5">
           {saved.map((p) => {
-            const active = value && JSON.stringify(value) === JSON.stringify(p.birth);
+            const active = value && cungNguoi(value, p.birth);
             return (
               <button key={p.id} type="button" onClick={() => onChange(p.birth)}
                 className={`text-left rounded-lg border px-3 py-2 text-sm ${active ? "border-gold bg-gold-soft" : "border-line hover:bg-surface-2"}`}>
@@ -64,7 +67,7 @@ export default function PartnerPicker({
             <p className="text-sm text-good">✓ Đã nhập: {value.name || "người thứ hai"} · {value.day}/{value.month}/{value.year}</p>
           )}
           <BirthForm key={value ? "filled" : "empty"} initial={value ?? DEFAULT_BIRTH}
-            loading={false} onSubmit={onChange} submitLabel="Dùng thông tin này" compact />
+            loading={false} onSubmit={nhapMoi} submitLabel="Dùng thông tin này" compact />
         </>
       )}
     </div>

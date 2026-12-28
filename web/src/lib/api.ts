@@ -1,4 +1,5 @@
 import { BAN_TINH, goiMay } from "./engine";
+import { dsHoSo, giuHoSo, NgayNho, QUAN_HE, xoaHoSo } from "./nha";
 
 export type UserContext = {
   hon_nhan?: "doc_than" | "dang_yeu" | "da_ket_hon" | "ly_hon" | null;
@@ -128,13 +129,13 @@ export type MangNam = {
 };
 export type VanNam = {
   year: number; can_chi: string; tuoi: number; tu: string; den: string;      // tu, den: ngày dương của mùng 1 Tết và ngày cuối năm âm
-  score: number; label: string; chot: string; de_tai: string; mang: MangNam[];
+  score: number; label: string; chot: string; de_tai: string; ghi?: string | null; mang: MangNam[];
   khac: { cung: string; ten: string; tone: number; text: string; lam: string; pos: number; can_cu: string }[];
   con_lai: boolean;                                            // năm đang sống: chỉ xét những tháng còn lại
   thang: { tot: MocThang | null; kho: MocThang | null };
   tung_thang: { label: string; chot: string }[];
 };
-export type VanThang = { year: number; can_chi: string; tuoi: number; score?: number; months: ThangChiTiet[];
+export type VanThang = { year: number; can_chi: string; tuoi: number; score?: number; ghi?: string | null; months: ThangChiTiet[];
   viec: { key: string; ten: string; tot: MocThang[]; giu: MocThang[] }[] };
 
 export type DayForecast = {
@@ -178,6 +179,14 @@ export type DaiVanStory = {
   from: number; to: number; year_from: number; year_to: number; cung: string; pos: number;
   score: number; current: boolean; text: string; basis: { positions: number[]; stars: string[] };
 };
+
+export type MoTaNho = { id: string; loai: NgayNho["loai"]; ten: string; phu: string; ghi_chu: string };
+export type LichNgay = {
+  date: string; am: number; am_thang: number; nhuan: boolean; nam_am: string; can_chi: string; score: number | null; hoang_dao: boolean; truc: string;
+  xung: boolean; kieng: string; le: string | null; nghi: boolean; nho: MoTaNho[];
+};
+/** date null: việc một lần đã qua. co_nhuan: năm đã nhập có hai tháng cùng tên, cần hỏi là tháng nào. */
+export type SapToi = MoTaNho & { co_nhuan: boolean; date: string | null; con: number | null; thu: string; am: string; nam_am: string };
 
 export type User = { id: number; email: string; name: string; is_admin?: boolean };
 export type SavedProfile = {
@@ -385,7 +394,7 @@ export type TodayReport = {
   lunar: { day: number; month: number; year: number; leap: boolean; text: string };
   can_chi: string;
   reasons: { text: string; tone: number; pos?: number }[];
-  le: string | null; chot: string; tom_mang: string; co: string[];
+  le: string | null; chot: string; tom_mang: string; co: string[]; ghi?: string | null;      // ghi: lời dặn riêng cho hồ sơ em bé
   viec: { nen: Viec[]; noi: boolean; cho: Viec[]; can_than: CanThan | null; duoc: string[]; kem: string[]; nghi: boolean;
     nep: string; can: string; xuat_hanh: { khung: string; chi: string; huong: string } | null };      // xuat_hanh: chỉ có ở mùng 1 tới mùng 3 Tết
   gio: { chi: string; khung: string; cung: string; pos: number; tone: number; hoang_dao: boolean; xung: boolean; nhan: string; tranh: boolean; viec: string[]; now: boolean; qua: boolean }[];
@@ -474,7 +483,15 @@ export const feedback = {
     post<{ ok: boolean }>("/api/feedback", { ...p, reason: p.reason ?? "", client_id: clientId() }),
 };
 
-export const profiles = {
+// Bản không máy chủ: hồ sơ người nhà nằm trên máy người dùng
+const hoSoMay = {
+  list: async () => ({ profiles: dsHoSo(), relations: QUAN_HE }),
+  create: async (_label: string, relation: string, birth: Birth) => giuHoSo(birth, null, relation),
+  update: async (id: number, _label: string, relation: string, birth: Birth) => giuHoSo(birth, id, relation),
+  remove: async (id: number) => { xoaHoSo(id); return { ok: true }; },
+};
+
+export const profiles = BAN_TINH ? hoSoMay : {
   list: () => send<{ profiles: SavedProfile[]; relations: Record<string, string> }>("GET", "/api/profiles"),
   create: (label: string, relation: string, birth: Birth) => post<SavedProfile>("/api/profiles", { label, relation, birth }),
   update: (id: number, label: string, relation: string, birth: Birth) =>
@@ -509,6 +526,10 @@ export const api = {
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
   /** hour: giờ hiện tại, chỉ truyền khi xem đúng hôm nay để không gợi ý giờ đã qua */
   today: (birth: Birth, day: string, hour?: number) => post<TodayReport>("/api/hom-nay", { birth, day, hour }),
+  lich: (birth: Birth, year: number, month: number, nho: NgayNho[]) => post<{ ngay: LichNgay[] }>("/api/lich", { birth, year, month, nho }),
+  ngayNho: (nho: NgayNho[]) => post<{ sap_toi: SapToi[] }>("/api/ngay-nho", { nho }),
+  doiNgay: (lich: "duong" | "am", ngay: number, thang: number, nam: number, nhuan = false) =>
+    post<{ date: string; thu: string; nam_am: string; am: { ngay: number; thang: number; nam: number; nhuan: boolean } }>("/api/doi-ngay", { lich, ngay, thang, nam, nhuan }),
   haircut: (birth: Birth, mode: string, start: string, days: number) =>
     post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
   tarotCards: () => send<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>("GET", "/api/tarot/cards"),

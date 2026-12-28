@@ -128,6 +128,10 @@ class Chart:
         self.dir = 1 if self.thuan else -1
 
     # ---------------- khung lá số ----------------
+    def du_tuoi(self, ngay: date, tuoi: int = 18) -> bool:
+        """Tới ngày này đã tròn chừng ấy tuổi chưa, tính theo ngày sinh dương."""
+        return (ngay.year - self.solar.year, ngay.month, ngay.day) >= (tuoi, self.solar.month, self.solar.day)
+
     def _build_frame(self):
         m = self.lunar_month
         h = self.hour_chi

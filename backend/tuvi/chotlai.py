@@ -6,6 +6,8 @@ của cung ở chot_lai.yaml.
 """
 from __future__ import annotations
 
+import re
+
 from .analysis import Analyzer
 from .chart import Chart
 from .constants import CUNG, m12
@@ -23,6 +25,9 @@ SANG = ("M", "V", "Đ")
 NANG = {"M": 1.3, "V": 1.15, "Đ": 1.0, "B": 0.6, "H": 0.9}     # hãm: phần vướng của chính tinh nặng gần bằng một sát tinh
 CHIEU = ((4, 0.45), (8, 0.45), (6, 0.6))                        # hai cung tam hợp và cung đối, đúng hệ số của Analyzer
 LUU_TOT, LUU_XAU = ("Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Lộc Tồn"), ("Hóa Kỵ", "Kình Dương", "Đà La")
+# việc nên làm theo sao mà người còn nhỏ, người đã nghỉ hưu không dùng tới
+CHUYEN_NGUOI_LON = re.compile("cấp trên|nghề|thu phụ|dự án|mua vé|vay|đứng tên|góp vốn|ký ")
+CHUYEN_DI_LAM = re.compile("cấp trên|nghề|thu phụ|dự án|thăng|lên chức|đổi việc")
 VE_SAU = ("Phu Thê", "Quan Lộc", "Tài Bạch", "Điền Trạch", "Tử Tức")
 # quẻ nói về lĩnh vực nào thì gắn vào cung ấy
 QUE_CUNG = {"Mệnh": "y", "Quan Lộc": "viec", "Tài Bạch": "tien", "Phu Thê": "tinh"}
@@ -51,8 +56,9 @@ def _khong_khuyen(cung: str, nhom: str, hc: HoanCanh) -> bool:
     """Việc nên làm theo sao này có hợp người đang đọc không (người đi học, người chưa có con thì bỏ bớt)."""
     if cung == "Tử Tức" and hc.con is not True:
         return True
-    chi = kb()["la_so"][cung].get("nguoi_lon", [])
-    return hc.hoc and (chi == "tat_ca" or nhom in chi)
+    k = kb()["la_so"][cung]
+    chi, mau = k.get("nguoi_lon", []), CHUYEN_NGUOI_LON if hc.tre else CHUYEN_DI_LAM if hc.viec == "nghi_huu" else None
+    return (hc.hoc and (chi == "tat_ca" or nhom in chi)) or bool(mau and nhom in k["phu"] and mau.search(k["phu"][nhom][1]))
 
 
 def y_sao(chart: Chart, an: Analyzer, pos: int, hc: HoanCanh, doc_nhu: str | None = None) -> list[dict]:
@@ -108,7 +114,7 @@ def _thieu(chart: Chart, an: Analyzer, pos: int, tot: bool) -> str:
 def cach_xu(cung: str, the: str, hc: HoanCanh) -> str:
     k = kb()["chot_lai"][cung]
     rieng = k.get("rieng", {})
-    if cung == "Tử Tức" and not hc.hoc and hc.con is not None:
+    if cung == "Tử Tức" and not hc.hoc and not hc.gia and hc.con is not None:
         return rieng["co_con" if hc.con else "khong_con"][the]
     return hc.cua_bang({"chung": k, **rieng})[the]
 
@@ -127,7 +133,7 @@ def vi_sao_nam(chart: Chart, an: Analyzer, pos: int, nam: int, tot: bool) -> str
     ln, cung = luu_nien(chart, nam), chart.palaces[pos].name
     if cung == "Mệnh":                           # điểm chung của năm chấm theo ba cung này, nên lý do cũng lấy từ đó
         cho_xet = [(ln[k], f"cung {chart.palaces[ln[k]].name}, nơi {ten} đóng") for k, ten in
-                   (("thai_tue_pos", "vận năm ấy"), ("dai_van_pos", "đại vận"), ("tieu_van_pos", "tiểu hạn năm ấy")) if ln[k] is not None]
+                   (("thai_tue_pos", "vận năm ấy"), ("dai_van_pos", "đại vận" if ln["dai_van"] else "đồng hạn"), ("tieu_van_pos", "tiểu hạn năm ấy")) if ln[k] is not None]
     else:
         xoay = m12(ln["thai_tue_pos"] + CUNG.index(cung))
         cho_xet = [(pos, "cung này"), (xoay, f"cung {chart.palaces[xoay].name}, nơi {cung} của năm ấy đóng")]
