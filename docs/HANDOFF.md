@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — ForTun (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 28/12/2026 · 307/307 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
+> Cập nhật: 28/12/2026 · 354/354 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -53,6 +53,8 @@ backend/tuvi/   engine (Python, không phụ thuộc web)
   saobang.py      vị trí hành tinh, giờ sao từ bảng rút gọn NASA JPL DE440s (Python thuần); bandosao_goc.py: bản gốc qua Skyfield để dựng và so
   bandosao.py     bản đồ sao: nhà Placidus/Toàn cung/Đều, múi giờ lịch sử VN
   bandosao_luan.py  luận bản đồ sao: góc chiếu, phẩm chất Ptolemy, nguyên tố, «vì … nên …»
+  tet.py          trang Tết: việc cần làm có ngày có giờ từ tháng Chạp tới rằm tháng Giêng; xongdat.py: tuổi xông đất
+  lich.py         lịch tháng, ngày giỗ, sinh nhật, việc hẹn; đọc giờ người dùng đã ghi (gio_da_ghi)
   tarot.py        Tarot Rider–Waite–Smith: 78 lá, 4 kiểu trải (có Celtic Cross của Waite), xáo SystemRandom
   saohan.py       sao hạn dân gian: Cửu Diệu + 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc, Thái Tuế + bảng 12 năm làm nhà/cưới
   verify.py       kiểm chứng quá khứ + định giờ sinh bằng sự kiện đời
@@ -229,3 +231,13 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - **Từ 18 tuổi mới xem được** Hợp đôi, cưới hỏi, hẹn hò: chặn ở bộ tính của cả hai bản (`chonngay.chua_du_tuoi`), màn hình chỉ lọc danh sách cho gọn (`HoSo.ghepCap`, `nha.coTheLaCap`).
 - Trước khi đưa lên mạng: `scripts/soi_khoa.py` (phải thấy «sạch»); sau khi đưa lên: `scripts/so_live.py` (mọi tệp trùng bản vừa dựng).
 - `api-2` trong `.claude/launch.json` dùng kho dữ liệu riêng `backend/data/thu.db`, thử thoải mái mà không đụng dữ liệu thật; `web-2` là giao diện đi kèm.
+
+## Trang Tết và giờ đã ghi trong Lịch (28/12/2026)
+- **Hôm nay › Tết** (`Tet.tsx`, `/api/tet`, `/api/xong-dat`): tự hiện từ 60 ngày trước mùng 1 tới rằm tháng Giêng (`tet.TRUOC`, `/api/meta` trả `tet.hien`). Có việc cần làm, người xông đất, điều kiêng.
+  Mọi ngày giờ lấy từ `ViecNgay` và `HaircutPicker` nên trùng với «Hôm nay», «Chọn ngày», thông báo sáng. Luật và nguồn: `docs/KIEM_DUYET.md`, mục «Trang Tết».
+- **Việc phải làm mỗi năm:** thêm lịch nghỉ mới vào `ngaynghi.CONG_BO`; xem lại `tet.yaml: mo_hang_nam` khi các lịch xếp ngày mở hàng khác nhau.
+- «Đã làm xong» lưu ở localStorage `fortun.tet_xong.<năm>`.
+- **Hôm nay và lời nhắc biết Lịch:** `ViecNgay(chart, ctx, ghi)` nhận việc đã ghi. Giờ đã ghi bị loại hẳn khỏi gợi ý (`gio_kin`). Sửa một việc trong Lịch thì `nhac.nhieu_ngay` tính lại cả những ngày trước đó tới `HEN_XA` = 45 ngày,
+  vì các ngày ấy có thể đang hẹn tới hôm vừa sửa.
+- Hướng Tài thần đã bỏ khỏi mọi mục, đừng thêm lại khi chưa có nguồn thống nhất.
+- Hỏi AI nhận thêm căn cứ Tết (`tet.cho_ai`) khi câu hỏi nhắc tới Tết; phần này chưa thử với model thật.

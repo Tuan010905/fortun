@@ -189,7 +189,8 @@ def asked_day(message: str, today: date | None = None) -> int | None:
 def detect(message: str, previous: str = "") -> dict:
     cfg = _cfg()
     t = plain(message)
-    scores = {k: _hits(t, v["tu_khoa"]) for k, v in cfg["chu_de"].items()}
+    chu = re.sub(r" (xong (nha|dat)|hoa vang) ", " ", t)          # không phải chuyện nhà đất, chuyện vàng
+    scores = {k: _hits(chu, v["tu_khoa"]) for k, v in cfg["chu_de"].items()}
     if not any(scores.values()) and previous:          # câu hỏi tiếp nối ("còn tháng nào?") → dùng chủ đề câu trước
         tp = plain(previous)
         scores = {k: _hits(tp, v["tu_khoa"]) for k, v in cfg["chu_de"].items()}
@@ -517,6 +518,8 @@ def build_pack(chart: Chart, ctx: Context, message: str, year: int, today: date,
             pack["ban_do_sao_lien_quan"] = [x["y"] for x in bds["theo_chu_de"] if x["k"] & want][:6]
     if "hom_nay" in d["he_khac"] and extra.get("hom_nay") and not (when and when.get("ngay") != today):
         pack["hom_nay"] = extra["hom_nay"]
+    if "tet" in d["he_khac"] and extra.get("tet"):
+        pack["tet"] = extra["tet"]
     if "tarot" in d["he_khac"] and extra.get("tarot"):
         pack["lan_rut_tarot_gan_nhat"] = extra["tarot"]
     return {"pack": pack, "detect": d, "topics": topics, "verdict": verdict}

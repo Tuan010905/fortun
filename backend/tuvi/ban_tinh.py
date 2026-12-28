@@ -8,9 +8,9 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-from . import bandosao_luan, canluong, halac, lich, tarot, thansohoc
+from . import bandosao_luan, canluong, halac, lich, tarot, tet, thansohoc
 from .cattoc import MODES as HAIR_MODES, pick_haircut
-from .chart import Chart, ChartInput
+from .chart import Chart, ChartInput, nam_sinh_am
 from .chonngay import CHO_NGUOI_LON, PURPOSES, VIEC_NHO, chua_du_tuoi
 from .combos import Context
 from .forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
@@ -36,7 +36,7 @@ class Loi(ValueError):
     """Lỗi có câu chữ để hiện cho người dùng."""
 
 
-def _chart(b: dict) -> Chart:
+def _ho_so(b: dict) -> ChartInput:
     d = {k: b[k] if b.get(k) is not None else v for k, v in _FIELDS.items()}
     if d["gender"] not in ("nam", "nu") or d["school"] not in SCHOOLS or d["calendar"] not in ("duong", "am"):
         raise Loi("Hồ sơ không hợp lệ")
@@ -44,10 +44,16 @@ def _chart(b: dict) -> Chart:
         if not isinstance(d[k], int) or not lo <= d[k] <= hi:
             raise Loi("Ngày giờ sinh không hợp lệ")
     d["name"] = str(d["name"])[:80]
+    x = ChartInput(**d)
     try:
-        return Chart(ChartInput(**d))
+        nam_sinh_am(x)
     except ValueError as e:
         raise Loi(f"Ngày sinh không hợp lệ: {e}") from e
+    return x
+
+
+def _chart(b: dict) -> Chart:
+    return Chart(_ho_so(b))
 
 
 def _ctx(b: dict) -> Context:
@@ -72,7 +78,7 @@ def _ngay(s: str) -> date:
 def _meta(_b, today):
     return {"schools": {k: v["ten"] for k, v in SCHOOLS.items()}, "event_kinds": {k: v[2] for k, v in EVENT_KINDS.items()},
             "compat_kinds": {k: v["label"] for k, v in KINDS.items()}, "purposes": {k: v["label"] for k, v in PURPOSES.items()},
-            "viec_nho": VIEC_NHO, "hair_modes": HAIR_MODES, "ai_enabled": False, "ai_provider": "", "current_year": today.year}
+            "viec_nho": VIEC_NHO, "hair_modes": HAIR_MODES, "ai_enabled": False, "ai_provider": "", "current_year": today.year, "tet": tet.tom_tat(today)}
 
 
 def _la_so(b, today):
@@ -106,7 +112,28 @@ def _cac_ngay(b, _today):
 
 def _hom_nay(b, today):
     c, d = _chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today
-    return {**today_report(c, d, b.get("hour"), _ctx(b["birth"])), "than_so": thansohoc.hom_nay(c.solar, d)}
+    return {**today_report(c, d, b.get("hour"), _ctx(b["birth"]), lich.doc_duoc(b.get("nho"))), "than_so": thansohoc.hom_nay(c.solar, d)}
+
+
+def _tet(b, today):
+    c, d = _chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today
+    try:
+        return tet.ke_hoach(c, d, b.get("hour"), _ctx(b["birth"]))
+    except ValueError as e:
+        raise Loi(str(e)) from e
+
+
+def _xong_dat(b, today):
+    nha = b.get("nha") or []
+    if len(nha) > tet.NHA_TOI_DA:
+        raise Loi(f"Chỉ xem được tối đa {tet.NHA_TOI_DA} người nhà một lần")
+    chu = nam_sinh_am(_ho_so(b["chu"])) if b.get("chu") else _so(b, "nam", 1901, 2098)
+    try:
+        return tet.xong_dat(chu, _ngay(b["day"]) if b.get("day") else today, [(str(x.get("name") or "")[:80], nam_sinh_am(_ho_so(x))) for x in nha])
+    except Loi:
+        raise
+    except ValueError as e:
+        raise Loi(str(e)) from e
 
 
 def _nhac(b, today):
@@ -217,7 +244,7 @@ def _ban_do_sao(b, _today):
 
 DUONG_DAN = {
     "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
-    "/api/nhac": _nhac, "/api/lich": _lich, "/api/doi-ngay": _doi_ngay, "/api/ngay-nho": lambda b, t: {"sap_toi": lich.sap_toi(_doc_nho(b), t)},
+    "/api/tet": _tet, "/api/xong-dat": _xong_dat, "/api/nhac": _nhac, "/api/lich": _lich, "/api/doi-ngay": _doi_ngay, "/api/ngay-nho": lambda b, t: {"sap_toi": lich.sap_toi(_doc_nho(b), t)},
     "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
     "/api/than-so-hoc": _than_so, "/api/tarot/draw": _rut_bai, "/api/tarot/doc": _doc_bai, "/api/ban-do-sao": _ban_do_sao,
     "/api/tarot/cards": lambda b, t: {"cards": tarot.all_cards(), "spreads": tarot.spreads(), "nguon": kb()["tarot"]["nguon"]},

@@ -31,7 +31,7 @@ def mung_mot(nam: int) -> date:
 
 
 @lru_cache(maxsize=64)
-def _ong_tao(nam: int) -> date:
+def ong_tao(nam: int) -> date:
     """23 tháng Chạp, ngay trước Tết của năm dương này."""
     return _duong(23, 12, nam - 1)
 
@@ -74,7 +74,7 @@ def mua_tet(d: date) -> str | None:
     """cuoi_nam (từ 23 Chạp), giao_thua (ngày cuối năm), tet (mùng 1 tới 3), khai_xuan (mùng 4 tới 10)."""
     n = (d - mung_mot(d.year)).days
     if n < 0:
-        return "giao_thua" if n == -1 else "cuoi_nam" if d >= _ong_tao(d.year) else None
+        return "giao_thua" if n == -1 else "cuoi_nam" if d >= ong_tao(d.year) else None
     return "tet" if n <= 2 else "khai_xuan" if n <= 9 else None
 
 

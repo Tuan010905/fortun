@@ -358,3 +358,11 @@ class Chart:
 
     def to_dict(self) -> dict:
         return {"info": self.info(), "palaces": [p.to_dict() for p in self.palaces]}
+
+
+def nam_sinh_am(inp: ChartInput) -> int:
+    """Năm sinh âm lịch, không cần an cả lá số."""
+    c = Chart.__new__(Chart)
+    c.inp = inp
+    c._resolve_dates()
+    return c.lunar_year

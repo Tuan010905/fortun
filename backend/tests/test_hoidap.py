@@ -285,3 +285,22 @@ def test_chain_goes_gemini_then_groq_then_ollama(monkeypatch):
     monkeypatch.setattr(ai, "_stream_ollama", ollama)
     monkeypatch.setattr(ai, "_ollama_up", up)
     assert asyncio.run(run()) == "từ ollama"
+
+
+def test_hoi_tet():
+    """Hỏi chuyện Tết: gói căn cứ có đúng ngày, giờ, tuổi của trang Tết, và «xông nhà» không bị hiểu là chuyện nhà đất."""
+    from tuvi import tet
+    for q in ("Tết này tuổi nào xông nhà tôi thì hợp?", "Mùng 1 Tết xuất hành giờ nào?", "Hóa vàng ngày nào đẹp"):
+        d = detect(q)
+        assert d["he_khac"] == ["tet"] and not d["topics"], q
+    assert "tet" not in detect("Năm sau tôi có nên mua nhà không?")["he_khac"]
+    c, nay, ctx = Chart(ChartInput("Trần Bình", "nam", 1990, 5, 15, hour=8)), date(2026, 12, 28), Context.from_dict({"cong_viec": "kinh_doanh"})
+    du = tet.cho_ai(c, nay, ctx)
+    pack = build_pack(c, ctx, "Tết này tuổi nào xông nhà tôi thì hợp?", 2026, nay, extra={"tet": du})["pack"]
+    assert pack["tet"] is du and "06/02/2027" in du["nam_moi"]
+    viec, trang = " ".join(du["viec_cua_nguoi_hoi"]), tet.ke_hoach(c, nay, None, ctx)["viec"]
+    assert len(du["viec_cua_nguoi_hoi"]) == len(trang) and all(x["khung"] in viec for x in trang if x["khung"])
+    assert all(z["khung"] in viec for x in trang for z in x.get("dong", ()))
+    xd = du["xong_dat_neu_nguoi_hoi_la_gia_chu"]
+    assert xd["tuoi_hop_xep_tu_hop_nhat"] and all("Sửu" not in t and "Tý" not in t.split()[1] for t in xd["tuoi_hop_xep_tu_hop_nhat"])
+    assert "xong_dat_neu_nguoi_hoi_la_gia_chu" not in tet.cho_ai(Chart(ChartInput("An", "nu", 2014, 9, 3, hour=10)), nay)

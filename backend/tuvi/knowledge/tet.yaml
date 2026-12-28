@@ -1,0 +1,172 @@
+# Trang Tết (tuvi/tet.py). ForTun tự viết; nguồn tục lệ ở docs/KIEM_DUYET.md.
+# ten: tên việc; ghi: tên gọn khi ghi vào Lịch, app nối thêm giờ nên tối đa 22 chữ cái; lam: cách làm.
+# Mỗi phần chọn theo hoàn cảnh bằng HoanCanh.cua_bang: be, tre, lon_tuoi, nghề, tình trạng hôn nhân, không có thì lấy chung.
+viec:
+  chot_viec:
+    ten: {chung: "Chốt việc cuối năm với sếp", quan_ly: "Họp chốt việc cuối năm"}
+    ghi: {chung: "Chốt việc với sếp", quan_ly: "Họp chốt cuối năm"}
+    lam:
+      chung: "Mang danh sách việc còn dở, xin chốt việc nào phải xong trước Tết, việc nào để ra Giêng, ai trực ngày nghỉ."
+      quan_ly: "Chốt ba điều: việc nào xong trước Tết, ai trực ngày nghỉ, khoản nào phải trả trước giao thừa."
+  ky_don:
+    ten: {chung: "Chốt hợp đồng, đơn lớn cuối năm"}
+    ghi: {chung: "Chốt đơn lớn"}
+    lam:
+      chung: "Ký nốt đơn phải giao trước Tết, ghi rõ ngày giao và tiền cọc. Đơn không kịp thì hẹn thẳng ngày ra Giêng."
+      tu_do: "Chốt việc nào giao trước Tết, việc nào để ra Giêng, ghi rõ ngày giao và tiền cọc trong một tin."
+  nop_ho_so:
+    ten: {chung: "Nộp hồ sơ, phỏng vấn trước Tết"}
+    ghi: {chung: "Nộp hồ sơ, phỏng vấn"}
+    lam: {chung: "Nộp trước khi các nơi nghỉ Tết, hỏi luôn ngày họ làm việc lại để gọi nhắc."}
+  thu_tien:
+    ten: {chung: "Đòi khoản cho mượn", kinh_doanh: "Thu công nợ cuối năm", tu_do: "Thu công nợ cuối năm"}
+    ghi: {chung: "Đòi khoản cho mượn", kinh_doanh: "Thu công nợ", tu_do: "Thu công nợ"}
+    lam:
+      chung: "Nhắn rõ số tiền, ngày trả và số tài khoản trong một tin. Đầu năm nhiều nhà kiêng nhắc nợ, nên xin trả trước giao thừa. Không cho ai mượn thì bỏ qua."
+      kinh_doanh: &no "Gửi bảng công nợ, gọi khoản lớn trước, xin hẹn trả trước giao thừa vì đầu năm nhiều nhà kiêng trả nợ."
+      tu_do: *no
+  nhap_hang:
+    ten: {chung: "Nhập hàng bán Tết"}
+    ghi: {chung: "Nhập hàng bán Tết"}
+    lam: {chung: "Nhập món bán chạy Tết trước, hỏi rõ hàng còn dư có trả lại được không. Giữ lại đủ tiền mặt cho chi phí tháng Giêng."}
+  mua_lon:
+    ten: {chung: "Mua món lớn cho Tết"}
+    ghi: {chung: "Mua món lớn"}
+    lam: {chung: "Món đã tính mua thì chốt hôm này, hỏi rõ ngày giao và việc đổi trả trong Tết. Chưa định mua gì thì bỏ qua."}
+    kem: {chung: "Món chưa gấp thì để ra Giêng hãy mua. Cần ngay thì mua hôm này, chọn nơi cho đổi trả và đừng vay để mua."}
+  bieu_tet:
+    ten: {chung: "Đi biếu Tết, thăm người đã giúp", lon_tuoi: "Gặp bạn cũ, họ hàng trước Tết"}
+    ghi: {chung: "Đi biếu Tết", lon_tuoi: "Gặp bạn cũ"}
+    lam:
+      chung: "Ghé những người đã giúp bạn trong năm, mỗi nhà chừng nửa tiếng, gọi trước một ngày."
+      kinh_doanh: &khach "Ghé khách quen và người giao hàng lâu năm, quà nhỏ kèm thiệp ghi tên. Gọi trước một ngày."
+      tu_do: *khach
+      lon_tuoi: "Hẹn gọn một buổi trước Tết, vì trong Tết nhà nào cũng bận khách."
+  cat_toc:
+    ten: {chung: "Cắt tóc đón Tết", be: "Cắt tóc cho bé"}
+    ghi: {chung: "Cắt tóc", be: "Cắt tóc cho bé"}
+    lam: {chung: "Hẹn chỗ trước vài ngày, vì sát Tết tiệm thường đông.", be: "Đưa bé đi lúc vừa ngủ dậy và đã ăn no thì bé đỡ quấy."}
+  ong_tao:
+    ten: {chung: "Cúng ông Công, ông Táo"}
+    ghi: {chung: "Cúng ông Táo"}
+    lam: {chung: "Nhiều nhà cúng xong trước 12h trưa, có nơi quen cúng buổi tối. Bận thì cúng sớm từ ngày 20 cũng được. Thả cá thì đừng thả cả túi ni lông."}
+  tao_mo:
+    ten: {chung: "Tảo mộ, mời ông bà về ăn Tết"}
+    ghi: {chung: "Tảo mộ"}
+    lam:
+      chung: "Dọn cỏ, lau bia trước rồi mới thắp hương. Nên xong trước bữa cơm tất niên. Dập hẳn lửa rồi hãy về."
+      lon_tuoi: "Nhờ con cháu đi cùng và dọn cỏ, mình thắp hương là đủ. Dập hẳn lửa rồi hãy về."
+  don_nha:
+    ten: {chung: "Dọn nhà đón Tết", tre: "Dọn góc học tập"}
+    ghi: {chung: "Dọn nhà đón Tết", tre: "Dọn góc học tập"}
+    lam:
+      chung: "Dọn bếp, bàn thờ và lối vào trước. Đổ rác xong trước giao thừa, vì mùng 1 tới mùng 3 nhiều nhà kiêng quét nhà."
+      lon_tuoi: "Dọn lối đi cho thoáng, việc trên cao để người trẻ làm. Đổ rác xong trước giao thừa."
+      tre: "Dọn bàn học, bỏ giấy cũ, rồi phụ bố mẹ một việc."
+  ve_que:
+    ten: {chung: "Về quê, đi xa"}
+    ghi: {chung: "Về quê"}
+    lam:
+      chung: "Đặt vé sớm, kiểm tra xe và giấy tờ từ hôm trước. Không đi đâu thì bỏ qua."
+      lon_tuoi: "Mang đủ thuốc và thẻ bảo hiểm y tế, báo người nhà giờ đi, giờ đến. Không đi đâu thì bỏ qua."
+  giao_thua:
+    ten: {chung: "Đón giao thừa"}
+    ghi: {chung: "Cúng giao thừa"}
+    lam: {chung: "Nhà có cúng thì cúng ngoài trời trước, trong nhà sau; không có sân thì cúng trong nhà là đủ. Quan Hành khiển năm {chi} là {hanh_khien}; không nhớ tên thì khấn «ngài đương niên Hành khiển»."}
+  lay_ngay:
+    ten: {chung: "Mở hàng lấy ngày", tu_do: "Làm việc đầu tiên lấy ngày"}
+    ghi: {chung: "Mở hàng lấy ngày", tu_do: "Làm việc lấy ngày"}
+    lam:
+      chung: "Mở cửa một lát trong khung giờ này, bán món đầu tiên cho một người quen vui tính rồi nghỉ tiếp."
+      tu_do: "Làm xong một việc nhỏ trong khung giờ này, như gửi một báo giá, rồi nghỉ tiếp."
+  hoa_vang:
+    ten: {chung: "Cúng hóa vàng, tiễn ông bà"}
+    ghi: {chung: "Cúng hóa vàng"}
+    lam: {chung: "Thường làm mùng 3 hoặc mùng 4. Đốt vàng mã chỗ thoáng, xa xe và đồ dễ cháy, đợi tàn hẳn rồi mới vào nhà."}
+  mo_ban:
+    ten: {chung: "Mở bán chính thức", tu_do: "Nhận việc trở lại"}
+    ghi: {chung: "Mở bán chính thức", tu_do: "Nhận việc trở lại"}
+    lam:
+      chung: "Báo khách quen ngày giờ này từ trước Tết, chuẩn bị đủ món bán chạy cho ba ngày đầu."
+      tu_do: "Báo khách quen ngày này từ trước Tết, tuần đầu chỉ nhận lượng việc vừa sức."
+    yeu:
+      chung: "Tiền bạc cả tháng Giêng của bạn hơi yếu, nên nhập ít một, đừng dồn vốn vào đợt đầu."
+      tu_do: "Tiền bạc cả tháng Giêng của bạn hơi yếu, nên lấy cọc trước khi làm."
+  de_xuat:
+    ten: {chung: "Đề xuất việc lớn đầu năm", quan_ly: "Trình kế hoạch đầu năm"}
+    ghi: {chung: "Đề xuất việc lớn", quan_ly: "Trình kế hoạch năm"}
+    lam:
+      chung: "Mấy hôm đầu đi làm lại chỉ nên hỏi việc còn tồn. Chuyện lương, dự án, xin duyệt lớn thì để tới ngày này."
+      quan_ly: "Mấy hôm đầu nên gỡ việc còn tồn. Kế hoạch và khoản xin duyệt lớn thì trình trong ngày này, gọn trong một trang."
+    som:
+      chung: "Ngày này rơi ngay mấy hôm đầu đi làm lại, nên xin lịch hẹn với sếp từ trước Tết và chuẩn bị sẵn giấy tờ."
+      quan_ly: "Ngày này rơi ngay mấy hôm đầu đi làm lại, nên soạn kế hoạch xong từ trước Tết, gọn trong một trang."
+  tim_viec:
+    ten: {chung: "Nộp hồ sơ, phỏng vấn đầu năm"}
+    ghi: {chung: "Nộp hồ sơ, phỏng vấn"}
+    lam: {chung: "Gọi lại những nơi đã nộp trước Tết, hỏi họ còn tuyển không, rồi gửi hồ sơ mới trong ngày này."}
+    som: {chung: "Ngày này rơi ngay mấy hôm đầu các nơi làm việc lại, nên sửa hồ sơ xong từ trước Tết, tới ngày chỉ việc gửi."}
+  hop_mat:
+    ten: {chung: "Họp mặt đầu xuân"}
+    ghi: {chung: "Họp mặt đầu xuân"}
+    lam: {chung: "Chọn chỗ dễ đi lại, gọi xác nhận trước một ngày để khỏi có người quên."}
+  hoc_lai:
+    ten: {chung: "Bắt đầu học phần mới"}
+    ghi: {chung: "Học phần mới"}
+    lam: {chung: "Tối hôm trước soạn sẵn sách vở, vào học thì làm phần khó nhất trong bốn mươi lăm phút đầu."}
+    som: {chung: "Ngày này còn dư âm Tết, nên chỉ học một phần ngắn bốn mươi lăm phút rồi nghỉ."}
+  than_tai:
+    ten: {chung: "Vía Thần Tài"}
+    ghi: {chung: "Cúng Thần Tài"}
+    lam: {chung: "Lau bàn thờ, thay nước rồi thắp hương vào giờ này. Không nhất thiết phải mua vàng."}
+  ram_gieng:
+    ten: {chung: "Rằm tháng Giêng"}
+    ghi: {chung: "Cúng rằm tháng Giêng"}
+    lam: {chung: "Nên cúng đúng ngày rằm, vào ban ngày. Bận thì cúng từ ngày 14 cũng được."}
+
+# Ba ngày Tết: theo câu «mùng một Tết cha, mùng hai Tết mẹ, mùng ba Tết thầy»
+mung:
+  - chung: "Theo lệ, mùng 1 dành cho bên nội. Đợi người xông đất vào nhà rồi hãy ra đường."
+    lon_tuoi: "Con cháu thường về chúc buổi sáng. Đón khách theo lượt, giữa hai lượt nghỉ một lúc."
+    tre: "Chúc ông bà, bố mẹ trước rồi mới đi chơi."
+    be: "Đi một hai nhà gần, về trước giờ bé ngủ."
+  - chung: "Theo lệ, mùng 2 về bên ngoại. Gọi trước khi tới, mỗi nhà ngồi chừng nửa tiếng."
+    lon_tuoi: "Đi một hai nhà gần, nhờ người nhà đưa đón."
+    tre: "Theo lệ, mùng 2 về bên ngoại. Nghĩ sẵn một câu chúc của riêng mình."
+    be: "Mang đồ ăn quen cho bé, đừng để người lạ đút bánh kẹo."
+  - chung: "Theo lệ, mùng 3 thăm thầy cô, bạn bè. Có uống rượu bia thì gọi xe, đừng tự lái."
+    lon_tuoi: "Hai hôm đầu tiếp khách nhiều, hôm này nghỉ bớt và uống thuốc đúng giờ."
+    tre: "Theo lệ, mùng 3 thăm thầy cô. Rủ thêm bạn cùng đi, hẹn giờ trước."
+    be: "Hai hôm đầu bé đi nhiều, hôm này nên ở nhà hoặc ra công viên gần."
+
+# Quan Hành khiển, Hành binh, Phán quan của năm. Ngọ: các nguồn ghi khác nhau ở hai tên sau nên chỉ giữ tên đầu.
+hanh_khien:
+  - "Chu Vương Hành khiển, Thiên Ôn hành binh chi thần, Lý Tào phán quan"
+  - "Triệu Vương Hành khiển, Tam thập lục thương hành binh chi thần, Khúc Tào phán quan"
+  - "Ngụy Vương Hành khiển, Mộc Tinh hành binh chi thần, Tiêu Tào phán quan"
+  - "Trịnh Vương Hành khiển, Thạch Tinh hành binh chi thần, Liễu Tào phán quan"
+  - "Sở Vương Hành khiển, Hỏa Tinh hành binh chi thần, Biểu Tào phán quan"
+  - "Ngô Vương Hành khiển, Thiên Hải hành binh chi thần, Hứa Tào phán quan"
+  - "Tần Vương Hành khiển"
+  - "Tống Vương Hành khiển, Ngũ Đạo hành binh chi thần, Lâm Tào phán quan"
+  - "Tề Vương Hành khiển, Ngũ Miếu hành binh chi thần, Tống Tào phán quan"
+  - "Lỗ Vương Hành khiển, Ngũ Nhạc hành binh chi thần, Cự Tào phán quan"
+  - "Việt Vương Hành khiển, Thiên Bá hành binh chi thần, Thành Tào phán quan"
+  - "Lưu Vương Hành khiển, Ngũ Ôn hành binh chi thần, Nguyễn Tào phán quan"
+
+# Kiêng gì đầu năm, và lỡ rồi thì làm sao
+kieng:
+  - ten: "Quét nhà, đổ rác từ mùng 1 tới mùng 3"
+    lam: "Dọn xong trước giao thừa. Nhà bẩn thì cứ quét gọn vào một góc, qua mùng 3 hãy đổ."
+  - ten: "Đòi nợ, vay mượn"
+    lam: "Nhắc và trả cho xong trước giao thừa. Có người gặp khó thật thì cứ giúp, đừng vì kiêng mà từ chối."
+  - ten: "Làm vỡ đồ, to tiếng"
+    lam: "Cất đồ dễ vỡ trước khi khách tới. Lỡ vỡ thì nhặt cho gọn rồi thôi, đừng mắng trẻ."
+  - ten: "Đang có tang mà đi xông đất, chúc Tết nhà khác"
+    lam: "Gọi điện chúc thay, hoặc hỏi trước xem nhà bên ấy có ngại không."
+  - ten: "Uống rượu bia rồi lái xe"
+    lam: "Điều này là luật chứ không phải tục. Đã uống thì gọi xe hoặc nhờ người khác chở."
+
+# Năm nào các lịch xếp ngày mở hàng khác nhau nhiều thì nói thẳng ra
+mo_hang_nam:
+  2027: "Tết này nhiều lịch xếp mùng 4 đứng đầu để mở hàng và dặn tránh mùng 9. App theo sách Hiệp Kỷ nên chấm ngược lại: mùng 4 là trực Chấp kỵ mở hàng, mùng 9 là trực Khai hợp mở hàng. Nhà bạn quen theo lịch nào thì cứ theo lịch ấy."

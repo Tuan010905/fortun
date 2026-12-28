@@ -705,6 +705,20 @@ tet:
       thuan: ["Nhận lời đi chơi cùng nhóm bạn, dễ gặp người mới"]
       binh: ["Nhắn một lời chúc năm mới cho người bạn để ý"]
       giu: ["Ai hỏi bao giờ cưới thì cười cho qua"]
+    tre_nha:
+      o: Nhà cửa
+      ngan: "nhà cửa"
+      y: ["Ở nhà vui, khách tới dễ khen", "Đông người dễ lỡ tay làm vỡ hoặc thất lạc đồ"]
+      thuan: ["Phụ bố mẹ rót nước, bày bánh mời khách, hôm nay dễ được khen", "Cùng cả nhà cắm hoa, treo thiệp, chụp một tấm ảnh chung"]
+      binh: ["Giữ phòng gọn, khách tới thì chào hỏi rồi hãy đi chơi"]
+      giu: ["Đồ dễ vỡ trên bàn thờ, bàn khách thì đừng nghịch gần", "Khách đông thì cất đồ quý của mình vào ngăn kéo"]
+    tre_anh_em:
+      o: Anh chị em, bạn thân
+      ngan: "anh chị em"
+      y: ["Anh chị em họ về đông, chơi với nhau vui", "Dễ giận nhau vì trò chơi hoặc tiền mừng tuổi"]
+      thuan: ["Bày một trò chơi chung cho cả nhóm anh chị em", "Rủ anh chị em họ ra sân, ra công viên vận động"]
+      binh: ["Chào hỏi anh chị em họ lâu ngày chưa gặp"]
+      giu: ["Đang bực thì ra chỗ khác một lát, đừng to tiếng", "Đừng so tiền mừng tuổi với nhau"]
     dang_yeu:
       o: Tình cảm
       ngan: "tình cảm"

@@ -53,8 +53,8 @@ soạn theo trí nhớ từ Thái Thứ Lang — **cần đối chiếu sách g�
 - `knowledge/hop_doi.yaml`: câu cho từng vị trí Mệnh và Tứ Hóa trên lá số của nhau, do ForTun viết. Mức chung một năm = (A + B + người thấp hơn) / 3;
   chỉ gọi là «thuận nhất cho cả hai» khi mức chung từ 55 và cả hai từ 45. Đây là quy ước của dự án.
 
-- `backend/tuvi/today.py`: hướng Hỷ thần / Tài thần theo can ngày (`HY_THAN`, `TAI_THAN`) lấy theo lịch vạn niên
-  phổ biến — các nguồn có chỗ khác nhau, cần đối chiếu.
+- `chonngay.HY_THAN`: hướng Hỷ thần theo can ngày, khớp 6tail.cn/calendar/lunar.jishen.html và wannianli.tianqi.com. Bảng Tài thần
+  mỗi sách ghi một khác nên từ 28/12/2026 app không hiện hướng này ở bất cứ mục nào.
 
 - `backend/tuvi/knowledge/cat_toc.yaml` + `cattoc.py` — chọn ngày cắt tóc:
   - Nguồn chính: Ngọc Hạp Ký (玉匣記), mục 小兒剃頭吉日 — đã chép nguyên văn chữ Hán trong file.
@@ -284,3 +284,33 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - **Đồng hạn** (trẻ chưa vào đại vận đầu): 1 tuổi Mệnh, 2 Tài Bạch, 3 Tật Ách, 4 Phu Thê, 5 Phúc Đức, 6 Quan Lộc, theo Tử Vi Đẩu Số Toàn Thư quyển 2, mục 安童限訣 (zh.wikisource.org). Khớp thư viện iztro ở cả 788 lá số thử.
 - **Lời khuyên theo tuổi:** câu cho em bé (viết cho người chăm), người đi học, người từ 62 tuổi, người đã nghỉ hưu do ForTun viết. Mốc tuổi là quy ước của dự án. **Cần người am hiểu duyệt.**
 - **Trẻ em:** không luận tiền bạc, yêu đương, công việc cho người dưới 19 tuổi mụ. Hợp đôi, cưới hỏi, hẹn hò chỉ xem cho người đã tròn 18.
+
+## Trang Tết: xông đất, xuất hành, mở hàng, lễ cúng (28/12/2026)
+
+Mã: `backend/tuvi/tet.py`, `xongdat.py`; câu chữ: `knowledge/tet.yaml`. Mọi câu khuyên do ForTun viết, **cần người am hiểu duyệt**.
+
+- **Tuổi xông đất:** so với gia chủ trước, với năm mới sau; tính theo năm sinh âm lịch. Nên tránh ba trường hợp nguồn nào cũng ghi: xung tuổi gia chủ, xung năm mới, đang năm tuổi.
+  Còn lại so chi, can, mệnh nạp âm (hợp +1, khắc −1; với gia chủ tính hai phần, với năm mới một phần). Người đang Tam tai không được tính là hợp năm. Trọng số và ngưỡng xếp hạng là quy ước của dự án,
+  chỉnh cho khớp bảng của xemlicham.com ở chín tuổi gia chủ đem thử (`tests/test_tet.py`). Nguồn: xemlicham.com/tuoi-xong-dat/2027, dienmayxanh.com (tuoi-xong-dat-2027-1604341), vietnamnet.vn (2246315),
+  tuoitre.vn (20260214091718552), baolamdong.vn (423535), wiki.batdongsan.com.vn (788913).
+- **Tục xông đất:** từ sau giao thừa tới hết sáng mùng 1; không ai hợp thì gia chủ tự xông, trừ khi gia chủ đang năm tuổi hoặc xung năm; người khác tới trước thì cứ vui vẻ đón; người vui vẻ, thân với nhà
+  quan trọng hơn tuổi. App không nêu các điều kiêng về phụ nữ hay người mang thai.
+- **Giờ và hướng xuất hành:** hướng chỉ dùng Hỷ thần. Giờ là giờ hoàng đạo không xung tuổi, xếp theo điểm cung giờ; ưu tiên 7h–13h, rồi buổi chiều, 5h–7h là lựa chọn cuối. Giờ mùng 1 năm 2027 khớp
+  thegioididong.com (1604205). Thứ tự ưu tiên là quy ước của dự án.
+- **Mở hàng Tết Đinh Mùi, các nguồn trái nhau:** xemlicham.com/ngay-tot-dau-nam/2027 xếp mùng 4 đứng đầu và dặn tránh mùng 9; theo Hiệp Kỷ thì mùng 4 là trực Chấp (kỵ mở hàng), mùng 9 là trực Khai (hợp).
+  App giữ theo Hiệp Kỷ và nói thẳng chỗ khác nhau này cho người dùng (`tet.yaml: mo_hang_nam`). Mỗi năm phải xem lại mục này. **Cần chuyên gia cho ý kiến.**
+- **Ông Công, ông Táo:** 23 tháng Chạp, nhiều nhà cúng trước 12h trưa, cúng sớm từ ngày 20 được. Nguồn: vnexpress.net (4707266), xemlicham.com/cung-ong-cong-ong-tao/2027, baolamdong.vn (423089), tienphong.vn (1710127).
+- **Giao thừa, quan Hành khiển:** ngoài trời trước, trong nhà sau. Tên mười hai bộ quan đối chiếu voh.com.vn (511672), fptshop.com.vn (215504), hoanghamobile.com, xemlicham.com/cung-giao-thua/2027, hoatieu.vn (204448),
+  quantrimang.com (130070). Năm Ngọ các nguồn ghi khác nhau ở hai tên sau nên app chỉ giữ tên đầu.
+- **Tảo mộ cuối năm:** app chọn trong khoảng từ 20 tháng Chạp tới trước ngày về quê; mộ ở quê thì chọn giờ sau khi về tới nơi. Nguồn: voh.com.vn (567829), fptshop.com.vn (208920), sggp.org.vn (725624), vtcnews.vn (522882).
+- **Hóa vàng:** app chọn trong mùng 3 tới mùng 5, ưu tiên ngày hoàng đạo và ngày còn được nghỉ. Nguồn: plo.vn (666894), baodautu.vn (d58251), voh.com.vn (513164).
+- **Rằm tháng Giêng:** nên cúng đúng ngày, cúng từ ngày 14 được. Nguồn: vnexpress.net (5008222), znews.vn (1530077), vtcnews.vn (d383823).
+- **Khai bút:** chỉ gợi ý cho người đi học, vào ngày hợp việc học nhất trong ba ngày Tết. Nguồn: cellphones.com.vn (khai-dau-nam-2027), znews.vn (1628727), voh.com.vn (510417).
+- **Vía Thần Tài mùng 10:** chỉ hiện cho người kinh doanh hoặc làm tự do; app nói rõ không nhất thiết phải mua vàng.
+- **Kiêng đầu năm:** baodautu.vn (d11735). Mỗi điều kiêng đều kèm cách xử lý khi lỡ làm.
+
+### Giờ đã ghi trong Lịch (28/12/2026)
+
+- Việc người dùng ghi kèm giờ (ví dụ «Họp 14h–17h») chiếm trọn các giờ ấy: «Hôm nay» và thông báo sáng không gợi ý việc khác vào đó, và không khuyên lại việc đã ghi.
+- Người dùng ghi giờ nào thì app giữ nguyên giờ ấy, kể cả khi giờ đó không phải giờ đẹp.
+- «Chọn ngày» cố ý không xét Lịch, vì mục đó tìm ngày hợp nhất chứ không xếp lịch.

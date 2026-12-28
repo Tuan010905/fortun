@@ -8,8 +8,9 @@
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import copy
 import re
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from .chart import Chart
@@ -18,11 +19,21 @@ from .combos import Context
 from .constants import CHI, GIO_KHUNG, m12
 from .forecast import LUC_XUNG
 from .interpret import kb
+from .lich import GIO_GHI, gio_da_ghi
 from .ngaynghi import BUON_BAN, mua_tet, mung_mot, ngay_nghi, ten_le, vuong
 
 THU_NGAN = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
 GIO_THUC = range(3, 12)                                       # 5h–23h
+RA_NGOAI = ("gap_go", "khai_truong")                            # ba ngày Tết: ra khỏi nhà rồi mới làm mấy việc này
 VIEC_RANH = {"don_nha", "xuat_hanh"}                          # chỉ rủ khi hợp, không khuyên chờ
+HEN_XA = 45                                                   # gợi ý trong ngày nhắc tới những ngày xa nhất là chừng này
+# Mục tự ghi trong Lịch là việc nào của «Hôm nay» (chữ đầu câu đã viết thường; tên riêng như «anh Ký» vẫn viết hoa nên không khớp)
+DA_GHI = {k: re.compile(v) for k, v in {
+    "gap_sep": r"\bsếp\b|đề xuất|xin duyệt", "gap_go": r"(biếu|chúc) [Tt]ết|họp mặt|tất niên|tân niên|(gặp|hẹn) (khách|đối tác|bạn|người)",
+    "ky_hop_dong": r"(?<!đăng )\bký\b|hợp đồng|chốt đơn", "thu_tien": r"\bthu (tiền|nợ|công nợ)|công nợ|\bđòi\b",
+    "chi_tien": r"mua (món|xe|nhà|đất|đồ lớn)|nhập hàng|đặt cọc", "phong_van": r"phỏng vấn|nộp hồ sơ|nhận việc", "hoc_tap": r"^học\b|khai bút|khóa học",
+    "xuat_hanh": r"về quê|đi xa|du lịch", "ra_ngo": r"xuất hành", "khai_truong": r"mở hàng|mở bán|khai trương", "nhap_trach": r"chuyển nhà|nhập trạch|nhà mới",
+    "don_nha": r"dọn (nhà|góc)|sửa nhà"}.items()}
 TUOI_NGHI = 62                                                # từ tuổi mụ này mà chưa nói đang làm gì thì coi như đã nghỉ hưu
 
 
@@ -146,9 +157,10 @@ class HoanCanh:
 
 
 class ViecNgay:
-    """Dùng lại cho nhiều ngày liền của cùng một lá số: mọi phần tính chung đều được giữ lại."""
+    """Dùng lại cho nhiều ngày liền của cùng một lá số: mọi phần tính chung đều được giữ lại.
+    ghi: {ngày: [việc người dùng tự ghi trong Lịch]}. Việc đã ghi thì theo đúng giờ họ ghi, việc khác tránh những giờ ấy ra."""
 
-    def __init__(self, chart: Chart, ctx: Context | None = None):
+    def __init__(self, chart: Chart, ctx: Context | None = None, ghi: dict[date, list[str]] | None = None):
         self.chart, self.ctx, self.lr = chart, ctx, LichRieng(chart)
         self._pk: dict[str, Picker] = {}
         self._diem: dict = {}
@@ -157,6 +169,26 @@ class ViecNgay:
         self._loi: dict = {}
         self._tot: dict = {}
         self._hon: dict = {}
+        self.ghi: dict[date, list[str]] = {}
+        self.goc = self                 # bản chưa tính tới Lịch: giờ lễ Tết phải giống trang Tết, dù người dùng ghi thêm gì
+        if ghi:
+            self.goc = copy.copy(self)
+            self.goc.goc, self.ghi, self._chon = self.goc, ghi, {}
+
+    def da_ghi(self, d: date) -> dict[str, int | None]:
+        """{việc của «Hôm nay» đã có trong Lịch: giờ ghi, hoặc None nếu không ghi giờ}."""
+        viec: dict[str, int | None] = {}
+        for ten in self.ghi.get(d, ()):
+            gio, ten = gio_da_ghi(ten), ten[:1].lower() + ten[1:]
+            for v, mau in DA_GHI.items():
+                if mau.search(ten) and viec.get(v) is None:
+                    viec[v] = gio[0] if gio and gio[0] in GIO_THUC else None
+        return viec
+
+    def gio_kin(self, d: date, viec: str = "") -> set[int]:
+        """Những giờ đã có việc khác trong Lịch."""
+        mau = DA_GHI.get("ra_ngo" if viec == "xuat_hanh" and mua_tet(d) == "tet" else viec)
+        return {h for ten in self.ghi.get(d, ()) if not (mau and mau.search(ten[:1].lower() + ten[1:])) for h in gio_da_ghi(ten)}
 
     # -------- phần tính
     def cham(self, viec: str, d: date) -> dict:
@@ -203,20 +235,28 @@ class ViecNgay:
     def _khung(self, viec: str, d: date) -> tuple[int, ...]:
         return khung_gio(viec, d, self.hoan_canh(d))
 
-    def chon_gio(self, viec: str, d: date, tu: int = 0, da_dung: tuple[int, ...] = ()) -> dict | None:
-        """Giờ hợp nhất cho việc này: bỏ giờ xung tuổi, tránh giờ kém, tránh giờ đã dành cho việc khác (da_dung),
-        rồi mới ưu tiên giờ hoàng đạo và giờ có vận vào đúng cung chủ việc."""
-        cung, khung = PURPOSES[viec]["cung"][:2], self._khung(viec, d)
-        ung = [g for g in self.cac_gio(d) if g["h"] in khung and not g["xung"]]
-        con = [g for g in ung if g["h"] >= tu]
+    def chon_gio(self, viec: str, d: date, tu: int = 0, da_dung: tuple[int, ...] = (), den: int = 11) -> dict | None:
+        """Giờ hợp nhất cho việc này, từ giờ tu tới giờ den: bỏ giờ xung tuổi và giờ đã có việc khác trong Lịch, tránh giờ kém,
+        tránh giờ đã dành cho việc khác (da_dung), rồi mới ưu tiên giờ hoàng đạo và giờ có vận vào đúng cung chủ việc."""
+        cung, khung, kin = PURPOSES[viec]["cung"][:2], self._khung(viec, d), self.gio_kin(d, viec)
+        ung = [g for g in self.cac_gio(d) if g["h"] in khung and g["h"] not in kin and not g["xung"]]
+        if viec in RA_NGOAI and mua_tet(d) == "tet" and not self.hoan_canh(d).tre and (xh := self.chon_gio("xuat_hanh", d)):
+            ung = [g for g in ung if g["h"] >= xh["h"]] or ung
+        con = [g for g in ung if tu <= g["h"] <= den]
         if not ung:
             return None
-        g = max(con or ung, key=lambda g: (g["tone"] >= 0, g["h"] not in da_dung, g["hoang_dao"], g["diem"] + (8 if g["cung"] in cung else 0)))
+        # ba ngày Tết: có giờ đẹp từ 7h tới 13h thì đi lúc ấy, rồi mới tới buổi chiều, sau cùng là 5h–7h
+        tien = (lambda h: (h > 3) + (4 <= h <= 6)) if viec == "xuat_hanh" and mua_tet(d) == "tet" else (lambda h: 0)
+        g = max(con or ung, key=lambda g: (g["tone"] >= 0, g["h"] not in da_dung, g["hoang_dao"], tien(g["h"]), g["diem"] + (8 if g["cung"] in cung else 0)))
         return {"h": g["h"], "chi": g["chi"], "khung": g["khung"], "hoang_dao": g["hoang_dao"], "qua": not con, "kem": g["tone"] < 0}
 
     def xuat_hanh(self, d: date, tu: int = 0) -> dict | None:
-        """Ba ngày Tết: giờ ra khỏi nhà hợp nhất với người này, và hướng Hỷ thần của ngày."""
-        g = self.chon_gio("xuat_hanh", d, tu) if mua_tet(d) == "tet" else None
+        """Ba ngày Tết: giờ ra khỏi nhà hợp nhất với người này, và hướng Hỷ thần của ngày. Lỡ giờ ấy thì lấy giờ khác, vẫn không sau
+        giờ đi chúc Tết, giờ mở hàng. Người còn nhỏ thì đi theo giờ của bố mẹ, không có giờ riêng."""
+        g = self.chon_gio("xuat_hanh", d) if mua_tet(d) == "tet" and not self.hoan_canh(d).tre else None
+        if g and g["h"] < tu:
+            di = [x["h"] for v in RA_NGOAI if self.lam_duoc(v, d) and (x := self.gio_viec(v, d, tu)) and not x["qua"]]
+            g = self.chon_gio("xuat_hanh", d, tu, den=min(di, default=11))
         return {"khung": g["khung"], "chi": g["chi"], "huong": HY_THAN[self.lr.lich(d)["can"]]} if g and not g["qua"] else None
 
     def dung_duoc(self, viec: str, d: date) -> bool:
@@ -271,9 +311,16 @@ class ViecNgay:
         r = self._ngay_tot(viec, d)
         return self._ngay(viec, r) if r else None
 
-    def gio_viec(self, viec: str, d: date, tu: int = 0) -> dict | None:
-        """Giờ hợp nhất cho việc này trong ngày, đúng giờ mà «Hôm nay» sẽ nêu nếu hôm ấy có việc này. tu: bỏ các giờ đã qua."""
-        return self._chon_viec(d, tu)[1].get(viec) or self.chon_gio(viec, d, tu)
+    def gio_viec(self, viec: str, d: date, tu: int = 0, da_dung: set[int] | None = None) -> dict | None:
+        """Giờ hợp nhất cho việc này trong ngày, đúng giờ mà «Hôm nay» sẽ nêu nếu hôm ấy có việc này. tu: bỏ các giờ đã qua.
+        da_dung: khi xếp nhiều việc vào một ngày, tránh những giờ này và giờ «Hôm nay» đã dành cho việc khác."""
+        gio = self._chon_viec(d, tu)[1]
+        return gio.get(viec) or self.chon_gio(viec, d, tu, () if da_dung is None else (*da_dung, *(g["h"] for g in gio.values() if g)))
+
+    def gio_ban(self, d: date) -> set[int]:
+        """Những giờ «Hôm nay» đã dành cho việc khác hoặc dặn phải để ý: lễ cúng, cắt tóc còn giờ khác thì tránh ra."""
+        v = self.goc.viec(d)
+        return {CHI.index(x["chi"]) for x in (*(y["gio"] for y in v["nen"]), v["can_than"]) if x}
 
     def _ngay(self, viec: str, r: dict, tu: int = 0) -> dict:
         x = date.fromisoformat(r["date"])
@@ -323,7 +370,10 @@ class ViecNgay:
                 nen = sorted((v for v in ket if ket[v] == "duoc" and self.cham(v, d)["score"] >= 50 and v in VIEC_NHO
                               and not PURPOSES[v].get("lon") and not self.cham(v, d)["kieng"]), key=xep)[:1]
             # giờ đã xếp cho cả ngày thì giữ nguyên, chỉ việc lỡ giờ mới xếp lại: xem trước từ hôm qua, thông báo sáng và mở app buổi trưa đều ra một giờ
+            da = self.da_ghi(d)
             gio: dict[str, dict | None] = {v: g for v, g in self._chon_viec(d)[1].items() if g and g["h"] >= tu} if tu else {}
+            gio |= {v: {**{k: g[k] for k in ("h", "chi", "khung", "hoang_dao")}, "qua": g["h"] < tu, "kem": False}
+                    for v in nen if da.get(v) is not None for g in self.cac_gio(d) if g["h"] == da[v]}
             for v in sorted((v for v in nen if v not in gio), key=lambda v: len(self._khung(v, d))):      # việc ít khung giờ thì chọn trước
                 gio[v] = self.chon_gio(v, d, tu, tuple(g["h"] for g in gio.values() if g))
             self._chon[d, tu] = nen, gio, noi, ket, hen
@@ -354,10 +404,11 @@ class ViecNgay:
             xau = [x for x in self.cham(v, d)["reasons"] if x["tone"] < 0]
             vi = min(xau, key=lambda x: (not re.search(r" kiêng |Tam Nương|Nguyệt Kỵ", x["ngan"]), x["w"]), default=None)
             return f"{goi(v)} ({vi['ngan']})" if vi else goi(v)
-        chinh = self.bo_viec(d)[0]
-        return {"nen": [{**self._viec(v, d, gio[v]), "hen": v in hen, "dinh": self.dinh(v, d), "chinh": v in chinh and v not in VIEC_RANH} for v in nen], "noi": noi, "can": self._can(d, ket),
-                "cho": [{**self._viec(v, d, self.chon_gio(v, d, tu)), "hen": False, "dinh": False, "chinh": True} for v in cho],
-                "can_than": self.can_than(d, tu, {g["h"] for g in gio.values() if g}),
+        chinh, xh, da = self.bo_viec(d)[0], self.xuat_hanh(d, tu), self.da_ghi(d)
+        ban = self.gio_kin(d) | {g["h"] for g in gio.values() if g} | ({CHI.index(xh["chi"])} if xh else set())
+        return {"nen": [{**self._viec(v, d, gio[v]), "ghi": v in da, "hen": v in hen, "dinh": self.dinh(v, d), "chinh": v in chinh and v not in VIEC_RANH} for v in nen], "noi": noi, "can": self._can(d, ket),
+                "cho": [{**self._viec(v, d, self.chon_gio(v, d, tu)), "ghi": v in da, "hen": False, "dinh": False, "chinh": True} for v in cho],
+                "can_than": self.can_than(d, tu, ban),
                 "duoc": [goi(v) for v in ket if ket[v] == "duoc" and v not in nen and not self.cham(v, d)["kieng"]],
                 "kem": [goi_kem(v) for v in ket if v not in cho and "cho" in self.loi(v, d)
                         and (ket[v] == "cho" or (ket[v] == "duoc" and self.cham(v, d)["kieng"]))],
@@ -402,6 +453,10 @@ class ViecNgay:
         bang, hc = kb()["viec_ngay"]["gio_cung"], self.hoan_canh(d)
         tu, out = tu_gio(gio_nay), []
         nghi, tet = ngay_nghi(d), mua_tet(d) == "tet"
+        ghi: dict[int, list[str]] = {}
+        for ten in self.ghi.get(d, ()):
+            for h in gio_da_ghi(ten):
+                ghi.setdefault(h, []).append(re.sub(r"\s+(?=,)|\s*[,–-]?\s*$", "", GIO_GHI.sub("", ten)))
         for g in self.cac_gio(d):
             b, ban_ngay = bang[g["cung"]], 4 <= g["h"] <= 8          # 7h–17h
             if hc.tuoi < 13:                                         # trẻ nhỏ: sớm, trưa, khuya thì ăn ngủ trước đã
@@ -417,7 +472,7 @@ class ViecNgay:
                                              ("tranh_lon_tuoi", hc.gia)) if on and x in b), b["tranh"])
             out.append({**{x: g[x] for x in ("chi", "khung", "cung", "pos", "tone", "hoang_dao", "xung")},
                         "nhan": tranh if g["tone"] < 0 else hop, "tranh": g["tone"] < 0,
-                        "viec": [x["goi"] for x in viec["nen"] if x["gio"] and x["gio"]["h"] == g["h"]],
+                        "viec": [*ghi.get(g["h"], ()), *(x["goi"] for x in viec["nen"] if x["gio"] and x["gio"]["h"] == g["h"] and not (x["ghi"] and g["h"] in ghi))],
                         "now": gio_nay is not None and g["h"] == tu, "qua": g["h"] < tu})
         return out
 

@@ -7,9 +7,9 @@ import Reminder, { IN_APP_BROWSER } from "./Reminder";
 import { KeyFacts, Sources } from "./Section";
 import { BAN_TINH } from "@/lib/engine";
 import { caiDat } from "@/lib/nhac";
-import { api, Birth, SapToi, TodayReport, UserContext, Viec } from "@/lib/api";
+import { api, Birth, SapToi, TetGon, TodayReport, UserContext, Viec } from "@/lib/api";
 import { useNgayNho } from "@/lib/nha";
-import { fmt, iso, noiHomDo } from "@/lib/ngay";
+import { fmt, iso, lienGio, noiHomDo } from "@/lib/ngay";
 import { RichText } from "./Narrative";
 
 const tone = (s: number) => (s >= 58 ? "var(--good)" : s >= 45 ? "var(--gold)" : "var(--bad)");
@@ -24,7 +24,7 @@ const HOI: Record<NonNullable<TodayReport["hoi"]>, { cau: string; chon: [string,
 };
 
 /** Hỏi từng điều một, để việc gợi ý đúng với cuộc sống của người xem. */
-function HoiNhanh({ hoi, ctx, onBoiCanh }: { hoi: NonNullable<TodayReport["hoi"]>; ctx: UserContext; onBoiCanh: (c: UserContext) => void }) {
+export function HoiNhanh({ hoi, ctx, onBoiCanh }: { hoi: NonNullable<TodayReport["hoi"]>; ctx: UserContext; onBoiCanh: (c: UserContext) => void }) {
   const [an, setAn] = useState(false);
   if (an) return null;
   return (
@@ -47,7 +47,8 @@ function ViecNen({ x, onDay }: { x: Viec; onDay: (d: string) => void }) {
         {x.gio && <span className="font-semibold tabular-nums whitespace-nowrap">{x.gio.khung}{x.gio.qua && <span className="font-normal text-sm text-muted"> · đã qua</span>}</span>}
       </div>
       <p className="leading-relaxed">{x.lam}.</p>
-      {x.hen ? <p className="text-sm font-semibold text-good">Nếu bạn đang chờ ngày tốt cho việc này thì đây là ngày ấy.</p>
+      {x.ghi ? <p className="text-sm font-semibold text-good">Bạn đã ghi việc này trong Lịch.</p>
+        : x.hen ? <p className="text-sm font-semibold text-good">Nếu bạn đang chờ ngày tốt cho việc này thì đây là ngày ấy.</p>
         : x.hon ? (
           <p className="text-sm">
             Không gấp thì để{" "}
@@ -108,6 +109,20 @@ function InstallHint() {
   return <p className="text-xs text-muted">Mẹo: dùng menu trình duyệt → “Cài đặt ứng dụng / Thêm vào màn hình chính” để xem mỗi ngày.</p>;
 }
 
+/** Lối vào mục Tết, chỉ hiện trong mùa. Đếm lại theo ngày trên máy vì app có thể mở qua đêm. */
+function SapTet({ tet, nay, onTet }: { tet: TetGon; nay: string; onTet: () => void }) {
+  const con = Math.round((Date.parse(`${tet.mung_mot}T00:00:00Z`) - Date.parse(`${nay}T00:00:00Z`)) / 86400000);
+  return (
+    <section className="card p-4 flex items-center justify-between gap-3" aria-label="Sắp Tết">
+      <div>
+        <b>{con > 1 ? `Còn ${con} ngày tới Tết ${tet.ten}` : con === 1 ? `Mai là mùng 1 Tết ${tet.ten}` : con > -3 ? `Mùng ${1 - con} Tết ${tet.ten}` : `Ra Giêng năm ${tet.ten}`}</b>
+        <span className="block text-sm text-muted">Việc cần làm có ngày giờ, tuổi xông đất, điều kiêng đầu năm</span>
+      </div>
+      <button type="button" className="btn-ghost shrink-0" onClick={onTet}>Xem lịch Tết</button>
+    </section>
+  );
+}
+
 /** Ngày giỗ, sinh nhật, việc hẹn đã tới lúc cần nhắc, cùng mốc với thông báo buổi sáng. */
 function CanNho({ onLich }: { onLich?: () => void }) {
   const nho = useNgayNho();
@@ -122,7 +137,7 @@ function CanNho({ onLich }: { onLich?: () => void }) {
   return (
     <section className="card p-4 flex flex-wrap items-center justify-between gap-3 border-gold" aria-label="Ngày cần nhớ">
       <ul className="grid gap-1">
-        {ds.map((x) => <li key={x.id}><b>{x.con === 0 ? "Hôm nay" : x.con === 1 ? "Mai" : `Còn ${x.con} ngày`}: {x.ten}</b>{x.phu && `, ${x.phu}`}
+        {ds.map((x) => <li key={x.id}><b>{x.con === 0 ? "Hôm nay" : x.con === 1 ? "Mai" : `Còn ${x.con} ngày`}: {lienGio(x.ten)}</b>{x.phu && `, ${x.phu}`}
           <span className="text-sm text-muted"> · {x.thu} {fmt(x.date!)}, {x.am} âm</span></li>)}
       </ul>
       {onLich && <button type="button" className="btn-ghost" onClick={onLich}>Mở lịch</button>}
@@ -134,6 +149,8 @@ export default function Today({
   birth,
   mo,
   onLich,
+  tet,
+  onTet,
   onHighlight,
   onMonth,
   onBoiCanh,
@@ -141,6 +158,8 @@ export default function Today({
   birth: Birth;
   mo?: string | null;            // ngày được chọn từ Lịch
   onLich?: () => void;
+  tet?: TetGon;                  // còn bao lâu tới Tết; ngoài mùa thì không nhắc
+  onTet?: () => void;
   onMonth?: (year: number, label: string) => void;
   onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
   onBoiCanh?: (c: UserContext) => void;
@@ -151,6 +170,7 @@ export default function Today({
   const [r, setR] = useState<TodayReport | null>(null);
   const [err, setErr] = useState("");
   const [chuaNhac, setChuaNhac] = useState(false);
+  const nho = useNgayNho();
   useEffect(() => setChuaNhac(BAN_TINH && !caiDat()), []);
 
   // App để mở trên điện thoại qua đêm: mở lại thì sang đúng ngày và giờ hiện tại
@@ -170,9 +190,9 @@ export default function Today({
     let alive = true;
     setErr("");
     const dungHomNay = day === iso(new Date());
-    api.today(birth, day, dungHomNay ? gio : undefined).then((x) => alive && setR(noiHomDo(x, dungHomNay))).catch((e) => alive && setErr(e.message));
+    api.today(birth, day, dungHomNay ? gio : undefined, nho).then((x) => alive && setR(noiHomDo(x, dungHomNay))).catch((e) => alive && setErr(e.message));
     return () => { alive = false; };
-  }, [birth, day, gio]);
+  }, [birth, day, gio, nho]);
 
   const shift = (n: number) => {
     const d = new Date(day + "T12:00:00");
@@ -208,7 +228,7 @@ export default function Today({
             <button type="button" className="btn-ghost" onClick={() => shift(1)}>›</button>
           </div>
         </div>
-        <p className="leading-relaxed font-semibold text-lg">{r.chot}</p>
+        <p className="leading-relaxed font-semibold text-lg">{lienGio(r.chot)}</p>
         {r.ghi && <p className="text-sm text-muted leading-relaxed">{r.ghi}</p>}
         {viec.xuat_hanh && (
           <p className="leading-relaxed border-l-2 border-gold pl-4">
@@ -230,6 +250,7 @@ export default function Today({
       </div>
 
       {isToday && <CanNho onLich={onLich} />}
+      {isToday && tet?.hien && onTet && <SapTet tet={tet} nay={day} onTet={onTet} />}
 
       <KeyFacts facts={[
         { label: "Vận riêng", value: `${r.score}/100`, note: r.rating, score: r.score },
@@ -291,7 +312,7 @@ export default function Today({
               </li>
             ))}
           </ol>
-          <p className="text-xs text-muted">Mỗi hai tiếng, vận giờ đi qua một cung trên lá số của bạn. Dòng in đậm là việc nên làm ở trên, đã xếp vào khung giờ hợp nhất của nó.</p>
+          <p className="text-xs text-muted">Mỗi hai tiếng, vận giờ đi qua một cung trên lá số của bạn. Dòng in đậm là việc nên làm ở trên{nho.length > 0 && " và việc bạn đã ghi trong Lịch"}.</p>
         </section>
       )}
 
@@ -373,7 +394,7 @@ export default function Today({
           </div>
           <div className="rounded-lg border border-line p-2.5">
             <div className="text-muted text-xs">Hướng xuất hành</div>
-            <div>Hỷ thần: {r.lich.hy_than} · Tài thần: {r.lich.tai_than}</div>
+            <div>{r.lich.hy_than}, hướng Hỷ thần của ngày</div>
           </div>
           {r.month && (
             <div className="rounded-lg border border-line p-2.5">

@@ -26,11 +26,30 @@ TOI_DA, DAI_TEN = 60, 30            # số ngày cần nhớ tối đa; tên dà
 MOT = timedelta(days=1)
 THU_GON = ("T2", "T3", "T4", "T5", "T6", "T7", "CN")
 
+GIO_GHI = re.compile(r"(?<!\d)(\d{1,2})(?:h|:(?=\d\d))(?:\d\d)?(?:\s*[–-]\s*(\d{1,2})(?:h|:(?=\d\d))(\d\d)?)?(?:\s*(chiều|tối|đêm)\b)?")
+
 # Ngày lễ theo âm lịch và ngày kỷ niệm dương lịch không được nghỉ; ngày nghỉ lễ thì ngaynghi.ten_ngay đã có
 LE_AM = {(15, 1): "Rằm tháng Giêng", (3, 3): "Tết Hàn thực", (15, 4): "Lễ Phật Đản", (5, 5): "Tết Đoan Ngọ", (15, 7): "Vu Lan, rằm tháng Bảy",
          (15, 8): "Tết Trung thu", (15, 10): "Tết Hạ Nguyên", (23, 12): "Ông Công, ông Táo"}
 LE_DUONG = {(14, 2): "Lễ Tình nhân", (8, 3): "Quốc tế Phụ nữ", (1, 6): "Quốc tế Thiếu nhi", (20, 10): "Phụ nữ Việt Nam",
             (20, 11): "Nhà giáo Việt Nam", (24, 12): "Đêm Giáng sinh"}
+
+
+def gio_da_ghi(ten: str) -> list[int]:
+    """«Cúng hóa vàng 9h–11h» → [5], «Họp 14h–17h» → [7, 8], «Ăn tối 7h tối» → [10]: các chi giờ mà một mục trong Lịch đã chiếm."""
+    ra = []
+    for dau, cuoi, phut, buoi in GIO_GHI.findall(ten):
+        them = 12 if buoi and int(dau) < 12 else 0
+        a = int(dau) + them
+        b = int(cuoi) + them + (int(phut or 0) > 0) if cuoi else a + 1
+        if a < 24:
+            ra += range((a + 1) // 2, max((a + 1) // 2, (min(b, 24) if b > a else 24) // 2) + 1)
+    return sorted(set(ra))
+
+
+def _gio_dau(ten: str) -> int:
+    """Để xếp các mục cùng ngày: việc cả ngày (giỗ, sinh nhật) đứng trước, rồi theo giờ ghi trong tên."""
+    return min(gio_da_ghi(ten), default=-1)
 
 
 @dataclass(frozen=True)
@@ -55,6 +74,17 @@ def doc(ds) -> list[NgayNho]:
     if not isinstance(ds, list) or len(ds) > TOI_DA:
         raise ValueError(f"Chỉ lưu được tối đa {TOI_DA} ngày cần nhớ")
     return [_doc_mot(x) for x in ds]
+
+
+def doc_duoc(ds) -> list[NgayNho]:
+    """Như doc nhưng bỏ qua mục hỏng: một mục sai không được làm hỏng cả mục Hôm nay."""
+    ra = []
+    for x in (ds if isinstance(ds, list) else [])[:TOI_DA]:
+        try:
+            ra.append(_doc_mot(x))
+        except ValueError:
+            pass
+    return ra
 
 
 def _doc_mot(x) -> NgayNho:
@@ -224,7 +254,7 @@ def sap_toi(nho: list[NgayNho], hom_nay: date) -> list[dict]:
         lun = _am(d)
         ra.append({**mo_ta(n, d), **nen, "date": d.isoformat(), "con": (d - hom_nay).days, "thu": THU[d.weekday()],
                    "am": f"{lun.day}/{lun.month}{' nhuận' if lun.leap else ''}", "nam_am": ten_nam(lun.year)})
-    return sorted(ra, key=lambda x: (x["date"] or "9999", x["ten"]))
+    return sorted(ra, key=lambda x: (x["date"] or "9999", _gio_dau(x["ten"]), x["ten"]))
 
 
 # ---------------- Lịch tháng ----------------
@@ -239,6 +269,8 @@ def thang_lich(chart: Chart, nam: int, thang: int, nho: list[NgayNho] = ()) -> l
     for n in nho:
         for d in cac_lan(n, dau, cuoi):
             co.setdefault(d, []).append(mo_ta(n, d))
+    for ds in co.values():
+        ds.sort(key=lambda x: _gio_dau(x["ten"]))
     ra = []
     for i in range((cuoi - dau).days + 1):
         d = dau + i * MOT
@@ -249,6 +281,15 @@ def thang_lich(chart: Chart, nam: int, thang: int, nho: list[NgayNho] = ()) -> l
                    "hoang_dao": t["hoang_dao"], "truc": t["truc"], "xung": xung,
                    "kieng": "Tam Nương" if t["tam_nuong"] else "Nguyệt Kỵ" if t["nguyet_ky"] else "",
                    "le": ten_le(d, lun), "nghi": ngay_nghi(d), "nho": co.get(d, [])})
+    return ra
+
+
+def bang_ghi(nho: list[NgayNho], tu: date, so_ngay: int) -> dict[date, list[str]]:
+    """{ngày: [việc tự ghi cho đúng ngày ấy]}, kể cả việc không đặt nhắc: để bộ xếp giờ biết giờ nào đã có việc (viecngay.ViecNgay)."""
+    ra: dict[date, list[str]] = {}
+    for n in nho:
+        for d in cac_lan(n, tu, tu + (so_ngay - 1) * MOT) if n.loai == "viec" else []:
+            ra.setdefault(d, []).append(n.ten)
     return ra
 
 
@@ -269,15 +310,15 @@ def bang_nhac(nho: list[NgayNho], tu: date, so_ngay: int) -> dict[date, dict]:
                 else:
                     con = "1 tuần" if k == 7 else f"{k} ngày"
                     cau = [f"Còn {con} tới {trong} ({_ngay_gon(d)}{am}).", f"Còn {con} tới {trong}."]
-                tho.append((d - k * MOT, k, cau))
+                tho.append((d - k * MOT, k, cau, _gio_dau(goi)))
         if n.nhac and n.loai == "gio":
             for d in cac_lan(n, tu, den + 60 * MOT):         # lệ đếm đủ tháng làm sớm hơn một tháng: báo trước ngày ấy một tuần
                 if som := dem_du_thang(n, d):
                     goi = goi_ten(n, d)
                     tho.append((som - 7 * MOT, 7, [f"{goi[:1].upper() + goi[1:]}: có tháng nhuận nên có nơi làm sớm {_ngay_gon(som)}, hỏi người lớn trong nhà.",
-                                                   f"{goi[:1].upper() + goi[1:]}: có nơi làm sớm {_ngay_gon(som)}."]))
+                                                   f"{goi[:1].upper() + goi[1:]}: có nơi làm sớm {_ngay_gon(som)}."], -1))
     ra: dict[date, dict] = {}
-    for h, k, cau in sorted(tho, key=lambda x: (x[0], x[1])):
+    for h, k, cau, _ in sorted(tho, key=lambda x: (x[0], x[1], x[3])):
         if tu <= h <= den:
             ra.setdefault(h, {"nay": [], "sap": []})["nay" if k == 0 else "sap"].append(cau)
     return ra

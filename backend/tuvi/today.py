@@ -6,14 +6,15 @@ from datetime import date, timedelta
 
 from .chart import Chart
 from .cattoc import haircut_today
-from .chonngay import CAN_XUNG, HY_THAN, TAI_THAN, THU, good_hours, ngay_am, personal_day_score
+from .chonngay import CAN_XUNG, HY_THAN, THU, good_hours, ngay_am, personal_day_score
 from .constants import CAN, CHI, CUNG, m12, tam_hop_group
 from .combos import Context
 from .forecast import LUC_HOP, LUC_XUNG, DiemNgay, _label, loi_trai
 from .interpret import kb
+from .lich import NgayNho, bang_ghi
 from .ngaynghi import BUON_BAN, mua_tet, ngay_nghi, ten_le, ten_ngay
 from .vanthang import MANG, van_thang
-from .viecngay import BO_BE, THU_NGAN, HoanCanh, ViecNgay, tu_gio
+from .viecngay import BO_BE, HEN_XA, THU_NGAN, HoanCanh, ViecNgay, tu_gio
 
 MUC = {1: "Nhẹ", 2: "Vừa", 3: "Đáng chú ý"}
 # Câu khuyên nhắc tới việc nào: để không khuyên làm một việc mà «Việc hôm nay» vừa bảo nên chờ
@@ -305,9 +306,9 @@ def day_summary(chart: Chart, d: date, vn: ViecNgay | None = None, ctx: Context 
     return {k: v if k in ("t", "co") else cho_be(v) for k, v in out.items()} if hc.be else out
 
 
-def today_report(chart: Chart, d: date, now_hour: int | None = None, ctx: Context | None = None) -> dict:
-    """now_hour: giờ hiện tại của người xem, chỉ truyền khi d đúng là hôm nay."""
-    vn = ViecNgay(chart, ctx)
+def today_report(chart: Chart, d: date, now_hour: int | None = None, ctx: Context | None = None, nho: list[NgayNho] = ()) -> dict:
+    """now_hour: giờ hiện tại của người xem, chỉ truyền khi d đúng là hôm nay. nho: các mục trong Lịch, để không xếp việc vào giờ đã bận."""
+    vn = ViecNgay(chart, ctx, bang_ghi(nho, d, HEN_XA))
     s = day_summary(chart, d, vn, ctx, now_hour)
     t = s.pop("t")
     lun = t["lunar"]
@@ -336,7 +337,7 @@ def today_report(chart: Chart, d: date, now_hour: int | None = None, ctx: Contex
         "can_chi": f"{CAN[t['can']]} {CHI[t['chi']]}",
         "lich": {"than": t["than"], "hoang_dao": t["hoang_dao"], "truc": t["truc"],
                  "tam_nuong": t["tam_nuong"], "nguyet_ky": t["nguyet_ky"],
-                 "hy_than": HY_THAN[t["can"]], "tai_than": TAI_THAN[t["can"]]},
+                 "hy_than": HY_THAN[t["can"]]},
         "hours": hours, "gio": gio, "hoi": vn.hoan_canh(d).con_thieu(),
         "month": {"label": month["label"], "score": month["score"], "rating": month["rating"],
                   "chot": month["chot"].split(". ", 1)[-1] + _thang_hom_nay(month["mang"], s["mang"])} if month else None,

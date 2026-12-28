@@ -6,6 +6,7 @@ import AIChat, { AIReading } from "@/components/AIPanel";
 import BirthForm, { Chips, DEFAULT_BIRTH } from "@/components/BirthForm";
 import { DoiHoSo, NguoiNha } from "@/components/HoSo";
 import Lich from "@/components/Lich";
+import Tet from "@/components/Tet";
 import ChartGrid from "@/components/ChartGrid";
 import Logo from "@/components/Logo";
 import Hero from "@/components/Hero";
@@ -91,6 +92,7 @@ export default function Home() {
   };
   const [ngayMo, setNgayMo] = useState<string | null>(null);        // ngày được bấm từ Lịch
   const moNgay = (d: string) => { setNgayMo(d); setTab("hom_nay"); window.scrollTo({ top: 0 }); };
+  const moBatNhac = () => { setNgayMo(null); setTab("hom_nay"); setTimeout(() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600); };
   const [thangMo, setThangMo] = useState<{ year: number; label: string } | null>(null);   // tháng được bấm từ mục khác
   const moThang = (year: number, label: string) => { setThangMo({ year, label }); setTab("van_thang"); window.scrollTo({ top: 0 }); };
   const [savedRefresh, setSavedRefresh] = useState(0);
@@ -351,7 +353,7 @@ export default function Home() {
                 <span className="text-sm text-muted">{chart.info.am_duong} · tuổi {chart.info.can_chi.nam} · {chart.info.ban_menh.ten} · {chart.info.cuc.ten}</span>
               )}
             </div>
-            <SubNav section={section} tab={tab} onPick={(t) => { setNgayMo(null); setTab(t); }} />
+            <SubNav section={section} tab={tab} an={meta?.tet?.hien ? [] : ["tet"]} onPick={(t) => { setNgayMo(null); setTab(t); }} />
           </div>
 
           {!chart && sec.needsBirth && (
@@ -456,9 +458,10 @@ export default function Home() {
                 <VanThang key={`${thangMo?.year}${thangMo?.label}`} birth={birth} currentYear={currentYear} mo={thangMo} aiEnabled={aiEnabled}
                   onAskAI={(year, month, label) => { runAI(`Vận ${label.toLowerCase()} năm ${year}`, { task: "thang", year, month }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
               )}
-              {chart && birth && tab === "hom_nay" && <Today key={ngayMo ?? "nay"} mo={ngayMo} birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} onLich={() => setTab("lich")} />}
-              {chart && birth && tab === "lich" && <Lich birth={birth} user={user} onMoNgay={moNgay}
-                onBatNhac={() => { setNgayMo(null); setTab("hom_nay"); setTimeout(() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600); }} />}
+              {chart && birth && tab === "hom_nay" && <Today key={ngayMo ?? "nay"} mo={ngayMo} birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} onLich={() => setTab("lich")}
+                tet={meta?.tet} onTet={() => { setTab("tet"); window.scrollTo({ top: 0 }); }} />}
+              {chart && birth && tab === "lich" && <Lich birth={birth} user={user} onMoNgay={moNgay} onBatNhac={moBatNhac} />}
+              {chart && birth && tab === "tet" && <Tet birth={birth} user={user} onMoNgay={moNgay} onBatNhac={moBatNhac} onBoiCanh={luuBoiCanh} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
               {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}} viecNho={meta?.viec_nho ?? []}
                 hairModes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}

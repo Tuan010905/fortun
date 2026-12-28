@@ -24,7 +24,7 @@ from .ratelimit import limit
 from .db import connect, init_db
 from . import push
 from .auth import current_user, require_user
-from tuvi.chart import Chart, ChartInput
+from tuvi.chart import Chart, ChartInput, nam_sinh_am
 from tuvi.forecast import day_forecast, lifetime_curve, month_forecast, year_forecast
 from tuvi.interpret import full_reading
 from tuvi.combos import Context
@@ -36,7 +36,7 @@ from tuvi.nhac import nhieu_ngay
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
-from tuvi import canluong, halac, tarot, thansohoc
+from tuvi import canluong, halac, tarot, tet, thansohoc
 from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.vannam import ke_nam, van_nam
@@ -94,6 +94,12 @@ class BirthInput(BaseModel):
     def chart(self) -> Chart:
         try:
             return Chart(ChartInput(**self.model_dump(exclude={"context"})))
+        except ValueError as e:
+            raise HTTPException(400, f"Ngày sinh không hợp lệ: {e}") from e
+
+    def nam_am(self) -> int:
+        try:
+            return nam_sinh_am(ChartInput(**self.model_dump(exclude={"context"})))
         except ValueError as e:
             raise HTTPException(400, f"Ngày sinh không hợp lệ: {e}") from e
 
@@ -173,6 +179,13 @@ class TodayReq(BaseModel):
     hour: int | None = Field(None, ge=0, le=23)
 
 
+class XongDatReq(BaseModel):
+    chu: BirthInput | None = None                       # gia chủ có hồ sơ, hoặc chỉ biết năm sinh âm lịch
+    nam: int | None = Field(None, ge=1901, le=2098)
+    nha: list[BirthInput] = Field(default_factory=list, max_length=tet.NHA_TOI_DA)
+    day: date | None = None
+
+
 class NgayNhoReq(BaseModel):
     nho: list[dict] = Field(default_factory=list, max_length=lich.TOI_DA)
 
@@ -187,6 +200,10 @@ class LichReq(NgayNhoReq):
     birth: BirthInput
     year: int = Field(ge=1901, le=2098)
     month: int = Field(ge=1, le=12)
+
+
+class HomNayReq(NgayNhoReq, TodayReq):
+    pass
 
 
 class DoiNgayReq(BaseModel):
@@ -251,7 +268,7 @@ def meta():
             "compat_kinds": {k: v["label"] for k, v in KINDS.items()},
             "purposes": {k: v["label"] for k, v in PURPOSES.items()},
             "viec_nho": VIEC_NHO, "hair_modes": HAIR_MODES,
-            "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year()}
+            "ai_enabled": ai.enabled(), "ai_provider": ai.provider_name(), "current_year": _this_year(), "tet": tet.tom_tat(date.today())}
 
 
 @app.post("/api/chart", dependencies=[Depends(limit("chart", 60))])
@@ -306,14 +323,39 @@ def doi_ngay(req: DoiNgayReq):
 
 
 @app.post("/api/hom-nay", dependencies=[Depends(limit("chart", 60))])
-def hom_nay(req: TodayReq):
-    d = req.day or date.today()
-    if d.year < 1902 or d.year > 2098:
-        raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
+def hom_nay(req: HomNayReq):
+    d = _ngay_xem(req.day)
     c = req.birth.chart()
-    r = today_report(c, d, req.hour, req.birth.user_context())
+    r = today_report(c, d, req.hour, req.birth.user_context(), lich.doc_duoc(req.nho))
     r["than_so"] = thansohoc.hom_nay(c.solar, d)
     return r
+
+
+def _ngay_xem(d: date | None) -> date:
+    d = d or date.today()
+    if not 1902 <= d.year <= 2098:
+        raise HTTPException(400, "Ngày ngoài phạm vi hỗ trợ")
+    return d
+
+
+@app.post("/api/tet", dependencies=[Depends(limit("tet", 60))])
+def lich_tet(req: TodayReq):
+    c, d = req.birth.chart(), _ngay_xem(req.day)
+    try:
+        return tet.ke_hoach(c, d, req.hour, req.birth.user_context())
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.post("/api/xong-dat")
+def xong_dat(req: XongDatReq):
+    if req.chu is None and req.nam is None:
+        raise HTTPException(400, "Ngày tháng không hợp lệ")
+    chu = req.chu.nam_am() if req.chu else req.nam
+    try:
+        return tet.xong_dat(chu, _ngay_xem(req.day), [(x.name, x.nam_am()) for x in req.nha])
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
 
 
 @app.post("/api/cat-toc", dependencies=[Depends(limit("heavy", 30))])
@@ -619,7 +661,10 @@ async def ai_chat(req: ChatReq):
         except ValueError:
             pass
     previous = next((m.content for m in reversed(req.history) if m.role == "user"), "")
-    if "hom_nay" in hoidap.detect(req.message, previous)["he_khac"]:
+    he_khac = hoidap.detect(req.message, previous)["he_khac"]
+    if "tet" in he_khac and c.solar <= date.today():
+        extra["tet"] = tet.cho_ai(c, date.today(), req.birth.user_context())
+    if "hom_nay" in he_khac:
         tr = today_report(c, date.today(), ctx=req.birth.user_context())
         extra["hom_nay"] = {"ngay": f"{tr['weekday']} {tr['date']} (âm lịch {tr['lunar']['text']}, ngày {tr['can_chi']}{', ' + tr['le'] if tr['le'] else ''})",
                             "diem": tr["score"], "xep_loai": tr["rating"], "cung": tr["cung"],

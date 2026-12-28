@@ -180,11 +180,9 @@ def ket_luan(r: dict) -> str:
     return "nen" if r["score"] >= NEN else "duoc"
 
 
-# Hướng xuất hành theo can ngày (lịch vạn niên phổ biến — cần chuyên gia đối chiếu)
+# Hướng Hỷ thần theo can ngày, đã đối chiếu hai nguồn. Không ghi hướng Tài thần vì các bảng đang lưu hành không thống nhất (docs/KIEM_DUYET.md)
 HY_THAN = ["Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam",
            "Đông Bắc", "Tây Bắc", "Tây Nam", "Chính Nam", "Đông Nam"]
-TAI_THAN = ["Đông Nam", "Đông Nam", "Chính Đông", "Chính Đông", "Chính Bắc",
-            "Chính Nam", "Tây Nam", "Tây Nam", "Chính Tây", "Tây Bắc"]
 
 
 class LichRieng:

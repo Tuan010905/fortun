@@ -5,7 +5,7 @@ import { api, Birth, LichNgay, SapToi, TodayReport, User } from "@/lib/api";
 import { BAN_TINH } from "@/lib/engine";
 import { docMa, dsNgayNho, gopHoSo, gopNgayNho, maSaoLuu, NgayNho, useNgayNho } from "@/lib/nha";
 import { dangNhac, suaNgayNho } from "@/lib/nhac";
-import { fmt, iso, noiHomDo, thu } from "@/lib/ngay";
+import { fmt, iso, lienGio, noiHomDo, thu, thuNgan } from "@/lib/ngay";
 import { useDsHoSo } from "./HoSo";
 import NgayNhoForm, { ngayTrong } from "./NgayNhoForm";
 import { Sources } from "./Section";
@@ -40,13 +40,14 @@ function O({ d, dau, nay, chon, onPick }: { d: LichNgay; dau: boolean; nay: stri
 
 function NgayChon({ d, birth, nay, onMoNgay, onGhi }: { d: LichNgay; birth: Birth; nay: string; onMoNgay: (d: string) => void; onGhi: () => void }) {
   const [r, setR] = useState<TodayReport | null>(null);
+  const nho = useNgayNho();
   const homNay = d.date === nay, coVan = d.score !== null;
   useEffect(() => {
     let song = true;
     setR(null);
-    if (coVan) api.today(birth, d.date, homNay ? new Date().getHours() : undefined).then((x) => song && setR(noiHomDo(x, homNay))).catch(() => {});
+    if (coVan) api.today(birth, d.date, homNay ? new Date().getHours() : undefined, nho).then((x) => song && setR(noiHomDo(x, homNay))).catch(() => {});
     return () => { song = false; };
-  }, [birth, d.date, homNay, coVan]);
+  }, [birth, d.date, homNay, coVan, nho]);
   return (
     <div className="grid gap-2 border-t border-line pt-4" aria-live="polite">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -57,7 +58,7 @@ function NgayChon({ d, birth, nay, onMoNgay, onGhi }: { d: LichNgay; birth: Birt
         {[d.hoang_dao ? "Hoàng đạo" : "Hắc đạo", `trực ${d.truc}`, d.kieng, d.xung && "xung tuổi bạn"].filter(Boolean).join(", ")}.</p>
       {(d.le || tuGhi(d).length > 0) && (
         <ul className="grid gap-1">
-          {tuGhi(d).map((x) => <li key={x.id}><b>{x.ten}</b>{x.phu && `, ${x.phu}`}{x.ghi_chu && <span className="block text-sm text-muted">{x.ghi_chu}</span>}</li>)}
+          {tuGhi(d).map((x) => <li key={x.id}><b>{lienGio(x.ten)}</b>{x.phu && `, ${x.phu}`}{x.ghi_chu && <span className="block text-sm text-muted">{x.ghi_chu}</span>}</li>)}
           {d.le && <li className="text-accent font-semibold">{d.le}</li>}
         </ul>
       )}
@@ -101,6 +102,8 @@ function SaoLuu({ bao }: { bao: (s: string) => void }) {
   );
 }
 
+const GON = 6;                    // danh sách dài thì chỉ hiện mấy ngày gần nhất
+
 export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birth; user: User | null; onMoNgay: (d: string) => void; onBatNhac: () => void }) {
   const nho = useNgayNho(), hoSo = useDsHoSo(user);
   const [nay] = useState(() => iso(new Date()));
@@ -112,6 +115,7 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
   const [loi, setLoi] = useState("");
   const [tin, setTin] = useState("");
   const [batNhac, setBatNhac] = useState(true);
+  const [moHet, setMoHet] = useState(false);
   const kho = useRef(new Map<string, LichNgay[]>());
   useEffect(() => setBatNhac(dangNhac()), []);
 
@@ -148,6 +152,7 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
   const amDau = ngay?.[0], amCuoi = ngay?.[ngay.length - 1];
   const sinhNhatThieu = hoSo.filter((p) => !nho.some((x) => x.loai === "sinh_nhat" && x.lich === p.birth.calendar && x.ngay === p.birth.day && x.thang === p.birth.month));
   const tenGoi = (s: string) => { const t = s.trim().split(/\s+/); return (t.length > 2 ? t[t.length - 1] : s).slice(0, 30); };
+  const daQua = (sap ?? []).filter((x) => x.con === null).map((x) => x.id);          // việc làm một lần, ngày đã trôi qua
   const coRam = nho.some((x) => x.lap === "thang" && x.lich === "am" && x.ngay === 15);
 
   const gui = async () => {
@@ -189,8 +194,8 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
             <h4 className="font-serif font-bold text-lg">Đáng nhớ trong tháng</h4>
             {dang.map((d) => (
               <button key={d.date} type="button" className="flex gap-3 text-left text-sm py-1" onClick={() => setChon(d.date)}>
-                <span className="w-[4.6rem] shrink-0 tabular-nums text-muted">{["CN", "T2", "T3", "T4", "T5", "T6", "T7"][new Date(`${d.date}T12:00:00`).getDay()]} {d.date.slice(8)}/{d.date.slice(5, 7)}</span>
-                <span className={tuGhi(d).length ? "font-semibold" : ""}>{dangNho(d).join(", ")}</span>
+                <span className="w-[4.6rem] shrink-0 tabular-nums text-muted">{thuNgan(d.date)} {d.date.slice(8)}/{d.date.slice(5, 7)}</span>
+                <span className={tuGhi(d).length ? "font-semibold" : ""}>{lienGio(dangNho(d).join(", "))}</span>
               </button>
             ))}
           </div>
@@ -214,14 +219,14 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
         {!nho.length && !sua && <p className="text-sm text-muted leading-relaxed">Ghi ngày giỗ, sinh nhật, việc hẹn một lần. ForTun tự đổi từ ngày âm sang ngày dương mỗi năm và nhắc trong thông báo buổi sáng.</p>}
         {sap && sap.length > 0 && (
           <ul className="grid divide-y divide-line">
-            {sap.map((x) => (
+            {(moHet || sap.length <= GON + 2 ? sap : sap.slice(0, GON)).map((x) => (
               <li key={x.id} className={`flex items-start gap-3 py-3 first:pt-0 ${x.date ? "" : "opacity-60"}`}>
                 <div className="w-14 shrink-0 text-center">
                   {x.con === null ? <span className="text-sm">đã qua</span> : x.con < 2 ? <b className="text-accent">{x.con ? "Mai" : "Hôm nay"}</b>
                     : <><b className="block font-serif text-xl leading-none tabular-nums">{x.con}</b><span className="text-xs text-muted">ngày nữa</span></>}
                 </div>
                 <div className="grid gap-0.5 min-w-0 flex-1">
-                  <div><b>{x.ten}</b>{x.phu && <span className="text-muted">, {x.phu}</span>}</div>
+                  <div><b>{lienGio(x.ten)}</b>{x.phu && <span className="text-muted">, {x.phu}</span>}</div>
                   {x.date && <div className="text-sm text-muted">{x.thu}, {fmt(x.date)}<span className="block">{x.am} âm, năm {x.nam_am}</span></div>}
                   {x.ghi_chu && <div className="text-sm">{x.ghi_chu}</div>}
                 </div>
@@ -229,6 +234,12 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
               </li>
             ))}
           </ul>
+        )}
+        {sap && sap.length > GON + 2 && (
+          <button type="button" className="btn-ghost justify-self-start" aria-expanded={moHet} onClick={() => setMoHet(!moHet)}>{moHet ? "Thu gọn" : `Xem cả ${sap.length} ngày`}</button>
+        )}
+        {!sua && daQua.length > 0 && (
+          <button type="button" className="btn-ghost justify-self-start" onClick={() => { if (confirm(`Xóa ${daQua.length} việc đã qua khỏi Lịch?`)) luu(dsNgayNho().filter((y) => !daQua.includes(y.id)), `Đã xóa ${daQua.length} việc đã qua.`); }}>Xóa {daQua.length} việc đã qua</button>
         )}
         {!sua && (sinhNhatThieu.length > 0 || !coRam) && (
           <div className="grid gap-1.5 text-sm">

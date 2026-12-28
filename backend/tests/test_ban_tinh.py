@@ -38,6 +38,8 @@ def test_khop_api():
         ca = [("/api/chart", a), ("/api/year", {"birth": a, "year": 2027}), ("/api/year", {"birth": a, "year": a["year"] - 3}), ("/api/thang", {"birth": a, "year": 2028}), ("/api/thang", {"birth": a, "year": a["year"] - 3}),
               ("/api/days", {"birth": a, "year": 2027, "month": 3, "leap": False}), ("/api/days", {"birth": a, "year": 2027, "month": 3, "leap": True}),
               ("/api/hom-nay", {"birth": a, "day": "2027-02-09", "hour": 9}), ("/api/hom-nay", {"birth": a}),
+              ("/api/hom-nay", {"birth": a, "day": "2027-03-09", "hour": 7, "nho": [{**NHO[0], "ten": " "}, {
+                  "id": "g", "loai": "viec", "ten": "Gặp khách 9h–11h", "lich": "duong", "ngay": 9, "thang": 3, "nam": 2027, "lap": "mot_lan", "nhac": []}]}),
               ("/api/cat-toc", {"birth": a, "mode": "thuong", "start": "2027-01-05", "days": 30}),
               ("/api/hop-doi", {"a": a, "b": b, "kind": "tinh_cam"}), ("/api/hop-doi", {"a": a, "b": b, "kind": "lam_an"}),
               ("/api/chon-ngay", {"births": [a, b], "purpose": "ky_hop_dong", "start": "2027-01-05", "days": 30}),
@@ -46,6 +48,8 @@ def test_khop_api():
               ("/api/ban-do-sao", {"birth": a, "place": {"lat": 10, "lon": 106, "tz": "../etc"}}), ("/api/ban-do-sao", {"birth": a, "place": {}}),
               ("/api/lich", {"birth": a, "year": 2028, "month": 6, "nho": NHO}), ("/api/lich", {"birth": a, "year": a["year"], "month": a["month"]}),
               ("/api/ngay-nho", {"nho": NHO}), ("/api/ngay-nho", {"nho": [{**NHO[0], "ten": " "}]}), ("/api/ngay-nho", {"nho": [{**NHO[1], "ngay": 31}]}),
+              ("/api/tet", {"birth": a, "day": "2027-01-05", "hour": 9}), ("/api/tet", {"birth": a}), ("/api/tet", {"birth": {**a, "year": 2090}}),
+              ("/api/xong-dat", {"chu": a, "nha": [a, b]}), ("/api/xong-dat", {"nam": 1990}), ("/api/xong-dat", {"nam": 2050}), ("/api/xong-dat", {}),
               ("/api/doi-ngay", {"lich": "duong", "ngay": 3, "thang": 8, "nam": 2025}), ("/api/doi-ngay", {"lich": "am", "ngay": 30, "thang": 2, "nam": 2026}),
               ("/api/verify/questions", a), ("/api/verify/score", {"birth": a, "answers": _tra_loi(a, r)}),
               ("/api/rectify", {"birth": a, "buoi": r.choice([None, "sang", "toi"]), "events": [{"year": a["year"] + 20 + i, "kind": k} for i, k in enumerate(r.choice([list(EVENT_KINDS)[:5], ["cuoi_hoi", "khong_co"]]))]})]

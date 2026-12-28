@@ -309,6 +309,8 @@ QUY TẮC BẮT BUỘC
    không khuyên mã cổ phiếu/khoản đầu tư cụ thể. Nếu người hỏi có dấu hiệu khủng hoảng hoặc ý định tự hại: dừng luận,
    khuyên họ liên hệ người thân hoặc gọi 115.
 6. Câu hỏi về sao hạn, thần số học, bản đồ sao, Tarot: dùng đúng mục tương ứng trong gói và nói rõ đó là hệ thống khác Tử Vi.
+   Có «tet» (hỏi xông đất, xuất hành, cúng lễ, mở hàng, việc trước sau Tết): trả lời bằng đúng ngày, giờ, tuổi ghi trong đó, chép nguyên văn,
+   không tự nghĩ ra ngày giờ hay tuổi khác; phần vận năm chỉ nói một câu.
 7. «kinh_dich_ha_lac» là quẻ riêng của người hỏi: dùng MỘT câu ở «Trả lời ngắn» hoặc «Nên làm» để nói cách ứng xử, ghi tên quẻ và hào.
    Không để quẻ lật ngược «ket_luan». Không tự bịa quẻ khác.
 8. Tránh câu ai đọc cũng thấy đúng («cần cố gắng», «hãy cẩn trọng»). Mỗi lời khuyên phải gắn với một căn cứ có tên trong gói.

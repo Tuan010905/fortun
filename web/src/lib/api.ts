@@ -383,6 +383,7 @@ export type Viec = {
   gio: { h: number; chi: string; khung: string; hoang_dao: boolean; qua: boolean; kem: boolean } | null;      // kem: giờ yếu, nhưng là lúc duy nhất làm được việc này
   ngay: ViecNgay | null;       // việc nên chờ: ngày gần nhất hợp hơn
   hon: ViecNgay | null;        // việc làm được hôm nay nhưng trong tuần còn ngày hợp hơn hẳn
+  ghi: boolean;                // đã có trong Lịch của người xem; giờ là giờ họ ghi
   hen: boolean;                // mấy hôm trước đã khuyên chờ việc này tới đúng ngày đang xem
   dinh: boolean; chinh: boolean;      // ngày hợp nhất của đợt; việc chính (không phải dọn nhà, học thêm)
 };
@@ -404,7 +405,7 @@ export type TodayReport = {
   mang: { key: string; ten: string; score: number; rating: string; sao: string[] }[];
   do: string[]; avoid: string[];
   cung: string | null; pos: number | null;
-  lich: { than: string; hoang_dao: boolean; truc: string; tam_nuong: boolean; nguyet_ky: boolean; hy_than: string; tai_than: string };
+  lich: { than: string; hoang_dao: boolean; truc: string; tam_nuong: boolean; nguyet_ky: boolean; hy_than: string };
   hours: { chi: string; khung: string; than: string; now: boolean }[];
   month: { label: string; score: number; rating: string; chot: string } | null;
   week: { date: string; weekday: string; lunar: string; score: number; rating: string }[];
@@ -432,6 +433,29 @@ export type Meta = {
   viec_nho: string[];
   hair_modes: Record<string, string>;
   current_year: number;
+  tet: TetGon;
+};
+
+// ---------------- Tết ----------------
+export type TetGon = { nam: number; ten: string; mung_mot: string; con: number; hien: boolean };
+export type TetViec = {
+  key: string; doan: "truoc" | "tet" | "gieng"; ten: string; date: string; thu: string; am: string; khung: string | null; lam: string; vi: string;
+  khac: string | null; luu_y: string | null; ghi: string | null;
+  tom?: string; dong?: { khung: string; ten: string; them: string; de_y: boolean }[];         // ba ngày Tết: câu tóm và từng khung giờ
+  quen?: { ngay: string; ngan: string; diem: number; ket: "cho" | "duoc"; vi: string }[];     // những ngày hay mở hàng
+};
+export type TetPlan = {
+  tet: TetGon & { menh: string; chi: string; mung_mot_thu: string; giao_thua: { date: string; thu: string; chap: number }; nghi: { tu: string; den: string; so: number; chinh_thuc: boolean } };
+  ghi: string | null; viec: TetViec[]; kieng: { ten: string; lam: string }[]; thieu_viec: boolean;
+};
+export type XongTuoi = {
+  nam: number; ten: string; menh: string; tuoi: number; muc: string; diem: number; sinh_chu: boolean; tranh: string[];
+  ly_do: { text: string; tone: number; chu: boolean }[];
+};
+export type XongDat = {
+  chu: { nam: number; ten: string; menh: string; tuoi: number; ban_than: string[] }; nam: { nam: number; ten: string; menh: string };
+  bang: XongTuoi[]; goi_y: Record<"rat_hop" | "hop" | "duoc", number[]>; tranh: { chi: string; vi: string[]; nam: number[] }[];
+  nha: (XongTuoi & { ho_ten: string })[]; muc: Record<string, string>; gio: string[]; mung_mot: string; mung_mot_thu: string;
 };
 
 async function send<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -525,11 +549,15 @@ export const api = {
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),
   /** hour: giờ hiện tại, chỉ truyền khi xem đúng hôm nay để không gợi ý giờ đã qua */
-  today: (birth: Birth, day: string, hour?: number) => post<TodayReport>("/api/hom-nay", { birth, day, hour }),
+  /** nho: các mục trong Lịch, để việc gợi ý không rơi vào giờ đã bận */
+  today: (birth: Birth, day: string, hour: number | undefined, nho: NgayNho[]) => post<TodayReport>("/api/hom-nay", { birth, day, hour, nho }),
   lich: (birth: Birth, year: number, month: number, nho: NgayNho[]) => post<{ ngay: LichNgay[] }>("/api/lich", { birth, year, month, nho }),
   ngayNho: (nho: NgayNho[]) => post<{ sap_toi: SapToi[] }>("/api/ngay-nho", { nho }),
   doiNgay: (lich: "duong" | "am", ngay: number, thang: number, nam: number, nhuan = false) =>
     post<{ date: string; thu: string; nam_am: string; am: { ngay: number; thang: number; nam: number; nhuan: boolean } }>("/api/doi-ngay", { lich, ngay, thang, nam, nhuan }),
+  tet: (birth: Birth, day: string, hour: number) => post<TetPlan>("/api/tet", { birth, day, hour }),
+  /** chu: hồ sơ của gia chủ, hoặc năm sinh âm lịch */
+  xongDat: (chu: Birth | number, nha: Birth[], day: string) => post<XongDat>("/api/xong-dat", { ...(typeof chu === "number" ? { nam: chu } : { chu }), nha, day }),
   haircut: (birth: Birth, mode: string, start: string, days: number) =>
     post<HaircutResult>("/api/cat-toc", { birth, mode, start, days }),
   tarotCards: () => send<{ cards: TarotCard[]; spreads: Record<string, TarotSpread>; nguon: Record<string, string> }>("GET", "/api/tarot/cards"),

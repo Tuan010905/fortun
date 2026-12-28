@@ -8,7 +8,9 @@ from tuvi import lich
 from tuvi.chart import Chart, ChartInput
 from tuvi.lunar import solar_to_lunar
 from tuvi.nhac import DAI, DAI_TIEU_DE, nhieu_ngay
+from tuvi.combos import Context
 from tuvi.today import today_report
+from tuvi.viecngay import GIO_THUC, gio_da_ghi
 
 D = date.fromisoformat
 
@@ -174,3 +176,71 @@ def test_ten_go_kem_chu_gio():
     assert ten("sinh_nhat", "Sinh nhật mẹ") == ten("sinh_nhat", "mẹ") == "Sinh nhật mẹ" and ten("ky_niem", "Giỗ Tổ") == "Giỗ Tổ"
     with pytest.raises(ValueError):
         lich.doc([{"id": "a", "loai": "gio", "ten": "Giỗ ", "lich": "am", "ngay": 15, "thang": 7, "lap": "nam", "nhac": []}])
+
+
+# ---------------- Việc tự ghi có kèm giờ ----------------
+@pytest.mark.parametrize("ten, gio", [
+    ("Cúng hóa vàng 9h–11h", [5]), ("Cúng giao thừa 23h–1h", [12]), ("Xuất hành 5h–7h, Tây Nam", [3]), ("Cúng rằm 11h–13h hoặc 19h–21h", [6, 10]),
+    ("Họp 14h-17h", [7, 8]), ("Họp 14h - 17h30", [7, 8, 9]), ("Khám răng 8h30", [4]), ("Đón con 15:30", [8]), ("Ăn cưới 7h tối", [10]),
+    ("Trực 24h", []), ("Mua 2 hộp bánh", []), ("Gặp anh Ký", []), ("Nộp 12 bộ hồ sơ", []),
+])
+def test_doc_gio_da_ghi(ten, gio):
+    assert gio_da_ghi(ten) == gio
+
+
+GHI = {"gap_go": "Gặp khách", "ky_hop_dong": "Ký hợp đồng", "thu_tien": "Thu tiền hàng", "chi_tien": "Mua xe", "gap_sep": "Gặp sếp", "don_nha": "Dọn nhà",
+       "xuat_hanh": "Đi xa", "hoc_tap": "Học lái xe", "khai_truong": "Khai trương quán", "phong_van": "Phỏng vấn"}
+
+
+def viec(ten, d, nhac=(0,)):
+    return nho(id=ten, loai="viec", ten=ten, lich="duong", ngay=d.day, thang=d.month, nam=d.year, lap="mot_lan", nhac=list(nhac))
+
+
+def test_viec_da_ghi_giu_dung_gio():
+    """Hôm nay theo giờ người dùng ghi, việc khác tránh giờ ấy ra, và lời nhắc không gợi ý lại việc đã ghi."""
+    r, dem = random.Random(11), 0
+    for _ in range(14):
+        c = Chart(ChartInput("Trần An", r.choice(["nam", "nu"]), r.randint(1965, 2000), r.randint(1, 12), r.randint(1, 28), hour=r.randint(0, 23)))
+        ctx = Context.from_dict({"cong_viec": r.choice(["nhan_vien", "kinh_doanh", "tu_do"]), "hon_nhan": r.choice(["doc_than", "da_ket_hon"])})
+        for i in range(0, 40, 4):
+            d = D("2027-03-01") + timedelta(days=i)
+            nen = today_report(c, d, 7, ctx)["viec"]["nen"]
+            if not (nen := [x for x in nen if x["key"] in GHI]):
+                continue
+            x, h = r.choice(nen), r.choice([4, 5, 7, 8, 9])
+            n = [viec(f"{GHI[x['key']]} {2 * h - 1}h–{2 * h + 1}h", d), viec("Họp phụ huynh 19h–21h", d)]
+            rep = today_report(c, d, 7, ctx, n)
+            sau = {y["key"]: y for y in rep["viec"]["nen"]}
+            assert sau[x["key"]]["ghi"] and sau[x["key"]]["gio"]["h"] == h, (d, n[0].ten)
+            assert not any(y["gio"] and y["gio"]["h"] in (h, 10) for k, y in sau.items() if k != x["key"]), (d, n[0].ten, sau)
+            assert not rep["viec"]["can_than"] or rep["viec"]["can_than"]["khung"] not in (f"{2 * h - 1}h–{2 * h + 1}h", "19h–21h")
+            gio = {g["khung"]: g["viec"] for g in rep["gio"]}
+            assert GHI[x["key"]] in gio[f"{2 * h - 1}h–{2 * h + 1}h"] and x["goi"] not in gio[f"{2 * h - 1}h–{2 * h + 1}h"] and "Họp phụ huynh" in gio["19h–21h"]
+            tin = nhieu_ngay(c, d, 1, ctx, 7, n)[d.isoformat()]
+            assert n[0].ten in tin["title"] + tin["body"] and x["goi"] not in tin["title"] + tin["body"].split("Nên chờ")[0], (d, tin)
+            dem += 1
+    assert dem > 60 and set(GIO_THUC) >= {4, 5, 7, 8, 9}
+
+
+def test_ghi_them_viec_thi_tinh_lai_dung_ngay():
+    """Bớt hay thêm một việc có giờ: chỉ tính lại vài hôm trước đó, và kết quả phải y như tính lại từ đầu."""
+    r, tu = random.Random(5), D("2027-01-20")
+    for _ in range(8):
+        c = Chart(ChartInput("Lan", r.choice(["nam", "nu"]), r.randint(1965, 2000), r.randint(1, 12), r.randint(1, 28), hour=r.randint(0, 23)))
+        ds = [viec(f"{r.choice([*GHI.values()])} {2 * (h := r.randint(4, 9)) - 1}h–{2 * h + 1}h", tu + timedelta(days=r.randint(0, 70)), r.choice([(), (0,), (0, 1)])) for _ in range(6)]
+        cu, moi = ds[:-1], ds[r.randint(0, 2):]
+        doi = nhieu_ngay(c, tu, 40, nho=moi, nho_cu=cu)
+        assert {**nhieu_ngay(c, tu, 40, nho=cu), **doi} == nhieu_ngay(c, tu, 40, nho=moi)
+
+
+def test_muc_hong_khong_lam_hong_hom_nay():
+    tot = {"id": "x", "loai": "viec", "ten": "Gặp khách 9h", "lich": "duong", "ngay": 1, "thang": 3, "nam": 2027, "lap": "mot_lan"}
+    assert [n.ten for n in lich.doc_duoc([{**tot, "ten": " "}, None, tot, {**tot, "ngay": 40}])] == ["Gặp khách 9h"] and lich.doc_duoc(None) == lich.doc_duoc("x") == []
+
+
+def test_cung_ngay_thi_xep_theo_gio():
+    d = D("2027-02-05")
+    n = [viec("Cúng giao thừa 23h–1h", d), viec("Biếu quà", d), viec("Về quê 5h–7h", d)]
+    dung = ["Biếu quà", "Về quê 5h–7h", "Cúng giao thừa 23h–1h"]
+    assert [x["ten"] for x in lich.sap_toi(n, D("2027-02-01"))] == dung == lich.bang_nhac(n, d, 1)[d]["nay"]
+    assert [x["ten"] for x in next(x for x in lich.thang_lich(A, 2027, 2, n) if x["date"] == "2027-02-05")["nho"]] == dung
