@@ -30,7 +30,7 @@ function HoiNhanh({ hoi, ctx, onBoiCanh }: { hoi: NonNullable<TodayReport["hoi"]
   return (
     <div className="grid gap-2 bg-surface-2 p-3.5 text-sm">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-semibold">{HOI[hoi].cau}</span>
+        <h4 className="font-semibold">{HOI[hoi].cau}</h4>
         <button type="button" className="text-xs text-muted underline underline-offset-2 shrink-0" onClick={() => setAn(true)}>Để sau</button>
       </div>
       <Chips options={HOI[hoi].chon} value={null} onChange={(v) => v && onBoiCanh({ ...ctx, [hoi]: v })} />
@@ -196,10 +196,10 @@ export default function Today({
   return (
     <div className="grid gap-4">
       <div id="ngay" className="card p-5 grid gap-4 scroll-mt-20">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="dau-the">
           <div>
             <div className="text-xs text-muted">{isToday ? "Hôm nay của bạn" : "Xem ngày"}</div>
-            <h3 className="font-serif text-xl font-bold">{r.weekday}, {fmt(r.date)}</h3>
+            <h3>{r.weekday}, {fmt(r.date)}</h3>
             <div className="text-sm text-muted">Âm lịch {r.lunar.text} · ngày {r.can_chi}{r.le && <span className="text-accent font-semibold"> · {r.le}</span>}</div>
           </div>
           <div className="flex gap-1.5">
@@ -242,7 +242,7 @@ export default function Today({
       ]} />
 
       <section className="card p-5 grid gap-5" aria-labelledby="viec">
-        <h3 id="viec" className="font-serif text-xl font-bold">{isToday ? "Việc hôm nay" : `Việc ngày ${fmt(r.date).slice(0, 5)}`}</h3>
+        <h3 id="viec" className="dau-the">{isToday ? "Việc hôm nay" : `Việc ngày ${fmt(r.date).slice(0, 5)}`}</h3>
         {r.hoi && onBoiCanh && <HoiNhanh key={r.hoi} hoi={r.hoi} ctx={birth.context ?? {}} onBoiCanh={onBoiCanh} />}
         {viec.nen.length > 0 && (
           <div className="grid gap-3">
@@ -267,7 +267,7 @@ export default function Today({
           </div>
         )}
         <div className="text-sm grid gap-1.5 border-t border-line pt-4">
-          {viec.duoc.length > 0 && <p><b>Bình thường, lúc nào tiện thì làm:</b> {viec.duoc.join("; ")}.</p>}
+          {viec.duoc.length > 0 && <p><b className="text-tieude">Bình thường, lúc nào tiện thì làm:</b> {viec.duoc.join("; ")}.</p>}
           {viec.kem.length > 0 && <p><b>{viec.cho.length ? "Cũng kém hợp:" : "Kém hợp:"}</b> {viec.kem.join("; ")}.</p>}
           <p className="text-muted">Việc có hạn chót, đã hẹn hoặc liên quan sức khỏe thì cứ làm đúng hạn. Đây là gợi ý theo lá số và lịch cổ, không phải lời khuyên tài chính hay y tế.</p>
         </div>
@@ -275,7 +275,7 @@ export default function Today({
 
       {r.gio.length > 0 && (
         <section className="card p-5 grid gap-3" aria-labelledby="gio">
-          <h3 id="gio" className="font-serif text-xl font-bold">Giờ nào làm gì</h3>
+          <h3 id="gio" className="dau-the">Giờ nào làm gì</h3>
           <ol>
             {r.gio.map((g) => (
               <li key={g.chi} aria-current={g.now ? "time" : undefined}
@@ -296,7 +296,7 @@ export default function Today({
       )}
 
       <section className="card p-5 grid gap-4" aria-labelledby="visao">
-        <h3 id="visao" className="font-serif text-xl font-bold">Vì sao</h3>
+        <h3 id="visao" className="dau-the">Vì sao</h3>
         <div className="grid sm:grid-cols-[auto_1fr] gap-5 items-center">
           <ScoreDial score={r.score} label={r.rating} caption="Vận riêng theo lá số" />
           <div className="grid gap-2">
@@ -337,7 +337,7 @@ export default function Today({
 
         {r.mang.length > 0 && (
           <div className="grid gap-2" aria-label="Từng mảng hôm nay">
-            <div className="font-semibold text-sm">Từng mảng {isToday ? "hôm nay" : "trong ngày"}</div>
+            <h4 className="font-serif font-bold text-lg leading-snug">Từng mảng {isToday ? "hôm nay" : "trong ngày"}</h4>
             {r.mang.map((x) => (
               <div key={x.key} className="grid grid-cols-[7.5rem_1fr_2rem] sm:grid-cols-[10rem_1fr_2rem] gap-x-3 items-center text-sm">
                 <span>{x.ten}</span>
@@ -354,14 +354,15 @@ export default function Today({
         <ScoreNote />
       </section>
 
-      <section className="card p-5 grid gap-3" aria-label="Xem thêm về ngày này">
+      <section className="card p-5 grid gap-3" aria-labelledby="them">
+        <h3 id="them" className="dau-the">Xem thêm về ngày này</h3>
         {r.than_so && (
           <div className="text-sm rounded-lg p-2.5 border border-line">
-            <b>Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân số {r.than_so.nam}: {thuongDau(r.than_so.nam_ten)}.
+            <b className="text-tieude">Thần số học:</b> ngày cá nhân số <b>{r.than_so.ngay}</b> — {r.than_so.ngay_y}; năm cá nhân số {r.than_so.nam}: {thuongDau(r.than_so.nam_ten)}.
           </div>
         )}
         <div className={`text-sm rounded-lg p-2.5 border ${r.cat_toc.avoid ? "border-bad bg-bad-soft" : r.cat_toc.score >= 62 ? "border-good bg-good-soft" : "border-line"}`}>
-          <b>Cắt tóc {isToday ? "hôm nay" : "ngày này"}:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
+          <b className="text-tieude">Cắt tóc {isToday ? "hôm nay" : "ngày này"}:</b> {r.cat_toc.avoid ? "nên tránh" : r.cat_toc.score >= 62 ? "ngày đẹp" : "bình thường"} ({r.cat_toc.score}) — <RichText text={r.cat_toc.reason} />
         </div>
 
         <div className="grid sm:grid-cols-3 gap-2 text-sm">
@@ -388,7 +389,7 @@ export default function Today({
       {isToday && <Reminder birth={birth} />}
 
       <div className="card p-5 grid gap-3">
-        <h3 className="font-serif font-bold">7 ngày tới</h3>
+        <h3 className="dau-the">7 ngày tới</h3>
         <div className="grid grid-cols-7 gap-1.5">
           {r.week.map((w) => (
             <button key={w.date} type="button" onClick={() => setDay(w.date)}
@@ -404,7 +405,7 @@ export default function Today({
         </p>
         {r.tuan_viec.length > 0 && (
           <div className="grid gap-1 border-t border-line pt-3">
-            <h4 className="font-semibold">Ngày hợp nhất cho từng việc</h4>
+            <h4 className="font-serif font-bold text-lg leading-snug">Ngày hợp nhất cho từng việc</h4>
             <ul>
               {r.tuan_viec.map((x) => (
                 <li key={x.key} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2 border-t border-line first:border-t-0">

@@ -71,13 +71,13 @@ export default function NarrativeSections({ sections, onHighlight, cung = "" }: 
     <div className="grid gap-4">
       {chot && (
         <section className="border-y py-4 px-4 grid gap-3 border-line" style={{ background: "var(--gold-soft)" }}>
-          <h3 className="font-serif font-bold text-lg">{chot.title}</h3>
+          <h3 className="font-serif font-bold text-xl">{chot.title}</h3>
           {chot.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={chot.key} />)}
         </section>
       )}
       {chot && rieng && (
         <section className="grid gap-2">
-          <h3 className="font-serif font-bold">{rieng.title}</h3>
+          <h3 className="font-serif font-bold text-lg">{rieng.title}</h3>
           {rieng.paragraphs.map((p, i) => <Paragraph key={i} p={p} onHighlight={onHighlight} cung={cung} section={rieng.key} />)}
         </section>
       )}
@@ -90,7 +90,7 @@ export default function NarrativeSections({ sections, onHighlight, cung = "" }: 
         <section key={s.key} className="grid gap-2">
           <button type="button" className="flex items-center justify-between text-left"
             onClick={() => setCollapsed((c) => ({ ...c, [s.key]: !c[s.key] }))}>
-            <h3 className="font-serif font-bold">{s.title}</h3>
+            <h3 className="font-serif font-bold text-lg">{s.title}</h3>
             <span className="text-muted text-xs">{collapsed[s.key] ? "Mở ▾" : "Thu ▴"}</span>
           </button>
           {!collapsed[s.key] && (

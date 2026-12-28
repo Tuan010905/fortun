@@ -113,11 +113,11 @@ export default function BirthForm({
       }}
     >
       {!compact && (
-        <div>
-          <h3 className="font-serif font-bold text-xl">{tieuDe}</h3>
-          <p className="text-xs text-muted mt-1">Dùng chung cho cả bốn hệ thống{BAN_TINH && ", chỉ lưu trên máy bạn"}. Giờ sinh càng chính xác, kết quả càng đúng —
+        <>
+          <h3 className="dau-the">{tieuDe}</h3>
+          <p className="text-sm text-muted">Dùng chung cho cả bốn hệ thống{BAN_TINH && ", chỉ lưu trên máy bạn"}. Giờ sinh càng chính xác, kết quả càng đúng —
             chưa chắc giờ thì dùng Tử Vi › Kiểm chứng để định giờ sau.</p>
-        </div>
+        </>
       )}
       {dau}
       <div className="grid sm:grid-cols-[1fr_auto] gap-3">

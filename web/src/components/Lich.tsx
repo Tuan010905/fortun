@@ -161,17 +161,15 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
   return (
     <div className="grid gap-4">
       <section className="card p-4 sm:p-5 grid gap-4" aria-label="Lịch tháng">
-        <div className="grid gap-1">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-serif text-xl font-bold whitespace-nowrap">Tháng {th}/{nam}</h3>
+        <div className="dau-the">
+            <h3 className="whitespace-nowrap">Tháng {th}/{nam}</h3>
             <div className="flex gap-1.5">
               <button type="button" className="btn-ghost" aria-label="Tháng trước" onClick={() => doi(-1)}>‹</button>
               {thang !== nay.slice(0, 7) && <button type="button" className="btn-ghost whitespace-nowrap" onClick={() => { setThang(nay.slice(0, 7)); setChon(nay); }}>Tháng này</button>}
               <button type="button" className="btn-ghost" aria-label="Tháng sau" onClick={() => doi(1)}>›</button>
             </div>
-          </div>
-          <p className="text-sm text-muted">{amDau && amCuoi && !cu ? `Âm lịch: ${thangAm(amDau, amCuoi)}` : "Đang tính…"}</p>
         </div>
+        <p className="text-sm text-muted">{amDau && amCuoi && !cu ? `Âm lịch: ${thangAm(amDau, amCuoi)}` : "Đang tính…"}</p>
         {loi && <p role="alert" className="text-sm text-bad">{loi}</p>}
         {ngay && (
           <div className={`grid grid-cols-7 gap-1 text-center ${cu ? "opacity-50" : ""}`}>
@@ -188,7 +186,7 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
         {o && !cu && <NgayChon d={o} birth={birth} nay={nay} onMoNgay={onMoNgay} onGhi={() => ghiVao(o.date)} />}
         {dang.length > 0 && !cu && (
           <div className="grid gap-1 border-t border-line pt-4">
-            <h4 className="font-semibold">Đáng nhớ trong tháng</h4>
+            <h4 className="font-serif font-bold text-lg">Đáng nhớ trong tháng</h4>
             {dang.map((d) => (
               <button key={d.date} type="button" className="flex gap-3 text-left text-sm py-1" onClick={() => setChon(d.date)}>
                 <span className="w-[4.6rem] shrink-0 tabular-nums text-muted">{["CN", "T2", "T3", "T4", "T5", "T6", "T7"][new Date(`${d.date}T12:00:00`).getDay()]} {d.date.slice(8)}/{d.date.slice(5, 7)}</span>
@@ -200,8 +198,8 @@ export default function Lich({ birth, user, onMoNgay, onBatNhac }: { birth: Birt
       </section>
 
       <section className="card p-4 sm:p-5 grid gap-4" aria-labelledby="ngay-nho">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 id="ngay-nho" className="font-serif text-xl font-bold">Ngày cần nhớ</h3>
+        <div className="dau-the">
+          <h3 id="ngay-nho">Ngày cần nhớ</h3>
           {!sua && <div className="flex gap-1.5">
             {!!sap?.some((x) => x.date) && <button type="button" className="btn-ghost" onClick={gui}>Gửi người nhà</button>}
             <button type="button" className="btn" onClick={() => them(ngayTrong())}>Thêm ngày</button>

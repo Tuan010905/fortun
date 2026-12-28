@@ -83,13 +83,11 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
   return (
     <div className="grid gap-4">
       <div className="card p-5 grid gap-4">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Chọn ngày tốt theo lá số riêng</h3>
-          <p className="text-sm text-muted">
-            Kết hợp lịch truyền thống (Hoàng đạo, 12 Trực, Tam Nương, Nguyệt Kỵ) với lá số của bạn (xung/hợp tuổi, vận
-            ngày rơi vào cung nào, Tứ Hóa theo can ngày) — không phải lịch chung cho tất cả mọi người.
-          </p>
-        </div>
+        <h3 className="dau-the">Chọn ngày tốt theo lá số riêng</h3>
+        <p className="text-sm text-muted">
+          Kết hợp lịch truyền thống (Hoàng đạo, 12 Trực, Tam Nương, Nguyệt Kỵ) với lá số của bạn (xung/hợp tuổi, vận
+          ngày rơi vào cung nào, Tứ Hóa theo can ngày) — không phải lịch chung cho tất cả mọi người.
+        </p>
         {tre && <p className="text-sm">{birth.name || "Hồ sơ này"} chưa đủ 18 tuổi nên chỉ có những việc của trẻ. Cưới hỏi, ký kết, nhà cửa thì bấm «Đổi» ở đầu trang để xem bằng hồ sơ người lớn.</p>}
         <div className="grid sm:grid-cols-3 gap-3 text-sm">
           <label className="grid gap-1">
@@ -142,7 +140,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
             { label: "Kém hợp", value: String(res.days.filter((d) => d.tag === "tranh").length), note: "xung tuổi, Tam Nương hoặc dưới 40 điểm" },
           ]} />
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold text-lg">{res.top[0] && res.top[0].score < NEN ? "Ngày khá nhất" : "Ngày tốt nhất"} cho việc {res.purpose.toLowerCase()}</h3>
+            <h3 className="dau-the">{res.top[0] && res.top[0].score < NEN ? "Ngày khá nhất" : "Ngày tốt nhất"} cho việc {res.purpose.toLowerCase()}</h3>
             {res.top[0] && res.top[0].score < NEN && (
               <p className="text-sm">Trong khoảng này không có ngày nào thật hợp (từ {NEN} điểm). Nếu không gấp, hãy mở rộng khoảng thời gian; nếu gấp thì chọn ngày dưới đây.</p>
             )}
@@ -153,7 +151,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
             {res.top.map((d, i) => (
               <div key={d.date} className={`rounded-lg border p-3 grid gap-2 ${d.score >= NEN ? "border-good bg-good-soft" : "border-line"}`}>
                 <div className="grid grid-cols-[1fr_auto] gap-3 items-start">
-                  <div className="font-semibold">
+                  <div className="font-semibold text-tieude">
                     {i + 1}. {d.weekday}, {fmt(d.date)} <span className="font-normal text-muted">(âm lịch {d.lunar} · {d.can_chi}{d.le ? ` · ${d.le}` : ""})</span>
                   </div>
                   <span className="text-right leading-tight">
@@ -164,7 +162,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
                 </div>
                 {d.luu_y && <p className="text-sm">{d.luu_y}</p>}
                 <Reasons d={d} />
-                {d.gio && <p className="text-sm"><b>Giờ hợp nhất với bạn:</b> <span className="tabular-nums">{d.gio}</span></p>}
+                {d.gio && <p className="text-sm"><b className="text-tieude">Giờ hợp nhất với bạn:</b> <span className="tabular-nums">{d.gio}</span></p>}
                 {gioKhac(d).length > 0 ? (
                   <p className="text-sm">
                     <b>{d.gio ? "Giờ hoàng đạo khác làm được việc này:" : "Giờ hoàng đạo làm được việc này, không xung tuổi:"}</b>{" "}
@@ -177,7 +175,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
           </div>
 
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold">Toàn bộ các ngày</h3>
+            <h3 className="dau-the">Toàn bộ các ngày</h3>
             <p className="text-xs text-muted">Xanh: ngày tốt{res.top.some((d) => d.score < NEN) ? " · Viền nâu: khá nhất trong khoảng này" : ""} · Đỏ: kém hợp (xung tuổi, Tam Nương hoặc dưới 40 điểm){res.days.some((d) => d.vuong) ? " · Mờ: ngày nghỉ, ngày Tết khó làm việc này" : ""} · Bấm vào ngày để xem lý do.</p>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
               {res.days.map((d) => (
@@ -192,7 +190,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
             </div>
             {sel && (
               <div className="rounded-lg border border-line p-3 grid gap-2">
-                <div className="font-semibold">
+                <div className="font-semibold text-tieude">
                   {sel.weekday}, {fmt(sel.date)} — âm lịch {sel.lunar}, ngày {sel.can_chi} · {sel.than} · Trực {sel.truc} · hợp việc {sel.score}{sel.van_rieng !== null ? ` · vận riêng ${sel.van_rieng}` : ""}
                 </div>
                 {(sel.vuong || sel.le) && <p className="text-sm">{sel.vuong ?? sel.le}.{!sel.vuong && sel.luu_y ? ` ${sel.luu_y}` : ""}</p>}

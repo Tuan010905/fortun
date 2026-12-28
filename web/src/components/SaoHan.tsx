@@ -24,7 +24,7 @@ export default function SaoHan({ d: data }: { d: SaoHanData | SaoHanChuaSinh }) 
   if (data.chua_sinh) {
     return (
       <div className="card p-5 grid gap-1">
-        <h3 className="font-serif font-bold text-lg">Sao hạn năm {data.year} ({data.can_chi})</h3>
+        <h3 className="dau-the">Sao hạn năm {data.year} ({data.can_chi})</h3>
         <p className="text-sm text-muted">{data.thong_bao}</p>
       </div>
     );
@@ -34,14 +34,14 @@ export default function SaoHan({ d: data }: { d: SaoHanData | SaoHanChuaSinh }) 
   const s = d.sao;
   return (
     <div className="card p-5 grid gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-serif font-bold text-lg">Sao hạn năm {d.year} ({d.can_chi}) · {d.tuoi} tuổi mụ</h3>
+      <div className="dau-the">
+        <h3>Sao hạn năm {d.year} ({d.can_chi}) · {d.tuoi} tuổi mụ</h3>
         <span className="text-sm font-semibold rounded-full px-3 py-0.5 border"
           style={{ color: LEVEL_TONE[d.tong.level], borderColor: LEVEL_TONE[d.tong.level] }}>
           {d.tong.label}
         </span>
       </div>
-      <p className="text-xs text-muted -mt-2">
+      <p className="text-xs text-muted">
         Theo lịch dân gian (Cửu Diệu, 8 hạn, Tam Tai, Kim Lâu, Hoang Ốc){d.tong.why.length ? ` — năm này có: ${d.tong.why.join(", ")}` : ""}.
       </p>
 
@@ -82,12 +82,12 @@ export default function SaoHan({ d: data }: { d: SaoHanData | SaoHanChuaSinh }) 
       </div>
 
       <div className="rounded-lg bg-gold-soft p-3 text-sm grid gap-1.5">
-        <div className="font-semibold">Nên làm gì</div>
+        <h4 className="font-serif font-bold text-base">Nên làm gì</h4>
         {d.loi_khuyen.map((t, i) => <div key={i}>• {t}</div>)}
       </div>
 
       <div className="rounded-lg border border-gold p-3 text-sm leading-relaxed">
-        <div className="font-semibold mb-1">Đối chiếu với lá số riêng của bạn</div>
+        <h4 className="font-serif font-bold text-base mb-1">Đối chiếu với lá số riêng của bạn</h4>
         <p>{d.doi_chieu.mo_dau}</p>
         {d.doi_chieu.dong.length > 0 && (
           <ul className="grid gap-1.5 my-2">

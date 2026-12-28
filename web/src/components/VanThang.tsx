@@ -84,15 +84,15 @@ function ChiTiet({ m, year, birth, nay }: { m: ThangChiTiet; year: number; birth
   return (
     <>
       <section className="card p-5 sm:p-6 grid sm:grid-cols-[auto_1fr] gap-5 sm:gap-7 items-center">
+        <div className="dau-the sm:col-span-2">
+          <h3 className="to">{m.label} <span className="text-muted font-normal text-lg">{m.can_chi}</span></h3>
+          <p className="text-sm text-muted">{dm(m.solar_start)} đến {dm(m.solar_end)}/{m.solar_end.slice(0, 4)}{dangO(m, nay) ? " · tháng này" : ""}</p>
+        </div>
         <ScoreDial score={m.score} label={m.rating} />
         <div className="grid gap-2.5">
-          <div>
-            <h3 className="font-serif font-bold text-2xl">{m.label} <span className="text-muted font-normal text-lg">{m.can_chi}</span></h3>
-            <p className="text-sm text-muted">{dm(m.solar_start)} đến {dm(m.solar_end)}/{m.solar_end.slice(0, 4)}{dangO(m, nay) ? " · tháng này" : ""}</p>
-          </div>
           <p className="leading-relaxed font-semibold">{m.chot}</p>
           <p className="leading-relaxed">{m.chu_de} {m.dung}.</p>
-          {m.cach && <p className="leading-relaxed text-sm"><b>Cách làm hợp nhất:</b> {m.cach[0].toLowerCase() + m.cach.slice(1)} <span className="text-muted">({m.chinh_tinh.join(", ")}{m.muon ? ", mượn từ cung đối diện" : ""})</span>.</p>}
+          {m.cach && <p className="leading-relaxed text-sm"><b className="text-tieude">Cách làm hợp nhất:</b> {m.cach[0].toLowerCase() + m.cach.slice(1)} <span className="text-muted">({m.chinh_tinh.join(", ")}{m.muon ? ", mượn từ cung đối diện" : ""})</span>.</p>}
         </div>
       </section>
 
@@ -100,14 +100,15 @@ function ChiTiet({ m, year, birth, nay }: { m: ThangChiTiet; year: number; birth
         <section className="grid gap-2" aria-label="Điểm cần để ý">
           {m.nong.map((n) => (
             <div key={n.ten + n.pos} className="border-l-2 pl-4 py-1" style={{ borderColor: n.tone > 0 ? "var(--good)" : n.tone < 0 ? "var(--bad)" : "var(--gold)" }}>
-              <div className="font-semibold">{n.ten}</div>
+              <div className="font-semibold text-tieude">{n.ten}</div>
               <p className="text-sm leading-relaxed">{n.text}</p>
             </div>
           ))}
         </section>
       )}
 
-      <section className="card px-5 sm:px-6 py-2" aria-label="Từng mảng">
+      <section className="card p-5 sm:p-6 !pb-2">
+        <h3 className="dau-the">Từng mảng trong tháng</h3>
         {m.mang.map((x, i) => (
           <div key={x.key} className={`grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-2 py-4 ${i ? "border-t border-line" : ""}`}>
             <div className="flex sm:grid items-baseline sm:content-start justify-between gap-1">
@@ -126,12 +127,12 @@ function ChiTiet({ m, year, birth, nay }: { m: ThangChiTiet; year: number; birth
       </section>
 
       <section className="card p-5 sm:p-6 grid gap-4">
-        <h3 className="font-serif font-bold text-lg">Ngày trong tháng</h3>
+        <h3 className="dau-the">Ngày trong tháng</h3>
         {err ? <p className="text-sm text-bad">{err}</p> : days?.length ? <CacNgay days={days} nay={nay} /> : <p className="text-sm text-muted">Đang tính…</p>}
       </section>
 
       <section className="card p-5 sm:p-6 grid gap-2 text-sm">
-        <h3 className="font-serif font-bold text-lg">Kết quả này chắc tới đâu</h3>
+        <h3 className="dau-the">Kết quả này chắc tới đâu</h3>
         <p className="leading-relaxed">
           Sách dạy hai cách tìm cung của tháng. Theo cách chính, tháng này ở cung <b>{m.cung}</b> ({m.score}, {m.rating.toLowerCase()}).
           Theo cách khởi từ Tiểu hạn, tháng ở cung <b>{dc.cung}</b> ({dc.score}, {dc.rating.toLowerCase()}).{" "}
@@ -174,8 +175,8 @@ export default function VanThang({ birth, currentYear, mo, aiEnabled, onAskAI }:
   return (
     <div className="grid gap-5">
       <section className="card p-4 sm:p-5 grid gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><span className="font-serif font-bold text-lg">Năm {d?.year ?? year}{d ? ` · ${d.can_chi}` : ""}</span> <span className="text-sm text-muted">tháng âm lịch</span></div>
+        <div className="dau-the">
+          <h3>Năm {d?.year ?? year}{d ? ` · ${d.can_chi}` : ""} <span className="font-sans font-normal text-sm text-muted">tháng âm lịch</span></h3>
           <div className="flex gap-2">
             <button type="button" className="btn-ghost" disabled={year <= 1902} onClick={() => setYear(year - 1)}>‹ {year - 1}</button>
             <button type="button" className="btn-ghost" disabled={year >= 2098} onClick={() => setYear(year + 1)}>{year + 1} ›</button>
@@ -199,11 +200,11 @@ export default function VanThang({ birth, currentYear, mo, aiEnabled, onAskAI }:
 
       {d && d.months.length > 0 && (
         <section className="card p-5 sm:p-6 grid gap-4">
-          <h3 className="font-serif font-bold text-lg">Việc nào hợp tháng nào trong năm {d.year}</h3>
+          <h3 className="dau-the">Việc nào hợp tháng nào trong năm {d.year}</h3>
           <div className="grid">
             {d.viec.map((v, i) => (
               <div key={v.key} className={`grid sm:grid-cols-[9.5rem_1fr_1fr] gap-x-6 gap-y-1 py-3 text-sm ${i ? "border-t border-line" : ""}`}>
-                <b>{v.ten}</b>
+                <b className="text-tieude">{v.ten}</b>
                 <span><span className="text-good">Cao nhất:</span> {v.tot.map((x) => `${x.label.toLowerCase()} (${x.score})`).join(", ")}</span>
                 <span><span className="text-bad">Thấp nhất:</span> {v.giu.map((x) => `${x.label.toLowerCase()} (${x.score})`).join(", ")}</span>
               </div>

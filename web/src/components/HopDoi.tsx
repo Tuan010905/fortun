@@ -41,8 +41,8 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
   };
 
   if (tuoiTron(birth) < 18) return (
-    <div className="card p-5 grid gap-2">
-      <h3 className="font-serif font-bold text-lg">Xem hợp đôi</h3>
+    <div className="card p-5 grid gap-3">
+      <h3 className="dau-the">Xem hợp đôi</h3>
       <p>Mục này so chuyện vợ chồng, yêu đương và làm ăn, nên cả hai người phải đủ 18 tuổi. Bấm «Đổi» ở đầu trang để mở hồ sơ người lớn.</p>
     </div>
   );
@@ -50,12 +50,10 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
   return (
     <div className="grid gap-4">
       <div className="card p-5 grid gap-4">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Xem hợp đôi</h3>
-          <p className="text-sm text-muted">
-            So tuổi rồi so hai lá số: ai đỡ được ai việc gì, chỗ nào dễ giận nhau, và năm nào thuận cho cả hai.
-          </p>
-        </div>
+        <h3 className="dau-the">Xem hợp đôi</h3>
+        <p className="text-sm text-muted">
+          So tuổi rồi so hai lá số: ai đỡ được ai việc gì, chỗ nào dễ giận nhau, và năm nào thuận cho cả hai.
+        </p>
         <div className="flex flex-wrap gap-2">
           {Object.entries(kinds).map(([k, l]) => (
             <button key={k} type="button" className="btn-ghost" aria-pressed={kind === k} onClick={() => doiKieu(k)}>{l}</button>
@@ -85,19 +83,19 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
           <div className="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
             <ScoreDial score={res.score} label={res.label} />
             <div className="text-sm grid gap-1">
-              <div className="font-semibold">{res.kind}</div>
+              <div className="font-semibold text-tieude">{res.kind}</div>
               <div>{res.a.name}: tuổi {res.a.tuoi} · mệnh {res.a.menh}</div>
               <div>{res.b.name}: tuổi {res.b.tuoi} · mệnh {res.b.menh}</div>
               <ScoreNote />
             </div>
           </div>
           <section className="rounded-lg bg-gold-soft p-4 grid gap-2">
-            <h4 className="font-serif font-bold">Chốt lại</h4>
+            <h4 className="font-serif font-bold text-lg leading-snug">Chốt lại</h4>
             {res.advice.map((a) => <p key={a} className="leading-relaxed">{a}</p>)}
           </section>
           {res.sections.map((s) => (
             <section key={s.key} className="grid gap-2">
-              <h4 className="font-serif font-bold">{s.title}</h4>
+              <h4 className="font-serif font-bold text-lg leading-snug">{s.title}</h4>
               {s.paragraphs.map((p, i) => (
                 <div key={i} className="text-sm leading-relaxed border-l-2 pl-3"
                   style={{ borderColor: p.tone > 0 ? "var(--good)" : p.tone < 0 ? "var(--bad)" : "var(--line)" }}>
@@ -108,7 +106,7 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
             </section>
           ))}
           <section className="grid gap-2">
-            <h4 className="font-serif font-bold">Vận {res.mang} của hai người trong {res.years.length} năm tới</h4>
+            <h4 className="font-serif font-bold text-lg leading-snug">Vận {res.mang} của hai người trong {res.years.length} năm tới</h4>
             <div className="flex items-end gap-2 h-36">
               {res.years.map((y) => (
                 <div key={y.year} className="flex-1 flex flex-col items-center justify-end h-full">
@@ -123,7 +121,7 @@ export default function HopDoi({ birth, user, kinds }: { birth: Birth; user: Use
           </section>
           {res.than_so_hoc && (
             <section className="grid gap-2">
-              <h4 className="font-serif font-bold">Góc nhìn thần số học (số chủ đạo {res.than_so_hoc.a} và {res.than_so_hoc.b})</h4>
+              <h4 className="font-serif font-bold text-lg leading-snug">Góc nhìn thần số học (số chủ đạo {res.than_so_hoc.a} và {res.than_so_hoc.b})</h4>
               {res.than_so_hoc.paragraphs.map((p, i) => (
                 <div key={i} className="text-sm leading-relaxed border-l-2 pl-3"
                   style={{ borderColor: p.tone > 0 ? "var(--good)" : p.tone < 0 ? "var(--bad)" : "var(--line)" }}>{p.text}</div>

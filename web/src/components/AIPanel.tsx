@@ -66,11 +66,9 @@ export default function AIChat({ birth, enabled, tarot }: { birth: Birth; enable
   return (
     <div className="grid gap-4">
     <div className="card p-5 grid gap-4">
-      <div>
-        <h3 className="font-serif font-bold text-lg">Đặt câu hỏi</h3>
-        <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm, vận tháng, sao hạn, thần số học, bản đồ sao của bạn
-          {tarot ? " và lần rút Tarot gần nhất" : ""} — kèm căn cứ.</p>
-      </div>
+      <h3 className="dau-the">Đặt câu hỏi</h3>
+      <p className="text-sm text-muted">AI trả lời dựa trên lá số, vận năm, vận tháng, sao hạn, thần số học, bản đồ sao của bạn
+        {tarot ? " và lần rút Tarot gần nhất" : ""} — kèm căn cứ.</p>
       {!enabled && (
         <div className="rounded-lg bg-gold-soft p-3 text-sm">
           Tính năng AI chưa được bật. Có thể bật miễn phí bằng Ollama (chạy ngay trên máy) hoặc Gemini (hạn mức miễn phí) —

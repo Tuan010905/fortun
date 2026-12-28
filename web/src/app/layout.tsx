@@ -11,7 +11,7 @@ const sans = Be_Vietnam_Pro({
 const serif = Noto_Serif_Display({
   variable: "--font-serif",
   subsets: ["vietnamese", "latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {

@@ -68,7 +68,7 @@ export default function NgayNhoForm({ dau, moi, onLuu, onHuy, onXoa }: {
         onLuu(gon(x));
       } catch (err) { setLoi((err as Error).message); } finally { setDangLuu(false); }
     }}>
-      <div className="font-serif font-bold text-lg">{moi ? "Thêm ngày cần nhớ" : "Sửa ngày cần nhớ"}</div>
+      <h4 className="font-serif font-bold text-lg">{moi ? "Thêm ngày cần nhớ" : "Sửa ngày cần nhớ"}</h4>
       <Chips options={LOAI} value={x.loai} onChange={(v) => v && sua({ loai: v as Loai, lich: v === "gio" ? "am" : "duong", lap: v === "viec" ? "mot_lan" : "nam",
         nhac: NHAC_SAN[v as Loai], nam: v === "viec" ? x.nam ?? namNay : x.nam === namNay ? null : x.nam })} />
       <label className="grid gap-1"><span className="text-muted">{hoi.ten}</span>

@@ -81,11 +81,9 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
         ...(curPeak ? [{ label: "Đỉnh cao hiện tại", value: String(curPeak.so), note: `từ ${curPeak.tuoi} tuổi` }] : []),
       ]} />
       <div className="card p-5 grid gap-4">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Các con số của bạn</h3>
-          <p className="text-xs text-muted">Theo ngày sinh dương lịch {d.ngay_sinh.split("-").reverse().join("/")}
-            {t ? ` và ${chiTenGoi ? "tên gọi" : "họ tên"} ${t.chu}` : ""}.</p>
-        </div>
+        <h3 className="dau-the">Các con số của bạn</h3>
+        <p className="text-xs text-muted">Theo ngày sinh dương lịch {d.ngay_sinh.split("-").reverse().join("/")}
+          {t ? ` và ${chiTenGoi ? "tên gọi" : "họ tên"} ${t.chu}` : ""}.</p>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
           <Big n={r.label} label="Số chủ đạo" sub={r.ten} />
           <Big n={d.so_ngay_sinh.label} label="Số ngày sinh" />
@@ -101,7 +99,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
       </div>
 
       <div className="card p-5 grid gap-3">
-        <h3 className="font-serif font-bold text-lg">Số chủ đạo {r.label} — {r.ten}</h3>
+        <h3 className="dau-the">Số chủ đạo {r.label} — {r.ten}</h3>
         <p className="text-xs text-muted">Cách tính: cộng mọi chữ số ngày sinh {r.cach_tinh}. Mặt phẳng: {r.mat_phang_ten}.
           {r.so === 10 && " Theo Phillips không có số chủ đạo 1 — tổng 19, 28, 37, 46 là số 10."}
           {r.tong === 33 && " Theo Phillips, 33 không phải số bậc thầy mà là số 6 có trí tưởng tượng mạnh."}</p>
@@ -110,14 +108,14 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
           <div className="rounded-lg bg-good-soft p-3"><b className="text-good">Thế mạnh</b><div className="mt-1">{r.the_manh}</div></div>
           <div className="rounded-lg bg-bad-soft p-3"><b className="text-bad">Cần lưu ý</b><div className="mt-1">{r.luu_y}</div></div>
         </div>
-        <p className="text-sm"><b>Mục đích sống:</b> {r.muc_dich}</p>
-        <p className="text-sm"><b>Nghề nghiệp hợp:</b> {r.nghe}.</p>
+        <p className="text-sm"><b className="text-tieude">Mục đích sống:</b> {r.muc_dich}</p>
+        <p className="text-sm"><b className="text-tieude">Nghề nghiệp hợp:</b> {r.nghe}.</p>
         <p className="text-sm border-l-2 border-gold pl-3"><b>Số ngày sinh {d.so_ngay_sinh.label}</b> — «con người thứ hai» bổ trợ:
           {" "}{d.so_ngay_sinh.y}{d.so_ngay_sinh.trung_chu_dao ? " Trùng số chủ đạo nên nét này càng được củng cố." : ""}</p>
       </div>
 
       <div className="card p-5 grid gap-4">
-        <h3 className="font-serif font-bold text-lg">Biểu đồ ngày sinh</h3>
+        <h3 className="dau-the">Biểu đồ ngày sinh</h3>
         <div className="flex flex-wrap gap-6 justify-center">
           <Grid cells={d.bieu_do.luoi} title="Biểu đồ ngày sinh" />
           {t && <Grid cells={t.luoi_ten} compare={d.bieu_do.luoi} title="Biểu đồ tên (xanh = bù chỗ trống)" />}
@@ -143,28 +141,28 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
       </div>
 
       <div className="card p-5 grid gap-3">
-        <h3 className="font-serif font-bold text-lg">Các mũi tên</h3>
+        <h3 className="dau-the">Các mũi tên</h3>
         <p className="text-xs text-muted">Ba ô thẳng hàng đều có số là mũi tên sức mạnh; đều trống là mũi tên trống — điểm cần rèn luyện.</p>
         {d.mui_ten.length ? <div className="grid sm:grid-cols-2 gap-2">{d.mui_ten.map((a) => <ArrowItem key={a.ten} a={a} />)}</div>
           : <p className="text-sm">{d.khong_mui_ten}</p>}
         {d.co_lap.map((c) => <p key={c.so} className="text-sm border-l-2 border-bad pl-3">{c.y}</p>)}
         {t && t.mui_ten_tong_hop.length > 0 && (
           <div className="grid gap-2">
-            <div className="text-sm font-semibold">Cái tên tạo thêm mũi tên khi gộp với ngày sinh:</div>
+            <h4 className="font-semibold text-sm">Cái tên tạo thêm mũi tên khi gộp với ngày sinh</h4>
             <div className="grid sm:grid-cols-2 gap-2">{t.mui_ten_tong_hop.map((a) => <ArrowItem key={a.ten} a={a} />)}</div>
           </div>
         )}
       </div>
 
       <div className="card p-5 grid gap-3">
-        <h3 className="font-serif font-bold text-lg">Kim tự tháp — 4 đỉnh cao của tuổi trưởng thành</h3>
+        <h3 className="dau-the">Kim tự tháp — 4 đỉnh cao của tuổi trưởng thành</h3>
         <p className="text-xs text-muted">Đỉnh 1 ở tuổi 36 − số chủ đạo, các đỉnh sau cách nhau 9 năm và luôn rơi vào năm cá nhân 9.
           Ảnh hưởng bắt đầu từ năm trước và kéo dài vài năm sau mỗi đỉnh.</p>
         <div className="grid sm:grid-cols-2 gap-2">
           {d.kim_tu_thap.map((p) => (
             <div key={p.thu} className={`rounded-lg border p-3 text-sm ${curPeak?.thu === p.thu ? "border-gold bg-gold-soft" : "border-line"}`}>
               <div className="flex justify-between items-baseline">
-                <b>Đỉnh {p.thu}: số {p.so}</b>
+                <b className="text-tieude">Đỉnh {p.thu}: số {p.so}</b>
                 <span className="text-muted">{p.tuoi} tuổi · năm {p.nam}</span>
               </div>
               <div className="text-xs text-muted">{p.cach_tinh}{curPeak?.thu === p.thu ? " · đang chịu ảnh hưởng" : ""}</div>
@@ -175,8 +173,8 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
       </div>
 
       <div className="card p-5 grid gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-serif font-bold text-lg">Năm cá nhân {year}: số {d.nam_ca_nhan.so} — {d.nam_ca_nhan.ten}</h3>
+        <div className="dau-the">
+          <h3>Năm cá nhân {year}: số {d.nam_ca_nhan.so} — {d.nam_ca_nhan.ten}</h3>
           <div className="flex items-center gap-2">
             <button className="btn-ghost" type="button" onClick={() => setYear(year - 1)}>‹</button>
             <input className="input w-24 text-center" type="number" value={year} min={1901} max={2099}
@@ -200,7 +198,7 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
             );
           })}
         </div>
-        <h4 className="font-semibold text-sm">Mỗi tháng dương lịch năm {year} hợp làm gì</h4>
+        <h4 className="font-serif font-bold text-lg leading-snug">Mỗi tháng dương lịch năm {year} hợp làm gì</h4>
         <ol className="grid sm:grid-cols-2 gap-x-6 text-sm" aria-label={`Từng tháng dương lịch năm ${year}`}>
           {d.nam_ca_nhan.thang.map((m) => (
             <li key={m.thang} className="grid grid-cols-[4.75rem_1.5rem_1fr] items-baseline border-t border-line py-1.5">
@@ -213,11 +211,11 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
 
       {t && (
         <div className="card p-5 grid gap-3">
-          <h3 className="font-serif font-bold text-lg">{chiTenGoi ? "Tên gọi" : "Họ tên"} {t.chu}</h3>
+          <h3 className="dau-the">{chiTenGoi ? "Tên gọi" : "Họ tên"} {t.chu}</h3>
           <div className="grid sm:grid-cols-3 gap-2 text-sm">
-            <div className="rounded-lg border border-line p-3"><b>Linh hồn {t.linh_hon.label}</b> <span className="text-muted text-xs">(nguyên âm, tổng {t.linh_hon.tong})</span><div>{t.linh_hon.y}</div></div>
-            <div className="rounded-lg border border-line p-3"><b>Biểu đạt {t.bieu_dat.label}</b> <span className="text-muted text-xs">(phụ âm, tổng {t.bieu_dat.tong})</span><div>{t.bieu_dat.y}</div></div>
-            <div className="rounded-lg border border-line p-3"><b>Số tên {t.so_ten.label}</b> <span className="text-muted text-xs">(tổng {t.so_ten.tong})</span><div>{t.so_ten.quan_he}</div></div>
+            <div className="rounded-lg border border-line p-3"><b className="text-tieude">Linh hồn {t.linh_hon.label}</b> <span className="text-muted text-xs">(nguyên âm, tổng {t.linh_hon.tong})</span><div>{t.linh_hon.y}</div></div>
+            <div className="rounded-lg border border-line p-3"><b className="text-tieude">Biểu đạt {t.bieu_dat.label}</b> <span className="text-muted text-xs">(phụ âm, tổng {t.bieu_dat.tong})</span><div>{t.bieu_dat.y}</div></div>
+            <div className="rounded-lg border border-line p-3"><b className="text-tieude">Số tên {t.so_ten.label}</b> <span className="text-muted text-xs">(tổng {t.so_ten.tong})</span><div>{t.so_ten.quan_he}</div></div>
           </div>
           {t.ten_goi && <p className="text-sm text-muted">Tên gọi hằng ngày «{t.ten_goi.chu}» (Phillips coi trọng tên đang dùng nhất):
             linh hồn {t.ten_goi.linh_hon}, biểu đạt {t.ten_goi.bieu_dat}, số tên {t.ten_goi.so_ten}.</p>}
@@ -239,13 +237,13 @@ export default function ThanSoHoc({ birth, currentYear }: { birth: Birth; curren
             {d.decoz.duong_doi !== r.so ? ` — khác số chủ đạo ${r.label} theo Phillips.` : " — trùng với Phillips."}</p>
           <p><b>Số thái độ: {d.decoz.thai_do.so}</b> — ấn tượng đầu tiên: {d.decoz.thai_do.y}</p>
           <div className="grid gap-1.5">
-            <b>Bốn thử thách</b>
+            <h4 className="font-semibold">Bốn thử thách</h4>
             {d.decoz.thu_thach.filter((c, i, ds) => ds.findIndex((x) => x.so === c.so) === i).map((c) => (
               <div key={c.so}><b>Số {c.so}</b> ({d.decoz.thu_thach.filter((x) => x.so === c.so).map((x) => x.giai_doan).join("; ")}): {c.y}</div>
             ))}
           </div>
           {d.decoz.no_nghiep.length > 0 && (
-            <div className="grid gap-1"><b>Nợ nghiệp</b>{d.decoz.no_nghiep.map((k) => <div key={k.so}>{k.y}</div>)}</div>
+            <div className="grid gap-1"><h4 className="font-semibold">Nợ nghiệp</h4>{d.decoz.no_nghiep.map((k) => <div key={k.so}>{k.y}</div>)}</div>
           )}
         </div>
       </details>

@@ -64,13 +64,13 @@ export default function CatToc({ birth, modes, onHighlight, start: startProp, da
     <div className="grid gap-4">
       <div className={embedded ? "grid gap-3" : "card p-5 grid gap-4"}>
         {!embedded && (
-          <div>
-            <h3 className="font-serif font-bold text-lg">Chọn ngày cắt tóc theo lá số</h3>
+          <>
+            <h3 className="dau-the">Chọn ngày cắt tóc theo lá số</h3>
             <p className="text-sm text-muted">
               Kết hợp sách cổ <b>Ngọc Hạp Ký</b>, lời kiêng <b>Bành Tổ</b> (ngày Đinh không cắt tóc), các bảng dân gian và lá số
               của {birth.name || "bạn"}: ngày xung tuổi, vận ngày rơi vào cung Mệnh, sao dung mạo, Tứ Hóa theo can ngày.
             </p>
-          </div>
+          </>
         )}
         {embedded && (
           <p className="text-sm text-muted">
@@ -102,22 +102,22 @@ export default function CatToc({ birth, modes, onHighlight, start: startProp, da
       {res && (
         <>
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold">5 ngày đẹp nhất · {res.mode.toLowerCase()}</h3>
+            <h3 className="dau-the">5 ngày đẹp nhất · {res.mode.toLowerCase()}</h3>
             {res.top.map((d, i) => (
               <div key={d.date} className="rounded-lg border border-good bg-good-soft p-3 grid gap-2">
                 <div className="flex flex-wrap justify-between gap-2 items-baseline">
-                  <div className="font-semibold">{i + 1}. {d.weekday}, {fmt(d.date)}
+                  <div className="font-semibold text-tieude">{i + 1}. {d.weekday}, {fmt(d.date)}
                     <span className="font-normal text-muted"> · âm lịch {d.lunar} · ngày {d.can_chi}</span></div>
                   <span className="text-2xl font-bold tabular-nums" style={{ color: tone(d.score) }}>{d.score}</span>
                 </div>
                 <Reasons d={d} onHighlight={onHighlight} />
-                {d.hours && <div className="text-sm"><b>Giờ đẹp:</b> {d.hours.map((h) => `${h.chi} (${h.khung})`).join(", ")}</div>}
+                {d.hours && <div className="text-sm"><b className="text-tieude">Giờ đẹp:</b> {d.hours.map((h) => `${h.chi} (${h.khung})`).join(", ")}</div>}
               </div>
             ))}
           </div>
 
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold">Lịch cắt tóc {days} ngày</h3>
+            <h3 className="dau-the">Lịch cắt tóc {days} ngày</h3>
             <p className="text-xs text-muted">Xanh: ngày đẹp · Đỏ: nên tránh (ngày Đinh, xung tuổi, ngày kiêng) · Bấm vào ngày để xem lý do.</p>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1.5">
               {res.days.map((d) => (
@@ -132,14 +132,14 @@ export default function CatToc({ birth, modes, onHighlight, start: startProp, da
             </div>
             {sel && (
               <div className="rounded-lg border border-line p-3 grid gap-2">
-                <div className="font-semibold">{sel.weekday}, {fmt(sel.date)} — âm lịch {sel.lunar}, ngày {sel.can_chi} · Trực {sel.truc} · điểm {sel.score} ({sel.rating})</div>
+                <div className="font-semibold text-tieude">{sel.weekday}, {fmt(sel.date)} — âm lịch {sel.lunar}, ngày {sel.can_chi} · Trực {sel.truc} · điểm {sel.score} ({sel.rating})</div>
                 <Reasons d={sel} onHighlight={onHighlight} />
               </div>
             )}
           </div>
 
           <div className="card p-5 grid gap-2 text-sm">
-            <button type="button" className="font-serif font-bold text-left" onClick={() => setShowSrc((v) => !v)}>
+            <button type="button" className="tieu-de font-serif font-bold text-left text-tieude" onClick={() => setShowSrc((v) => !v)}>
               {showSrc ? "▾" : "▸"} Nguồn và phương pháp
             </button>
             {showSrc && (

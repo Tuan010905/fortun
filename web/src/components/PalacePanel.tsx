@@ -35,9 +35,9 @@ export function PatternList({ patterns, onHighlight }: { patterns: Pattern[]; on
       {patterns.map((p) => (
         <button key={p.id} type="button" onClick={() => onHighlight({ positions: p.positions, stars: p.stars })}
           className={`text-left rounded-lg p-3 border ${p.polarity > 0 ? "border-good bg-good-soft" : p.polarity < 0 ? "border-bad bg-bad-soft" : "border-line bg-surface-2"}`}>
-          <div className="font-semibold">{p.name}</div>
+          <div className="font-semibold text-tieude">{p.name}</div>
           <div className="text-sm mt-0.5">{p.meaning}</div>
-          <div className="text-sm mt-1"><b>Nên:</b> {p.nen}.</div>
+          <div className="text-sm mt-1"><b className="text-tieude">Nên:</b> {p.nen}.</div>
           {p.note && <div className="text-sm mt-1">{p.note}</div>}
           <div className="text-xs text-muted mt-1">Căn cứ: {p.can_cu}</div>
         </button>
@@ -61,10 +61,12 @@ export default function PalacePanel({
 }) {
   return (
     <div className="card p-5 grid gap-4">
-      <div>
-        <div className="text-xs text-muted">{reading.domain_label} · tại {reading.chi}</div>
-        <h2 className="font-serif text-2xl font-bold text-accent">Cung {reading.cung}</h2>
-        <p className="text-sm text-muted">Chủ về: {reading.about}</p>
+      <div className="dau-the">
+        <div>
+          <div className="text-xs text-muted">{reading.domain_label} · tại {reading.chi}</div>
+          <h2 className="to">Cung {reading.cung}</h2>
+          <p className="text-sm text-muted">Chủ về: {reading.about}</p>
+        </div>
       </div>
       <CungExplain cung={reading.cung} />
       <ScoreBar score={reading.score} label="Độ vượng của cung" />
@@ -76,11 +78,11 @@ export default function PalacePanel({
         <NarrativeSections sections={narrative.sections} onHighlight={onHighlight} cung={narrative.cung} />
       ) : (
         <div className="grid gap-3">
-          <h3 className="font-serif font-bold">Luận giải</h3>
+          <h3 className="font-serif font-bold text-lg">Luận giải</h3>
           {reading.statements.map((s, i) => (
             <div key={i} className="grid gap-1.5 border-l-2 pl-3"
               style={{ borderColor: s.polarity > 0 ? "var(--good)" : s.polarity < 0 ? "var(--bad)" : "var(--line)" }}>
-              <div className="font-semibold">{s.title}</div>
+              <div className="font-semibold text-tieude">{s.title}</div>
               <p className="text-sm leading-relaxed">{s.text}</p>
               <div className="flex flex-wrap gap-1.5">
                 {s.basis.map((e, j) => <BasisChip key={j} e={e} onHighlight={onHighlight} />)}

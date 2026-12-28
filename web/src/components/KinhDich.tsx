@@ -35,22 +35,22 @@ function TheQue({ q, nhan, chuThich }: { q: Que; nhan: string; chuThich: string 
   const [tone, color] = TONE[String(q.hao.tone)];
   return (
     <section className="card p-5 grid gap-3">
+      <h3 className="dau-the">{nhan}</h3>
       <div className="flex gap-4 items-start">
         <Hinh vach={q.vach} hao={q.hao.so} />
         <div className="min-w-0">
-          <div className="eyebrow">{nhan}</div>
-          <h3 className="font-serif font-bold text-xl">{q.ten} <span className="text-muted font-normal text-base">{q.han}</span></h3>
+          <h4 className="font-serif font-bold text-xl">{q.ten} <span className="text-muted font-normal text-base">{q.han}</span></h4>
           <p className="text-xs text-muted">{chuThich}</p>
         </div>
       </div>
       <p className="leading-relaxed">{q.y}</p>
       <div className="rounded-lg p-3 grid gap-1" style={{ background: "var(--gold-soft)" }}>
-        <div className="flex flex-wrap items-center gap-2"><b>Hào {q.hao.so} là hào của bạn</b><Tag text={tone} color={color} /></div>
+        <div className="flex flex-wrap items-center gap-2"><b className="text-tieude">Hào {q.hao.so} là hào của bạn</b><Tag text={tone} color={color} /></div>
         <p className="leading-relaxed">{q.hao.y}.</p>
       </div>
       <dl className="grid gap-2 text-sm leading-relaxed">
         {([["Công việc", q.viec], ["Tiền bạc", q.tien], ["Tình cảm", q.tinh], ["Cách sống hợp", q.khuyen]] as const).map(([k, v]) => (
-          <div key={k} className="grid sm:grid-cols-[7rem_1fr] gap-x-3"><dt className="text-muted">{k}</dt><dd>{v}.</dd></div>
+          <div key={k} className="grid sm:grid-cols-[7rem_1fr] gap-x-3"><dt className="font-semibold text-tieude">{k}</dt><dd>{v}.</dd></div>
         ))}
       </dl>
       <details className="text-sm text-muted">
@@ -78,10 +78,11 @@ export default function KinhDich({ d }: { d: HaLac }) {
 
       {n && (
         <section className="card p-5 grid gap-3">
+          <h3 className="dau-the">Quẻ năm {n.nam}</h3>
           <div className="flex gap-4 items-start">
             <Hinh vach={n.vach} hao={n.hao.so} size={56} />
             <div className="min-w-0">
-              <h3 className="font-serif font-bold text-lg">Năm {n.nam}: {n.ten}, hào {n.hao.so}</h3>
+              <h4 className="font-serif font-bold text-lg">{n.ten}, hào {n.hao.so}</h4>
               <div className="flex flex-wrap items-center gap-2 mt-1">
                 <Tag text={`Tử Vi ${n.tu_vi}/100`} color="var(--muted)" />
                 <Tag text={`Quẻ: ${TONE[String(n.hao.tone)][0].toLowerCase()}`} color={TONE[String(n.hao.tone)][1]} />
@@ -90,7 +91,7 @@ export default function KinhDich({ d }: { d: HaLac }) {
           </div>
           <p className="leading-relaxed">{n.hao.y}.</p>
           <p className="text-sm text-muted">Quẻ nói về công việc: {n.viec}. Về tiền bạc: {n.tien}.</p>
-          <p className="leading-relaxed"><b>Đặt cạnh Tử Vi:</b> {n.so_sanh_chu}</p>
+          <p className="leading-relaxed"><b className="text-tieude">Đặt cạnh Tử Vi:</b> {n.so_sanh_chu}</p>
         </section>
       )}
 
@@ -100,10 +101,8 @@ export default function KinhDich({ d }: { d: HaLac }) {
       </div>
 
       <section className="card p-5 grid gap-3">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Từng chặng đời theo hào</h3>
-          <p className="text-sm text-muted">Hào liền là 9 năm, hào đứt là 6 năm. Nhãn màu cho biết quẻ có cùng ý với đại vận Tử Vi lúc đó không.</p>
-        </div>
+        <h3 className="dau-the">Từng chặng đời theo hào</h3>
+        <p className="text-sm text-muted">Hào liền là 9 năm, hào đứt là 6 năm. Nhãn màu cho biết quẻ có cùng ý với đại vận Tử Vi lúc đó không.</p>
         <ol className="grid gap-2">
           {hien.map((v) => {
             const ss = v.so_sanh ? SO_SANH[v.so_sanh] : null;
@@ -111,7 +110,7 @@ export default function KinhDich({ d }: { d: HaLac }) {
               <li key={v.tu} className="rounded-lg p-3 grid gap-1 border" aria-current={v.hien_tai ? "true" : undefined}
                 style={{ borderColor: v.hien_tai ? "var(--accent)" : "var(--line)" }}>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <b>{v.tu}–{v.den} tuổi</b><span className="text-sm text-muted">{v.nam_tu}–{v.nam_den}</span>
+                  <b className="text-tieude">{v.tu}–{v.den} tuổi</b><span className="text-sm text-muted">{v.nam_tu}–{v.nam_den}</span>
                   {v.hien_tai && <Tag text="Bây giờ" color="var(--accent)" />}
                   {ss && <Tag text={ss[0]} color={ss[1]} />}
                 </div>

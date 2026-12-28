@@ -75,6 +75,20 @@ def test_hop_doi_noi_dung_chuyen_cua_cung():
             assert ("không phạm" in kl[0]) == (not sao_han_year(a if not a.is_male else b, nam)["kim_lau"]["pham"])
 
 
+def test_hop_doi_giu_chu_hoa_cua_ten():
+    """Tên đủ họ («Nguyễn Minh») đứng sau dấu hai chấm không bị viết thường."""
+    r = random.Random(11)
+    ngay = lambda: (r.randint(1960, 2004), r.randint(1, 12), r.randint(1, 28))
+    dau_cau = 0
+    for i in range(40):
+        a = Chart(ChartInput("Nguyễn Minh", "nam", *ngay(), hour=r.randrange(24)))
+        b = Chart(ChartInput("Trần Lan", "nu", *ngay(), hour=r.randrange(24)))
+        chu = " ".join(compatibility(a, b, ("tinh_cam", "lam_an")[i % 2], 2027)["advice"])
+        assert "nguyễn Minh" not in chu and "trần Lan" not in chu, chu
+        dau_cau += ": Nguyễn Minh" in chu or ": Trần Lan" in chu
+    assert dau_cau > 10
+
+
 def test_tiet_and_hoang_dao_rules():
     assert tiet_month_chi(date(2026, 2, 3)) == 1 and tiet_month_chi(date(2026, 2, 5)) == 2  # Lập Xuân
     # tháng Dần: Thanh Long khởi ngày Tý; giờ hoàng đạo ngày Dần/Thân: Tý Sửu Thìn Tị Mùi Tuất

@@ -38,7 +38,7 @@ function CardDetail({ c, pos }: { c: TarotCard; pos?: Pos }) {
       <CardFace c={c} size="lg" />
       <div className="grid gap-2.5 text-sm content-start leading-relaxed">
         <div>
-          <div className="font-serif font-bold text-lg">{c.ten_vi}{c.nguoc_la ? " (ra ngược)" : ""}</div>
+          <h4 className="font-serif font-bold text-xl">{c.ten_vi}{c.nguoc_la ? " (ra ngược)" : ""}</h4>
           <div className="text-xs text-muted">{c.ten} · {c.an_chinh ? `Ẩn chính ${c.nhan}` : `${c.nhan} ${c.bo_ten} — bộ ${c.bo_ten} nói về ${c.nguyen_to === "Lửa" ? "hành động, đam mê" : c.nguyen_to === "Nước" ? "tình cảm, cảm xúc" : c.nguyen_to === "Khí" ? "suy nghĩ, lời nói" : "tiền bạc, công việc"}`}</div>
         </div>
         {pos && (
@@ -48,10 +48,10 @@ function CardDetail({ c, pos }: { c: TarotCard; pos?: Pos }) {
           </div>
         )}
         {pos
-          ? <p><b>Ý nghĩa chung của lá{c.nguoc_la ? " khi ra ngược" : ""}:</b> {c.nghia}</p>
-          : <><p><b>Khi ra xuôi:</b> {c.xuoi} <span className="text-gold" aria-hidden="true">→</span> {c.khuyen_hai_chieu[0]}</p>
-              <p><b>Khi ra ngược:</b> {c.nguoc} <span className="text-gold" aria-hidden="true">→</span> {c.khuyen_hai_chieu[1]}</p></>}
-        {pos && <p><b>Nên làm:</b> {c.khuyen}</p>}
+          ? <p><b className="text-tieude">Ý nghĩa chung của lá{c.nguoc_la ? " khi ra ngược" : ""}:</b> {c.nghia}</p>
+          : <><p><b className="text-tieude">Khi ra xuôi:</b> {c.xuoi} <span className="text-gold" aria-hidden="true">→</span> {c.khuyen_hai_chieu[0]}</p>
+              <p><b className="text-tieude">Khi ra ngược:</b> {c.nguoc} <span className="text-gold" aria-hidden="true">→</span> {c.khuyen_hai_chieu[1]}</p></>}
+        {pos && <p><b className="text-tieude">Nên làm:</b> {c.khuyen}</p>}
         <p className="text-muted">Trên lá vẽ: {c.hinh}</p>
         <details className="rounded-md border border-line p-2">
           <summary className="cursor-pointer text-sm">Tìm hiểu sâu (dành cho người muốn đọc nguồn gốc)</summary>
@@ -60,8 +60,8 @@ function CardDetail({ c, pos }: { c: TarotCard; pos?: Pos }) {
             {pos && <div>Nếu lá ra {c.nguoc_la ? "xuôi" : "ngược"}: {c.nguoc_la ? c.xuoi : c.nguoc}</div>}
             <div className="text-muted">Dưới đây là <b>nghĩa cổ</b> do chính A. E. Waite ghi năm 1910. Nhiều nghĩa nay không còn dùng,
               có chỗ trái hẳn cách hiểu ngày nay — chỉ để tham khảo.</div>
-            <div><b>Xuôi:</b> {c.waite.xuoi}<div className="text-xs text-muted italic">“{c.waite.xuoi_en}”</div></div>
-            <div><b>Ngược:</b> {c.waite.nguoc ?? "Waite không ghi nghĩa ngược cho lá này."}
+            <div><b className="text-tieude">Xuôi:</b> {c.waite.xuoi}<div className="text-xs text-muted italic">“{c.waite.xuoi_en}”</div></div>
+            <div><b className="text-tieude">Ngược:</b> {c.waite.nguoc ?? "Waite không ghi nghĩa ngược cho lá này."}
               {c.waite.nguoc_en && <div className="text-xs text-muted italic">“{c.waite.nguoc_en}”</div>}</div>
           </div>
         </details>
@@ -204,15 +204,13 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
   return (
     <div className="grid gap-4">
       <div className="card p-5 grid gap-4">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Chọn kiểu trải bài</h3>
-          <p className="text-xs text-muted">Tarot là công cụ để suy ngẫm, không phải lời tiên tri.</p>
-        </div>
+        <h3 className="dau-the">Chọn kiểu trải bài</h3>
+        <p className="text-xs text-muted">Tarot là công cụ để suy ngẫm, không phải lời tiên tri.</p>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
           {ORDER.map((k) => (
             <button key={k} type="button" onClick={() => { setSpread(k); setPicking(false); setPicks([]); }}
               className={`rounded-lg border p-2.5 text-left text-sm ${spread === k ? "border-gold bg-gold-soft" : "border-line hover:bg-surface-2"}`}>
-              <div className="font-semibold">{deck.spreads[k].ten}</div>
+              <div className="font-semibold text-tieude">{deck.spreads[k].ten}</div>
               <div className="text-xs text-muted">{deck.spreads[k].so_la} lá</div>
             </button>
           ))}
@@ -256,8 +254,8 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
 
       {res && (
         <div className="card p-5 grid gap-4">
-          <div>
-            <h3 className="font-serif font-bold text-lg">{res.ten}</h3>
+          <h3 className="dau-the">{res.ten}</h3>
+          <div className="empty:hidden">
             {res.cau_hoi && <p className="text-sm">Câu hỏi: <i>{res.cau_hoi}</i></p>}
             {res.created_at && <p className="text-xs text-muted">Mở lại từ lịch sử — rút lúc {new Date(res.created_at.replace(" ", "T") + "Z").toLocaleString("vi-VN")}</p>}
           </div>
@@ -275,13 +273,13 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
               </div>
             )}
           <div className="rounded-lg border-2 border-gold p-3 text-sm leading-relaxed">
-            <div className="font-serif font-bold mb-1">Tóm lại</div>
+            <h4 className="font-serif font-bold text-lg mb-1">Tóm lại</h4>
             {res.tom_tat}
             {res.luu_y && <p className="mt-2 text-xs text-muted">{res.luu_y}</p>}
           </div>
           {res.nguoc_giai_thich && <p className="text-xs text-muted">↻ {res.nguoc_giai_thich}</p>}
           <div className="grid gap-2 text-sm">
-            <h4 className="font-serif font-bold">Từng lá nói gì <span className="font-normal text-muted text-xs">(bấm để xem chi tiết)</span></h4>
+            <h4 className="font-serif font-bold text-lg">Từng lá nói gì <span className="font-sans font-normal text-muted text-xs">(bấm để xem chi tiết)</span></h4>
             {res.positions.map((p, i) => (
               <button key={i} type="button" onClick={() => setFocus(i)}
                 className={`text-left rounded-md border-l-4 p-2 leading-relaxed ${focus === i ? "bg-gold-soft" : "hover:bg-surface-2"}`}
@@ -296,7 +294,7 @@ export default function Tarot({ aiEnabled, user = null, onLogin, onReading }: {
           </div>
           {(res.tong_the.length > 0 || res.lap_lai.length > 0) && (
             <div className="rounded-lg bg-surface-2 p-3 text-sm grid gap-1.5">
-              <div className="font-semibold">Điều đáng chú ý khi nhìn cả trải bài</div>
+              <h4 className="font-serif font-bold text-base">Điều đáng chú ý khi nhìn cả trải bài</h4>
               {res.tong_the.map((t) => <div key={t}>• {t}</div>)}
               {res.lap_lai.map((x) => (
                 <div key={x.bac + x.chieu}>• Có {x.so_la} lá {x.bac} cùng ra {x.chieu}. Theo sách Waite, đây là dấu hiệu của: <b>{x.y}</b>.</div>

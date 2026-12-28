@@ -38,7 +38,7 @@ export default function PartnerPicker({
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-semibold text-sm">{title}</span>
+        <h4 className="font-serif font-bold text-lg">{title}</h4>
         {saved.length > 0 && (
           <>
             <button type="button" className="btn-ghost" aria-pressed={mode === "saved"} onClick={() => setMode("saved")}>Hồ sơ đã lưu</button>

@@ -81,8 +81,8 @@ export function NguoiNha({ ds, loading, onOpen, onThem, onSua, onXoa }: {
   };
   return (
     <section className="card p-4 grid gap-3" aria-label="Hồ sơ trên máy này">
-      <div className="flex items-center justify-between gap-2">
-        <div className="eyebrow">{loading ? "Đang mở…" : ds.length > 1 ? "Chọn người muốn xem" : "Chào bạn quay lại"}</div>
+      <div className="dau-the">
+        <h2>{loading ? "Đang mở…" : ds.length > 1 ? "Chọn người muốn xem" : "Chào bạn quay lại"}</h2>
         <button type="button" className="text-sm text-muted underline" onClick={() => setSua((v) => !v)}>{sua ? "Xong" : "Sửa danh sách"}</button>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">

@@ -58,7 +58,7 @@ export default function AdminPage() {
       <main className="mx-auto max-w-lg p-8 grid gap-4">
         <a href="/"><Logo /></a>
         <div className="card p-5 grid gap-2 text-sm">
-          <h1 className="font-serif text-xl font-bold">Trang quản trị</h1>
+          <h1 className="dau-the">Trang quản trị</h1>
           <p>{user ? `Tài khoản ${user.email} không có quyền quản trị.` : "Hãy đăng nhập bằng tài khoản quản trị ở trang chủ rồi quay lại."}</p>
           <a className="btn justify-self-start" href="/">Về trang chủ</a>
         </div>

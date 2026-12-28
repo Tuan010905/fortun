@@ -213,7 +213,7 @@ class Compat:
         label = ("Rất hợp" if score >= 75 else "Hợp" if score >= 60 else "Trung bình" if score >= 45 else "Nhiều chỗ phải giữ")
         ds = [p for s in sections for p in s["paragraphs"]]
         pos, neg = [p for p in ds if p["tone"] > 0], [p for p in ds if p["tone"] < 0]
-        advice = [f"{dau}: {p['text'][0].lower() if p['text'].split()[0] not in (self.na, self.nb) else p['text'][0]}{p['text'][1:]}"
+        advice = [f"{dau}: {p['text'] if p['text'].startswith((self.na, self.nb)) else p['text'][0].lower() + p['text'][1:]}"
                   for dau, nhom in (("Giữ trước nhất", neg), ("Dựa vào nhiều nhất", pos))
                   if (p := max((q for q in nhom if q["muc"]), key=lambda q: q["muc"], default=None))]
         return {

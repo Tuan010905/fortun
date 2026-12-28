@@ -19,7 +19,7 @@ export function CungExplain({ cung }: { cung: string }) {
   if (!c) return null;
   return (
     <div className="rounded-lg p-3 text-sm grid gap-1" style={{ background: "var(--gold-soft)" }}>
-      <div className="font-semibold">Cung {cung} là gì?</div>
+      <h3 className="font-serif font-bold text-base">Cung {cung} là gì?</h3>
       <p className="leading-relaxed">{c.y}</p>
       <p className="text-xs text-muted">Trả lời câu hỏi: <i>«{c.hoi}»</i></p>
     </div>
@@ -40,12 +40,12 @@ export default function GlossaryPanel() {
       </div>
       {cungs.length > 0 && (
         <section className="card p-5 grid gap-3">
-          <h3 className="font-serif font-bold text-lg">12 cung — mỗi cung là một mặt đời sống</h3>
+          <h3 className="dau-the">12 cung — mỗi cung là một mặt đời sống</h3>
           <div className="grid sm:grid-cols-2 gap-2.5">
             {cungs.map(([k, v]) => (
               <div key={k} className="rounded-lg border border-line p-3 grid gap-1 text-sm">
                 <div className="grid">
-                  <b className="font-serif text-base text-accent">{k}</b>
+                  <b className="font-serif text-lg text-tieude">{k}</b>
                   <span className="text-xs text-muted"><i>«{v.hoi}»</i></span>
                 </div>
                 <p className="leading-relaxed">{v.y}</p>
@@ -56,11 +56,11 @@ export default function GlossaryPanel() {
       )}
       {terms.length > 0 && (
         <section className="card p-5 grid gap-3">
-          <h3 className="font-serif font-bold text-lg">Thuật ngữ hay gặp</h3>
+          <h3 className="dau-the">Thuật ngữ hay gặp</h3>
           <dl className="grid gap-2.5">
             {terms.map((t) => (
               <div key={t.k} className="grid gap-0.5 text-sm border-b pb-2.5" style={{ borderColor: "var(--line)" }}>
-                <dt className="font-semibold">{t.k}</dt>
+                <dt className="font-semibold text-tieude">{t.k}</dt>
                 <dd className="leading-relaxed text-muted">{t.y}</dd>
               </div>
             ))}

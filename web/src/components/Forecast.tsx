@@ -17,7 +17,7 @@ function Lifetime({ data, stories, birthYear, year, onPick, onHighlight }: {
   const age = year - birthYear + 1;
   return (
     <div className="card p-5 grid gap-3">
-      <h3 className="font-serif font-bold text-lg">Đường vận cả đời (đại vận 10 năm)</h3>
+      <h3 className="dau-the">Đường vận cả đời (đại vận 10 năm)</h3>
       <div className="flex items-end gap-1.5 h-40">
         {data.map((d) => {
           const active = age >= d.from && age <= d.to;
@@ -38,7 +38,7 @@ function Lifetime({ data, stories, birthYear, year, onPick, onHighlight }: {
           <button key={d.from} type="button" onClick={() => onHighlight(d.basis)}
             className={`text-left rounded-lg border p-3 text-sm ${d.current ? "border-gold bg-gold-soft" : "border-line"}`}>
             <div className="flex justify-between gap-2 font-semibold">
-              <span>{d.from}–{d.to} tuổi · {d.year_from}–{d.year_to}{d.current ? " · hiện tại" : ""}</span>
+              <span className="text-tieude">{d.from}–{d.to} tuổi · {d.year_from}–{d.year_to}{d.current ? " · hiện tại" : ""}</span>
               <span className="tabular-nums" style={{ color: tone(d.score) }}>{d.score}</span>
             </div>
             <div className="mt-1 leading-relaxed"><RichText text={d.text} /></div>
@@ -71,7 +71,8 @@ function TungMang({ d, onMonth, onHighlight }: {
   d: VanNam; onMonth: (label: string) => void; onHighlight: (h: { positions: number[]; stars: string[] }) => void;
 }) {
   return (
-    <section className="card px-5 sm:px-6 py-2" aria-label={`Từng mảng năm ${d.year}`}>
+    <section className="card p-5 sm:p-6 !pb-2">
+      <h3 className="dau-the">Từng mảng năm {d.year}</h3>
       {d.mang.map((x, i) => (
         <div key={x.key} className={`grid gap-2 py-4 ${i ? "border-t border-line" : ""}`}>
           <div className="flex items-baseline justify-between gap-3">
@@ -97,12 +98,12 @@ function ChuyenKhac({ d, onHighlight }: { d: VanNam; onHighlight: (h: { position
   if (!d.khac.length) return null;
   return (
     <section className="card p-5 grid gap-4">
-      <h3 className="font-serif font-bold text-lg">Những chuyện khác trong năm {d.year}</h3>
+      <h3 className="dau-the">Những chuyện khác trong năm {d.year}</h3>
       {d.khac.map((x) => (
         <button key={x.cung} type="button" className="text-left border-l-2 pl-4 grid gap-0.5" title="Bấm để xem căn cứ trên lá số"
           style={{ borderColor: x.tone > 0 ? "var(--good)" : x.tone < 0 ? "var(--bad)" : "var(--gold)" }}
           onClick={() => onHighlight({ positions: [x.pos], stars: [] })}>
-          <span className="font-semibold">{x.ten}</span>
+          <span className="font-semibold text-tieude">{x.ten}</span>
           <span className="leading-relaxed">{x.text}</span>
           <span className="text-sm flex gap-2"><span aria-hidden="true" className="text-gold">→</span><span>{x.lam}.</span></span>
           <span className="text-xs text-muted">Căn cứ: {x.can_cu}.</span>
@@ -154,7 +155,7 @@ export default function Forecast({
     <div className="grid grid-cols-1 gap-4">
       {/* Chọn năm xem — mọi phần bên dưới đi từ rộng tới hẹp: cả đời → năm → tháng → ngày */}
       <div className="card p-4 flex flex-wrap items-center gap-3 justify-between">
-        <div className="text-sm"><span className="text-muted">Đang xem năm</span> <b className="font-serif text-lg">{year}{y ? ` · ${y.can_chi}` : ""}</b>
+        <div className="text-sm"><span className="text-muted">Đang xem năm</span> <b className="font-serif text-xl text-tieude">{year}{y ? ` · ${y.can_chi}` : ""}</b>
           {y && y.tuoi >= 1 && <span className="text-muted"> · {y.tuoi} tuổi</span>}</div>
         <div className="flex flex-wrap items-center gap-2">
           <button className="btn-ghost whitespace-nowrap" type="button" onClick={() => setYear(year - 1)}>‹ Năm trước</button>
@@ -179,7 +180,7 @@ export default function Forecast({
         onPick={setYear} onHighlight={onHighlight} />
 
       <div className="card p-5 grid gap-4">
-        <h3 className="font-serif font-bold text-lg">Vận hạn năm {year}{y ? ` (${y.can_chi})` : ""}</h3>
+        <h3 className="dau-the">Vận hạn năm {year}{y ? ` (${y.can_chi})` : ""}</h3>
         {err && <p className="text-bad text-sm">{err}</p>}
         {y && y.tuoi < 1 && <p className="text-sm text-muted">Năm {year} bạn chưa sinh nên chưa có vận hạn. Hãy chọn năm khác.</p>}
         {y && y.tuoi >= 1 && (
@@ -215,13 +216,13 @@ export default function Forecast({
 
       {data && data.months.length > 0 && (
         <div className="card p-5 grid gap-3">
-          <h3 className="font-serif font-bold text-lg">Từng tháng năm {year} (âm lịch)</h3>
+          <h3 className="dau-the">Từng tháng năm {year} (âm lịch)</h3>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2">
             {data.months.map((m) => (
               <button key={m.label} type="button" onClick={() => onMonth(year, m.label)}
                 className="rounded-lg border p-2.5 text-left border-line bg-surface hover:bg-surface-2">
                 <div className="flex justify-between items-baseline">
-                  <span className="font-semibold text-sm">{m.label}</span>
+                  <span className="font-semibold text-sm text-tieude">{m.label}</span>
                   <span className="font-bold tabular-nums" style={{ color: tone(m.score) }}>{m.score}</span>
                 </div>
                 <div className="text-[11px] text-muted">{m.can_chi} · từ {m.solar_start.slice(8, 10)}/{m.solar_start.slice(5, 7)}</div>

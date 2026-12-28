@@ -63,13 +63,11 @@ function KiemChung({ birth, onHighlight }: { birth: Birth; onHighlight: (h: { po
   const q = qs?.[i];
   return (
     <div className="card p-5 grid gap-4">
-      <div className="grid gap-1.5">
-        <h3 className="font-serif font-bold text-lg">Kiểm chứng quá khứ</h3>
-        <p className="text-sm text-muted">
-          Mỗi câu có hai năm đã qua. Bạn chọn năm đúng hơn, rồi app so với điểm lá số chấm cho hai năm ấy. Đoán bừa cũng trúng một nửa, nên trúng nhiều hơn hẳn mới đáng kể.
-          Năm tính từ Tết tới Tết. Đừng mở Vận năm trước khi trả lời.
-        </p>
-      </div>
+      <h3 className="dau-the">Kiểm chứng quá khứ</h3>
+      <p className="text-sm text-muted">
+        Mỗi câu có hai năm đã qua. Bạn chọn năm đúng hơn, rồi app so với điểm lá số chấm cho hai năm ấy. Đoán bừa cũng trúng một nửa, nên trúng nhiều hơn hẳn mới đáng kể.
+        Năm tính từ Tết tới Tết. Đừng mở Vận năm trước khi trả lời.
+      </p>
       {err && <p className="text-bad text-sm">{err}</p>}
       {qs?.length === 0 && <p className="text-sm text-muted">Hồ sơ này còn ít tuổi, chưa đủ năm đã qua để so.</p>}
       {q && qs && (
@@ -102,7 +100,7 @@ function KiemChung({ birth, onHighlight }: { birth: Birth; onHighlight: (h: { po
             ...kq.areas.map((a) => ({ label: a.ten, value: `${a.khop}/${a.tong}` })),
           ]} />
           <div className="grid gap-1.5">
-            <p className="font-serif font-bold text-lg">{kq.label}</p>
+            <h4 className="font-serif font-bold text-lg">{kq.label}</h4>
             {kq.text && <p className="text-sm">{kq.text}</p>}
             {kq.areas.length > 0 && <p className="text-xs text-muted">Mỗi mảng chỉ có một, hai câu, nên đừng vội kết luận cho riêng mảng nào.</p>}
           </div>
@@ -147,12 +145,10 @@ function DinhGio({ birth, eventKinds }: { birth: Birth; eventKinds: Record<strin
   };
   return (
     <div className="card p-5 grid gap-4">
-      <div className="grid gap-1.5">
-        <h3 className="font-serif font-bold text-lg">Định giờ sinh bằng việc đã xảy ra</h3>
-        <p className="text-sm text-muted">
-          Không chắc giờ sinh? Nhập từ {DU_VIEC} việc lớn mà bạn nhớ đúng năm, càng nhiều càng tốt. App lập lá số cho từng giờ rồi xem giờ nào hợp nhất, và nói rõ kết quả có chắc hay không.
-        </p>
-      </div>
+      <h3 className="dau-the">Định giờ sinh bằng việc đã xảy ra</h3>
+      <p className="text-sm text-muted">
+        Không chắc giờ sinh? Nhập từ {DU_VIEC} việc lớn mà bạn nhớ đúng năm, càng nhiều càng tốt. App lập lá số cho từng giờ rồi xem giờ nào hợp nhất, và nói rõ kết quả có chắc hay không.
+      </p>
       <div className="grid gap-2">
         {rows.map((r, i) => (
           <div key={i} className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] gap-2">
@@ -182,7 +178,7 @@ function DinhGio({ birth, eventKinds }: { birth: Birth; eventKinds: Record<strin
       {kq && (
         <section className="grid gap-3" aria-live="polite">
           <div className="grid gap-1.5">
-            <p className="font-serif font-bold text-lg">{kq.label}</p>
+            <h4 className="font-serif font-bold text-lg">{kq.label}</h4>
             <p className="text-sm">{kq.text}</p>
           </div>
           {kq.results.length > 0 && kq.level !== "thieu" && (

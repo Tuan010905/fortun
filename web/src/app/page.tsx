@@ -315,7 +315,7 @@ export default function Home() {
                 {!BAN_TINH && <SavedCharts user={user} refreshKey={savedRefresh} onOpen={openSaved} onLogin={() => setShowAuth(true)} />}
               </div>
               <div className="card p-5 grid gap-4">
-                <h3 className="font-serif font-bold text-lg">Cách dùng</h3>
+                <h3 className="dau-the">Cách dùng</h3>
                 {[
                   ["1", "Nhập hồ sơ một lần", `Họ tên, giới tính, ngày giờ sinh. Cả bốn hệ thống dùng chung hồ sơ này; Bản đồ sao hỏi thêm nơi sinh.${BAN_TINH ? " Thông tin chỉ nằm trên máy bạn." : ""}`],
                   ["2", "Chọn hệ thống muốn xem", "Hôm nay · Tử Vi · Thần số học · Bản đồ sao · Tarot — chuyển qua lại bằng thanh điều hướng, không phải nhập lại."],
@@ -324,7 +324,7 @@ export default function Home() {
                   <div key={n} className="flex gap-3 items-start text-sm">
                     <span className="w-7 h-7 shrink-0 rounded-full border grid place-items-center font-serif text-sm"
                       style={{ borderColor: "var(--line-strong)", color: "var(--accent)" }}>{n}</span>
-                    <div><div className="font-semibold">{t}</div><div className="text-muted leading-relaxed">{d}</div></div>
+                    <div><div className="font-semibold text-tieude">{t}</div><div className="text-muted leading-relaxed">{d}</div></div>
                   </div>
                 ))}
                 <p className="text-xs text-muted border-t pt-3" style={{ borderColor: "var(--line)" }}>
@@ -390,8 +390,8 @@ export default function Home() {
             <div key={birth ? JSON.stringify([birth.name, birth.gender, birth.year, birth.month, birth.day, birth.hour, birth.minute, birth.calendar]) : "khach"} className="grid gap-4 min-w-0">
               {ai && chart && (
                 <div className="card p-5 grid gap-2">
-                  <div className="flex justify-between items-center">
-                    <h3 className="font-serif font-bold text-lg">{ai.title}</h3>
+                  <div className="dau-the">
+                    <h3>{ai.title}</h3>
                     <button type="button" className="btn-ghost" onClick={() => setAi(null)}>Đóng</button>
                   </div>
                   <AIReading text={ai.text} loading={ai.loading} error={ai.error} />
@@ -412,7 +412,7 @@ export default function Home() {
                   )}
                   {chart.detailed.personal.length > 0 && selected === chart.info.menh_pos && (
                     <div className="card p-5 grid gap-2 border-gold">
-                      <h3 className="font-serif font-bold text-lg">Dành riêng cho bạn</h3>
+                      <h3 className="dau-the">Dành riêng cho bạn</h3>
                       {chart.detailed.personal.map((p, i) => <Paragraph key={i} p={p} onHighlight={setHighlight} />)}
                       {!(birth.context && Object.values(birth.context).some((v) => (Array.isArray(v) ? v.length : v))) && (
                         <p className="text-xs text-muted">Mẹo: bấm «Đổi» ở đầu trang và thêm Bối cảnh của bạn để luận giải nói đúng hoàn cảnh hơn.</p>
@@ -421,12 +421,12 @@ export default function Home() {
                   )}
                   {selected === chart.info.menh_pos && (
                     <div className="card p-5 grid gap-3">
-                      <h3 className="font-serif font-bold text-lg">Tổng quan lá số</h3>
+                      <h3 className="dau-the">Tổng quan lá số</h3>
                       {chart.reading.overview.lines.map((l) => <p key={l} className="text-sm">{l}</p>)}
                       <div className="grid gap-2">
                         {Object.entries(chart.reading.domains).map(([k, v]) => <ScoreBar key={k} label={v.label} score={v.score} />)}
                       </div>
-                      {chart.reading.overview.patterns.length > 0 && <h4 className="font-serif font-bold">Cách cục ở cung Mệnh</h4>}
+                      {chart.reading.overview.patterns.length > 0 && <h4 className="font-serif font-bold text-lg">Cách cục ở cung Mệnh</h4>}
                       <PatternList patterns={chart.reading.overview.patterns} onHighlight={setHighlight} />
                       {!BAN_TINH && <button type="button" className="btn justify-self-start" disabled={!aiEnabled}
                         onClick={() => runAI("Luận tổng quan lá số", { task: "tong_quan" })}>✦ Luận tổng quan bằng AI</button>}

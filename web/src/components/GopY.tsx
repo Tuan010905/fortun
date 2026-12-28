@@ -44,9 +44,9 @@ export default function GopY({ section, raised = false }: { section: string; rai
           <div role="dialog" aria-modal="true" aria-label="Góp ý"
             className="card w-full sm:max-w-md p-5 grid gap-3 rounded-b-none sm:rounded-b-xl pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-start justify-between gap-3">
+            <div className="dau-the !flex-nowrap">
               <div>
-                <h3 className="font-serif font-bold text-lg">Góp ý cho ForTun</h3>
+                <h3>Góp ý cho ForTun</h3>
                 <p className="text-xs text-muted">ForTun đang thử nghiệm — mỗi góp ý đều được đọc.</p>
               </div>
               <button type="button" className="btn-ghost !px-2.5" aria-label="Đóng" onClick={close}>✕</button>

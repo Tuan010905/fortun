@@ -10,7 +10,7 @@ export type Fact = { label: string; value: ReactNode; note?: ReactNode; score?: 
 export function KeyFacts({ title = "Tóm tắt", facts }: { title?: string; facts: Fact[] }) {
   return (
     <section className="card p-4 sm:p-5 grid gap-3" aria-label={title}>
-      <div className="eyebrow">{title}</div>
+      <h3 className="dau-the">{title}</h3>
       {/* tự chia cột theo bề ngang thật của khung (cột hẹp cạnh lá số → 2 cột, toàn trang → 3–4 cột) */}
       <div className="grid gap-x-5 gap-y-3 grid-cols-[repeat(auto-fit,minmax(8.25rem,1fr))]">
         {facts.map((f) => (
@@ -29,10 +29,10 @@ export function KeyFacts({ title = "Tóm tắt", facts }: { title?: string; fact
 export function Sources({ items, method }: { items: ReactNode[]; method?: ReactNode }) {
   return (
     <details className="card p-4 sm:p-5 text-sm group">
-      <summary className="cursor-pointer font-semibold flex items-center justify-between gap-2 list-none">
+      <summary className="cursor-pointer font-serif font-bold text-base flex items-center justify-between gap-2 list-none">
         <span>Nguồn &amp; cách tính</span>
-        <span className="text-muted text-xs group-open:hidden">Mở ▾</span>
-        <span className="text-muted text-xs hidden group-open:inline">Đóng ▴</span>
+        <span className="font-sans font-normal text-muted text-xs group-open:hidden">Mở ▾</span>
+        <span className="font-sans font-normal text-muted text-xs hidden group-open:inline">Đóng ▴</span>
       </summary>
       <div className="grid gap-2 mt-3 text-muted leading-relaxed">
         {method && <p>{method}</p>}

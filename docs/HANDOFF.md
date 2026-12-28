@@ -1,7 +1,7 @@
 # BÀN GIAO DỰ ÁN — ForTun (AI Tử Vi)
 
 > Tài liệu này để một phiên làm việc mới (người hoặc AI) nắm toàn bộ bối cảnh và làm tiếp ngay.
-> Cập nhật: 28/12/2026 · 304/304 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
+> Cập nhật: 28/12/2026 · 307/307 test đạt. Đang chạy trên mạng: https://fortun.hoc-cung-tun.workers.dev (bản Cloudflare, miễn phí). Phần mới nhất nằm ở cuối tài liệu.
 
 ## 1. Chủ dự án & cách làm việc
 - Chủ dự án nói tiếng Việt, không phải lập trình viên; muốn **luận giải chi tiết, có căn cứ, không chung chung**.
@@ -155,6 +155,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Bảng màu nằm trọn trong `:root` của `web/src/app/globals.css`; dùng biến, không ghi mã màu trong component. App luôn nền be, không đổi theo chế độ tối của máy.
 - `.espresso` là khối nâu đậm (trang chủ, màn hình chờ). `.khung` là khung hai viền của lá số. Nút nằm trong `@layer components` để `hidden`, `lg:hidden` đè được.
 - Chữ tiêu đề: Noto Serif Display. Hình trang chủ `ThienBan.tsx`: 12 địa chi quanh chòm Bắc Đẩu, vị trí sao tính từ xích kinh, xích vĩ thật.
+- Tiêu đề (28/12/2026, chủ dự án thấy trùng màu chữ thường): tiêu đề thẻ dùng lớp `.dau-the` (dải nâu đậm, chữ kem, phải là phần tử đầu tiên trong `.card`; có nút bên phải thì bọc `<div className="dau-the">`). Tiêu đề nhỏ `h4`, `h5`, `summary` tự lấy màu `--tieu-de`; nhãn đứng đầu dòng dùng `text-tieude`. Độ tương phản có bài kiểm thử giữ: `tests/test_giao_dien.py`.
 - Đổi màu logo thì sửa `web/src/app/icon.svg`, `Logo.tsx` và `scripts/make_icons.py` rồi chạy lại script (cần Pillow).
 
 ## Vận ngày (24/12/2026)

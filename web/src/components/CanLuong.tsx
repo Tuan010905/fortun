@@ -5,10 +5,8 @@ export default function CanLuong({ d }: { d: CL }) {
   const pct = ((d.tong - d.thang_do.min) / (d.thang_do.max - d.thang_do.min)) * 100;
   return (
     <section className="card p-5 grid gap-3">
-      <div>
-        <h3 className="font-serif font-bold text-lg">Cân lượng (cân xương tính số)</h3>
-        <p className="text-xs text-muted">Cộng «trọng lượng» của năm, tháng, ngày, giờ sinh âm lịch. 1 lượng = 10 chỉ.</p>
-      </div>
+      <h3 className="dau-the">Cân lượng (cân xương tính số)</h3>
+      <p className="text-xs text-muted">Cộng «trọng lượng» của năm, tháng, ngày, giờ sinh âm lịch. 1 lượng = 10 chỉ.</p>
       <div className="grid grid-cols-4 gap-2 text-center text-sm">
         {d.parts.map((p) => (
           <div key={p.muc} className="rounded-lg p-2" style={{ background: "var(--surface-2)" }}>

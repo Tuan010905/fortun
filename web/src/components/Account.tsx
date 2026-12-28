@@ -35,7 +35,7 @@ export function AuthModal({ onClose, onUser }: { onClose: () => void; onUser: (u
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={onClose}>
       <form className="card p-6 w-full max-w-sm grid gap-3" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        <h2 className="font-serif text-xl font-bold text-accent">{mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}</h2>
+        <h2 className="dau-the">{mode === "login" ? "Đăng nhập" : "Tạo tài khoản"}</h2>
         <p className="text-sm text-muted">Lưu hồ sơ của bạn và người thân để xem lại bất cứ lúc nào.</p>
         {mode === "register" && (
           <label className="grid gap-1 text-sm">
@@ -86,7 +86,7 @@ function PasswordModal({ onClose }: { onClose: () => void }) {
           try { await auth.changePassword(oldPw, newPw); setMsg("Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất."); }
           catch (e) { setErr((e as Error).message); }
         }}>
-        <h2 className="font-serif text-xl font-bold text-accent">Đổi mật khẩu</h2>
+        <h2 className="dau-the">Đổi mật khẩu</h2>
         <label className="grid gap-1 text-sm"><span className="text-muted">Mật khẩu hiện tại</span>
           <input className="input" type="password" required autoComplete="current-password" value={oldPw} onChange={(e) => setOldPw(e.target.value)} /></label>
         <label className="grid gap-1 text-sm"><span className="text-muted">Mật khẩu mới (tối thiểu 8 ký tự)</span>
@@ -153,7 +153,7 @@ export function SavedCharts({
   if (!user) {
     return (
       <div className="card p-4 text-sm grid gap-2">
-        <div className="font-serif font-bold text-base">Hồ sơ đã lưu</div>
+        <h3 className="dau-the">Hồ sơ đã lưu</h3>
         <p className="text-muted">Đăng nhập để lưu lá số của bạn và người thân, xem lại mọi lúc.</p>
         <button type="button" className="btn-ghost justify-self-start" onClick={onLogin}>Đăng nhập / Đăng ký</button>
       </div>
@@ -161,7 +161,7 @@ export function SavedCharts({
   }
   return (
     <div className="card p-4 grid gap-2">
-      <div className="font-serif font-bold text-base">Hồ sơ đã lưu ({items.length})</div>
+      <h3 className="dau-the">Hồ sơ đã lưu ({items.length})</h3>
       {err && <p className="text-sm text-bad">{err}</p>}
       {items.length === 0 && <p className="text-sm text-muted">Chưa có hồ sơ nào. Nhập hồ sơ rồi bấm “Lưu” ở đầu trang.</p>}
       <div className="grid gap-1.5">

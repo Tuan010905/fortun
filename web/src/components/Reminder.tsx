@@ -120,7 +120,7 @@ export default function Reminder({ birth }: { birth: Birth }) {
 
   return (
     <div id="nhac" className="card p-5 grid gap-3 text-sm">
-      <h3 className="font-serif font-bold text-base">Thông báo vận hạn mỗi sáng</h3>
+      <h3 className="dau-the">Thông báo vận hạn mỗi sáng</h3>
       {mau && (
         <div className="rounded-lg border border-line bg-surface-2 p-3 grid gap-1">
           <div className="text-xs text-muted">Sáng mai {birth.name || "lá số này"} sẽ nhận</div>

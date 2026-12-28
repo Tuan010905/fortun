@@ -138,10 +138,8 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div className="card p-5 grid gap-3">
-        <div>
-          <h3 className="font-serif font-bold text-lg">Nơi sinh</h3>
-          <p className="text-xs text-muted">Bản đồ sao cần đúng <b>giờ phút</b> và <b>nơi sinh</b> — sai 4 phút giờ sinh có thể đổi Cung Mọc khoảng 1°.</p>
-        </div>
+        <h3 className="dau-the">Nơi sinh</h3>
+        <p className="text-xs text-muted">Bản đồ sao cần đúng <b>giờ phút</b> và <b>nơi sinh</b> — sai 4 phút giờ sinh có thể đổi Cung Mọc khoảng 1°.</p>
         {place === null && !manual && (
           <p className="rounded-lg bg-gold-soft p-3 text-sm" role="status"><b>Chọn nơi sinh để xem bản đồ sao của bạn.</b> Cung Mọc và 12 nhà
             tính theo nơi sinh. Sinh ở TP.HCM mà tính theo Hà Nội thì cứ 5 người có 1 người sai Cung Mọc.</p>
@@ -237,21 +235,21 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
           </div>
 
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold text-lg">Bộ ba quan trọng nhất</h3>
+            <h3 className="dau-the">Bộ ba quan trọng nhất</h3>
             {d.big3.map((b) => (
               <div key={b.key} className="rounded-lg border-l-4 border-gold bg-gold-soft p-3 text-sm">
-                <div className="font-semibold">{b.tieu_de}</div>
+                <div className="font-semibold text-tieude">{b.tieu_de}</div>
                 <div className="leading-relaxed">{b.y}</div>
               </div>
             ))}
           </div>
 
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold text-lg">Nhìn tổng thể</h3>
+            <h3 className="dau-the">Nhìn tổng thể</h3>
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
               {[["Nguyên tố", d.elements], ["Thể thức", d.modes]].map(([label, arr]) => (
                 <div key={label as string} className="grid gap-1">
-                  <div className="text-xs text-muted">{label as string}</div>
+                  <h4 className="font-semibold">{label as string}</h4>
                   {(arr as Natal["elements"]).map((e) => (
                     <div key={e.key} className="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-2">
                       <span>{e.ten}</span>
@@ -266,7 +264,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
           </div>
 
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold text-lg">Từng hành tinh</h3>
+            <h3 className="dau-the">Từng hành tinh</h3>
             {d.planets.map((p) => (
               <details key={p.key} className="rounded-lg border border-line p-3 text-sm" open={["sun", "moon"].includes(p.key)}>
                 <summary className="cursor-pointer font-semibold">
@@ -285,13 +283,13 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
           </div>
 
           <div className="card p-5 grid gap-3">
-            <h3 className="font-serif font-bold text-lg">Góc chiếu giữa các hành tinh</h3>
+            <h3 className="dau-the">Góc chiếu giữa các hành tinh</h3>
             <p className="text-xs text-muted">Hai hành tinh cách nhau 0°, 60°, 90°, 120° hoặc 180° thì sách coi là ảnh hưởng lẫn nhau, lệch càng ít càng rõ.
               Những góc riêng của bạn đứng trước.</p>
             {(allAsp ? goc : goc.slice(0, 8)).map((a, i) => (
               <div key={i} className="text-sm border-l-2 pl-3 leading-relaxed"
                 style={{ borderColor: a.tinh > 0 ? "var(--good)" : a.tinh < 0 ? "var(--bad)" : "var(--gold)" }}>
-                <div className="font-semibold">{a.a_kh + T} {a.a_ten} {a.ky_hieu + T} {a.ten} {a.b_kh + T} {a.b_ten}
+                <div className="font-semibold text-tieude">{a.a_kh + T} {a.a_ten} {a.ky_hieu + T} {a.ten} {a.b_kh + T} {a.b_ten}
                   <span className="font-normal text-muted text-xs"> · lệch {a.lech_txt}</span></div>
                 <div>{a.y}</div>
               </div>
@@ -309,7 +307,7 @@ export default function BanDoSao({ birth }: { birth: Birth }) {
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1 mt-3 text-sm">
               {d.cusps.map((cu) => (
                 <div key={cu.nha} className="flex justify-between gap-2 border-b border-line py-1">
-                  <span><b>Nhà {cu.nha}</b> <span className="text-muted text-xs">{d.nha_y[cu.nha - 1]}</span></span>
+                  <span><b className="text-tieude">Nhà {cu.nha}</b> <span className="text-muted text-xs">{d.nha_y[cu.nha - 1]}</span></span>
                   <span className="whitespace-nowrap">{cu.cung_ten} {cu.do}</span>
                 </div>
               ))}
