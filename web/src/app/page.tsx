@@ -490,10 +490,10 @@ export default function Home() {
     </main>
     {chart && <Report chart={chart} year={reportYear} num={reportNum} />}
     <footer className={`no-print mt-8 border-t ${appMode ? "mb-20 md:mb-0" : ""}`} style={{ borderColor: "var(--line)" }}>
+      <div className="px-4 pt-7"><MoiTra /></div>
       <div className="mx-auto w-full max-w-6xl px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <span className="font-serif">ForTun — Tử Vi · Thần số học · Bản đồ sao · Tarot. Nội dung để tham khảo, không thay lời khuyên chuyên môn.</span>
         <span className="flex flex-wrap gap-x-4 gap-y-2">
-          <MoiTra />
           <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
           <a href="/bao-mat" className="underline">Chính sách bảo mật</a>
         </span>
