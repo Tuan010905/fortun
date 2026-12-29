@@ -198,6 +198,9 @@ div.dau-the { display: flex; flex-wrap: wrap; align-items: center; justify-conte
 .eyebrow { font-size: .78rem; color: var(--gold); font-weight: 600; }
 @keyframes quay { to { transform: rotate(360deg); } }
 .quay { animation: quay 60s linear infinite; }
+/* hộp mời ly trà trượt nhẹ lên, không bật phắt vào mặt */
+@keyframes len { from { opacity: 0; transform: translateY(1.5rem); } }
+.hop-tra[open] { animation: len .32s ease-out; }
 /* khung lá số: hai đường viền lồng nhau như khung gương */
 .khung { border: 1px solid var(--line-strong); padding: 4px; background: var(--surface); }
 .khung > div { border: 1px solid var(--line-strong); }
@@ -213,7 +216,7 @@ div.dau-the { display: flex; flex-wrap: wrap; align-items: center; justify-conte
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lift, .btn { transition: none; }
-  .quay { animation: none; }
+  .quay, .hop-tra[open] { animation: none; }
 }
 
 /* ---------- In / lưu PDF ---------- */

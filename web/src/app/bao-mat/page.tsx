@@ -14,6 +14,7 @@ function KhongMayChu() {
         <li><b>Hồ sơ của bạn và người nhà</b> (tên, giới tính, ngày giờ sinh, nơi sinh, bối cảnh), <b>ngày cần nhớ</b> (giỗ, sinh nhật, việc hẹn) và <b>lịch sử rút Tarot</b> chỉ
           lưu trong trình duyệt trên máy bạn, không gửi cho chúng tôi. Bạn xóa từng hồ sơ, từng ngày ngay trong app; muốn xóa hết thì xóa dữ liệu trang này trong cài đặt trình duyệt.
           Mã sao lưu do bạn tự chép có ngày sinh của cả nhà, bạn giữ như giấy tờ riêng.</li>
+        <li><b>Lời mời ly trà</b> tự hiện nhiều nhất một lần. App ghi trên máy bạn là đã mời để không mời lại, dấu này không gửi đi đâu.</li>
         <li><b>Nếu bạn bật thông báo mỗi sáng</b>, lời nhắc được tính sẵn và cất trên máy bạn. Chúng tôi chỉ giữ địa chỉ nhận thông báo do
           trình duyệt cấp, giờ nhắc và thời điểm gửi gần nhất, không có tên hay ngày sinh. Bấm «Tắt nhắc» là xóa. Thông báo đi qua dịch vụ của
           Apple, Google, Mozilla hoặc Microsoft, tùy máy bạn.</li>

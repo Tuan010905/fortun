@@ -181,7 +181,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
   gửi bù trong 3 giờ. Tín hiệu gửi đi rỗng, `web/public/sw.js` lấy lời nhắc của ngày hôm đó ra hiện.
 - Khóa ký: secret `VAPID_JWK` trên Cloudflare, bản cất ở `backend/data/vapid-cloudflare.json` (không lên git). Mất khóa thì tạo khóa mới,
   sửa `VAPID_KHOA` trong `wrangler.jsonc`; máy người dùng tự đăng ký lại ở lần mở app sau.
-- Thử: `cd web && node --test sw.test.mjs nhac-worker.test.mjs`. Thử tại chỗ cần `web/.dev.vars` và `wrangler d1 migrations apply fortun-nhac --local`;
+- Thử: `cd web && node --test sw.test.mjs nhac-worker.test.mjs moitra.test.mjs`. Thử tại chỗ cần `web/.dev.vars` và `wrangler d1 migrations apply fortun-nhac --local`;
   gọi `/cdn-cgi/handler/scheduled` để chạy hẹn giờ.
 - Bản đầy đủ trên máy Mac dùng chung câu chữ của `nhac.py`, vẫn gửi bằng `api/push.py`.
 
@@ -243,5 +243,8 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
 - Hỏi AI nhận thêm căn cứ Tết (`tet.cho_ai`) khi câu hỏi nhắc tới Tết; phần này chưa thử với model thật.
 
 ## Mời ForTun ly trà (29/12/2026)
-- `MoiTra.tsx`: một dòng ở chân trang, bấm mới hiện mã QR (`web/public/moi-tra-qr.png`, cắt từ ảnh chủ dự án gửi). Đổi tài khoản thì thay ảnh này và chữ `alt`.
-- Quy ước: không tự bật, không nhắc trong thông báo sáng, không khóa mục nào. Bước sau đã đề xuất, chưa được duyệt: Sổ vận năm (PDF) có thu tiền.
+- `MoiTra.tsx`: nút ở cuối mỗi trang, bấm vào thì hiện mã QR (`web/public/moi-tra-qr.png`, cắt từ ảnh chủ dự án gửi). Đổi tài khoản thì thay ảnh này và chữ `alt`.
+- Tự hiện một lần (chủ dự án yêu cầu 29/12/2026): khách lướt thật đủ 300 giây trong một lượt mở, luật ở `web/src/lib/moitra.ts`. Không tính lúc trang bị che hoặc quá một phút không chạm.
+  Đang gõ, đang mở hộp khác hoặc đang xem hồ sơ dưới 18 tuổi thì chờ. Mỗi máy đúng một lần, nhớ bằng `localStorage` khóa `fortun.da_moi_tra`; ai đã tự bấm nút thì cũng không tự hiện nữa.
+  Muốn thử nhanh: trong trình duyệt đặt `sessionStorage["fortun.luot_ms"]="295000"`, xóa `fortun.da_moi_tra` rồi tải lại trang.
+- Quy ước: không nhắc trong thông báo sáng, không khóa mục nào. Bước sau đã đề xuất, chưa được duyệt: Sổ vận năm (PDF) có thu tiền.

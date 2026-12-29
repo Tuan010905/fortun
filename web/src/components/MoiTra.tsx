@@ -1,9 +1,18 @@
 "use client";
 
-/** «Mời ForTun ly trà»: nút ở cuối mỗi trang, bấm vào mới hiện mã QR. Không tự bật, không nhắc lại, không khóa mục nào. */
-import { useRef, useState } from "react";
+/** «Mời ForTun ly trà»: nút ở cuối mỗi trang, bấm vào thì hiện mã QR.
+ *  Khách lướt khoảng 5 phút thì tự hiện đúng một lần; đã thấy rồi, dù tự hiện hay tự bấm, thì không bao giờ tự hiện nữa. Không khóa mục nào. */
+import { useEffect, useRef, useState } from "react";
+import { congThem, dangLuot, nenMoi } from "@/lib/moitra";
 
 const ANH = "/moi-tra-qr.png", TEN_TEP = "moi-fortun-ly-tra.png";
+const DA_MOI = "fortun.da_moi_tra", LUOT = "fortun.luot_ms";
+const CHAM = ["pointerdown", "pointermove", "touchmove", "wheel", "scroll", "keydown", "input", "focusin"] as const;
+const LA_GO = ["keydown", "input", "focusin"], O_NHAP = "input, textarea, select, [contenteditable]", HOP_KHAC = "dialog[open], .fixed.inset-0";
+
+// máy không cho ghi nhớ thì coi như đã mời: thà không mời còn hơn mời đi mời lại
+const daMoi = () => { try { return !!localStorage.getItem(DA_MOI); } catch { return true; } };
+const nhoDaMoi = () => { try { localStorage.setItem(DA_MOI, new Date().toISOString().slice(0, 10)); } catch { /* xem daMoi */ } };
 
 const CocTra = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -11,17 +20,49 @@ const CocTra = () => (
   </svg>
 );
 
-export default function MoiTra() {
+export default function MoiTra({ luot, tre }: {
+  luot: boolean;       // khách đang xem kết quả, không phải còn ở trang chủ
+  tre: boolean;        // hồ sơ đang mở là trẻ em: vẫn tính giờ nhưng không tự hiện
+}) {
   const hop = useRef<HTMLDialogElement>(null);
   const tep = useRef<File | null>(null);
   const [mo, setMo] = useState<"" | "dien_thoai" | "may_tinh">("");       // trên máy tính thì quét thẳng mã trên màn hình
+  const [tuHien, setTuHien] = useState(false);
 
-  const moRa = () => {
+  const moRa = (tu: boolean) => {
+    nhoDaMoi();
+    setTuHien(tu);
     setMo(matchMedia("(pointer: coarse)").matches ? "dien_thoai" : "may_tinh");
+    if (tu) (document.activeElement as HTMLElement | null)?.blur();       // cất bàn phím, kẻo đóng hộp xong nó lại bật lên
     hop.current?.showModal();
     // tải sẵn: iPhone chỉ cho mở bảng chia sẻ ngay trong cú chạm
     if (!tep.current) fetch(ANH).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) tep.current = new File([b], TEN_TEP, { type: "image/png" }); }).catch(() => {});
   };
+
+  useEffect(() => {
+    if (!luot || daMoi()) return;
+    let lanCuoi = Date.now(), truoc = lanCuoi, lanGo = 0;
+    const cham = (e: Event) => {
+      lanCuoi = Date.now();
+      if (LA_GO.includes(e.type) && e.target instanceof Element && e.target.matches(O_NHAP)) lanGo = lanCuoi;
+    };
+    CHAM.forEach((k) => window.addEventListener(k, cham, { passive: true, capture: true }));
+    const dem = setInterval(() => {
+      const nay = Date.now(), them = congThem(truoc, nay), hien = document.visibilityState === "visible", nghi = nay - lanCuoi;
+      truoc = nay;
+      if (!dangLuot({ hien, nghi })) return;
+      if (daMoi()) { clearInterval(dem); return; }
+      let luotMs = 0;
+      try { luotMs = Number(sessionStorage.getItem(LUOT) ?? 0) + them; sessionStorage.setItem(LUOT, String(luotMs)); } catch { return; }
+      if (nenMoi({ giay: luotMs / 1000, nghi, go: nay - lanGo, hien, ban: tre || !!document.querySelector(HOP_KHAC) })) {
+        clearInterval(dem);
+        nhoDaMoi();
+        if (daMoi()) moRa(true);       // ghi dấu được rồi mới hiện, để chắc chắn không có lần hai
+      }
+    }, 1000);
+    return () => { clearInterval(dem); CHAM.forEach((k) => window.removeEventListener(k, cham, { capture: true })); };
+  }, [luot, tre]);
+
   const luu = async () => {
     const f = tep.current;
     if (f && matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [f] })) {
@@ -33,10 +74,10 @@ export default function MoiTra() {
 
   return (
     <div className="grid justify-items-center gap-2 text-center">
-      <button type="button" className="btn-ghost px-5 py-3 gap-2.5 text-base font-semibold border-[color:var(--accent)] text-tieude" onClick={moRa}><CocTra /> Mời ForTun ly trà</button>
+      <button type="button" className="btn-ghost px-5 py-3 gap-2.5 text-base font-semibold border-[color:var(--accent)] text-tieude" onClick={() => moRa(false)}><CocTra /> Mời ForTun ly trà</button>
       <p className="text-xs text-muted">Thấy có ích thì mời, không mời cũng không sao.</p>
       <dialog ref={hop} aria-labelledby="moi-tra" onClick={(e) => { if (e.target === e.currentTarget) hop.current?.close(); }}
-        className="no-print bg-transparent p-0 mx-auto mt-auto mb-0 sm:my-auto w-full max-w-full sm:max-w-sm max-h-[100dvh] overflow-y-auto backdrop:bg-black/40">
+        className="hop-tra no-print bg-transparent p-0 mx-auto mt-auto mb-0 sm:my-auto w-full max-w-full sm:max-w-sm max-h-[100dvh] overflow-y-auto backdrop:bg-black/40">
         <div className="card p-5 grid gap-3 text-sm text-ink text-left pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <div className="dau-the !flex-nowrap">
             <h3 id="moi-tra">Mời ForTun ly trà</h3>
@@ -50,6 +91,7 @@ export default function MoiTra() {
             <button type="button" className={mo === "may_tinh" ? "btn-ghost" : "btn"} onClick={luu}>Lưu ảnh mã QR</button>
             <button type="button" className="btn-ghost" onClick={() => hop.current?.close()}>Để khi khác</button>
           </div>
+          {tuHien && <p className="text-xs text-muted">Lời mời này chỉ tự hiện một lần. Muốn xem lại thì bấm nút ở cuối trang.</p>}
         </div>
       </dialog>
     </div>
