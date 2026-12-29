@@ -26,6 +26,7 @@ import { MainNav, SECTIONS, Section, SubNav, Tab, sectionOf } from "@/components
 import { KeyFacts, Sources } from "@/components/Section";
 import TrialNotice from "@/components/TrialNotice";
 import GopY from "@/components/GopY";
+import MoiTra from "@/components/MoiTra";
 import GlossaryPanel from "@/components/Glossary";
 import CanLuong from "@/components/CanLuong";
 import KinhDich from "@/components/KinhDich";
@@ -489,7 +490,8 @@ export default function Home() {
     <footer className={`no-print mt-8 border-t ${appMode ? "mb-20 md:mb-0" : ""}`} style={{ borderColor: "var(--line)" }}>
       <div className="mx-auto w-full max-w-6xl px-4 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <span className="font-serif">ForTun — Tử Vi · Thần số học · Bản đồ sao · Tarot. Nội dung để tham khảo, không thay lời khuyên chuyên môn.</span>
-        <span className="flex gap-4">
+        <span className="flex flex-wrap gap-x-4 gap-y-2">
+          <MoiTra />
           <a href="/dieu-khoan" className="underline">Điều khoản sử dụng</a>
           <a href="/bao-mat" className="underline">Chính sách bảo mật</a>
         </span>

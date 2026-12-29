@@ -241,3 +241,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
   vì các ngày ấy có thể đang hẹn tới hôm vừa sửa.
 - Hướng Tài thần đã bỏ khỏi mọi mục, đừng thêm lại khi chưa có nguồn thống nhất.
 - Hỏi AI nhận thêm căn cứ Tết (`tet.cho_ai`) khi câu hỏi nhắc tới Tết; phần này chưa thử với model thật.
+
+## Mời ForTun ly trà (29/12/2026)
+- `MoiTra.tsx`: một dòng ở chân trang, bấm mới hiện mã QR (`web/public/moi-tra-qr.png`, cắt từ ảnh chủ dự án gửi). Đổi tài khoản thì thay ảnh này và chữ `alt`.
+- Quy ước: không tự bật, không nhắc trong thông báo sáng, không khóa mục nào. Bước sau đã đề xuất, chưa được duyệt: Sổ vận năm (PDF) có thu tiền.

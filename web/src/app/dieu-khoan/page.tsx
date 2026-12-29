@@ -25,7 +25,9 @@ export default function Terms() {
       <p>Một số đoạn luận giải có thể do trí tuệ nhân tạo diễn đạt lại từ dữ liệu lá số; AI có thể mắc lỗi. Phần lá số và các
         đoạn luận theo luật vẫn là căn cứ chính.</p>
       </>}
-      <h2 className="font-serif text-lg font-bold">{BAN_TINH ? "4" : "5"}. Thay đổi điều khoản</h2>
+      <h2 className="font-serif text-lg font-bold">{BAN_TINH ? "4" : "5"}. Khoản mời trà</h2>
+      <p>«Mời ForTun ly trà» là khoản ủng hộ tự nguyện để duy trì app, không phải phí xem và không mở thêm tính năng nào.</p>
+      <h2 className="font-serif text-lg font-bold">{BAN_TINH ? "5" : "6"}. Thay đổi điều khoản</h2>
       <p>Chúng tôi có thể cập nhật điều khoản; thay đổi quan trọng sẽ được thông báo trên trang.</p>
       <p>Xem thêm <Link href="/bao-mat" className="underline">Chính sách bảo mật</Link>.</p>
     </main>
