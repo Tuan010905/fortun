@@ -250,6 +250,7 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
 - **384 hào xếp vào 16 cách ứng xử** (bước tới, chờ, giữ nhịp, lui...), kèm câu trả lời cho 12 chuyện hay phân vân, chọn theo nghề, tình cảm, tuổi. Cách xếp và mọi câu trả lời do ForTun viết, đã đọc lại đủ 384 hào cạnh nguyên văn. **Cần chuyên gia duyệt.**
 - Quẻ bảo làm mà không còn tháng nào hợp thì câu trả lời đổi thành làm phần nhỏ. Chỉ khuyên chờ sang năm khi quẻ năm sau không bảo «chưa nên». Đây là quy ước của dự án.
 - Người dưới 19 tuổi mụ chỉ có câu về học hành và giận dỗi; dưới 7 tuổi không có lời khuyên theo năm; người từ 62 tuổi hoặc đã nghỉ hưu hỏi chuyện nhà cửa, con cháu.
+- **Lời quẻ ở mục Lá số** («Kinh Dịch nói thêm» trong «Chốt lại») viết lại thành lời thường: thêm câu `nguoi` cho cả 64 quẻ, sửa 62 câu việc, tiền, tình cảm còn bóng gió. Hình ảnh gốc (`y`) chỉ còn ở phần «lời trong sách». **Cần chuyên gia duyệt.**
 - Đo trên 400 lá số: cách gặp nhiều nhất chiếm 12%, hai năm liền trùng lời 8%. Đây là đo độ riêng, không phải độ đúng.
 
 ## Việc hôm nay, chọn giờ và bảng 12 trực (24/12/2026)

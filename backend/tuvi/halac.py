@@ -135,7 +135,7 @@ def mo_ta(q: str, hao: int | None = None) -> dict:
     n = so_que(q)
     k, h = kb()["kinh_dich"][n], kb()["kinh_dich_han"][n]
     out = {"so": n, "ten": k["ten"], "han": h["han"], "vach": q, "duoi": h["duoi"], "tren": h["tren"],
-           **{x: k[x] for x in ("y", "viec", "tien", "tinh", "khuyen")}, "quai_tu": h["quai"]}
+           **{x: k[x] for x in ("y", "nguoi", "viec", "tien", "tinh", "khuyen")}, "quai_tu": h["quai"]}
     if hao:
         tone, text = k["hao"][hao - 1].split("| ", 1)
         out["hao"] = {"so": hao, "ten": f"hào {hao}", "tone": int(tone), "y": text, "han": h["hao"][hao - 1],
@@ -183,7 +183,7 @@ def compute(c: Chart, year: int) -> dict:
 def tom_tat_ai(h: dict) -> dict:
     """Bản gọn cho gói Hỏi AI (gói đã gần chạm giới hạn token của nguồn miễn phí)."""
     v = next((x for x in h["van"] if x["hien_tai"]), None)
-    out = {"ghi_chu": "Quẻ Kinh Dịch theo Bát tự Hà Lạc, phép khác Tử Vi; dùng để nói CÁCH ỨNG XỬ, nêu rõ tên quẻ khi dùng."}
+    out = {"ghi_chu": "Quẻ Kinh Dịch theo Bát tự Hà Lạc, phép khác Tử Vi; dùng để nói CÁCH ỨNG XỬ bằng lời thường, tên quẻ để trong ngoặc."}
     if v:
         out["van_hien_tai"] = f"{v['que']} hào {v['hao']['so']} ({v['nam_tu']}–{v['nam_den']}): {v['hao']['y']}"
     if h["nam"]:

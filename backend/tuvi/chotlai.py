@@ -30,7 +30,7 @@ CHUYEN_NGUOI_LON = re.compile("cấp trên|nghề|thu phụ|dự án|mua vé|vay
 CHUYEN_DI_LAM = re.compile("cấp trên|nghề|thu phụ|dự án|thăng|lên chức|đổi việc")
 VE_SAU = ("Phu Thê", "Quan Lộc", "Tài Bạch", "Điền Trạch", "Tử Tức")
 # quẻ nói về lĩnh vực nào thì gắn vào cung ấy
-QUE_CUNG = {"Mệnh": "y", "Quan Lộc": "viec", "Tài Bạch": "tien", "Phu Thê": "tinh"}
+QUE_CUNG = {"Mệnh": "nguoi", "Quan Lộc": "viec", "Tài Bạch": "tien", "Phu Thê": "tinh"}
 
 
 def _thuong(s: str) -> str:
@@ -197,5 +197,5 @@ def chot_cung(chart: Chart, an: Analyzer, pos: int, hang: int, tuoi: int, tu_nam
     if tt := tuan_triet(chart, an, pos, tuoi):
         parts.append((tt, 0))
     if que and cung in QUE_CUNG and not (hc.hoc and cung != "Mệnh"):
-        parts.append((f"**Theo quẻ {que['ten']}:** {_thuong(que[QUE_CUNG[cung]]).rstrip('.')}.", 0))
+        parts.append((f"**Kinh Dịch nói thêm:** {_thuong(que[QUE_CUNG[cung]]).rstrip('.')}.", 0))
     return {"parts": parts, "stars": [s for x in duoc + vuong for s in x["sao"]], "the": the, "sao": ds}

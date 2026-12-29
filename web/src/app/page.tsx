@@ -92,12 +92,12 @@ export default function Home() {
     setTimeout(() => { window.print(); setPrinting(false); }, 300);
   };
   const [ngayMo, setNgayMo] = useState<string | null>(null);        // ngày được bấm từ Lịch
-  const moNgay = (d: string) => { setNgayMo(d); setTab("hom_nay"); window.scrollTo({ top: 0 }); };
+  const moNgay = (d: string) => { setNgayMo(d); setTab("hom_nay"); window.scrollTo({ top: 0, behavior: "instant" }); };
   const moBatNhac = () => { setNgayMo(null); setTab("hom_nay"); setTimeout(() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600); };
   const [thangMo, setThangMo] = useState<{ year: number; label: string } | null>(null);   // tháng được bấm từ mục khác
-  const moThang = (year: number, label: string) => { setThangMo({ year, label }); setTab("van_thang"); window.scrollTo({ top: 0 }); };
+  const moThang = (year: number, label: string) => { setThangMo({ year, label }); setTab("van_thang"); window.scrollTo({ top: 0, behavior: "instant" }); };
   const [viecChon, setViecChon] = useState<{ viec: string; tu: string } | null>(null);   // việc chuyển từ Kinh Dịch sang Chọn ngày
-  const moChonNgay = (viec: string, tu: string) => { setViecChon({ viec, tu }); setTab("chon_ngay"); window.scrollTo({ top: 0 }); };
+  const moChonNgay = (viec: string, tu: string) => { setViecChon({ viec, tu }); setTab("chon_ngay"); window.scrollTo({ top: 0, behavior: "instant" }); };
   const [savedRefresh, setSavedRefresh] = useState(0);
   const nguoiNha = useHoSo();                                          // bản không máy chủ: hồ sơ lưu trên máy này
   const [quanHe, setQuanHe] = useState<string | null>(null);
@@ -144,8 +144,8 @@ export default function Home() {
   const pickSection = (sec: Section) => {
     const first = SECTIONS.find((x) => x.key === sec)!.tabs[0][0];
     setNgayMo(null);
-    if (chart) { setTab(first); window.scrollTo({ top: 0 }); return; }
-    if (sec === "tarot") { setSoloTarot(true); setTab("tarot"); window.scrollTo({ top: 0 }); return; }
+    if (chart) { setTab(first); window.scrollTo({ top: 0, behavior: "instant" }); return; }
+    if (sec === "tarot") { setSoloTarot(true); setTab("tarot"); window.scrollTo({ top: 0, behavior: "instant" }); return; }
     if (storedBirth) submit(storedBirth, null, first);
     else goForm();
   };
@@ -173,7 +173,7 @@ export default function Home() {
       setAi(null);
       setSavedId(fromSaved);
       setTab(openTab);
-      window.scrollTo({ top: 0 });       // ô nhập nằm giữa trang chủ, đừng để người xem rơi vào giữa kết quả
+      window.scrollTo({ top: 0, behavior: "instant" });       // ô nhập nằm giữa trang chủ, đừng để người xem rơi vào giữa kết quả
       if (BAN_TINH && !fromSaved) {
         try { const p = giuHoSo(b, oNhap?.sua?.id, oNhap?.quanHe); setSavedId(p.id); setEditing(p); } catch (e) { setErr((e as Error).message); }
       }
@@ -462,7 +462,7 @@ export default function Home() {
                   onAskAI={(year, month, label) => { runAI(`Vận ${label.toLowerCase()} năm ${year}`, { task: "thang", year, month }); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
               )}
               {chart && birth && tab === "hom_nay" && <Today key={ngayMo ?? "nay"} mo={ngayMo} birth={birth} onHighlight={setHighlight} onMonth={moThang} onBoiCanh={luuBoiCanh} onLich={() => setTab("lich")}
-                tet={meta?.tet} onTet={() => { setTab("tet"); window.scrollTo({ top: 0 }); }} />}
+                tet={meta?.tet} onTet={() => { setTab("tet"); window.scrollTo({ top: 0, behavior: "instant" }); }} />}
               {chart && birth && tab === "lich" && <Lich birth={birth} user={user} onMoNgay={moNgay} onBatNhac={moBatNhac} />}
               {chart && birth && tab === "tet" && <Tet birth={birth} user={user} onMoNgay={moNgay} onBatNhac={moBatNhac} onBoiCanh={luuBoiCanh} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}

@@ -80,7 +80,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
   };
 
   useEffect(() => {
-    if (mo) run().then(() => setTimeout(() => document.getElementById("ket-qua-ngay")?.scrollIntoView({ block: "start" }), 100));
+    if (mo) run().then(() => setTimeout(() => document.getElementById("ket-qua-ngay")?.scrollIntoView({ behavior: "instant", block: "start" }), 100));
   }, []);       // eslint-disable-line react-hooks/exhaustive-deps
 
   const soTot = res ? res.top.filter((d) => d.score >= NEN).length : 0;

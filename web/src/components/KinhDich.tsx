@@ -79,7 +79,8 @@ function QueDoi({ q, nhan }: { q: Que; nhan: string }) {
           <h4 className="font-serif font-bold text-lg leading-snug">{q.ten} <span className="font-normal text-base">{q.han}</span></h4>
         </div>
       </div>
-      <p className="leading-relaxed">{q.y}</p>
+      <p className="leading-relaxed">{q.nguoi}.</p>
+      <p className="leading-relaxed"><b className="text-tieude">Hình ảnh trong sách:</b> {q.y}</p>
       <p className="leading-relaxed"><b className="text-tieude">Vạch {q.hao.so}:</b> {q.hao.y}. {q.khuyen}.</p>
       <p className="text-sm text-muted" lang="zh-Hant">{q.quai_tu} {q.hao.han}</p>
     </div>

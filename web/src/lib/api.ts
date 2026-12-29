@@ -241,7 +241,7 @@ export type ChartResponse = {
 export type Hao = { so: number; ten: string; tone: number; y: string; han: string; cach: string; cach_y: string };
 export type Que = {
   so: number; ten: string; han: string; vach: string; duoi: string; tren: string;
-  y: string; viec: string; tien: string; tinh: string; khuyen: string; quai_tu: string; hao: Hao;
+  y: string; nguoi: string; viec: string; tien: string; tinh: string; khuyen: string; quai_tu: string; hao: Hao;
 };
 type ThangNen = { nhan: string; chu: string };
 /** huong: 1 nên làm, 0 làm có điều kiện, -1 chưa nên. chon: mở mục Chọn ngày đúng loại việc, đúng tháng. */

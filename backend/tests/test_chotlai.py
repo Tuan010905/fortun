@@ -124,6 +124,23 @@ def test_truoc_tet_van_la_nam_am_cu():
     assert truoc["year"]["year"] == 2026 and "(2027–2032)" in json.dumps(truoc["detailed"], ensure_ascii=False)
 
 
+def test_loi_kinh_dich_de_hieu():
+    """Lời Kinh Dịch ở mục Lá số là lời thường: không tên quẻ, không hình ảnh trong sách, không nói như chuyện của riêng hôm nay."""
+    import re
+    anh = re.compile(r"\b(quẻ|hào|rồng|cọp|chim|giếng|gàu|vạc|sấm|gió|mây|mưa|núi|đầm|lửa|trời|sương|băng|hàng rào|húc|múc|mâm)\b|—|lúc này|bây giờ|năm nay", re.I)
+    for n, q in kb()["kinh_dich"].items():
+        for k in ("nguoi", "viec", "tien", "tinh"):
+            assert 15 <= len(q[k]) <= 150 and not anh.search(q[k]) and not q[k].endswith("."), (n, k, q[k])
+    co = 0
+    for c, ctx, hc in _nguoi(random.Random(5), 40):
+        for p in detailed_reading(c, 2026, ctx, 2027)["palaces"]:
+            ds = [x["text"] for s in p["sections"] for x in s["paragraphs"] if "Kinh Dịch" in x["text"] or "quẻ" in x["text"]]
+            assert len(ds) == (p["cung"] == "Mệnh" or not hc.hoc and p["cung"] in ("Quan Lộc", "Tài Bạch", "Phu Thê")), (p["cung"], ds)
+            assert all(x.startswith("**Kinh Dịch nói thêm:** ") for x in ds)
+            co += len(ds)
+    assert co > 100
+
+
 def test_goi_ai_co_que():
     from datetime import date
     c = Chart(ChartInput("A", "nam", 1990, 5, 15, hour=8))
