@@ -1,29 +1,19 @@
 "use client";
-/** Tử Vi › Kinh Dịch: quẻ đời theo Bát tự Hà Lạc, vận từng hào và quẻ của năm, đặt cạnh điểm Tử Vi để so. */
-import { useState } from "react";
-import type { HaLac, Que } from "@/lib/api";
-import { KeyFacts, Sources } from "./Section";
+/** Tử Vi › Kinh Dịch: câu trả lời đứng trước (nên bước tới, chờ, giữ hay lui), hình quẻ và chữ Hán để cuối cho ai muốn đọc kỹ. */
+import { useEffect, useState } from "react";
+import { api, Birth, CauHoiQue, KhungQue, Que, UserContext, XemQue } from "@/lib/api";
+import { iso } from "@/lib/ngay";
+import { Sources } from "./Section";
+import { HoiNhanh } from "./Today";
 
-const TONE: Record<string, [string, string]> = {
-  "2": ["Rất tốt", "var(--good)"], "1": ["Tốt", "var(--good)"], "0": ["Tùy cách làm", "var(--gold)"],
-  "-1": ["Cần dè dặt", "var(--bad)"], "-2": ["Khó", "var(--bad)"],
-};
-const SO_SANH: Record<string, [string, string]> = {
-  cung_tot: ["Cùng thuận", "var(--good)"], cung_xau: ["Cùng dè dặt", "var(--bad)"], que_tot: ["Quẻ sáng hơn", "var(--gold)"],
-  que_xau: ["Quẻ răn", "var(--gold)"], trung_tinh: ["Chưa rõ hướng", "var(--muted)"],
-};
+const vien = (h: number) => (h > 0 ? "var(--good)" : h < 0 ? "var(--bad)" : "var(--gold)");
 
-function Tag({ text, color }: { text: string; color: string }) {
-  return <span className="text-xs font-semibold rounded-full border px-2 py-0.5 whitespace-nowrap" style={{ color, borderColor: color }}>{text}</span>;
-}
-
-/** Vẽ sáu vạch, hào 1 ở dưới cùng; hào chủ tô màu đồng nhạt. */
-function Hinh({ vach, hao, size = 72 }: { vach: string; hao?: number; size?: number }) {
+/** Vẽ sáu vạch, vạch 1 ở dưới cùng; vạch nói với người xem tô màu đồng. */
+function Hinh({ vach, so, size = 56 }: { vach: string; so: number; size?: number }) {
   return (
-    <svg viewBox="0 0 60 66" width={size} height={size * 1.1} role="img" aria-label={hao ? `Hình quẻ, hào chủ là hào ${hao}` : "Hình quẻ"} className="shrink-0">
+    <svg viewBox="0 0 60 66" width={size} height={size * 1.1} role="img" aria-label={`Hình quẻ, vạch ${so} là vạch của bạn`} className="shrink-0">
       {vach.split("").map((v, i) => {
-        const y = 57 - i * 11;
-        const fill = hao === i + 1 ? "#b98a55" : "var(--ink)";
+        const y = 57 - i * 11, fill = so === i + 1 ? "#b98a55" : "var(--ink)";
         return v === "1" ? <rect key={i} x="2" y={y} width="56" height="6" rx="1" fill={fill} />
           : <g key={i} fill={fill}><rect x="2" y={y} width="24" height="6" rx="1" /><rect x="34" y={y} width="24" height="6" rx="1" /></g>;
       })}
@@ -31,105 +21,164 @@ function Hinh({ vach, hao, size = 72 }: { vach: string; hao?: number; size?: num
   );
 }
 
-function TheQue({ q, nhan, chuThich }: { q: Que; nhan: string; chuThich: string }) {
-  const [tone, color] = TONE[String(q.hao.tone)];
+function CacThang({ ds }: { ds: CauHoiQue["thang"] }) {
+  return <>{ds.map((t) => <p key={t.nhan}><b className="text-tieude">{t.nhan}:</b> <span className="tabular-nums">{t.chu}</span></p>)}</>;
+}
+
+function LoiKhuyen({ k }: { k: KhungQue }) {
   return (
-    <section className="card p-5 grid gap-3">
-      <h3 className="dau-the">{nhan}</h3>
-      <div className="flex gap-4 items-start">
-        <Hinh vach={q.vach} hao={q.hao.so} />
-        <div className="min-w-0">
-          <h4 className="font-serif font-bold text-xl">{q.ten} <span className="text-muted font-normal text-base">{q.han}</span></h4>
-          <p className="text-xs text-muted">{chuThich}</p>
-        </div>
+    <div className="grid gap-3 border-l-2 pl-4" style={{ borderColor: vien(k.huong) }}>
+      <div className="grid gap-1">
+        <h4 className="font-serif font-bold text-2xl leading-snug">{k.ten}</h4>
+        <p className="leading-relaxed">{k.y}</p>
       </div>
-      <p className="leading-relaxed">{q.y}</p>
-      <div className="rounded-lg p-3 grid gap-1" style={{ background: "var(--gold-soft)" }}>
-        <div className="flex flex-wrap items-center gap-2"><b className="text-tieude">Hào {q.hao.so} là hào của bạn</b><Tag text={tone} color={color} /></div>
-        <p className="leading-relaxed">{q.hao.y}.</p>
-      </div>
-      <dl className="grid gap-2 text-sm leading-relaxed">
-        {([["Công việc", q.viec], ["Tiền bạc", q.tien], ["Tình cảm", q.tinh], ["Cách sống hợp", q.khuyen]] as const).map(([k, v]) => (
-          <div key={k} className="grid sm:grid-cols-[7rem_1fr] gap-x-3"><dt className="font-semibold text-tieude">{k}</dt><dd>{v}.</dd></div>
-        ))}
-      </dl>
-      <details className="text-sm text-muted">
-        <summary className="cursor-pointer">Nguyên văn Chu Dịch</summary>
-        <p className="mt-1" lang="zh-Hant">{q.quai_tu}</p>
-        <p lang="zh-Hant">{q.hao.han}</p>
-      </details>
-    </section>
+      {k.lam && <p className="leading-relaxed"><b className="text-tieude">Nên làm:</b> {k.lam}</p>}
+      {k.tranh && <p className="leading-relaxed"><b className="text-tieude">Nên tránh:</b> {k.tranh}</p>}
+      <p className="text-sm text-muted">{k.tu_vi} Lời khuyên rút từ quẻ {k.sach.que}, vạch {k.sach.so}.</p>
+    </div>
   );
 }
 
-export default function KinhDich({ d }: { d: HaLac }) {
+function CauHoi({ q, mo, onChonNgay }: { q: CauHoiQue; mo: boolean; onChonNgay: (viec: string, tu: string) => void }) {
+  return (
+    <details className="group border-t border-line first:border-t-0" open={mo}>
+      <summary className="cursor-pointer list-none flex items-start justify-between gap-3 py-3">
+        <span className="grid gap-0.5">
+          <span className="text-sm text-muted">{q.hoi}</span>
+          <span className="font-serif font-bold text-lg leading-snug">{q.dau}</span>
+        </span>
+        <span aria-hidden="true" className="text-xs text-muted pt-1 whitespace-nowrap"><span className="group-open:hidden">Mở ▾</span><span className="hidden group-open:inline">Đóng ▴</span></span>
+      </summary>
+      <div className="grid gap-2 border-l-2 pl-4 mb-4 leading-relaxed" style={{ borderColor: q.loai === "quyet" ? vien(q.huong) : "var(--gold)" }}>
+        <p>{q.dap}</p>
+        <CacThang ds={q.thang} />
+        {q.tu_vi && <p className="text-sm text-muted">{q.tu_vi}</p>}
+        {q.chon && <button type="button" className="btn-ghost justify-self-start" onClick={() => onChonNgay(q.chon!.viec, q.chon!.tu)}>Tìm ngày giờ cụ thể</button>}
+      </div>
+    </details>
+  );
+}
+
+function Chang({ v, nhan }: { v: XemQue["chang"][number]; nhan?: string }) {
+  return (
+    <li className="grid gap-0.5 border-l-2 pl-4" style={{ borderColor: v.hien_tai ? "var(--accent)" : "var(--line-strong)" }} aria-current={v.hien_tai ? "true" : undefined}>
+      <span className="text-sm text-muted tabular-nums">{nhan ? `${nhan}, ` : ""}{v.nam_tu}–{v.nam_den} ({v.tu}–{v.den} tuổi)</span>
+      <b className="text-tieude">{v.ten}</b>
+      <span className="text-sm leading-relaxed">{v.y}</span>
+    </li>
+  );
+}
+
+function QueDoi({ q, nhan }: { q: Que; nhan: string }) {
+  return (
+    <div className="grid gap-3 content-start border-t border-line pt-4">
+      <div className="flex gap-4 items-center">
+        <Hinh vach={q.vach} so={q.hao.so} />
+        <div className="min-w-0">
+          <p className="text-sm text-muted">{nhan}</p>
+          <h4 className="font-serif font-bold text-lg leading-snug">{q.ten} <span className="font-normal text-base">{q.han}</span></h4>
+        </div>
+      </div>
+      <p className="leading-relaxed">{q.y}</p>
+      <p className="leading-relaxed"><b className="text-tieude">Vạch {q.hao.so}:</b> {q.hao.y}. {q.khuyen}.</p>
+      <p className="text-sm text-muted" lang="zh-Hant">{q.quai_tu} {q.hao.han}</p>
+    </div>
+  );
+}
+
+export default function KinhDich({ birth, onBoiCanh, onChonNgay }: {
+  birth: Birth; onBoiCanh: (c: UserContext) => void; onChonNgay: (viec: string, tu: string) => void;
+}) {
+  const [d, setD] = useState<XemQue | null>(null);
+  const [err, setErr] = useState("");
+  const [chon, setChon] = useState(0);
   const [moHet, setMoHet] = useState(false);
-  const nay = d.van.findIndex((v) => v.hien_tai);
-  const hien = moHet || nay < 0 ? d.van : d.van.filter((_, i) => i >= nay - 1 && i <= nay + 2);
-  const n = d.nam;
+  useEffect(() => {
+    let song = true;
+    api.kinhDich(birth, iso(new Date())).then((x) => { if (song) { setD(x); setErr(""); } }).catch((e) => song && setErr(e.message));
+    return () => { song = false; };
+  }, [birth]);
+  if (err) return <p className="card p-5 text-bad" role="alert">{err}</p>;
+  if (!d) return <p className="card p-5 text-muted">Đang xem quẻ…</p>;
+
+  const k = d.khung[Math.min(chon, d.khung.length - 1)] as KhungQue | undefined;
+  const ten = birth.name || "Hồ sơ này";
+  const chang = d.chang.filter((v) => v.den >= 16), nay = chang.findIndex((v) => v.hien_tai);     // quãng còn bé thì không có gì để so
   return (
     <div className="grid gap-4">
-      <KeyFacts facts={[
-        { label: "Quẻ gốc", value: d.tien_thien.ten, note: `hào ${d.tien_thien.hao.so} · trước ${d.doi_que_tuoi} tuổi` },
-        { label: "Quẻ nửa sau", value: d.hau_thien.ten, note: `hào ${d.hau_thien.hao.so} · từ ${d.doi_que_tuoi} tuổi` },
-        ...(nay >= 0 ? [{ label: "Chặng này", value: `Hào ${d.van[nay].hao.so}`, note: `${d.van[nay].nam_tu}–${d.van[nay].nam_den} · ${TONE[String(d.van[nay].hao.tone)][0].toLowerCase()}` }] : []),
-        ...(n ? [{ label: `Quẻ năm ${n.nam}`, value: n.ten, note: `hào ${n.hao.so} · ${TONE[String(n.hao.tone)][0].toLowerCase()}` }] : []),
-      ]} />
-
-      {n && (
-        <section className="card p-5 grid gap-3">
-          <h3 className="dau-the">Quẻ năm {n.nam}</h3>
-          <div className="flex gap-4 items-start">
-            <Hinh vach={n.vach} hao={n.hao.so} size={56} />
-            <div className="min-w-0">
-              <h4 className="font-serif font-bold text-lg">{n.ten}, hào {n.hao.so}</h4>
-              <div className="flex flex-wrap items-center gap-2 mt-1">
-                <Tag text={`Tử Vi ${n.tu_vi}/100`} color="var(--muted)" />
-                <Tag text={`Quẻ: ${TONE[String(n.hao.tone)][0].toLowerCase()}`} color={TONE[String(n.hao.tone)][1]} />
-              </div>
-            </div>
+      <section className="card p-5 grid gap-4">
+        <h3 className="dau-the">Nên bước tới, nên chờ hay nên lui?</h3>
+        <p className="leading-relaxed">Dùng mục này khi bạn phân vân có nên làm một việc hay không. Tử Vi cho biết tháng nào thuận, tháng nào khó. Kinh Dịch nói lúc đó nên
+          xử sự thế nào. Mỗi năm có một lời riêng, tính từ ngày giờ sinh của bạn.</p>
+        {!k && <p className="leading-relaxed">{d.tuoi < 8 ? `${ten} còn nhỏ nên chưa có lời khuyên cho từng năm.` : "Phép này tính tới hết 12 chặng đời, năm nay đã qua chặng cuối nên không có lời riêng."}</p>}
+        {d.khung.length > 1 && (
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Chọn khoảng thời gian">
+            {d.khung.map((x, i) => (
+              <button key={x.nam} type="button" className="btn-ghost !grid gap-0.5 content-center text-left !py-2" aria-pressed={x === k} onClick={() => setChon(i)}>
+                <span className="font-semibold">{x.nhan}</span><span className="text-xs tabular-nums opacity-80">{x.khoang}</span>
+              </button>
+            ))}
           </div>
-          <p className="leading-relaxed">{n.hao.y}.</p>
-          <p className="text-sm text-muted">Quẻ nói về công việc: {n.viec}. Về tiền bạc: {n.tien}.</p>
-          <p className="leading-relaxed"><b className="text-tieude">Đặt cạnh Tử Vi:</b> {n.so_sanh_chu}</p>
+        )}
+        {k && d.khung.length === 1 && <p className="font-semibold">{k.nhan} <span className="font-normal text-sm text-muted tabular-nums">({k.khoang})</span></p>}
+        {k && <LoiKhuyen k={k} />}
+      </section>
+
+      {k && (
+        <section className="card p-5 grid gap-3">
+          <h3 className="dau-the">Bạn đang phân vân chuyện gì?</h3>
+          {d.thieu && <HoiNhanh key={d.thieu} hoi={d.thieu} ctx={birth.context ?? {}} onBoiCanh={onBoiCanh} />}
+          <div>{k.hoi.map((q, i) => <CauHoi key={q.key} q={q} mo={i === 0} onChonNgay={onChonNgay} />)}</div>
+          <p className="text-sm text-muted">{d.tre ? "Bị bắt nạt hay bị dọa thì kể ngay với bố mẹ hoặc thầy cô."
+            : "Tiền lớn, hợp đồng hay bệnh tật thì hỏi người có chuyên môn trước khi quyết. Bị đánh, bị dọa thì rời đi và báo người giúp."}</p>
         </section>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2 items-start">
-        <TheQue q={d.tien_thien} nhan="Quẻ gốc (Tiên thiên)" chuThich={`Nửa đầu đời, tới ${d.doi_que_tuoi - 1} tuổi`} />
-        <TheQue q={d.hau_thien} nhan="Quẻ nửa sau (Hậu thiên)" chuThich={`Từ ${d.doi_que_tuoi} tuổi trở đi`} />
-      </div>
+      {!d.tre && nay >= 0 && (
+        <section className="card p-5 grid gap-3">
+          <h3 className="dau-the">Nhìn xa hơn</h3>
+          <p className="text-sm text-muted">Mỗi chặng 6 hoặc 9 năm có một lời chung. Việc trước mắt thì cứ theo lời của năm ở trên.</p>
+          <ol className="grid gap-3">
+            {moHet ? chang.map((v) => <Chang key={v.tu} v={v} nhan={v.hien_tai ? "Bây giờ" : undefined} />)
+              : chang.slice(nay, nay + 2).map((v) => <Chang key={v.tu} v={v} nhan={v.hien_tai ? "Bây giờ" : "Chặng sau"} />)}
+          </ol>
+          {moHet && nay > 0 && <p className="text-sm">Bạn thử so những chặng đã qua với đời mình. Nếu không giống thì đừng dựa nhiều vào phần này.</p>}
+          <button type="button" className="btn-ghost justify-self-start" aria-expanded={moHet} onClick={() => setMoHet(!moHet)}>{moHet ? "Thu gọn" : "Xem các chặng khác"}</button>
+        </section>
+      )}
 
-      <section className="card p-5 grid gap-3">
-        <h3 className="dau-the">Từng chặng đời theo hào</h3>
-        <p className="text-sm text-muted">Hào liền là 9 năm, hào đứt là 6 năm. Nhãn màu cho biết quẻ có cùng ý với đại vận Tử Vi lúc đó không.</p>
-        <ol className="grid gap-2">
-          {hien.map((v) => {
-            const ss = v.so_sanh ? SO_SANH[v.so_sanh] : null;
-            return (
-              <li key={v.tu} className="rounded-lg p-3 grid gap-1 border" aria-current={v.hien_tai ? "true" : undefined}
-                style={{ borderColor: v.hien_tai ? "var(--accent)" : "var(--line)" }}>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <b className="text-tieude">{v.tu}–{v.den} tuổi</b><span className="text-sm text-muted">{v.nam_tu}–{v.nam_den}</span>
-                  {v.hien_tai && <Tag text="Bây giờ" color="var(--accent)" />}
-                  {ss && <Tag text={ss[0]} color={ss[1]} />}
-                </div>
-                <p className="text-sm leading-relaxed">{v.hao.y}.</p>
-                <p className="text-xs text-muted">{v.que}, hào {v.hao.so}{v.tu_vi !== null ? ` · Tử Vi ${v.tu_vi}/100, đại vận ${v.dai_van.join(", ")}` : ""}</p>
-              </li>
-            );
-          })}
-        </ol>
-        {nay >= 0 && <button type="button" className="btn-ghost justify-self-start" aria-expanded={moHet} onClick={() => setMoHet(!moHet)}>
-          {moHet ? "Chỉ xem quanh hiện tại" : "Xem cả 12 chặng"}</button>}
-      </section>
+      <details className="card p-4 sm:p-5 group">
+        <summary className="cursor-pointer font-serif font-bold text-base flex items-center justify-between gap-2 list-none">
+          <span>Hình quẻ và lời trong sách</span>
+          <span className="font-sans font-normal text-muted text-xs whitespace-nowrap"><span className="group-open:hidden">Mở ▾</span><span className="hidden group-open:inline">Đóng ▴</span></span>
+        </summary>
+        <div className="grid gap-4 mt-3">
+          <p className="leading-relaxed">Quẻ là hình sáu vạch, đọc từ dưới lên. Mỗi năm có một quẻ và một vạch trong quẻ nói với bạn, ở đây tô màu đồng. Lời khuyên phía trên rút từ vạch đó.</p>
+          {d.tre && <p className="text-sm">{ten} còn đi học, phần quẻ cả đời để sau này hãy đọc.</p>}
+          {d.khung.map((x) => (
+            <div key={x.nam} className="flex gap-4 items-center border-t border-line pt-4">
+              <Hinh vach={x.sach.vach} so={x.sach.so} />
+              <div className="grid gap-1">
+                <p className="text-sm text-muted">{x.nhan}</p>
+                <h4 className="font-serif font-bold text-lg leading-snug">{x.sach.que}, vạch {x.sach.so}</h4>
+                <p className="leading-relaxed">{x.sach.loi}.</p>
+              </div>
+            </div>
+          ))}
+          <div className="grid gap-4 lg:grid-cols-2">
+            <QueDoi q={d.que.tien_thien} nhan={`Quẻ nửa đầu đời, tới ${d.que.doi_que_tuoi - 1} tuổi`} />
+            <QueDoi q={d.que.hau_thien} nhan={`Quẻ nửa sau đời, từ ${d.que.doi_que_tuoi} tuổi`} />
+          </div>
+        </div>
+      </details>
 
-      <Sources method={`Bốn trụ ${d.tru.nam}, ${d.tru.thang}, ${d.tru.ngay}, ${d.tru.gio} đổi ra số Hà Đồ, Lạc Thư: thiên số ${d.thien_so}, địa số ${d.dia_so}, ghép thành quẻ gốc; giờ sinh định hào chủ.`}
+      <Sources method={`Năm, tháng, ngày, giờ sinh (${d.que.tru.nam}, ${d.que.tru.thang}, ${d.que.tru.ngay}, ${d.que.tru.gio}) đổi ra số ${d.que.thien_so} và ${d.que.dia_so}, ghép thành quẻ; giờ sinh định vạch của bạn. Từ đó tính tiếp ra quẻ từng chặng và từng năm.`}
         items={[
-          "Phép Bát tự Hà Lạc, tương truyền của Trần Đoàn, người cũng được coi là tổ của Tử Vi. Đã thử lại với các ví dụ trong tài liệu tiếng Trung và tiếng Việt.",
-          "Năm đổi ở Lập Xuân và tháng đổi theo tiết khí, nên trụ năm, tháng có thể khác lá số nếu bạn sinh sát mốc.",
-          "Nguyên văn quẻ và hào chép từ Chu Dịch bản Wikisource. Lời tiếng Việt do ForTun viết lại, chưa có chuyên gia duyệt.",
-          "Đây là một phép xem khác đặt cạnh Tử Vi. Hai phép trùng ý không phải là bằng chứng khoa học.",
+          "Phép Bát tự Hà Lạc, tương truyền của Trần Đoàn, người cũng được coi là tổ của Tử Vi. Cách tính đã thử lại với các ví dụ trong tài liệu tiếng Trung và tiếng Việt.",
+          "Nguyên văn quẻ và vạch (sách gọi là hào) chép từ Chu Dịch bản Wikisource.",
+          "ForTun xếp 384 vạch vào 16 cách ứng xử rồi viết câu trả lời cho từng hoàn cảnh. Phần này là cách hiểu của ForTun, chưa có chuyên gia duyệt.",
+          "Điểm, tháng hợp và tháng nên tránh lấy từ Vận năm của Tử Vi, nên hai mục luôn nói cùng một tháng.",
+          "Năm đổi ở Lập Xuân, tháng đổi theo tiết khí, nên trụ năm và tháng có thể khác lá số nếu bạn sinh sát mốc.",
         ]} />
     </div>
   );

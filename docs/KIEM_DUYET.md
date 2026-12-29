@@ -244,6 +244,14 @@ File `backend/tuvi/bandosao.py` (tính toán), `bandosao_luan.py` (luận); kho:
   Đã bỏ câu Vòng Tràng Sinh, câu năm Thái Tuế và hai câu khuyên chung vì gần như ai cũng nhận được.
 - Đo trên 120 lá số ngẫu nhiên: số đoạn mà từ 50% người trở lên cùng nhận giảm từ 22 xuống 2; từ 25% trở lên giảm từ 38 xuống 27; từ 10% trở lên từ 213 xuống 201. Đây là đo độ RIÊNG, không phải độ ĐÚNG.
 
+### Mục Kinh Dịch viết lại cho dễ dùng (29/12/2026)
+
+- Mã: `backend/tuvi/kinhdich.py`; câu chữ: `knowledge/kinh_dich_the.yaml`. Quẻ nói nên làm thế nào, Tử Vi nói nên làm lúc nào: điểm và tháng lấy nguyên từ Vận năm.
+- **384 hào xếp vào 16 cách ứng xử** (bước tới, chờ, giữ nhịp, lui...), kèm câu trả lời cho 12 chuyện hay phân vân, chọn theo nghề, tình cảm, tuổi. Cách xếp và mọi câu trả lời do ForTun viết, đã đọc lại đủ 384 hào cạnh nguyên văn. **Cần chuyên gia duyệt.**
+- Quẻ bảo làm mà không còn tháng nào hợp thì câu trả lời đổi thành làm phần nhỏ. Chỉ khuyên chờ sang năm khi quẻ năm sau không bảo «chưa nên». Đây là quy ước của dự án.
+- Người dưới 19 tuổi mụ chỉ có câu về học hành và giận dỗi; dưới 7 tuổi không có lời khuyên theo năm; người từ 62 tuổi hoặc đã nghỉ hưu hỏi chuyện nhà cửa, con cháu.
+- Đo trên 400 lá số: cách gặp nhiều nhất chiếm 12%, hai năm liền trùng lời 8%. Đây là đo độ riêng, không phải độ đúng.
+
 ## Việc hôm nay, chọn giờ và bảng 12 trực (24/12/2026)
 
 - **Chấm việc:** `chonngay.PURPOSES`, dùng chung cho «Hôm nay», «Chọn ngày», thông báo sáng và Hỏi AI. Từ 65 là nên, dưới 40 là nên chờ.

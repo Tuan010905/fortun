@@ -236,20 +236,24 @@ export type ChartResponse = {
   lifetime: { pos: number; cung: string; from: number; to: number; year_from: number; score: number }[];
   year: YearForecast;
   can_luong: CanLuong;
-  ha_lac: HaLac;
 };
 
-export type Hao = { so: number; ten: string; tone: number; y: string; han: string };
+export type Hao = { so: number; ten: string; tone: number; y: string; han: string; cach: string; cach_y: string };
 export type Que = {
   so: number; ten: string; han: string; vach: string; duoi: string; tren: string;
   y: string; viec: string; tien: string; tinh: string; khuyen: string; quai_tu: string; hao: Hao;
 };
-export type HaLac = {
-  tru: { nam: string; thang: string; ngay: string; gio: string }; thien_so: number; dia_so: number;
-  tien_thien: Que; hau_thien: Que; doi_que_tuoi: number;
-  van: { chang: string; que: string; hao: Hao; tu: number; den: number; nam_tu: number; nam_den: number;
-    hien_tai: boolean; tu_vi: number | null; dai_van: string[]; so_sanh: string | null }[];
-  nam: (Que & { nam: number; tuoi: number; tu_vi: number; so_sanh: string; so_sanh_chu: string }) | null;
+type ThangNen = { nhan: string; chu: string };
+/** huong: 1 nên làm, 0 làm có điều kiện, -1 chưa nên. chon: mở mục Chọn ngày đúng loại việc, đúng tháng. */
+export type CauHoiQue = { key: string; hoi: string; huong: number; loai: string; dau: string; dap: string; tu_vi: string | null; thang: ThangNen[];
+  chon: { viec: string; tu: string } | null };
+/** Lời khuyên cho phần còn lại của năm nay, hoặc cả năm tới. lam, tranh trống khi người xem còn đi học. */
+export type KhungQue = { nam: number; nhan: string; khoang: string; ten: string; huong: number; y: string; lam: string | null; tranh: string | null;
+  tu_vi: string; hoi: CauHoiQue[]; sach: { que: string; vach: string; so: number; loi: string } };
+export type XemQue = {
+  tuoi: number; tre: boolean; thieu: "cong_viec" | "hon_nhan" | null; khung: KhungQue[];
+  chang: { tu: number; den: number; nam_tu: number; nam_den: number; hien_tai: boolean; ten: string; y: string }[];
+  que: { tru: { nam: string; thang: string; ngay: string; gio: string }; thien_so: number; dia_so: number; tien_thien: Que; hau_thien: Que; doi_que_tuoi: number };
 };
 
 export type CanLuong = {
@@ -545,6 +549,7 @@ export const api = {
   chart: (b: Birth) => post<ChartResponse>("/api/chart", b),
   year: (b: Birth, year: number) =>
     post<YearResponse>("/api/year", { birth: b, year }),
+  kinhDich: (birth: Birth, day: string) => post<XemQue>("/api/kinh-dich", { birth, day }),
   months: (b: Birth, year: number) => post<VanThang>("/api/thang", { birth: b, year }),
   days: (b: Birth, year: number, month: number, leap: boolean) =>
     post<{ days: DayForecast[] }>("/api/days", { birth: b, year, month, leap }),

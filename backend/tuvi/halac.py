@@ -138,34 +138,18 @@ def mo_ta(q: str, hao: int | None = None) -> dict:
            **{x: k[x] for x in ("y", "viec", "tien", "tinh", "khuyen")}, "quai_tu": h["quai"]}
     if hao:
         tone, text = k["hao"][hao - 1].split("| ", 1)
-        out["hao"] = {"so": hao, "ten": f"hào {hao}", "tone": int(tone), "y": text, "han": h["hao"][hao - 1]}
+        out["hao"] = {"so": hao, "ten": f"hào {hao}", "tone": int(tone), "y": text, "han": h["hao"][hao - 1],
+                      "cach": the_cua(q, hao)["ten"], "cach_y": the_cua(q, hao)["y"]}
     return out
 
 
-def _chieu(tone: int, diem: int) -> str:
-    """So sắc thái hào (−2..2) với điểm Tử Vi (50 là trung bình)."""
-    a = 1 if tone > 0 else -1 if tone < 0 else 0
-    b = 1 if diem >= 58 else -1 if diem < 45 else 0
-    if a and a == b:
-        return "cung_tot" if a > 0 else "cung_xau"
-    if a and b:
-        return "que_tot" if a > 0 else "que_xau"
-    return "trung_tinh"
-
-
-SO_SANH = {
-    "cung_tot": "Hai phép cùng cho là thuận. Đây là lúc đáng dồn sức nhất.",
-    "cung_xau": "Hai phép cùng nhắc dè dặt. Nên giữ phần chắc, hoãn việc lớn.",
-    "que_tot": "Hai phép trái nhau: Tử Vi chấm thấp, quẻ lại tốt. Việc lớn nên theo bên dè dặt, chỉ làm vào tháng điểm cao ở Vận tháng. Còn cách cư xử thì theo lời quẻ.",
-    "que_xau": "Hai phép trái nhau: Tử Vi chấm thuận, quẻ lại răn. Việc vẫn làm được, miễn tránh đúng điều quẻ nhắc ở trên.",
-    "trung_tinh": "Hai phép không bên nào nói mạnh. Nên xem điểm từng mảng ở Vận năm và chọn tháng ở Vận tháng rồi hãy quyết.",
-}
+def the_cua(q: str, hao: int) -> dict:
+    """Cách ứng xử của một hào: một trong 16 cách ở knowledge/kinh_dich_the.yaml."""
+    k = kb()["kinh_dich_the"]
+    return k["the"][k["hao"][so_que(q)][hao - 1]]
 
 
 def compute(c: Chart, year: int) -> dict:
-    from .analysis import Analyzer
-    from .forecast import year_forecast
-
     t = pillars(c)
     tru = [t[k] for k in ("nam", "thang", "ngay", "gio")]
     thien, dia = tong_so(tru)
@@ -174,36 +158,26 @@ def compute(c: Chart, year: int) -> dict:
     nd1 = nguyen_duong(q1, c.hour_chi, c.is_male, t["sau_ha_chi"])
     q2, nd2 = hau_thien(q1, nd1, t["thang_so"] % 2 == 1)
 
-    an = Analyzer(c)
-    diem_tuoi = {}
-    for p in c.palaces:
-        for a in range(p.dai_van_start, p.dai_van_start + 10):
-            diem_tuoi[a] = (an.score(p.pos), p.name)
     tuoi = year - c.lunar_year + 1
-    van = []
-    for v in cac_van(q1, nd1, q2, nd2):
+    cac, van = cac_van(q1, nd1, q2, nd2), []
+    for v in cac:
         m = mo_ta(v["que"], v["hao"])
-        ds = [diem_tuoi[a] for a in range(v["tu"], v["den"] + 1) if a in diem_tuoi]
-        diem = round(sum(d for d, _ in ds) / len(ds)) if ds else None
         van.append({"chang": v["chang"], "que": m["ten"], "hao": m["hao"], "tu": v["tu"], "den": v["den"],
-                    "nam_tu": c.lunar_year + v["tu"] - 1, "nam_den": c.lunar_year + v["den"] - 1,
-                    "hien_tai": v["tu"] <= tuoi <= v["den"], "tu_vi": diem,
-                    "dai_van": list(dict.fromkeys(n for _, n in ds)),
-                    "so_sanh": _chieu(m["hao"]["tone"], diem) if diem is not None else None})
+                    "nam_tu": c.lunar_year + v["tu"] - 1, "nam_den": c.lunar_year + v["den"] - 1, "hien_tai": v["tu"] <= tuoi <= v["den"]})
 
-    nam = None
-    cur = next(((v, r) for v, r in zip(cac_van(q1, nd1, q2, nd2), van) if r["hien_tai"]), None)
-    if cur:
-        v, r = cur
-        qn, dong = que_nam(v["que"], v["hao"], tuoi - v["tu"] + 1, r["nam_tu"] % 2 == 0)
-        diem = year_forecast(c, year)["score"]
-        m = mo_ta(qn, dong)
-        kieu = _chieu(m["hao"]["tone"], diem)
-        nam = {"nam": year, "tuoi": tuoi, **m, "tu_vi": diem, "so_sanh": kieu, "so_sanh_chu": SO_SANH[kieu]}
+    def cua_nam(y: int) -> dict | None:
+        """Quẻ của một năm âm; ngoài 12 chặng thì không có."""
+        t = y - c.lunar_year + 1
+        v = next((v for v in cac if v["tu"] <= t <= v["den"]), None)
+        if not v:
+            return None
+        dau = c.lunar_year + v["tu"] - 1
+        return {"nam": y, "tuoi": t, **mo_ta(*que_nam(v["que"], v["hao"], t - v["tu"] + 1, dau % 2 == 0))}
+
     ten = lambda x: f"{CAN[x[0]]} {CHI[x[1]]}"
     return {"tru": {k: ten(t[k]) for k in ("nam", "thang", "ngay", "gio")}, "thien_so": thien, "dia_so": dia,
             "tien_thien": mo_ta(q1, nd1), "hau_thien": mo_ta(q2, nd2), "doi_que_tuoi": van[6]["tu"],
-            "van": van, "nam": nam, "so_sanh_chu": SO_SANH}
+            "tuoi": tuoi, "van": van, "nam": cua_nam(year), "nam_toi": cua_nam(year + 1)}
 
 
 def tom_tat_ai(h: dict) -> dict:
@@ -214,5 +188,6 @@ def tom_tat_ai(h: dict) -> dict:
         out["van_hien_tai"] = f"{v['que']} hào {v['hao']['so']} ({v['nam_tu']}–{v['nam_den']}): {v['hao']['y']}"
     if h["nam"]:
         n = h["nam"]
-        out["que_nam"] = f"{n['nam']} {n['ten']} hào {n['hao']['so']}: {n['hao']['y']}. {n['so_sanh_chu']}"
+        out["que_nam"] = f"{n['nam']} {n['ten']} hào {n['hao']['so']}: {n['hao']['y']}."
+        out["cach_ung_xu"] = f"{n['hao']['cach']}. {n['hao']['cach_y']}"
     return out

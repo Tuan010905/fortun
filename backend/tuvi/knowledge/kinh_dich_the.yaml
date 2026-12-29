@@ -1,0 +1,358 @@
+# Đổi 384 hào Kinh Dịch thành 16 cách ứng xử, để người đọc biết phải làm gì. ForTun tự xếp và tự viết, cần người am hiểu duyệt.
+# hao: mỗi quẻ sáu chữ, hào 1 tới hào 6; chữ nào là cách nào xem ở phần the.
+# the: ten, y (nghĩa), huong (1 nên tiến, 0 làm có điều kiện, -1 nên giữ), lam, tranh, rồi câu trả lời cho từng chuyện hay phân vân.
+# Câu trả lời viết dạng "hướng|Câu trả lời thẳng. Phần giải thích." Khóa có dấu chấm là câu riêng cho hoàn cảnh đó.
+hao:
+  1: CNXUTL
+  2: STKKKH
+  3: CCDTUD
+  4: BPMNKS
+  5: GCXNGK
+  6: HLGHTH
+  7: XTDLMP
+  8: NNMNPL
+  9: GNDBPD
+  10: GKDXXB
+  11: NTBKKL
+  12: LGSTXT
+  13: NNHHBN
+  14: XTPKPT
+  15: KKKKVS
+  16: KVVTBS
+  17: NMMXTB
+  18: SSSSSL
+  19: NTSBNP
+  20: XXXNXG
+  21: SSHBXD
+  22: GNBNKK
+  23: SNMDPG
+  24: SNSVSS
+  25: TBXGGD
+  26: DEBSST
+  27: GDSNGP
+  28: XTDGUD
+  29: DUDKES
+  30: XTLDXS
+  31: CCGBGX
+  32: CBBLKG
+  33: GBGLLL
+  34: CEDTHD
+  35: CNTXTS
+  36: LNBLKK
+  37: BGBTPB
+  38: CNBNNH
+  39: CBLNNN
+  40: GMKMMT
+  41: PGMSTP
+  42: TTPTPP
+  43: CXKNSN
+  44: EGXPCK
+  45: NNMTBN
+  46: TTTTBD
+  47: VGMBBS
+  48: SNNSTP
+  49: CTXTTG
+  50: SGCDNT
+  51: XCSGGX
+  52: EMLEKB
+  53: CGGGBT
+  54: KGCCKX
+  55: NBCNNP
+  56: HNKCTK
+  57: VKVTTV
+  58: NTESMM
+  59: SNKMPL
+  60: CVEEEL
+  61: XNGMNK
+  62: CEXECD
+  63: ECBXKD
+  64: UENBTE
+the:
+  C:
+    ten: "Chờ và chuẩn bị"
+    huong: -1
+    y: "Ý định đúng nhưng chưa tới lúc. Lo chuẩn bị thì có lợi, ra mặt sớm thì dễ hỏng."
+    lam: "Viết ra ba điều còn thiếu, như tay nghề, tiền dự phòng, giấy tờ, rồi bù từng thứ. Đặt sẵn một ngày để xem lại."
+    tranh: "Nhận lời vì sốt ruột, hoặc làm theo vì thấy người khác đã làm."
+    viec: "-1|Chưa nên nghỉ vội. Sửa hồ sơ, hỏi trước hai ba nơi, có lời mời bằng văn bản rồi hãy báo nghỉ."
+    viec.kinh_doanh: "-1|Chưa nên mở. Ghi ra còn thiếu vốn, thiếu người hay thiếu khách, bù xong từng thứ rồi hãy làm."
+    viec.tim_viec: "0|Chuẩn bị thêm một chút. Làm xong một sản phẩm hoặc chứng chỉ đưa ra được, rồi nộp nơi mình muốn nhất."
+    hoc: "0|Ôn chắc phần nền trước. Chưa cần thi thử nhiều hay nhận thêm môn khó."
+    tien: "-1|Chưa nên. Để riêng khoản đó ra, trong lúc chờ thì hỏi giá ở ba nơi và đọc kỹ điều kiện."
+    hop_tac: "-1|Chưa nên góp vốn. Gặp gỡ, làm quen thì được, chưa ký gì và chưa đưa tiền."
+    tinh: "0|Cứ từ từ. Trò chuyện cho đều, đừng ép người kia trả lời ngay."
+    tinh.doc_than: "-1|Chưa nên ngỏ lời vội. Nói chuyện cho đều, để người kia quen mình đã."
+    tinh.dang_yeu: "-1|Chưa nên chốt chuyện cưới. Dùng lúc này để bàn tiền bạc, chỗ ở và ý hai bên gia đình."
+    tinh.ket_hon: "0|Bàn trước, chưa chốt. Chuyện lớn như mua nhà, đổi chỗ ở thì cùng ghi ra còn thiếu gì."
+    nha: "-1|Chưa cần quyết. Gom đủ giấy tờ nhà đất, hỏi ý từng người con rồi hãy họp cả nhà."
+    mau_thuan: "0|Để nguội vài ngày. Nghĩ trước mình muốn điều gì rồi hãy nói."
+  U:
+    ten: "Thử nhỏ rồi hãy quyết"
+    huong: 0
+    y: "Đi hay ở đều được, nhưng chưa đủ căn cứ để đặt hết vào. Thử một phần nhỏ sẽ có câu trả lời."
+    lam: "Chọn một phép thử có hạn, ví dụ một tháng. Ghi trước kết quả nào thì làm tiếp, kết quả nào thì thôi."
+    tranh: "Dồn hết sức hoặc hết tiền ngay lần đầu."
+    viec: "0|Chưa nên đi hẳn. Nhận một việc nhỏ ở hướng mới làm thêm, thấy hợp rồi hãy chuyển."
+    viec.kinh_doanh: "0|Nên thử nhỏ. Bán thử một món hoặc một khu mới trong một tháng, định trước bán được bao nhiêu thì làm tiếp."
+    viec.tim_viec: "1|Nhận việc thử trước. Làm ngắn hạn hoặc bán thời gian một tháng sẽ biết có hợp không."
+    hoc: "0|Thử cách học mới với một môn. Hai tuần sau thấy khá hơn thì áp dụng cho môn khác."
+    tien: "0|Chỉ nên bỏ một phần nhỏ. Lấy mức mất đi cũng không ảnh hưởng tiền ăn ở, xem kết quả rồi tính tiếp."
+    hop_tac: "0|Nên làm thử một việc ngắn. Có ngày kết thúc rõ ràng, ổn thì mới bàn lâu dài."
+    tinh: "0|Cho nhau thời gian thử. Hẹn những buổi ngắn, xem hai người có hợp trong việc thường ngày không."
+    tinh.doc_than: "1|Nên đi gặp, nhưng hẹn ngắn. Gặp ba lần ở ba hoàn cảnh khác nhau rồi hãy quyết có tìm hiểu tiếp không."
+    tinh.dang_yeu: "0|Thử những việc khó trước. Đi xa cùng nhau, lo chung một việc nhà, giữ chung một khoản nhỏ."
+    tinh.ket_hon: "0|Đổi thử hai tuần. Muốn thay nếp nhà, như chia lại việc nhà, thì làm thử rồi cùng xem lại."
+    nha: "0|Làm thử từng phần. Ví dụ ở với con một tháng xem có hợp không, trước khi dọn hẳn."
+    mau_thuan: "0|Đề nghị thử một cách trong hai tuần. Rồi cùng xem lại, đừng đòi xong hết ngay."
+  T:
+    ten: "Bước tới"
+    huong: 1
+    y: "Chủ động thì lợi hơn ngồi chờ. Việc đã chuẩn bị kỹ thì bắt đầu, để lâu là phí."
+    lam: "Chọn đúng một việc đã chuẩn bị xong, định ngày bắt đầu và báo cho người liên quan."
+    tranh: "Mở ba bốn việc cùng lúc, hoặc bỏ qua bước kiểm tra vì thấy đang thuận."
+    viec: "1|Nên, nếu nơi mới tốt hơn rõ ràng. Muốn xin tăng lương hoặc nhận việc lớn hơn thì mở lời được."
+    viec.kinh_doanh: "1|Nên, với việc đã chuẩn bị xong. Mở một hướng thôi và giữ đủ tiền xoay ba tháng."
+    viec.tim_viec: "1|Nộp ngay nơi mình muốn nhất. Đừng đợi hồ sơ hoàn hảo, có nơi hợp nhận thì đi làm."
+    hoc: "1|Nên thử sức. Đăng ký kỳ thi, cuộc thi hoặc câu lạc bộ mình đã chuẩn bị."
+    tien: "1|Được, với khoản đã tính kỹ. Vẫn giữ lại đủ tiền sống sáu tháng và đọc hết giấy tờ trước khi ký."
+    hop_tac: "1|Nên, với người đã từng làm chung. Ghi rõ ai góp gì, chia thế nào, muốn rút thì làm sao."
+    tinh: "1|Nên nói ra. Nói thẳng tình cảm của mình, hoặc bàn bước tiếp theo của hai người."
+    tinh.doc_than: "1|Nên nói. Có người để ý rồi thì ngỏ lời thẳng, chưa có thì nhận lời những buổi gặp mặt."
+    tinh.dang_yeu: "1|Nên tiến thêm. Bàn thẳng chuyện ra mắt hoặc cưới, và chọn một mốc cụ thể."
+    tinh.ket_hon: "1|Nên làm việc hai người hẹn mãi. Một chuyến đi, sửa lại nhà, hay một kế hoạch chung."
+    nha: "1|Nên làm. Việc đã bàn xong thì chọn ngày và báo cho cả nhà cùng biết."
+    mau_thuan: "1|Nên chủ động hẹn gặp. Nói cho xong một lần và đưa luôn cách giải quyết."
+  N:
+    ten: "Tìm người giúp"
+    huong: 0
+    y: "Một mình thì chậm hoặc bí. Đúng người đi cùng sẽ làm việc nhẹ đi nhiều."
+    lam: "Ghi tên hai người giỏi hơn mình ở việc này, nhắn hỏi mỗi người một câu cụ thể."
+    tranh: "Ôm hết một mình, hoặc chỉ hỏi những người luôn đồng ý với mình."
+    viec: "0|Được, nhưng đi qua người quen. Hỏi người đang làm ở nơi đó trước khi nộp, đừng nộp tràn lan."
+    viec.kinh_doanh: "0|Được, nhưng đừng làm một mình. Hỏi một người đã làm được việc này, hoặc nhờ khách quen giới thiệu."
+    viec.tim_viec: "1|Nhờ người quen giới thiệu. Nhắn cho năm người đang đi làm, nói rõ mình tìm việc gì."
+    hoc: "1|Đi hỏi ngay chỗ chưa hiểu. Học nhóm hoặc hỏi thầy cô, đừng giấu."
+    tien: "0|Hỏi người đi trước đã. Tìm người từng làm đúng việc này, hỏi họ đã mất tiền ở chỗ nào."
+    hop_tac: "1|Nên có người làm cùng. Chọn người bù được chỗ mình yếu, đừng chọn người giống mình."
+    tinh: "0|Nhờ người hiểu cả hai. Có chuyện khó nói thì nhờ một người bạn chung nói giúp một câu."
+    tinh.doc_than: "1|Nên nhờ người mình tin giới thiệu. Hẹn ở chỗ có bạn chung cho dễ nói chuyện."
+    tinh.dang_yeu: "0|Nên gặp người thân của nhau. Bạn thân và gia đình nhìn giúp chỗ mình chưa thấy."
+    tinh.ket_hon: "0|Nhờ thêm người đỡ. Việc nhà nặng quá thì nhờ người thân một tay, chuyện khó nói thì nhờ người cả hai cùng nể."
+    nha: "0|Nhờ một người tháo vát lo cùng. Chọn một người con hoặc họ hàng, đừng tự chạy giấy tờ một mình."
+    mau_thuan: "0|Mời người thứ ba. Chọn người cả hai cùng tin, ngồi nghe và phân xử."
+  G:
+    ten: "Giữ nhịp, đừng mở thêm"
+    huong: -1
+    y: "Cái đang có là phần đáng giá. Giữ cho đều thì lợi hơn chạy sang chỗ mới."
+    lam: "Làm trọn những việc đang dở. Giữ giờ giấc và khoản để dành hằng tháng như cũ."
+    tranh: "Thấy yên thì sinh chuyện: đổi hướng, nhận thêm việc, chạy theo lời rủ."
+    viec: "-1|Nên ở lại. Muốn đổi thì xin đổi phần việc ở chỗ hiện tại trước, trừ khi quyền lợi đang bị xâm phạm."
+    viec.kinh_doanh: "-1|Chưa nên. Chăm khách quen và món đang bán chạy, đó là phần đang nuôi bạn."
+    viec.tim_viec: "0|Chọn nơi ổn định. Có việc vừa sức thì nhận và giữ, chưa chạy theo nơi lương cao mà bấp bênh."
+    hoc: "0|Giữ giờ học đều mỗi ngày. Chưa cần đổi cách học hay đăng ký thêm lớp."
+    tien: "-1|Chưa nên. Mua thứ thật sự cần dùng thì được, còn lại giữ nguyên."
+    hop_tac: "-1|Chưa cần thêm người mới. Giữ người đang làm chung, làm xong việc đang dở đã."
+    tinh: "0|Giữ nhịp cũ. Có người rồi thì chăm người ấy bằng việc nhỏ hằng ngày, chưa có thì đừng vội vì bị giục."
+    tinh.doc_than: "0|Đừng vội vì bị giục. Giữ sức khỏe, giữ bạn bè, gặp người hợp thì hãy tìm hiểu."
+    tinh.dang_yeu: "0|Giữ như đang có. Chăm nhau bằng việc nhỏ hằng ngày, chưa cần ép mốc cưới."
+    tinh.ket_hon: "0|Giữ nếp nhà. Bữa cơm chung và tiền chợ rõ ràng có ích hơn một thay đổi lớn."
+    nha: "-1|Giữ nếp đang có. Chưa cần dọn đi, sửa nhà lớn hay chia tài sản lúc này."
+    mau_thuan: "0|Đừng khơi lại. Cư xử bình thường, nhiều chuyện sẽ tự dịu."
+  E:
+    ten: "Đặt mức, làm vừa đủ"
+    huong: 0
+    y: "Làm quá hay cố quá thì hỏng việc. Định trước mức dừng rồi mới yên tâm mà làm."
+    lam: "Ghi ra ba con số: tiền tiêu nhiều nhất một tháng, giờ làm nhiều nhất một ngày, số việc nhận cùng lúc."
+    tranh: "Thêm một chút nữa cho đáng, rồi lại thêm một chút nữa."
+    viec: "-1|Chưa cần đổi, nếu chỉ vì quá tải. Xin bớt việc hoặc đặt giờ nghỉ trước, một tháng sau vẫn mệt thì hãy tìm chỗ mới."
+    viec.kinh_doanh: "0|Mở vừa sức thôi. Định trước số vốn và số khách nhận được, tới mức đó thì dừng."
+    viec.tim_viec: "0|Chọn việc vừa sức. Đặt trước mức lương thấp nhất và giờ làm nhiều nhất mình chịu được."
+    hoc: "0|Học có giờ, nghỉ có giờ. Mỗi tối đặt một mức, xong thì đi ngủ chứ đừng thức thêm."
+    tien: "0|Chỉ trong mức đã định. Chốt con số tối đa trước khi đi xem hàng, quá mức đó thì bỏ."
+    hop_tac: "0|Được, với phần góp có giới hạn. Ghi rõ góp tối đa bao nhiêu và lỗ tới đâu thì dừng."
+    tinh: "0|Vừa phải thì bền. Quan tâm đều mỗi ngày, đừng dồn dập rồi nguội."
+    tinh.doc_than: "0|Làm quen vừa phải. Đừng nhắn dồn dập, mỗi tuần gặp một lần là đủ để hiểu nhau dần."
+    tinh.dang_yeu: "0|Giữ khoảng riêng cho nhau. Thống nhất việc gì hỏi nhau trước, việc gì để người kia tự quyết."
+    tinh.ket_hon: "0|Thống nhất vài cái mức chung. Tiền mỗi tháng, giờ về nhà, việc nào phải hỏi nhau trước."
+    nha: "0|Giúp con cháu trong sức mình. Nói rõ trông cháu mấy buổi, góp bao nhiêu, phần còn lại để con tự lo."
+    mau_thuan: "0|Nói đủ rồi dừng. Đặt trước điều mình chấp nhận được và điều không, đừng kéo dài."
+  B:
+    ten: "Bền bỉ, chậm mà chắc"
+    huong: 0
+    y: "Kết quả tới sau công sức đều đặn. Khó lúc đầu không có nghĩa là sai đường."
+    lam: "Chia việc thành phần nhỏ làm được mỗi ngày, đánh dấu lại, ba tháng mới xét kết quả một lần."
+    tranh: "Bỏ dở vì hai ba tuần chưa thấy gì, hoặc đổi luật giữa chừng."
+    viec: "-1|Chưa nên. Làm thêm ba tới sáu tháng để có kết quả ghi vào hồ sơ rồi hãy tính."
+    viec.kinh_doanh: "-1|Chưa cần đổi hướng. Giữ một hướng, làm đều ba tháng rồi xét lại bằng sổ sách."
+    viec.tim_viec: "0|Nộp đều, đừng nản. Mỗi tuần vài nơi, và sửa hồ sơ sau mỗi lần bị từ chối."
+    hoc: "0|Mỗi ngày một phần nhỏ. Bắt đầu từ môn khó nhất, làm đều ba tháng rồi xem lại điểm."
+    tien: "0|Nên góp dần. Để riêng từng tháng hợp hơn bỏ ra một lần, và đừng tính chuyện lời nhanh."
+    hop_tac: "0|Được, nếu người đó giữ hẹn. Đặt mốc nhỏ hằng tháng để hai bên cùng thấy việc có chạy."
+    tinh: "0|Cứ chậm mà đều. Giữ những lời hứa nhỏ nhiều lần thuyết phục hơn một lời hứa lớn."
+    tinh.doc_than: "0|Tìm hiểu chậm thôi. Nhắn đều, giữ hẹn, vài tháng mới rõ lòng nhau."
+    tinh.dang_yeu: "0|Cứ chậm mà đều. Chuyện hay cãi thì gỡ từng chuyện, đừng gom lại nói một lần."
+    tinh.ket_hon: "0|Mỗi tuần dành một buổi nói chuyện. Chuyện khó thì gỡ dần, đừng đòi xong trong một tối."
+    nha: "0|Nói từ từ, mỗi lần một chuyện. Con cháu cần thời gian mới hiểu ý mình."
+    mau_thuan: "0|Gỡ từng chuyện. Một lần nói chưa xong đâu, mỗi lần chỉ giải quyết một việc."
+  K:
+    ten: "Nhún mình, bớt phô trương"
+    huong: 0
+    y: "Nhẹ giọng thì dễ được giúp. Khoe sớm hay đòi công sẽ mất lòng người."
+    lam: "Nghe hết rồi mới nói, nhắc tên người đã giúp mình, giữ kín kế hoạch cho tới khi xong."
+    tranh: "Khoe tiền, khoe việc chưa thành, hoặc chê người khác trước đám đông."
+    viec: "0|Đi được, nhưng đi êm. Bàn giao tử tế, đừng kể khắp nơi, sang chỗ mới thì chịu học lại từ đầu."
+    viec.kinh_doanh: "0|Mở được, nhưng làm nhỏ và kín. Chưa quảng cáo lớn khi hàng và người chưa chắc."
+    viec.tim_viec: "1|Nhận việc thấp hơn mong đợi cũng được. Miễn là học được nghề, đừng đòi cao ngay."
+    hoc: "0|Chịu hỏi và chịu nghe góp ý. Điểm cao thì chỉ lại cho bạn thay vì khoe."
+    tien: "0|Làm nhỏ và kín. Mua vì cần thì được, đừng mua để người khác thấy."
+    hop_tac: "0|Được, kể cả nhận vai phụ. Phần quyền lợi của mình vẫn phải ghi rõ trên giấy."
+    tinh: "0|Hạ mình một chút. Hỏi người kia nhiều hơn kể về mình, và nhận lỗi trước khi mình sai."
+    tinh.doc_than: "0|Nên hỏi nhiều hơn kể. Đừng khoe tiền, khoe quan hệ để gây ấn tượng."
+    tinh.dang_yeu: "0|Nhận lỗi trước khi mình sai. Và đừng so người yêu với người khác."
+    tinh.ket_hon: "0|Khen trước mặt, góp ý riêng. Chuyện chưa vừa lòng thì để lúc chỉ có hai người."
+    nha: "0|Nghe các con nói hết trước. Góp ý riêng với từng người, tránh chê trước mặt dâu rể."
+    mau_thuan: "0|Mở đầu bằng phần lỗi của mình. Nhường lời, nhưng không nhường điều quan trọng."
+  P:
+    ten: "Rộng tay, chia phần"
+    huong: 0
+    y: "Cho đi trước thì được lâu. Giữ hết về mình sẽ cô đơn đúng lúc cần người."
+    lam: "Cảm ơn một người đã giúp mình bằng việc cụ thể, và chia công, chia tiền đúng như đã hứa."
+    tranh: "Tính thiệt hơn từng chút, hoặc hứa nhiều hơn mức mình cho được."
+    viec: "-1|Chưa cần đổi. Kèm người mới hoặc nhận một việc chung sẽ giúp bạn được nhìn thấy ngay ở chỗ này."
+    viec.kinh_doanh: "0|Chia phần trước, mở rộng sau. Thưởng người làm cùng, ưu đãi khách cũ, giữ được người thì mở mới bền."
+    viec.tim_viec: "0|Giúp việc thật trước. Làm giúp một nhóm hoặc người quen, vừa có kinh nghiệm vừa có người giới thiệu."
+    hoc: "0|Giảng lại cho bạn phần mình đã hiểu. Đó cũng là cách nhớ lâu."
+    tien: "0|Nên dành một phần cho người nhà. Chỉ cho trong mức mình có sẵn, không đi vay để cho."
+    hop_tac: "1|Được, nếu chia phần công bằng. Nói rõ ngay từ đầu, đừng để người kia phải đòi."
+    tinh: "0|Cho thời gian trước khi cho quà. Một buổi trọn vẹn quý hơn món đồ đắt."
+    tinh.doc_than: "1|Nên mở lòng. Chủ động rủ, chủ động giúp, và dành thời gian thật cho người kia."
+    tinh.dang_yeu: "0|Cho thời gian trước khi cho quà. Mỗi tuần một buổi không nhìn điện thoại."
+    tinh.ket_hon: "0|Gánh đỡ một việc. Chọn việc người kia ngại nhất trong nhà, đừng đợi được nhờ."
+    nha: "0|Cho được gì thì nói rõ. Chia cho đều, và giữ lại đủ phần để mình sống thoải mái."
+    mau_thuan: "0|Nhường trước một điều nhỏ. Chọn điều người kia đang cần, chuyện sẽ dễ nói hơn."
+  S:
+    ten: "Sửa chỗ hỏng trước"
+    huong: 0
+    y: "Có một chuyện cũ để lâu chưa xử lý. Sửa xong thì việc khác mới chạy."
+    lam: "Gọi tên đúng một điều đang hỏng, như thói quen, khoản nợ hay lỗi lặp lại, và bắt đầu sửa ngay trong tuần."
+    tranh: "Che đi, đổ cho người khác, hoặc xây việc mới lên chỗ đang hỏng."
+    viec: "-1|Khoan đi đã. Xem lý do muốn nghỉ có theo mình sang chỗ mới không, như hay trễ hẹn hay ngại nói, rồi sửa trước."
+    viec.kinh_doanh: "-1|Chưa nên. Sửa chỗ rò trước: hàng tồn, nợ khó đòi, lỗi khách hay phàn nàn."
+    viec.tim_viec: "0|Tìm vì sao những lần trước trượt. Sửa đúng chỗ đó, hồ sơ hay cách trả lời, rồi nộp tiếp."
+    hoc: "0|Mở lại bài sai gần nhất. Sửa cho hiểu hẳn rồi mới học tiếp."
+    tien: "-1|Chưa nên. Trả bớt nợ lãi cao và chặn các khoản rò rỉ hằng tháng trước."
+    hop_tac: "-1|Chưa nên. Làm rõ sổ sách, việc còn vướng với người cũ rồi hãy nhận người mới."
+    tinh: "0|Gọi tên chuyện cứ lặp lại. Mỗi bên sửa một điều, rồi hãy nói tiếp chuyện xa."
+    tinh.doc_than: "-1|Khép chuyện cũ trước. Còn vướng với người cũ thì chưa nên bắt đầu với người mới."
+    tinh.dang_yeu: "-1|Khoan bàn chuyện xa. Nói về chuyện cứ lặp lại giữa hai người, mỗi bên sửa một điều đã."
+    tinh.ket_hon: "0|Gọi tên chuyện cứ cãi đi cãi lại. Mỗi người sửa một điều, tháng sau xem lại."
+    nha: "-1|Gỡ chuyện cũ trước. Ví dụ giấy tờ chưa sang tên, hay lời hứa với con cháu chưa làm."
+    mau_thuan: "0|Nhận phần sai của mình. Nói rõ sẽ làm khác thế nào, rồi làm ngay."
+  X:
+    ten: "Kiểm tra kỹ, phòng trước"
+    huong: 0
+    y: "Có chỗ bạn chưa nhìn thấy. Kiểm tra thêm một lần rẻ hơn nhiều so với chữa sau."
+    lam: "Đọc lại giấy tờ, hỏi thêm một nguồn khác, giữ tin nhắn và biên nhận của việc quan trọng."
+    tranh: "Tin lời nói miệng, hoặc quyết khi mới nghe một phía."
+    viec: "-1|Khoan nhận lời. Hỏi rõ lương, thời gian thử việc, lý do người cũ nghỉ, và đòi ghi hết vào hợp đồng."
+    viec.kinh_doanh: "-1|Khoan mở. Tính lại giá vốn, xem lại hợp đồng thuê, giấy phép và nguồn hàng rồi mới quyết."
+    viec.tim_viec: "0|Nộp được, nhưng soi kỹ nơi tuyển. Chỗ nào bắt đóng tiền trước hoặc giữ giấy tờ gốc thì bỏ."
+    hoc: "0|Đọc kỹ đề, soát bài trước khi nộp. Ghi lại những lỗi ẩu hay gặp để tránh."
+    tien: "-1|Khoan chuyển tiền. Kiểm tra người nhận và giấy tờ trước, ai giục gấp thì càng nên chậm."
+    hop_tac: "-1|Khoan ký. Hỏi người từng làm chung với họ, và ghi rõ cách rút ra nếu không hợp."
+    tinh: "0|Hỏi thẳng, đừng đoán. Lời kể lại qua người khác thì chưa tin vội."
+    tinh.doc_than: "0|Tìm hiểu kỹ đã. Gặp bạn bè, người nhà của họ. Mới quen mà hỏi mượn tiền thì dừng ngay."
+    tinh.dang_yeu: "0|Hỏi rõ điều hay tránh nói. Nợ nần, chỗ ở, con cái, biết trước vẫn hơn."
+    tinh.ket_hon: "0|Hỏi thẳng, đừng đoán. Chuyện tiền nong thì cùng mở sổ ra xem."
+    nha: "-1|Đọc kỹ trước khi ký. Có người giục ký giấy nhà đất thì gọi con cháu hoặc người hiểu luật xem cùng."
+    mau_thuan: "0|Xem lại sự việc trước khi trách. Đọc lại tin nhắn, có thể hai bên đang hiểu khác nhau."
+  M:
+    ten: "Chọn lại người chung quanh"
+    huong: 0
+    y: "Việc hay dở nằm ở người đi cùng. Không thể giữ hết mọi người."
+    lam: "Nghĩ tới ba người bạn dành nhiều thời gian nhất. Gặp nhiều hơn người làm bạn khá lên, ít hơn người làm bạn mệt."
+    tranh: "Giao tiền, giao việc quan trọng vì nể, hoặc giữ ai đó chỉ vì đã quen lâu."
+    viec: "0|Nên đi, nếu người ở đó kéo bạn xuống. Chọn chỗ mới thì nhìn sếp và đồng đội trước khi nhìn lương."
+    viec.kinh_doanh: "0|Xem lại người trước khi xem hướng. Đổi nhà cung cấp hoặc người làm hay thất hứa rồi mới mở."
+    viec.tim_viec: "0|Chọn người dạy mình hơn là chọn lương. Hỏi trước ai sẽ kèm bạn ba tháng đầu."
+    hoc: "0|Ngồi gần bạn chịu học. Bạn rủ làm điều mình thấy sai thì từ chối ngay."
+    tien: "-1|Không nên, nếu là do người khác rủ. Xem họ được lợi gì khi mình tham gia."
+    hop_tac: "-1|Không nên với người từng thất hứa. Thiếu người hợp thì làm nhỏ một mình."
+    tinh: "0|Nhìn việc họ làm, đừng nghe lời họ nói. Quan hệ làm mình nhỏ đi thì nên dừng."
+    tinh.doc_than: "0|Nên chọn kỹ hơn. Người hay thất hẹn, chỉ tìm mình lúc cần thì đừng chờ."
+    tinh.dang_yeu: "0|Xem người này làm bạn khá lên hay mệt đi. Mệt đi đã lâu thì nên nghĩ tới chuyện dừng."
+    tinh.ket_hon: "0|Bớt để người ngoài xen vào. Chuyện hai vợ chồng thì hai người nói với nhau trước, kể cả khi bạn thân hay họ hàng hỏi tới."
+    nha: "0|Ở gần người làm mình vui. Ai chỉ tìm tới khi cần tiền thì giữ khoảng cách."
+    mau_thuan: "0|Không phải ai cũng cần làm hòa. Giữ phép lịch sự và giữ khoảng cách."
+  H:
+    ten: "Hạ nhiệt, tránh cãi thắng"
+    huong: -1
+    y: "Thắng lý lẽ thì dễ thua tình cảm. Kết thúc sớm là phần lợi."
+    lam: "Đang nóng thì để một đêm rồi mới trả lời. Chọn điều thật sự cần giữ, bỏ qua phần còn lại."
+    tranh: "Cãi qua tin nhắn, lôi chuyện cũ, kéo thêm người vào phe mình."
+    viec: "-1|Đừng nghỉ vì giận. Chờ hai tuần, vẫn muốn đi thì đi trong hòa khí."
+    viec.kinh_doanh: "-1|Không nên đổi vì hơn thua với đối thủ. Giữ giá, giữ khách, chờ bớt nóng rồi tính."
+    viec.tim_viec: "0|Đừng nhận bừa vì bị giục. Nói với người nhà một cái hạn rõ ràng, ví dụ hai tháng."
+    hoc: "0|Đừng học để hơn thua. Bực với bạn thì tạm tránh một hôm, bị bắt nạt thì phải kể với người lớn."
+    tien: "-1|Không nên đụng khoản đang tranh chấp. Số tiền lớn thì hỏi người hiểu luật sớm, đừng để quá hạn."
+    hop_tac: "-1|Chưa nên, khi còn bực nhau. Thống nhất cách xử lý lúc bất đồng trước đã."
+    tinh: "0|Đừng cãi cho thắng. Nói mình thấy thế nào, thay vì nói người kia sai chỗ nào."
+    tinh.doc_than: "0|Đừng hơn thua bằng tin nhắn. Có hiểu lầm thì gặp mặt nói một lần."
+    tinh.dang_yeu: "0|Đừng dọa chia tay lúc nóng. Để qua một đêm rồi nói mình thấy thế nào."
+    tinh.ket_hon: "0|Dừng cãi trước mặt người khác. Để qua một đêm, sáng nói lại bằng giọng bình thường."
+    nha: "0|Đừng phân xử khi cả nhà đang nóng. Để vài hôm rồi gặp riêng từng người."
+    mau_thuan: "0|Đề nghị dừng ở đây. Mỗi bên nhường một điều. Bị dọa hay bị đánh thì phải báo người giúp, không nhịn."
+  L:
+    ten: "Lui một bước, buông bớt"
+    huong: -1
+    y: "Đã tới lúc bớt lại. Lui khi còn chủ động thì giữ được nhiều hơn."
+    lam: "Chọn một việc hoặc một cuộc hẹn đều đặn không còn đáng công để dừng, và báo trước cho người liên quan."
+    tranh: "Cố thêm chỉ vì đã bỏ nhiều công, hoặc bỏ ngang không nói lời nào."
+    viec: "0|Nên rút, nếu việc này không còn đáng công. Có nơi mới hoặc đủ tiền sống ba tháng rồi hãy đi."
+    viec.kinh_doanh: "-1|Nên thu gọn. Bỏ món hoặc điểm bán lỗ lâu, dồn sức cho phần có lãi."
+    viec.tim_viec: "0|Bỏ bớt hướng không ai gọi lại. Dồn vào một hai nghề bạn làm được."
+    hoc: "0|Bớt một việc phụ. Một lớp học thêm hay một trò chơi, để có giờ ngủ và giờ ôn."
+    tien: "-1|Không nên. Giảm bớt khoản không hiệu quả, và đừng bỏ thêm để gỡ."
+    hop_tac: "-1|Không nên góp vốn lúc này. Đang làm chung mà không còn hợp thì kết thúc theo đúng giấy tờ, khi hai bên còn vui vẻ."
+    tinh: "0|Cho nhau khoảng nghỉ. Theo mãi mà không được đáp lại thì nên dừng."
+    tinh.doc_than: "-1|Chưa nên theo đuổi thêm. Theo lâu mà không được đáp lại thì dừng, và giữ lòng tốt với nhau."
+    tinh.dang_yeu: "-1|Cho nhau khoảng nghỉ. Xa nhau mà thấy nhẹ người hơn thì nên dừng tử tế."
+    tinh.ket_hon: "0|Buông bớt điều không đáng. Chuyện cũ đã xin lỗi rồi thì thôi, và cho nhau chút thời gian riêng."
+    nha: "0|Giao bớt việc cho con cháu. Giỗ chạp, sổ sách có người làm được thì buông dần."
+    mau_thuan: "0|Rút khỏi cuộc cãi. Bạn không cần nói câu cuối cùng."
+  V:
+    ten: "Quyết và nói rõ"
+    huong: 1
+    y: "Chần chừ hoặc nhún mãi mới là chỗ thiệt. Cần một câu trả lời dứt khoát."
+    lam: "Đặt hạn cho điều đang để lửng, rồi nói rõ có hay không với người đang chờ."
+    tranh: "Nói vòng, hứa cho qua chuyện, hoặc im lặng rồi trách người khác không hiểu."
+    viec: "0|Nên quyết, đừng treo. Ghi điều kiện để ở lại và nói với sếp, không được thì tìm nơi khác."
+    viec.kinh_doanh: "0|Nên chọn dứt một hướng. Đang ôm hai ba việc thì giữ việc có lãi, báo ngừng việc còn lại."
+    viec.tim_viec: "1|Chọn một nghề và theo hết ba tháng. Đang có lời mời thì trả lời dứt khoát trong tuần."
+    hoc: "0|Chọn một hướng rồi theo hết kỳ. Không hiểu hay không muốn thì nói ra với bố mẹ, thầy cô."
+    tien: "0|Quyết theo con số. Đã tính đủ thì làm, chưa có con số thì câu trả lời là không."
+    hop_tac: "0|Được, nếu dám nói thẳng. Nói phần mình muốn ngay từ đầu, ngại nói thì sau sẽ thiệt."
+    tinh: "0|Nói cho rõ. Hỏi thẳng hai người đang là gì của nhau, câu trả lời lửng cũng là một câu trả lời."
+    tinh.doc_than: "1|Nên hỏi thẳng. Hai người đang là gì của nhau, câu trả lời lửng cũng là một câu trả lời."
+    tinh.dang_yeu: "0|Nói rõ điều mình cần để đi tiếp. Và hẹn một ngày để cùng trả lời."
+    tinh.ket_hon: "0|Nói rõ điều mình không chịu được. Một lần cho đủ, rồi cùng đặt cách làm mới."
+    nha: "0|Nên nói rõ ý mình khi còn khỏe. Nhà cửa, tài sản để lửng thì con cháu khó xử."
+    mau_thuan: "0|Nói rõ điều mình không chấp nhận. Giọng bình tĩnh, một lần cho đủ."
+  D:
+    ten: "Dừng lại, đừng cố"
+    huong: -1
+    y: "Đi tiếp bằng cách cũ chỉ tốn thêm sức mà không gỡ được. Dừng sớm thì mất ít."
+    lam: "Tạm ngưng việc đang căng nhất, tính xem đã mất bao nhiêu và mức nào là không chịu thêm nữa."
+    tranh: "Vay thêm, hứa thêm, hoặc làm liều để gỡ lại."
+    viec: "-1|Không nên nhảy lúc đang rối. Kiệt sức thì xin nghỉ vài ngày trước, khỏe lại rồi tính."
+    viec.kinh_doanh: "-1|Không nên. Dừng khoản đang lỗ trước, và đừng vay thêm để gỡ."
+    viec.tim_viec: "0|Tạm ngưng nộp tràn lan. Nghỉ vài ngày, viết lại xem mình làm được gì rồi bắt đầu lại."
+    hoc: "0|Mệt quá thì nghỉ một hôm. Rồi bỏ bớt việc phụ, thức khuya thêm không giúp được."
+    tien: "-1|Không nên, nhất là tiền vay. Giữ tiền mặt cho việc thiết yếu."
+    hop_tac: "-1|Không nên ký. Đang làm chung mà rối thì dừng lại làm rõ sổ sách."
+    tinh: "-1|Đừng quyết chuyện lớn lúc này. Ngủ đủ, bình tĩnh rồi hãy nói."
+    tinh.doc_than: "-1|Chưa nên bắt đầu khi lòng còn rối. Nghỉ một thời gian, lo cho mình trước."
+    tinh.dang_yeu: "-1|Đừng quyết cưới hay chia tay lúc này. Cả hai bình tĩnh rồi hãy nói."
+    tinh.ket_hon: "-1|Đừng quyết chuyện lớn khi đang nóng. Còn bị đánh, bị dọa thì rời đi ngay và báo người giúp."
+    nha: "-1|Đừng ôm việc của con cháu lúc đang mệt. Nghỉ ngơi và đi khám trước đã."
+    mau_thuan: "0|Ngưng đối đầu ngay. Không tự dừng được thì nhờ người ngoài giúp."

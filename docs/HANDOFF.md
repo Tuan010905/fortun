@@ -139,7 +139,7 @@ web/            Next.js 16 (App Router, Tailwind 4). Đọc web/AGENTS.md: Next 
   `curl --resolve <tên>:443:<IP từ cloudflare-dns.com>`.
 
 ## Cập nhật 23/12/2026 — Kinh Dịch (Bát tự Hà Lạc) và «Chốt lại»
-- `backend/tuvi/halac.py` tính quẻ; API `/api/chart` trả thêm `ha_lac`; giao diện Tử Vi › Kinh Dịch (`KinhDich.tsx`).
+- `backend/tuvi/halac.py` tính quẻ; API `/api/kinh-dich` (`kinhdich.py`, từ 29/12/2026) trả lời khuyên theo năm; giao diện Tử Vi › Kinh Dịch (`KinhDich.tsx`).
 - Mỗi cung mở đầu bằng «Chốt lại» (`chotlai.py`); luận từng sao thu gọn sau nút bấm.
 - Hỏi AI: gói có thêm `kinh_dich_ha_lac`; câu hỏi nhắc «năm tới», «năm 2028» được luận đúng năm đó (`hoidap.asked_year`).
 - Luật, nguồn, chỗ còn cần chuyên gia duyệt: `docs/KIEM_DUYET.md` mục 12.

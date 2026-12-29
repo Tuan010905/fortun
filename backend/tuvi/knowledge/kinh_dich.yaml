@@ -91,7 +91,7 @@
   viec: Hợp quản lý đội ngũ, tổ chức, quân đội, dự án đông người
   tien: Tiền đi cùng quy mô, thắng nhờ tổ chức chứ không nhờ đánh nhanh
   tinh: Đừng đem kiểu chỉ huy về nhà
-  khuyen: Chọn người từng trải cầm quân, luật lệ rõ ràng rồi mới ra trận
+  khuyen: Chọn người từng trải đứng đầu, đặt luật rõ rồi mới bắt tay làm
   hao:
   - -1| Ra quân phải có kỷ luật. Khởi đầu lộn xộn thì có giỏi mấy cũng thua
   - 2| Ở giữa ba quân, được tin và thưởng ba lần. Đúng người đúng việc, có cấp trên chống lưng
@@ -259,7 +259,7 @@
   viec: Hợp quản lý, giảng dạy, chăm người. Đang lên thì làm nhanh, dứt điểm
   tien: Thu tăng, nhưng có hạn. Định trước điểm dừng
   tinh: Ấm áp và chủ động, đừng dùng lời ngọt thay cho việc làm
-  khuyen: Đang tốt đã phải nghĩ tới tháng Tám, lúc mọi thứ đổi chiều
+  khuyen: Đang tốt thì tính trước cho lúc mọi thứ đổi chiều
   hao:
   - 1| Cảm lòng nhau mà đến. Giữ đúng thì lành
   - 2| Cảm lòng nhau mà đến. Lành, không gì không lợi
@@ -349,7 +349,7 @@
   - 1| Không gặt vội lúc vừa cày. Làm vì việc chứ không vì công thì đi đâu cũng lợi
   - -1| Tai bay vạ gió. Người khác dắt bò đi mà mình bị nghi, giữ chứng cứ, đừng oán
   - 0| Giữ vững được thì không lỗi
-  - 1| Bệnh không do mình gây ra, đừng uống thuốc bừa, tự khỏi
+  - 1| Rắc rối không do mình gây ra. Đừng vá víu lung tung, để yên rồi sẽ qua. Riêng ốm đau thì vẫn đi khám
   - -2| Hết đường mà còn đi thì có họa, không lợi gì
 26:
   ten: Sơn Thiên Đại Súc
@@ -385,7 +385,7 @@
   viec: Hợp lúc khủng hoảng, việc không ai dám nhận. Đừng biến quá tải thành lối sống
   tien: Đòn bẩy cao là nguy, giảm tải trước khi mở thêm
   tinh: Duyên lệch tuổi, lệch hoàn cảnh vẫn có thể thành
-  khuyen: Dám đứng một mình không sợ, nhưng phải chống xà trước khi nó gãy
+  khuyen: Dám đứng một mình, nhưng phải tìm người đỡ trước khi quá sức
   hao:
   - 0| Lót cỏ trắng bên dưới. Cẩn thận tới mức thừa thì không lỗi
   - 1| Cây dương khô trổ rễ mới. Duyên muộn, cơ hội muộn mà tốt
@@ -413,7 +413,7 @@
   viec: Hợp tri thức, công nghệ, nghệ thuật, truyền thông, việc cần được nhìn thấy
   tien: Đến theo danh tiếng, đi cũng nhanh nếu không có chỗ giữ
   tinh: Nồng nhiệt, cần người điềm tĩnh để bám vào
-  khuyen: Nuôi tính mềm như nuôi con bò cái thì lửa mới bền
+  khuyen: Giữ tính mềm mỏng thì sự sáng suốt mới bền
   hao:
   - 0| Bước chân còn lộn xộn. Kính cẩn thì không lỗi
   - 2| Lửa vàng ở giữa. Sáng mà vừa phải, rất lành
@@ -427,7 +427,7 @@
   viec: Hợp nghề chạm vào cảm xúc như tư vấn, nghệ thuật, bán hàng, chăm sóc
   tien: Theo thiện cảm mà tới, đừng quyết theo cảm xúc
   tinh: Quẻ của tình yêu, cưới hỏi thuận khi hai bên thật lòng
-  khuyen: Để lòng trống thì mới nhận được người khác
+  khuyen: Bớt định kiến thì mới nghe được người khác
   hao:
   - 0| Rung động ở ngón chân. Mới có ý, chưa có gì
   - -1| Rung động ở bắp chân. Vội đi thì xấu, ở yên thì lành
@@ -889,7 +889,7 @@
   viec: Hợp việc dài hơi, chuyển tiếp. Cẩn thận ở đoạn cuối
   tien: Chưa về tay thì chưa tính là có
   tinh: Còn đang tìm nhịp chung, đừng vội kết luận
-  khuyen: Phân biệt rõ từng thứ, đặt đúng chỗ rồi hãy qua sông
+  khuyen: Xếp từng thứ vào đúng chỗ rồi hãy làm bước cuối
   hao:
   - -1| Ướt đuôi. Không biết sức mình nên tiếc
   - 1| Kéo bánh xe lại. Giữ đúng thì lành

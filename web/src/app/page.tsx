@@ -39,7 +39,7 @@ import { api, auth, profiles, setTrackProfile, track, Birth, ChartResponse, Meta
 
 const ALL_TABS = SECTIONS.flatMap((s) => s.tabs.map(([k]) => k));
 const CHART_TABS: Tab[] = ["la_so", "van_han", "kiem_chung"];   // các mục cần nhìn lá số bên cạnh
-const CA_DOI: Tab[] = ["kinh_dich", "than_so", "ban_do_sao"];     // nói chuyện cả đời, không viết theo tuổi
+const CA_DOI: Tab[] = ["than_so", "ban_do_sao"];     // nói chuyện cả đời, không viết theo tuổi
 const STORE_KEY = "tuvi.birth";
 
 function loadBirth(): Birth | null {
@@ -96,6 +96,8 @@ export default function Home() {
   const moBatNhac = () => { setNgayMo(null); setTab("hom_nay"); setTimeout(() => document.getElementById("nhac")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600); };
   const [thangMo, setThangMo] = useState<{ year: number; label: string } | null>(null);   // tháng được bấm từ mục khác
   const moThang = (year: number, label: string) => { setThangMo({ year, label }); setTab("van_thang"); window.scrollTo({ top: 0 }); };
+  const [viecChon, setViecChon] = useState<{ viec: string; tu: string } | null>(null);   // việc chuyển từ Kinh Dịch sang Chọn ngày
+  const moChonNgay = (viec: string, tu: string) => { setViecChon({ viec, tu }); setTab("chon_ngay"); window.scrollTo({ top: 0 }); };
   const [savedRefresh, setSavedRefresh] = useState(0);
   const nguoiNha = useHoSo();                                          // bản không máy chủ: hồ sơ lưu trên máy này
   const [quanHe, setQuanHe] = useState<string | null>(null);
@@ -464,7 +466,7 @@ export default function Home() {
               {chart && birth && tab === "lich" && <Lich birth={birth} user={user} onMoNgay={moNgay} onBatNhac={moBatNhac} />}
               {chart && birth && tab === "tet" && <Tet birth={birth} user={user} onMoNgay={moNgay} onBatNhac={moBatNhac} onBoiCanh={luuBoiCanh} />}
               {chart && birth && tab === "hop_doi" && <HopDoi birth={birth} user={user} kinds={meta?.compat_kinds ?? {}} />}
-              {chart && birth && tab === "chon_ngay" && <ChonNgay birth={birth} user={user} purposes={meta?.purposes ?? {}} viecNho={meta?.viec_nho ?? []}
+              {chart && birth && tab === "chon_ngay" && <ChonNgay key={viecChon ? viecChon.viec + viecChon.tu : "trong"} mo={viecChon} birth={birth} user={user} purposes={meta?.purposes ?? {}} viecNho={meta?.viec_nho ?? []}
                 hairModes={meta?.hair_modes ?? { thuong: "Cắt tỉa thường ngày" }} onHighlight={setHighlight} />}
               {chart && birth && tab === "kiem_chung" && (
                 <Verify birth={birth} eventKinds={meta?.event_kinds ?? {}} onHighlight={setHighlight} />
@@ -473,7 +475,7 @@ export default function Home() {
                 <p className="card p-4 text-sm leading-relaxed" role="note">{birth.name || "Hồ sơ này"} chưa đủ 18 tuổi. Phần này nói về tính nết và đường dài cả đời, nên những câu về nghề nghiệp, tiền bạc,
                   tình cảm là để sau này. Việc hợp tuổi bây giờ nằm ở mục <button type="button" className="underline text-accent" onClick={() => setTab("hom_nay")}>Hôm nay</button>.</p>
               )}
-              {chart && birth && tab === "kinh_dich" && <KinhDich d={chart.ha_lac} />}
+              {chart && birth && tab === "kinh_dich" && <KinhDich birth={birth} onBoiCanh={luuBoiCanh} onChonNgay={moChonNgay} />}
               {chart && birth && tab === "thuat_ngu" && <GlossaryPanel />}
               {chart && birth && tab === "than_so" && <ThanSoHoc birth={birth} currentYear={currentYear} />}
               {chart && birth && tab === "ban_do_sao" && <BanDoSao birth={birth} />}

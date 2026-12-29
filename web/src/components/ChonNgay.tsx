@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, Birth, PickedDay, PickResult, track, User } from "@/lib/api";
 import { dsNgayNho, useNgayNho } from "@/lib/nha";
 import { fmt, iso, tuoiTron } from "@/lib/ngay";
@@ -47,16 +47,17 @@ function GhiLich({ date, viec }: { date: string; viec: string }) {
   );
 }
 
-export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, onHighlight }: {
+export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, onHighlight, mo }: {
+  mo?: { viec: string; tu: string } | null;      // việc và ngày bắt đầu chuyển sang từ mục khác: tìm luôn
   birth: Birth; user: User | null; purposes: Record<string, string>; viecNho: string[]; hairModes: Record<string, string>;
   onHighlight?: (h: { positions: number[]; stars: string[] }) => void;
 }) {
   const tre = tuoiTron(birth) < 18;
   const viec = Object.entries(purposes).filter(([k]) => !tre || VIEC_CUA_TRE.includes(k));
-  const [purpose, setPurpose] = useState(tre ? "hoc_tap" : "cuoi_hoi");
+  const [purpose, setPurpose] = useState(mo?.viec ?? (tre ? "hoc_tap" : "cuoi_hoi"));
   const haiNguoi = purpose === "cuoi_hoi" || purpose === "tinh_cam", ds = useDsHoSo(user);
-  const [start, setStart] = useState(iso(new Date()));
-  const [days, setDays] = useState(60);
+  const [start, setStart] = useState(mo?.tu ?? iso(new Date()));
+  const [days, setDays] = useState(mo ? 30 : 60);
   const [partner, setPartner] = useState<Birth | null>(null);
   const [withPartner, setWithPartner] = useState(false);
   const [res, setRes] = useState<PickResult | null>(null);
@@ -77,6 +78,10 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
       setBusy(false);
     }
   };
+
+  useEffect(() => {
+    if (mo) run().then(() => setTimeout(() => document.getElementById("ket-qua-ngay")?.scrollIntoView({ block: "start" }), 100));
+  }, []);       // eslint-disable-line react-hooks/exhaustive-deps
 
   const soTot = res ? res.top.filter((d) => d.score >= NEN).length : 0;
 
@@ -132,6 +137,7 @@ export default function ChonNgay({ birth, user, purposes, viecNho, hairModes, on
 
       {res && purpose !== "cat_toc" && (
         <>
+          <div id="ket-qua-ngay" className="scroll-mt-20 -mb-4" />
           <KeyFacts title="Tóm tắt kết quả" facts={[
             { label: "Việc", value: res.purpose },
             ...(res.top[0] ? [{ label: res.top[0].score >= NEN ? "Ngày tốt nhất" : "Ngày khá nhất", value: `${res.top[0].date.slice(8, 10)}/${res.top[0].date.slice(5, 7)}`, score: res.top[0].score,

@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from datetime import date, timedelta
 
-from . import bandosao_luan, canluong, halac, lich, tarot, tet, thansohoc
+from . import bandosao_luan, canluong, kinhdich, lich, tarot, tet, thansohoc
 from .cattoc import MODES as HAIR_MODES, pick_haircut
 from .chart import Chart, ChartInput, nam_sinh_am
 from .chonngay import CHO_NGUOI_LON, PURPOSES, VIEC_NHO, chua_du_tuoi
@@ -84,8 +84,7 @@ def _meta(_b, today):
 def _la_so(b, today):
     c, (nay, toi) = _chart(b), nam_am(today)
     return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, nay, _ctx(b), toi),
-            "lifetime": lifetime_curve(c), "year": year_forecast(c, nay), "can_luong": canluong.compute(c),
-            "ha_lac": halac.compute(c, nay)}
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, nay), "can_luong": canluong.compute(c)}
 
 
 def _nam(b, today):
@@ -99,6 +98,10 @@ def _nam(b, today):
 
 def _van_thang(b, today):
     return van_thang(_chart(b["birth"]), b.get("year") or today.year, _ctx(b["birth"]))
+
+
+def _kinh_dich(b, today):
+    return kinhdich.xem(_chart(b["birth"]), _ngay(b["day"]) if b.get("day") else today, _ctx(b["birth"]))
 
 
 def _cac_ngay(b, _today):
@@ -243,7 +246,7 @@ def _ban_do_sao(b, _today):
 
 
 DUONG_DAN = {
-    "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
+    "/api/meta": _meta, "/api/chart": _la_so, "/api/year": _nam, "/api/thang": _van_thang, "/api/kinh-dich": _kinh_dich, "/api/days": _cac_ngay, "/api/hom-nay": _hom_nay,
     "/api/tet": _tet, "/api/xong-dat": _xong_dat, "/api/nhac": _nhac, "/api/lich": _lich, "/api/doi-ngay": _doi_ngay, "/api/ngay-nho": lambda b, t: {"sap_toi": lich.sap_toi(_doc_nho(b), t)},
     "/api/cat-toc": _cat_toc, "/api/hop-doi": _hop_doi, "/api/chon-ngay": _chon_ngay, "/api/rectify": _dinh_gio,
     "/api/than-so-hoc": _than_so, "/api/tarot/draw": _rut_bai, "/api/tarot/doc": _doc_bai, "/api/ban-do-sao": _ban_do_sao,

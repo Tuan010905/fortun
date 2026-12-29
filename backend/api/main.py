@@ -36,7 +36,7 @@ from tuvi.nhac import nhieu_ngay
 from tuvi.today import today_report
 from tuvi.cattoc import MODES as HAIR_MODES, pick_haircut
 from tuvi.saohan import sao_han_year
-from tuvi import canluong, halac, tarot, tet, thansohoc
+from tuvi import canluong, kinhdich, tarot, tet, thansohoc
 from tuvi import bandosao_luan, hoidap
 from tuvi.schools import SCHOOLS
 from tuvi.vannam import ke_nam, van_nam
@@ -275,8 +275,7 @@ def meta():
 def chart(birth: BirthInput):
     c, (nay, toi) = birth.chart(), nam_am(date.today())
     return {**c.to_dict(), "reading": full_reading(c), "detailed": detailed_reading(c, nay, birth.user_context(), toi),
-            "lifetime": lifetime_curve(c), "year": year_forecast(c, nay), "can_luong": canluong.compute(c),
-            "ha_lac": halac.compute(c, nay)}
+            "lifetime": lifetime_curve(c), "year": year_forecast(c, nay), "can_luong": canluong.compute(c)}
 
 
 @app.post("/api/year")
@@ -293,6 +292,11 @@ def year(req: YearReq):
 @app.post("/api/thang")
 def thang(req: YearReq):
     return van_thang(req.birth.chart(), req.year or _this_year(), req.birth.user_context())
+
+
+@app.post("/api/kinh-dich")
+def kinh_dich(req: TodayReq):
+    return kinhdich.xem(req.birth.chart(), req.day or date.today(), req.birth.user_context())
 
 
 @app.post("/api/days")
